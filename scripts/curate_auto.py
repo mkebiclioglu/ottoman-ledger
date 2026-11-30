@@ -16,11 +16,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from ottoman_ledger.validate import TR_TENS, TR_UNITS, _num_tokens, _runs, fold, supported  # noqa: E402
+from ottoman_ledger.validate import DISTRIBUTIVE, TR_TENS, TR_UNITS, _num_tokens, _runs, fold, supported  # noqa: E402
 
 D = ROOT / "work" / "extractions" / "hy4-flash"
 CUR = re.compile(r"^(guruş|gurus|kuruş|kurus|akç|akça|forint|filori|flori|altın|altun|riyal|riyâl|esedi|zolota|dinar|dînâr|kese|kîse|sultani|şerifi|eşrefi)")
-SUB = re.compile(r"\b(para|pâre|pare|kırisiye|kreuzer|buçuk|bucuk|nısf|rub)|\d|\byük\b")
+# sub-units, fractions (sülüs = third, rub' = quarter, ...), counted coins ("34 aded 200 akçelik"),
+# vague quantities (birkaç bin = several thousand) and idioms ("bir akçe ve bir habbe" = nothing at all)
+SUB = re.compile(r"\b(para|pâre|pare|kırisiye|kreuzer|buçuk|bucuk|nısf|nıs|rub|sülüs|sulus|sümün|humus|habbe|"
+                 r"aded|adet|birkaç|kaç|nice|bir\s+akçe\s+ve)|\d|\byük\b|\w+lık\b|\w+lik\b|\w+luk\b|\w+lük\b")
 U = {v: k for k, v in TR_UNITS.items()}
 T = {v: k for k, v in TR_TENS.items()}
 
@@ -69,6 +72,8 @@ def proposal(vt: str, value: float):
         return pp
     if SUB.search(vt.lower()):
         return None
+    if any(w in DISTRIBUTIVE for w in re.findall(r"[a-zçğıöşüâîû]+", vt.lower())):
+        return None  # "ikişer yüz" = two hundred each
     toks = _num_tokens(vt)
     runs = _runs(toks)
     cur_runs = [(v, end) for v, end in runs if v is not None and end < len(toks) and CUR.match(toks[end])]
@@ -112,7 +117,7 @@ def main(vols):
                 new = proposal(vt, a["value"])
                 if new is None:
                     continue
-                msg = f"curation (automatic): {e['event_id']} amount {a['value']:g} -> {new:g} as written ('{vt}')"
+                msg = f"curation (automatic): {e['event_id']} amount {a['value']} -> {new} as written ('{vt}')"
                 a["value"] = new
                 x.setdefault("record_ambiguity_flags", []).append(msg)
                 changed = True

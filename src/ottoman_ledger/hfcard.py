@@ -137,7 +137,15 @@ def render(parquet: Path, metrics_file: Path | None, repo: str, status: str, rel
     n_rows, n_rec = con.sql(f"select count(*), count(distinct source_record_id) from {f}").fetchall()[0]
     by_court = con.sql(f"select court_name, count(distinct source_record_id) n from {f} group by 1 order by 2 desc").fetchall()
     by_cent = con.sql(f"select (volume_gregorian_start // 100) + 1 c, count(distinct source_record_id) from {f} group by 1 order by 1").fetchall()
-    cov = [f"- {n_rec:,} court records, {n_rows:,} rows (events).",
+    by_vol = con.sql(f"""select volume_id, any_value(court_name), any_value(volume_number), min(volume_hijri_start), max(volume_hijri_end),
+                             min(volume_gregorian_start), max(volume_gregorian_end), count(distinct source_record_id)
+                         from {f} group by 1 order by 6""").fetchall()
+    cov = [f"- {n_rec:,} court records, {n_rows:,} rows (events), from {len(by_vol)} of the 100 published registers:", ""]
+    cov += ["| register | court | Hijri | CE | records |", "|---|---|---|---|---|"]
+    cov += [f"| {v} | {c} {num} | {hs}{'' if hs == he else '-' + str(he)} | {gs}{'' if gs == ge else '-' + str(ge)} | {n:,} |"
+            for v, c, num, hs, he, gs, ge, n in by_vol]
+    cov += [""]
+    cov += [
            "- By century: " + ", ".join(f"{c}th: {n:,}" for c, n in by_cent) + ".",
            "- By court: " + ", ".join(f"{c} {n:,}" for c, n in by_court) + "."]
     ev = evaluation or "Human gold-set evaluation has not been carried out yet."

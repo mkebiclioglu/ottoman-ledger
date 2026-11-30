@@ -132,6 +132,9 @@ def turkish_word_amounts(text: str) -> set[float]:
     toks = _num_tokens(text)
     runs = _runs(toks)
     out = {float(v) for v, _ in runs if v is not None}
+    for word, frac in (("sülüs", 1 / 3), ("sulus", 1 / 3), ("rub", 0.25), ("nısf", 0.5), ("nisf", 0.5)):
+        if any(t.startswith(word) for t in toks):
+            out |= {float(v) + frac for v, _ in runs if v is not None}
     for (v1, end1), (v2, end2) in zip(runs, runs[1:]):
         if v1 is None or v2 is None:
             continue
@@ -305,7 +308,9 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
             if co:
                 named = {n for rx, n in CURRENCY_MAP if re.search(rx, co)}
                 if "dirhem" in co:
-                    named.add("dirhem_money")
+                    named |= {"dirhem_money", "other"}  # dirhem is also a weight (e.g. of silver)
+                if re.search(r"\byük\b", (a.get("value_text") or "").lower()):
+                    named.add("yuk")
                 if "kurus" in named:
                     named.add("foreign_silver_coin")
                 if named and a["currency_normalized"] not in named:

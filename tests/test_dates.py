@@ -97,3 +97,8 @@ def test_editor_supplied_pairs_agree():
         ref = D.julian_to_jdn(gy, gm, gd) if gy < 1582 else D.gregorian_to_jdn(gy, gm, gd)
         ok += abs(jdn - ref) <= D.UNCERTAINTY_DAYS_TABULAR
     assert ok / len(pairs) >= 0.9
+
+
+def test_impossible_day_falls_back_to_month():
+    hd = D.parse_expression("sene 991, 12 2200 Zilka‘desinin va‘desi", (990, 991))
+    assert hd.precision in ("month", "unresolved")

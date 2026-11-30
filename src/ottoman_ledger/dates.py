@@ -277,8 +277,8 @@ def resolve(hd: HijriDate) -> HijriDate:
     else:
         mlen = islamic_month_length(y, hd.month)
         if hd.day is not None:
-            if hd.day > 30:
-                hd.notes.append("day > 30")
+            if hd.day > 30 or hd.day < 1:
+                hd.notes.append("day > 30" if hd.day > 30 else "day < 1")
                 hd.precision = "month"
                 start, end = hijri_to_jdn(y, hd.month, 1), hijri_to_jdn(y, hd.month, mlen)
             else:

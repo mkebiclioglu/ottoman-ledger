@@ -1,0 +1,96 @@
+"""Deterministic schema repair for extractions that failed validation only on enum values or
+missing evidence (no API calls). Each change is logged as 'curation (schema repair): ...'.
+
+- invalid secondary category      -> dropped
+- invalid event status            -> nearest valid status (STATUS_MAP) or 'other'
+- invalid place type              -> 'other'
+- missing event evidence          -> empty string, flagged on the event
+
+Usage: python scripts/repair_schema.py <volume_id> ...   Idempotent (only touches failed records).
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from pydantic import ValidationError  # noqa: E402
+
+from ottoman_ledger.extract import lenient_clean  # noqa: E402
+from ottoman_ledger.llm import parse_json_text  # noqa: E402
+from ottoman_ledger.schema import RecordExtraction  # noqa: E402
+
+D = ROOT / "work" / "extractions" / "hy4-flash"
+STATUS_MAP = {"official_report": "inspection_report", "report": "inspection_report", "documentary": "reported_past_event",
+              "order": "court_order", "claim": "allegation", "agreement": "settlement"}
+
+
+def get(obj, loc):
+    for p in loc:
+        obj = obj[p]
+    return obj
+
+
+def repair(obj: dict) -> tuple[dict | None, list[str]]:
+    notes = []
+    for _ in range(50):
+        try:
+            return RecordExtraction.model_validate(obj).model_dump(mode="json"), notes
+        except ValidationError as e:
+            er = e.errors()[0]
+            loc = list(er["loc"])
+            *parent, last = loc
+            holder = get(obj, parent)
+            where = ".".join(map(str, loc))
+            if "secondary_categories" in loc and isinstance(last, int):
+                notes.append(f"dropped invalid secondary category '{holder[last]}' at {where}")
+                del holder[last]
+            elif last == "status":
+                new = STATUS_MAP.get(holder[last], "other")
+                notes.append(f"{where} '{holder[last]}' (not in schema) -> '{new}'")
+                holder[last] = new
+            elif last == "place_type":
+                notes.append(f"{where} '{holder[last]}' (not in schema) -> 'other'")
+                holder[last] = "other"
+            elif last == "evidence" and er["type"] == "missing":
+                holder["evidence"] = ""
+                if loc[0] == "events":
+                    holder.setdefault("ambiguity_flags", []).append("curation: model gave no evidence quote for this event")
+                notes.append(f"{where} missing; left empty")
+            elif er["type"] == "extra_forbidden":
+                notes.append(f"{where} (not in schema) removed")
+                del holder[last]
+            elif last == "description" and "assets" in loc and er["type"] == "missing":
+                holder["description"] = holder.get("description_original") or ""
+                notes.append(f"{where} missing; filled from description_original")
+            elif last == "asset_type" and er["type"] == "missing":
+                holder["asset_type"] = "other"
+                notes.append(f"{where} missing; set to 'other'")
+            else:
+                return None, notes + [f"unrepairable: {where}: {er['msg']}"]
+    return None, notes
+
+
+def main(vols):
+    for f in sorted(D.glob("*.json")):
+        if f.name[:6] not in vols:
+            continue
+        d = json.loads(f.read_text())
+        if d.get("status") == "ok" or not d.get("raw_output"):
+            continue
+        obj, _ = lenient_clean(parse_json_text(d["raw_output"]))
+        parsed, notes = repair(obj)
+        if parsed is None:
+            print(d["record_id"], "NOT repaired:", notes[-1])
+            continue
+        parsed.setdefault("record_ambiguity_flags", [])
+        parsed["record_ambiguity_flags"] += [f"curation (schema repair): {n}" for n in notes]
+        d.update(status="ok", errors=[], extraction=parsed, raw_output=None,
+                 schema_repairs=d.get("schema_repairs", []) + ["deterministic_schema_repair"])
+        f.write_text(json.dumps(d, ensure_ascii=False))
+        print(d["record_id"], "repaired:", "; ".join(notes))
+
+
+if __name__ == "__main__":
+    main(set(sys.argv[1:]))

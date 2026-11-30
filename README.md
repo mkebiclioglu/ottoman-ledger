@@ -5,10 +5,20 @@ Istanbul's Islamic courts (16th to 19th century), about 54,600 court records. Ea
 translated into modern Turkish and English and broken down into atomic, source-supported events.
 The output is one denormalized Parquet file in which every row is one event.
 
-**First release: one register.** The published dataset currently covers a single register,
-*Adalar Mahkemesi 1 Numaralı Sicil* (Princes' Islands court, H. 1178-1184 / 1764-1771, 182
-records), with the full transcription and modern Turkish and English translations of every
-record. This is the first of the 100 registers; the others will follow in later releases. The
+**Current release: 7 of the 100 registers** (1,880 court records). Each record comes with its
+full transcription and modern Turkish and English translations.
+
+| register | court | years | records |
+|---|---|---|---|
+| ada001 | Adalar (Princes' Islands) | H. 1178-1184 / 1764-1771 | 182 |
+| glt007 | Galata | H. 985-986 / 1577-1578 | 223 |
+| usk056 | Üsküdar | H. 990-991 / 1582-1583 | 497 |
+| eyp082 | Eyüp | H. 1081 / 1670-1671 | 233 |
+| bab151 | Bâb | H. 1143-1144 / 1731 | 461 |
+| ist147 | İstanbul | H. 1241-1242 / 1826 | 141 |
+| mah003 | Mahfel-i Şer‘iyyât | H. 1273-1274 / 1857 | 143 |
+
+The other registers will follow in later releases, each appended to the same Parquet file. The
 deterministic stage (PDF parsing, record segmentation, reconciliation, dates) already covers all
 100 registers (54,592 records).
 
@@ -72,10 +82,13 @@ export OPENROUTER_API_KEY=...                           # only for LLM stages
 ottoman-ledger corpus                        # deterministic stage, ~2 min, no API
 ottoman-ledger dedupe
 ottoman-ledger sample                        # pilot (102) and annotation (520) samples
-ottoman-ledger extract --model hy4-flash --sample volume:ada001   # one register
+ottoman-ledger extract --model hy4-flash --sample volume:ist147   # one register
 #   other selections: --sample pilot | annotation | all | volume:usk001,ist003
-ottoman-ledger geocode --model hy4-flash --sample volume:ada001
-ottoman-ledger build   --model hy4-flash --sample volume:ada001 --out work/out/ottoman_ledger.parquet
+python scripts/repair_schema.py ist147      # deterministic fixes, no API calls:
+python scripts/curate_auto.py ist147        #   enum/schema repair, amounts as written,
+python scripts/curate_generic.py ist147     #   dangling references; scripts/curate_<vol>.py = hand fixes
+ottoman-ledger geocode --model hy4-flash --sample volume:ist147
+ottoman-ledger build   --model hy4-flash --sample volume:ada001,glt007,usk056,eyp082,bab151,ist147,mah003 --out work/out/ottoman_ledger.parquet
 pytest
 ```
 

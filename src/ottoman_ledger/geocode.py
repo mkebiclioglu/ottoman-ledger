@@ -82,6 +82,11 @@ HISTORIC_ISTANBUL_TOWNS = {"galata": "Galata", "tophane": "Tophane", "kasimpasa"
                            "yenikoy": "Yeniköy", "sariyer": "Sarıyer", "bebek": "Bebek", "rumelihisari": "Rumelihisarı"}
 # Ethnonyms and similar words the model sometimes types as places: never geocoded on their own
 NOT_PLACES = {"arnavud", "arnavut", "rum", "frenk", "arab", "acem", "kurd", "tatar", "ordek", "ordekkasabi"}
+# Generic nouns (bath, market, church, spring, pool) that only identify a place together with its context
+GENERIC_NAMES = {"hamam", "hammam", "carsi", "kilise", "eskikilise", "pinar", "ciftehavuz", "cami", "mescid", "han"}
+# Names reviewed by hand whose only search results are wrong (homonyms in other countries or modern
+# quarters); left unmatched rather than guessed
+REVIEWED_NO_MATCH = {"kite", "tarhala", "isim", "kuhistan", "haslar", "isbat", "sogudlu", "yenisehir", "fener"}
 
 
 def _get(url: str, attempts: int = 5) -> dict:
@@ -192,6 +197,12 @@ class Gazetteer:
                 alias = LOCAL_ALIASES.get(fold(name))
             if not alias and fold(name) in NOT_PLACES:
                 self.data[k] = {"name": name, "qid": None, "rule": "not_a_place_name"}
+                continue
+            if fold(name) in GENERIC_NAMES:
+                self.data[k] = {"name": name, "qid": None, "rule": "generic_name"}
+                continue
+            if fold(name) in REVIEWED_NO_MATCH and pl["place_type"] not in ("mahalle", "village"):
+                self.data[k] = {"name": name, "qid": None, "rule": "reviewed_no_reliable_match"}
                 continue
             if len(fold(name)) < 3:
                 self.data[k] = {"name": name, "qid": None, "rule": "too_short"}
