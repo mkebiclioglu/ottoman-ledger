@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OttomanLedger Annotator</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1b16;--muted:#6b665c;--line:#ddd8cc;--card:#fff;--accent:#7a4b12;--ok:#2f6b3a;--bad:#9b2c2c;--part:#8a6d00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16150f;--fg:#ece7da;--muted:#a49d8c;--line:#38352b;--card:#1f1d16;--accent:#e0a85a;--ok:#7cc48a;--bad:#ef8a8a;--part:#e6c75a}}
+:root[data-theme="dark"]{--bg:#16150f;--fg:#ece7da;--muted:#a49d8c;--line:#38352b;--card:#1f1d16;--accent:#e0a85a;--ok:#7cc48a;--bad:#ef8a8a;--part:#e6c75a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0 12px 0 0}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;padding:16px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.src{white-space:pre-wrap;font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.6}
+.meta{color:var(--muted);font-size:13px}.item{border-top:1px solid var(--line);padding:8px 0}.item:first-child{border-top:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}select,input,textarea,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+textarea{width:100%;font-family:ui-monospace,Menlo,monospace;font-size:12px}button{cursor:pointer}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.v-correct{border-left:4px solid var(--ok);padding-left:8px}.v-incorrect{border-left:4px solid var(--bad);padding-left:8px}.v-partial{border-left:4px solid var(--part);padding-left:8px}
+h2{font-size:15px;margin:0 0 6px}code{font-size:12px}.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>OttomanLedger annotator</h1>
+  <label>Packet <input type="file" id="file" accept=".json"></label>
+  <label>Annotator <input id="annotator" placeholder="initials" size="8"></label>
+  <button class="primary" id="save">Save gold file</button>
+  <span class="small" id="status">Load a packet from annotation/packets/</span>
+</header>
+<main>
+  <section>
+    <div class="card"><div class="meta" id="meta"></div><h2 id="heading"></h2><div class="src" id="text"></div></div>
+    <div class="card"><h2>Record-level notes</h2><textarea id="notes" rows="4" placeholder="Missing items, reading problems, comments"></textarea></div>
+  </section>
+  <section>
+    <div class="card small">For each item choose <b>correct</b>, <b>partially correct</b> (then fix it in the JSON) or <b>incorrect / unsupported</b> (then delete it from the JSON). Add every item the model missed to the JSON. Follow annotation/GUIDELINES.md.</div>
+    <div id="items"></div>
+    <div class="card"><h2>Gold extraction (edit)</h2><textarea id="json" rows="24" spellcheck="false"></textarea><div class="small" id="jsonerr"></div></div>
+  </section>
+</main>
+<script>
+let packet=null, verdicts={};
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+$("file").addEventListener("change",async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  packet=JSON.parse(await f.text()); verdicts={};
+  $("meta").textContent=`${packet.record_id} · ${packet.court} ${packet.register} · folio ${packet.folio}` + (packet.language_note?` · ${packet.language_note}`:"");
+  $("heading").textContent=packet.heading; $("text").textContent=packet.text;
+  const pre=packet.prefill||{persons:[],places:[],dates:[],events:[],instrumental_witnesses:[]};
+  $("json").value=JSON.stringify(pre,null,1); renderItems(pre);
+  try{const saved=localStorage.getItem("ol_annotator"); if(saved) $("annotator").value=saved}catch(_){}
+  $("status").textContent="Loaded "+f.name;
+});
+function renderItems(x){
+  const groups=[["persons","person_id",p=>`${p.name_original} — ${(p.titles||[]).join(", ")} ${(p.occupations||[]).join(", ")} ${p.gender_explicit||""} ${(p.religion_or_status_explicit||[]).join(", ")}`],
+    ["places","place_id",p=>`${p.name_original} (${p.place_type})${p.modern_name?" → "+p.modern_name:""}`],
+    ["dates","date_id",d=>`${d.expression} — ${d.date_type}: ${d.hijri_year??"?"}-${d.hijri_month??"?"}-${d.hijri_day??"?"}`],
+    ["events","event_id",e=>`[${e.category} / ${e.status} / ${e.evidence_type}] ${e.description_en} — amounts: ${(e.amounts||[]).map(a=>a.value+" "+(a.currency_original||"")+" ("+a.amount_kind+")").join("; ")}`]];
+  let html="";
+  for(const [g,idk,fmt] of groups){
+    html+=`<div class="card"><h2>${g} (${(x[g]||[]).length})</h2>`;
+    for(const it of (x[g]||[])){const k=g+":"+it[idk];
+      html+=`<div class="item" id="it-${esc(k)}"><div class="row"><select data-k="${esc(k)}"><option value="">—</option><option value="correct">correct</option><option value="partial">partially correct</option><option value="incorrect">incorrect / unsupported</option></select><code>${esc(it[idk])}</code></div><div>${esc(fmt(it))}</div><div class="small">${esc(it.evidence||it.expression||"")}</div></div>`}
+    html+="</div>";
+  }
+  $("items").innerHTML=html;
+  document.querySelectorAll("#items select").forEach(s=>s.addEventListener("change",ev=>{
+    const k=ev.target.dataset.k; verdicts[k]=ev.target.value; const el=document.getElementById("it-"+k);
+    el.className="item v-"+ev.target.value;}));
+}
+$("json").addEventListener("input",()=>{try{JSON.parse($("json").value);$("jsonerr").textContent=""}catch(e){$("jsonerr").textContent="JSON error: "+e.message}});
+$("save").addEventListener("click",()=>{
+  if(!packet){$("status").textContent="Load a packet first";return}
+  let ext; try{ext=JSON.parse($("json").value)}catch(e){$("status").textContent="Fix the JSON first";return}
+  const ann=$("annotator").value.trim(); if(!ann){$("status").textContent="Enter annotator initials";return}
+  try{localStorage.setItem("ol_annotator",ann)}catch(_){}
+  const gold={record_id:packet.record_id,annotator:ann,annotated_at:new Date().toISOString(),prefill_model:packet.prefill_model,
+    item_verdicts:verdicts,notes:$("notes").value,extraction:ext};
+  const blob=new Blob([JSON.stringify(gold,null,1)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=packet.record_id+".gold.json"; a.click();
+  $("status").textContent="Saved "+a.download+" — move it to annotation/gold/";
+});
+</script>
+</body>
+</html>

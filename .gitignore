@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+# Source PDFs and derived full-text caches are third-party copyrighted material; never commit them.
+sources/
+cache/
+work/
+*.pdf
+scratch/
+.pytest_cache/
+.DS_Store
+# annotation packets/gold contain source text; keep them out of version control
+annotation/packets/
+annotation/gold/

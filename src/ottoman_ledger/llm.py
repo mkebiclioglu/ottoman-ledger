@@ -1,0 +1,155 @@
+"""Provider-agnostic LLM calls with cost accounting.
+
+Providers
+* anthropic  - official SDK, structured outputs (JSON schema) + prompt caching.
+* openai_compatible - any OpenAI-compatible endpoint (vLLM, OpenRouter, ...), JSON mode.
+
+API keys are read from environment variables only (ANTHROPIC_API_KEY, OPENAI_API_KEY or the
+variable named in config).
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+import random
+import time
+from dataclasses import dataclass, field
+
+import anthropic
+
+
+@dataclass
+class ModelSpec:
+    name: str  # logical name used in config / cache paths
+    provider: str
+    model: str
+    input_per_mtok: float
+    output_per_mtok: float
+    cache_read_per_mtok: float = 0.0
+    cache_write_per_mtok: float = 0.0
+    effort: str | None = None
+    max_tokens: int = 32000
+    base_url: str | None = None
+    api_key_env: str | None = None
+    use_json_schema: bool = True
+
+
+@dataclass
+class CallResult:
+    text: str
+    model: str
+    input_tokens: int
+    output_tokens: int
+    cache_read_tokens: int = 0
+    cache_write_tokens: int = 0
+    stop_reason: str | None = None
+    seconds: float = 0.0
+    request_id: str | None = None
+    cost_usd: float = 0.0
+    extra: dict = field(default_factory=dict)
+
+
+def cost_of(spec: ModelSpec, r: CallResult) -> float:
+    return (
+        r.input_tokens * spec.input_per_mtok
+        + r.output_tokens * spec.output_per_mtok
+        + r.cache_read_tokens * spec.cache_read_per_mtok
+        + r.cache_write_tokens * spec.cache_write_per_mtok
+    ) / 1e6
+
+
+class TransientError(Exception):
+    pass
+
+
+class Client:
+    def __init__(self, spec: ModelSpec):
+        self.spec = spec
+        if spec.provider == "anthropic":
+            self._a = anthropic.AsyncAnthropic(max_retries=4, timeout=900)
+        elif spec.provider == "openai_compatible":
+            from openai import AsyncOpenAI  # optional dependency
+
+            self._o = AsyncOpenAI(base_url=spec.base_url, api_key=os.environ.get(spec.api_key_env or "OPENAI_API_KEY"))
+        else:
+            raise ValueError(f"unknown provider {spec.provider}")
+
+    async def complete(self, system: str, user: str, json_schema: dict | None) -> CallResult:
+        t0 = time.time()
+        if self.spec.provider == "anthropic":
+            r = await self._anthropic(system, user, json_schema)
+        else:
+            r = await self._openai(system, user, json_schema)
+        r.seconds = time.time() - t0
+        r.cost_usd = cost_of(self.spec, r)
+        return r
+
+    async def _anthropic(self, system: str, user: str, json_schema: dict | None) -> CallResult:
+        kwargs: dict = dict(
+            model=self.spec.model,
+            max_tokens=self.spec.max_tokens,
+            system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral", "ttl": "1h"}}],
+            messages=[{"role": "user", "content": user}],
+        )
+        oc: dict = {}
+        if self.spec.effort:
+            oc["effort"] = self.spec.effort
+        if json_schema is not None and self.spec.use_json_schema:
+            oc["format"] = {"type": "json_schema", "schema": json_schema}
+        if oc:
+            kwargs["output_config"] = oc
+        try:
+            async with self._a.messages.stream(**kwargs) as stream:
+                msg = await stream.get_final_message()
+        except (anthropic.RateLimitError, anthropic.APIConnectionError, anthropic.InternalServerError) as e:
+            raise TransientError(str(e)) from e
+        except anthropic.APIStatusError as e:
+            if e.status_code >= 500 or e.status_code in (408, 409, 429, 529):
+                raise TransientError(str(e)) from e
+            raise
+        text = "".join(b.text for b in msg.content if b.type == "text")
+        u = msg.usage
+        return CallResult(
+            text=text,
+            model=msg.model,
+            input_tokens=u.input_tokens or 0,
+            output_tokens=u.output_tokens or 0,
+            cache_read_tokens=getattr(u, "cache_read_input_tokens", 0) or 0,
+            cache_write_tokens=getattr(u, "cache_creation_input_tokens", 0) or 0,
+            stop_reason=msg.stop_reason,
+            request_id=getattr(msg, "_request_id", None),
+        )
+
+    async def _openai(self, system: str, user: str, json_schema: dict | None) -> CallResult:
+        kwargs: dict = dict(model=self.spec.model, max_tokens=self.spec.max_tokens,
+                            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+        if json_schema is not None:
+            kwargs["response_format"] = {"type": "json_object"}
+        try:
+            resp = await self._o.chat.completions.create(**kwargs)
+        except Exception as e:  # noqa: BLE001 - provider specific
+            raise TransientError(str(e)) from e
+        ch = resp.choices[0]
+        return CallResult(text=ch.message.content or "", model=resp.model,
+                          input_tokens=resp.usage.prompt_tokens, output_tokens=resp.usage.completion_tokens,
+                          stop_reason=ch.finish_reason)
+
+
+async def with_retries(fn, attempts: int = 5, base: float = 2.0):
+    for i in range(attempts):
+        try:
+            return await fn()
+        except TransientError:
+            if i == attempts - 1:
+                raise
+            await asyncio.sleep(base * (2**i) + random.uniform(0, 1))
+
+
+def parse_json_text(text: str) -> dict:
+    t = text.strip()
+    if t.startswith("```"):
+        t = t.split("\n", 1)[1].rsplit("```", 1)[0]
+    start, end = t.find("{"), t.rfind("}")
+    return json.loads(t[start : end + 1])

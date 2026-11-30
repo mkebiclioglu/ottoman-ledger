@@ -1,0 +1,22 @@
+[project]
+name = "ottoman-ledger"
+version = "0.1.0"
+description = "Machine-readable dataset of the İstanbul Kadı Sicilleri (Istanbul Ottoman court registers)"
+requires-python = ">=3.11"
+dependencies = [
+  "pymupdf>=1.24", "pyarrow>=16", "duckdb>=1.0", "pydantic>=2.7", "datasets>=2.19",
+  "anthropic>=0.60", "pyyaml>=6", "polars>=1.0", "pandas>=2.2",
+]
+[project.optional-dependencies]
+openai = ["openai>=1.40"]
+dev = ["pytest>=8", "convertdate>=2.4"]
+[project.scripts]
+ottoman-ledger = "ottoman_ledger.cli:main"
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

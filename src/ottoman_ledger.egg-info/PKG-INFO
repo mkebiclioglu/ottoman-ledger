@@ -1,0 +1,19 @@
+Metadata-Version: 2.4
+Name: ottoman-ledger
+Version: 0.1.0
+Summary: Machine-readable dataset of the İstanbul Kadı Sicilleri (Istanbul Ottoman court registers)
+Requires-Python: >=3.11
+Requires-Dist: pymupdf>=1.24
+Requires-Dist: pyarrow>=16
+Requires-Dist: duckdb>=1.0
+Requires-Dist: pydantic>=2.7
+Requires-Dist: datasets>=2.19
+Requires-Dist: anthropic>=0.60
+Requires-Dist: pyyaml>=6
+Requires-Dist: polars>=1.0
+Requires-Dist: pandas>=2.2
+Provides-Extra: openai
+Requires-Dist: openai>=1.40; extra == "openai"
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: convertdate>=2.4; extra == "dev"

@@ -1,0 +1,2402 @@
+[
+{
+"volume": "ada001",
+"hijri": [
+1188,
+8,
+23
+],
+"editor": [
+1774,
+10,
+29
+],
+"text": "23 Şaban 1188/29 Ekim 1774",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ada001",
+"hijri": [
+1177,
+6,
+20
+],
+"editor": [
+1763,
+8,
+2
+],
+"text": "20 Cemaziyelahir 1177/2 Ağustos 1763",
+"diff_gregorian": 146,
+"diff_julian": 135
+},
+{
+"volume": "ada001",
+"hijri": [
+1222,
+3,
+21
+],
+"editor": [
+1807,
+5,
+29
+],
+"text": "[21] Rebiülevvel 1222/29 Mayıs 1807",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ahi001",
+"hijri": [
+1064,
+10,
+11
+],
+"editor": [
+1654,
+8,
+25
+],
+"text": "11 Şevval 1064/25 Ağustos 1654",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "ana001",
+"hijri": [
+1250,
+2,
+15
+],
+"editor": [
+1834,
+6,
+23
+],
+"text": "15 Safer 1250/23 Haziran 1834",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ana002",
+"hijri": [
+1251,
+6,
+17
+],
+"editor": [
+1835,
+10,
+10
+],
+"text": "17 Cemaziyelahir 1251/10 Ekim 1835",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ana002",
+"hijri": [
+1257,
+7,
+14
+],
+"editor": [
+1841,
+9,
+1
+],
+"text": "14 Recep 1257/1 Eylül 1841",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ana002",
+"hijri": [
+1251,
+5,
+7
+],
+"editor": [
+1835,
+8,
+31
+],
+"text": "7 Cemaziyelevvel 1251/31 Ağustos 1835",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "bab011",
+"hijri": [
+1081,
+5,
+30
+],
+"editor": [
+1670,
+10,
+15
+],
+"text": "30 Cemaziyelevvel 1081/15 Ekim 1670",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "bab011",
+"hijri": [
+1081,
+9,
+21
+],
+"editor": [
+1671,
+2,
+1
+],
+"text": "21 Ramazan 1081/1 Şubat 1671",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "bab011",
+"hijri": [
+1081,
+5,
+1
+],
+"editor": [
+1670,
+9,
+16
+],
+"text": "1 Cemaziyelevvel 1081/16 Eylül 1670",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "bab011",
+"hijri": [
+1081,
+10,
+5
+],
+"editor": [
+1671,
+2,
+15
+],
+"text": "5 Şevval 1081/15 Şubat 1671",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "bab092",
+"hijri": [
+1121,
+3,
+29
+],
+"editor": [
+1709,
+6,
+8
+],
+"text": "29 Rebiülevvel 1121/8 Haziran 1709",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab092",
+"hijri": [
+1121,
+7,
+29
+],
+"editor": [
+1709,
+10,
+4
+],
+"text": "29 Recep 1121/4 Ekim 1709",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab150",
+"hijri": [
+1143,
+7,
+7
+],
+"editor": [
+1731,
+1,
+16
+],
+"text": "7 Recep 1143/16 Ocak 1731",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab150",
+"hijri": [
+1144,
+11,
+25
+],
+"editor": [
+1732,
+5,
+20
+],
+"text": "25 Zilkade 1144/20 Mayıs 1732",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab151",
+"hijri": [
+1143,
+9,
+8
+],
+"editor": [
+1731,
+3,
+17
+],
+"text": "8 Ramazan 1143/17 Mart 1731",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab151",
+"hijri": [
+1144,
+1,
+25
+],
+"editor": [
+1731,
+7,
+30
+],
+"text": "25 Muharrem 1144/30 Temmuz 1731",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab151",
+"hijri": [
+1144,
+1,
+11
+],
+"editor": [
+1731,
+7,
+16
+],
+"text": "11 Muharrem 1144/16 Temmuz 1731",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab151",
+"hijri": [
+1143,
+9,
+8
+],
+"editor": [
+1731,
+3,
+17
+],
+"text": "8 Ramazan 1143/17 Mart 1731",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab151",
+"hijri": [
+1144,
+1,
+5
+],
+"editor": [
+1731,
+7,
+10
+],
+"text": "5 Muharrem 1144/10 Temmuz 1731",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab151",
+"hijri": [
+1144,
+1,
+25
+],
+"editor": [
+1731,
+7,
+30
+],
+"text": "25 Muharrem 1144/30 Temmuz 1731",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab172",
+"hijri": [
+1152,
+11,
+8
+],
+"editor": [
+1740,
+2,
+6
+],
+"text": "8 Zilkade 1152/6 Şubat 1740",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab172",
+"hijri": [
+1153,
+2,
+19
+],
+"editor": [
+1740,
+5,
+16
+],
+"text": "19 Safer 1153/16 Mayıs 1740",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab172",
+"hijri": [
+1152,
+9,
+20
+],
+"editor": [
+1739,
+12,
+21
+],
+"text": "20 Ramazan 1152/21 Aralık 1739",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab172",
+"hijri": [
+1153,
+4,
+29
+],
+"editor": [
+1740,
+7,
+24
+],
+"text": "29 Rebiülahir 1153/24 Temmuz 1740",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab197",
+"hijri": [
+1162,
+2,
+24
+],
+"editor": [
+1749,
+2,
+13
+],
+"text": "24 Safer 1162/13 Şubat 1749",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab197",
+"hijri": [
+1163,
+6,
+13
+],
+"editor": [
+1750,
+5,
+20
+],
+"text": "13 Cemaziyelahir 1163/20 Mayıs 1750",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "bab397",
+"hijri": [
+1255,
+7,
+2
+],
+"editor": [
+1839,
+9,
+11
+],
+"text": "2 Recep 1255/11 Eylül 1839",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "bab397",
+"hijri": [
+1255,
+12,
+29
+],
+"editor": [
+1840,
+3,
+4
+],
+"text": "29 Zilhicce 1255/4 Mart 1840",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "bab397",
+"hijri": [
+1256,
+11,
+29
+],
+"editor": [
+1841,
+1,
+22
+],
+"text": "29 Zilkade 1256/22 Ocak 1841",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "dpm001",
+"hijri": [
+1197,
+7,
+12
+],
+"editor": [
+1783,
+6,
+13
+],
+"text": "12 Recep 1197/13 Haziran 1783",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "dpm001",
+"hijri": [
+1161,
+6,
+13
+],
+"editor": [
+1748,
+6,
+10
+],
+"text": "13 Cemaziyelahir 1161/10 Haziran 1748",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "dpm001",
+"hijri": [
+1196,
+9,
+8
+],
+"editor": [
+1782,
+8,
+17
+],
+"text": "8 Ramazan 1196/17 Ağustos 1782",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "dpm001",
+"hijri": [
+1197,
+8,
+8
+],
+"editor": [
+1783,
+7,
+9
+],
+"text": "8 Şaban 1197/9 Temmuz 1783",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "evk001",
+"hijri": [
+888,
+1,
+1
+],
+"editor": [
+1483,
+2,
+14
+],
+"text": "1 Muharrem 888/ 14 Şubat 1483",
+"diff_gregorian": 4,
+"diff_julian": -5
+},
+{
+"volume": "evk001",
+"hijri": [
+1031,
+7,
+10
+],
+"editor": [
+1622,
+5,
+21
+],
+"text": "10 Receb 1031/21 Mayıs 1622",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "evk673",
+"hijri": [
+888,
+1,
+1
+],
+"editor": [
+1483,
+2,
+14
+],
+"text": "1 Muharrem 888/ 14 Şubat 1483",
+"diff_gregorian": 4,
+"diff_julian": -5
+},
+{
+"volume": "evk673",
+"hijri": [
+1341,
+9,
+1
+],
+"editor": [
+1923,
+4,
+17
+],
+"text": "1 Ramazan 1341/17 Nisan 1923",
+"diff_gregorian": 0,
+"diff_julian": -13
+},
+{
+"volume": "evk673",
+"hijri": [
+1300,
+12,
+29
+],
+"editor": [
+1883,
+10,
+31
+],
+"text": "29 Zilhicce 1300/31 Ekim 1883",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "eyp163",
+"hijri": [
+1149,
+3,
+25
+],
+"editor": [
+1736,
+8,
+3
+],
+"text": "25 Rebiülevvel 1149/3 Ağustos 1736",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "eyp175",
+"hijri": [
+1157,
+12,
+28
+],
+"editor": [
+1745,
+2,
+1
+],
+"text": "28 Zilhicce 1157/1 Şubat 1745",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "eyp175",
+"hijri": [
+1159,
+6,
+19
+],
+"editor": [
+1746,
+7,
+9
+],
+"text": "19 Cemâziyelâhir 1159/9 Temmuz 1746",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "eyp182",
+"hijri": [
+1159,
+10,
+22
+],
+"editor": [
+1746,
+11,
+7
+],
+"text": "22 Şevval 1159/7 Kasım 1746",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "eyp182",
+"hijri": [
+1159,
+10,
+20
+],
+"editor": [
+1746,
+11,
+5
+],
+"text": "20 Şevval 1159/5 Kasım 1746",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "glt114",
+"hijri": [
+987,
+12,
+21
+],
+"editor": [
+1580,
+2,
+8
+],
+"text": "21 Zilhicce 987/8 Şubat 1580",
+"diff_gregorian": 10,
+"diff_julian": 0
+},
+{
+"volume": "glt114",
+"hijri": [
+1083,
+11,
+19
+],
+"editor": [
+1673,
+3,
+8
+],
+"text": "19 Zilkade 1083/8 Mart 1673",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "glt114",
+"hijri": [
+1083,
+6,
+1
+],
+"editor": [
+1672,
+9,
+24
+],
+"text": "1 Cemaziyelahir 1083/24 Eylül 1672",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "glt259",
+"hijri": [
+987,
+12,
+21
+],
+"editor": [
+1580,
+2,
+8
+],
+"text": "21 Zilhicce 987/8 Şubat 1580",
+"diff_gregorian": 10,
+"diff_julian": 0
+},
+{
+"volume": "glt259",
+"hijri": [
+1138,
+8,
+22
+],
+"editor": [
+1725,
+2,
+27
+],
+"text": "22 Şaban 1138 /27 Şubat 1725",
+"diff_gregorian": 422,
+"diff_julian": 411
+},
+{
+"volume": "glt580",
+"hijri": [
+987,
+12,
+21
+],
+"editor": [
+1580,
+2,
+8
+],
+"text": "21 Zilhicce 987 / 8 Şubat 1580",
+"diff_gregorian": 10,
+"diff_julian": 0
+},
+{
+"volume": "glt580",
+"hijri": [
+1221,
+1,
+4
+],
+"editor": [
+1806,
+3,
+24
+],
+"text": "4 Muharrem 1221/24 Mart 1806",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "glt580",
+"hijri": [
+1222,
+3,
+27
+],
+"editor": [
+1807,
+6,
+4
+],
+"text": "27 Rebiülevvel 1222/4 Haziran 1807",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "glt580",
+"hijri": [
+1221,
+1,
+2
+],
+"editor": [
+1806,
+3,
+22
+],
+"text": "2 Muharrem 1221/22 Mart 1806",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "glt580",
+"hijri": [
+1222,
+3,
+29
+],
+"editor": [
+1807,
+6,
+6
+],
+"text": "29 Rebiülevvel 1222/6 Haziran 1807",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "has003",
+"hijri": [
+1023,
+11,
+10
+],
+"editor": [
+1614,
+12,
+12
+],
+"text": "10 Zilkade 1023/12 Aralık 1614",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "has003",
+"hijri": [
+1081,
+7,
+15
+],
+"editor": [
+1670,
+11,
+28
+],
+"text": "15 Recep 1081/28 Kasım 1670",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "ist010",
+"hijri": [
+1072,
+2,
+6
+],
+"editor": [
+1661,
+10,
+1
+],
+"text": "6 Safer 1072/1 Ekim 1661",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "ist010",
+"hijri": [
+1072,
+12,
+22
+],
+"editor": [
+1662,
+8,
+8
+],
+"text": "22 Zilhicce 1072/8 Ağustos 1662",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "ist010",
+"hijri": [
+1070,
+11,
+16
+],
+"editor": [
+1660,
+7,
+24
+],
+"text": "16 Zilkade 1070/24 Temmuz 1660",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "ist012",
+"hijri": [
+1074,
+2,
+21
+],
+"editor": [
+1663,
+9,
+24
+],
+"text": "21 Safer 1074/24 Eylül 1663",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "ist022",
+"hijri": [
+1107,
+11,
+13
+],
+"editor": [
+1696,
+6,
+14
+],
+"text": "13 Zilkade 1107/14 Haziran 1696",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "ist025",
+"hijri": [
+1179,
+10,
+17
+],
+"editor": [
+1766,
+3,
+29
+],
+"text": "17 Şevval 1179/ 29 Mart 1766",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ist025",
+"hijri": [
+1180,
+10,
+5
+],
+"editor": [
+1767,
+3,
+6
+],
+"text": "5 Şevval 1180/6 Mart 1767",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ist033",
+"hijri": [
+1183,
+11,
+23
+],
+"editor": [
+1770,
+3,
+20
+],
+"text": "23 Zilkade 1183/20 Mart 1770",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ist033",
+"hijri": [
+1185,
+3,
+19
+],
+"editor": [
+1771,
+7,
+2
+],
+"text": "19 Rebiülevvel 1185/2 Temmuz 1771",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ist044",
+"hijri": [
+1194,
+12,
+5
+],
+"editor": [
+1780,
+12,
+2
+],
+"text": "5 Zilhicce 1194/2 Aralık 1780",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ist044",
+"hijri": [
+1193,
+12,
+3
+],
+"editor": [
+1779,
+12,
+12
+],
+"text": "3 Zilhicce 1193/12 Aralık 1779",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ist056",
+"hijri": [
+1201,
+11,
+25
+],
+"editor": [
+1787,
+9,
+8
+],
+"text": "25 Zilkade 1201/8 Eylül 1787",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ist056",
+"hijri": [
+1203,
+3,
+1
+],
+"editor": [
+1788,
+11,
+30
+],
+"text": "1 Rebiülevvel 1203/30 Kasım 1788",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ist056",
+"hijri": [
+1203,
+3,
+5
+],
+"editor": [
+1788,
+12,
+4
+],
+"text": "5 Rebiülevvel 1203/4 Aralık 1788",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ist056",
+"hijri": [
+1201,
+11,
+25
+],
+"editor": [
+1787,
+9,
+8
+],
+"text": "25 Zilkade 1201/8 Eylül 1787",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ist056",
+"hijri": [
+1203,
+3,
+5
+],
+"editor": [
+1788,
+12,
+4
+],
+"text": "5 Rebiülevvel 1203/4 Aralık 1788",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ist078",
+"hijri": [
+1216,
+12,
+1
+],
+"editor": [
+1802,
+4,
+4
+],
+"text": "1 Zilhicce 1216/ 4 Nisan 1802",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist078",
+"hijri": [
+1217,
+7,
+17
+],
+"editor": [
+1802,
+11,
+13
+],
+"text": "17 Recep 1217/13 Kasım 1802",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist078",
+"hijri": [
+1216,
+8,
+10
+],
+"editor": [
+1801,
+12,
+16
+],
+"text": "10 Şaban 1216/16 Aralık 1801",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist078",
+"hijri": [
+1217,
+12,
+7
+],
+"editor": [
+1803,
+3,
+31
+],
+"text": "7 Zilhicce 1217/31 Mart 1803",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist094",
+"hijri": [
+1222,
+7,
+15
+],
+"editor": [
+1807,
+9,
+18
+],
+"text": "15 Recep 1222/18 Eylül 1807",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist094",
+"hijri": [
+1223,
+8,
+22
+],
+"editor": [
+1808,
+10,
+13
+],
+"text": "22 Şaban 1223/13 Ekim 1808",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist097",
+"hijri": [
+1217,
+11,
+3
+],
+"editor": [
+1803,
+2,
+25
+],
+"text": "3 Zilkade 1217/ 25 Şubat 1803",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist097",
+"hijri": [
+1225,
+11,
+6
+],
+"editor": [
+1810,
+12,
+3
+],
+"text": "6 Zilkade 1225/3 Aralık 1810",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist138",
+"hijri": [
+1237,
+11,
+4
+],
+"editor": [
+1822,
+7,
+23
+],
+"text": "4 Zilkade 1237/23 Temmuz 1822",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist138",
+"hijri": [
+1237,
+1,
+30
+],
+"editor": [
+1821,
+10,
+27
+],
+"text": "30 Muharrem 1237/27 Ekim 1821",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist138",
+"hijri": [
+1238,
+5,
+14
+],
+"editor": [
+1823,
+1,
+27
+],
+"text": "14 Cemaziyelevvel 1238/27 Ocak 1823",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist147",
+"hijri": [
+1241,
+6,
+10
+],
+"editor": [
+1826,
+1,
+20
+],
+"text": "10 Cemaziyelâhir 1241/ 20 Ocak 1826",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist148",
+"hijri": [
+1242,
+12,
+15
+],
+"editor": [
+1827,
+7,
+10
+],
+"text": "15 Zilhicce 1242/10 Temmuz 1827",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist148",
+"hijri": [
+1242,
+12,
+4
+],
+"editor": [
+1826,
+6,
+29
+],
+"text": "4 Zilhicce 1242/29 Haziran 1826",
+"diff_gregorian": 365,
+"diff_julian": 353
+},
+{
+"volume": "ist154",
+"hijri": [
+1237,
+11,
+1
+],
+"editor": [
+1822,
+7,
+20
+],
+"text": "1 Zilkade 1237/20 Temmuz 1822",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist154",
+"hijri": [
+1246,
+8,
+25
+],
+"editor": [
+1831,
+2,
+8
+],
+"text": "25 Şaban 1246/8 Şubat 1831",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist154",
+"hijri": [
+1237,
+10,
+25
+],
+"editor": [
+1822,
+7,
+15
+],
+"text": "25 Şevval 1237/15 Temmuz 1822",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist154",
+"hijri": [
+1237,
+11,
+1
+],
+"editor": [
+1822,
+7,
+20
+],
+"text": "1 Zilkade 1237/20 Temmuz 1822",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist154",
+"hijri": [
+1239,
+11,
+1
+],
+"editor": [
+1824,
+6,
+28
+],
+"text": "1 Zilkade 1239/28 Haziran 1824",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist154",
+"hijri": [
+1240,
+11,
+1
+],
+"editor": [
+1825,
+6,
+17
+],
+"text": "1 Zilkade 1240/17 Haziran 1825",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist156",
+"hijri": [
+1246,
+10,
+9
+],
+"editor": [
+1831,
+3,
+23
+],
+"text": "9 Şevval 1246/23 Mart 1831",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist156",
+"hijri": [
+1246,
+2,
+30
+],
+"editor": [
+1830,
+8,
+19
+],
+"text": "30 Safer 1246/19 Ağustos 1830",
+"diff_gregorian": 1,
+"diff_julian": -11
+},
+{
+"volume": "ist156",
+"hijri": [
+1247,
+12,
+21
+],
+"editor": [
+1832,
+5,
+22
+],
+"text": "21 Zilhicce 1247/22 Mayıs 1832",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist172",
+"hijri": [
+1257,
+4,
+21
+],
+"editor": [
+1841,
+6,
+12
+],
+"text": "21 Rebiülahir 1257/12 Haziran 1841",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "ist172",
+"hijri": [
+1258,
+10,
+29
+],
+"editor": [
+1841,
+12,
+14
+],
+"text": "29 Şevval 1258/14 Aralık 1841",
+"diff_gregorian": 354,
+"diff_julian": 342
+},
+{
+"volume": "ist191",
+"hijri": [
+1005,
+10,
+9
+],
+"editor": [
+1597,
+5,
+26
+],
+"text": "9 Şevval 1005/26 Mayıs 1597",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "ist211",
+"hijri": [
+1279,
+9,
+29
+],
+"editor": [
+1862,
+4,
+6
+],
+"text": "29 Ramazan 1279/6 Nisan 1862",
+"diff_gregorian": 348,
+"diff_julian": 336
+},
+{
+"volume": "ist334",
+"hijri": [
+1280,
+12,
+4
+],
+"editor": [
+1864,
+5,
+11
+],
+"text": "4 Zilhicce 1280/11 Mayıs 1864",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "krt001",
+"hijri": [
+1139,
+8,
+3
+],
+"editor": [
+1727,
+3,
+26
+],
+"text": "3 Şaban 1139/26 Mart 1727",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "krt001",
+"hijri": [
+1120,
+3,
+15
+],
+"editor": [
+1708,
+6,
+4
+],
+"text": "15 Rebiülevvel 1120/4 Haziran 1708",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "krt001",
+"hijri": [
+1171,
+7,
+30
+],
+"editor": [
+1758,
+4,
+9
+],
+"text": "30 Recep 1171/9 Nisan 1758",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ksm019",
+"hijri": [
+1109,
+12,
+28
+],
+"editor": [
+1698,
+7,
+7
+],
+"text": "28 Zilhicce 1109/7 Temmuz 1698",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "ksm019",
+"hijri": [
+1110,
+12,
+28
+],
+"editor": [
+1699,
+1,
+30
+],
+"text": "28 Zilhicce 1110/30 Ocak 1699",
+"diff_gregorian": 148,
+"diff_julian": 138
+},
+{
+"volume": "ksm019",
+"hijri": [
+1109,
+8,
+12
+],
+"editor": [
+1698,
+2,
+23
+],
+"text": "12 Şaban 1109/23 Şubat 1698",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "ksm059",
+"hijri": [
+1143,
+5,
+23
+],
+"editor": [
+1730,
+12,
+4
+],
+"text": "23 Cemaziyelevvel 1143/4 Aralık 1730",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ksm059",
+"hijri": [
+1143,
+8,
+18
+],
+"editor": [
+1731,
+2,
+16
+],
+"text": "18 Şaban 1143/16 Şubat 1731",
+"diff_gregorian": 10,
+"diff_julian": -1
+},
+{
+"volume": "ksm059",
+"hijri": [
+1143,
+4,
+15
+],
+"editor": [
+1730,
+10,
+28
+],
+"text": "15 Rebiülahir 1143/28 Ekim 1730",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "ksm059",
+"hijri": [
+1143,
+8,
+23
+],
+"editor": [
+1731,
+3,
+3
+],
+"text": "23 Şaban 1143/3 Mart 1731",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "mah003",
+"hijri": [
+1273,
+8,
+23
+],
+"editor": [
+1857,
+4,
+18
+],
+"text": "23 Şaban 1273/18 Nisan 1857",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "mah003",
+"hijri": [
+1273,
+3,
+29
+],
+"editor": [
+1856,
+11,
+27
+],
+"text": "29 Rebiülevvel 1273/27 Kasım 1856",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "mah003",
+"hijri": [
+1274,
+6,
+29
+],
+"editor": [
+1858,
+2,
+14
+],
+"text": "29 Cemaziyelahir 1274/14 Şubat 1858",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "mpm001",
+"hijri": [
+1242,
+7,
+1
+],
+"editor": [
+1827,
+1,
+29
+],
+"text": "1 Recep 1242/29 Ocak 1827",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "mpm001",
+"hijri": [
+1242,
+6,
+12
+],
+"editor": [
+1827,
+1,
+11
+],
+"text": "12 Cemaziyelahir 1242/11 Ocak 1827",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "mpm001",
+"hijri": [
+1241,
+3,
+25
+],
+"editor": [
+1825,
+11,
+7
+],
+"text": "25 Rebiülevvel 1241/7 Kasım 1825",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "mpm001",
+"hijri": [
+1242,
+10,
+28
+],
+"editor": [
+1827,
+5,
+25
+],
+"text": "28 Şevval 1242/25 Mayıs 1827",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "mpm001",
+"hijri": [
+1242,
+10,
+28
+],
+"editor": [
+1827,
+5,
+25
+],
+"text": "28 Şevval 1242/25 Mayıs 1827",
+"diff_gregorian": 0,
+"diff_julian": -12
+},
+{
+"volume": "rsm040",
+"hijri": [
+1034,
+2,
+5
+],
+"editor": [
+1624,
+11,
+17
+],
+"text": "5 Safer 1034/17 Kasım 1624",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "rsm106",
+"hijri": [
+1067,
+9,
+3
+],
+"editor": [
+1657,
+6,
+15
+],
+"text": "3 Ramazan 1067/15 Haziran 1657",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "rsm106",
+"hijri": [
+1067,
+9,
+15
+],
+"editor": [
+1657,
+6,
+27
+],
+"text": "15 Ramazan 1067/27 Haziran 1657",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "rsm106",
+"hijri": [
+1067,
+9,
+1
+],
+"editor": [
+1657,
+6,
+13
+],
+"text": "1 Ramazan 1067/13 Haziran 1657",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "rsm106",
+"hijri": [
+1069,
+2,
+18
+],
+"editor": [
+1658,
+11,
+15
+],
+"text": "18 Safer 1069/15 Kasım 1658",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "rsm127",
+"hijri": [
+1090,
+10,
+18
+],
+"editor": [
+1679,
+11,
+22
+],
+"text": "18 Şevval 1090/22 Kasım 1679",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "rsm127",
+"hijri": [
+1089,
+11,
+10
+],
+"editor": [
+1678,
+12,
+24
+],
+"text": "10 Zilkade 1089/24 Aralık 1678",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "rsm127",
+"hijri": [
+1091,
+3,
+17
+],
+"editor": [
+1680,
+4,
+17
+],
+"text": "17 Rebiülevvel 1091/17 Nisan 1680",
+"diff_gregorian": 0,
+"diff_julian": -10
+},
+{
+"volume": "rsm161",
+"hijri": [
+1116,
+1,
+4
+],
+"editor": [
+1704,
+5,
+9
+],
+"text": "4 Muharrem 1116/9 Mayıs 1704",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "rsm161",
+"hijri": [
+1115,
+11,
+3
+],
+"editor": [
+1704,
+3,
+9
+],
+"text": "3 Zilkade 1115/9 Mart 1704",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "rsm161",
+"hijri": [
+1116,
+8,
+12
+],
+"editor": [
+1704,
+12,
+10
+],
+"text": "12 Şaban 1116/10 Aralık 1704",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "rsm272",
+"hijri": [
+1171,
+1,
+17
+],
+"editor": [
+1757,
+10,
+1
+],
+"text": "17 Muharrem 1171/1 Ekim 1757",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "rsm272",
+"hijri": [
+1172,
+3,
+23
+],
+"editor": [
+1758,
+11,
+24
+],
+"text": "23 Rebiülevvel 1172/24 Kasım 1758",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "tph002",
+"hijri": [
+1319,
+11,
+25
+],
+"editor": [
+1568,
+5,
+28
+],
+"text": "25 Zilkade 1319/28 Mayıs 1568",
+"diff_gregorian": 121906,
+"diff_julian": 121896
+},
+{
+"volume": "tph002",
+"hijri": [
+960,
+1,
+4
+],
+"editor": [
+1558,
+10,
+17
+],
+"text": "4 Muharrem 960/17 Ekim 1558",
+"diff_gregorian": -2116,
+"diff_julian": -2126
+},
+{
+"volume": "tph002",
+"hijri": [
+966,
+1,
+4
+],
+"editor": [
+1558,
+10,
+17
+],
+"text": "4 Muharrem 966/17 Ekim 1558",
+"diff_gregorian": 10,
+"diff_julian": 0
+},
+{
+"volume": "usk001",
+"hijri": [
+960,
+2,
+8
+],
+"editor": [
+1553,
+1,
+24
+],
+"text": "8 Safer 960/24 Ocak 1553",
+"diff_gregorian": 10,
+"diff_julian": 0
+},
+{
+"volume": "usk002",
+"hijri": [
+926,
+1,
+27
+],
+"editor": [
+1520,
+1,
+18
+],
+"text": "27 Muharrem 926/18 Ocak 1520",
+"diff_gregorian": 10,
+"diff_julian": 0
+},
+{
+"volume": "usk026",
+"hijri": [
+971,
+5,
+14
+],
+"editor": [
+1563,
+12,
+30
+],
+"text": "14 Cemâziyelevvel 971/30 Aralık 1563",
+"diff_gregorian": 10,
+"diff_julian": 0
+},
+{
+"volume": "usk026",
+"hijri": [
+970,
+12,
+5
+],
+"editor": [
+1563,
+7,
+26
+],
+"text": "5 Zilhicce 970/26 Temmuz 1563",
+"diff_gregorian": 10,
+"diff_julian": 0
+},
+{
+"volume": "usk396",
+"hijri": [
+1150,
+7,
+12
+],
+"editor": [
+1737,
+11,
+5
+],
+"text": "12 Recep 1150/5 Kasım 1737",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "usk396",
+"hijri": [
+1151,
+3,
+15
+],
+"editor": [
+1738,
+7,
+3
+],
+"text": "15 Rebiülevvel 1151/3 Temmuz 1738",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "usk396",
+"hijri": [
+1150,
+4,
+10
+],
+"editor": [
+1737,
+8,
+7
+],
+"text": "10 Rebiülahir 1150/7 Ağustos 1737",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "usk396",
+"hijri": [
+1151,
+4,
+28
+],
+"editor": [
+1738,
+8,
+15
+],
+"text": "28 Rebiülahir 1151/15 Ağustos 1738",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "usk403",
+"hijri": [
+1154,
+3,
+1
+],
+"editor": [
+1741,
+5,
+17
+],
+"text": "1 Rebiülevvel 1154/17 Mayıs 1741",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "usk403",
+"hijri": [
+1155,
+7,
+21
+],
+"editor": [
+1742,
+9,
+21
+],
+"text": "21 Recep 1155/21 Eylül 1742",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "usk531",
+"hijri": [
+1204,
+5,
+1
+],
+"editor": [
+1790,
+1,
+17
+],
+"text": "1 Cemaziyelevvel 1204/17 Ocak 1790",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "usk531",
+"hijri": [
+1207,
+4,
+21
+],
+"editor": [
+1792,
+12,
+6
+],
+"text": "21 Rebiülahir 1207/6 Aralık 1792",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "usk531",
+"hijri": [
+1207,
+11,
+20
+],
+"editor": [
+1793,
+6,
+29
+],
+"text": "20 Zilkade 1207/29 Haziran 1793",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "usk531",
+"hijri": [
+1204,
+5,
+1
+],
+"editor": [
+1790,
+1,
+17
+],
+"text": "1 Cemaziyelevvel 1204/17 Ocak 1790",
+"diff_gregorian": 0,
+"diff_julian": -11
+},
+{
+"volume": "usk531",
+"hijri": [
+1207,
+11,
+20
+],
+"editor": [
+1793,
+6,
+29
+],
+"text": "20 Zilkade 1207/29 Haziran 1793",
+"diff_gregorian": 0,
+"diff_julian": -11
+}
+]

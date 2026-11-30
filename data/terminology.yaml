@@ -1,0 +1,257 @@
+# OttomanLedger terminology dictionary
+#
+# Formulaic legal, financial, administrative, geographic and metrological vocabulary of
+# Istanbul court registers (16th-19th c.) as transcribed in the İstanbul Kadı Sicilleri series.
+#
+# Fields
+#   term        canonical transcription (series spelling)
+#   variants    other spellings / inflected forms met in the corpus (folded matching is used)
+#   category    legal | procedure | evidence | document | finance | currency | tax | property |
+#               family | status | religion | administration | military | waqf | geography |
+#               measure | time | formula | occupation | slavery
+#   en / tr     working English gloss and modern Turkish gloss
+#   keep        true = keep the original term in translations (no exact modern equivalent);
+#               the gloss is given once in parentheses
+#   note        usage notes, ambiguity, period dependence
+#
+# Sources for glosses: Pakalın, Osmanlı Tarih Deyimleri ve Terimleri Sözlüğü; Redhouse,
+# Turkish and English Lexicon (1890); İA/TDV İslâm Ansiklopedisi entries; the series' own
+# İmla Esasları. Glosses are working translations, not authoritative definitions.
+
+version: "0.1.0"
+
+terms:
+  # ------------------------------------------------------------------ court & procedure
+  - {term: "meclis-i şer‘", variants: ["meclis-i şer‘-i şerîf", "meclis-i şer‘-i hatîr", "mahfil-i kazâ"], category: procedure, en: "the sharia court session", tr: "mahkeme meclisi", keep: false}
+  - {term: "huzûr-ı şer‘", variants: ["huzûr-ı şer‘-i şerîf"], category: procedure, en: "in the presence of the court", tr: "mahkeme huzurunda", keep: false}
+  - {term: "da‘vâ", variants: ["takrîr-i da‘vâ", "da‘vâ eyledi"], category: procedure, en: "claim, lawsuit", tr: "dava", keep: false, note: "A da‘vâ is an allegation by the claimant; never record it as an established fact."}
+  - {term: "müdde‘î", variants: ["müddeî", "müdde‘iye"], category: procedure, en: "claimant, plaintiff", tr: "davacı", keep: false}
+  - {term: "müdde‘â aleyh", variants: ["müddeâ aleyh", "müdde‘â aleyhâ"], category: procedure, en: "defendant", tr: "davalı", keep: false}
+  - {term: "cevâb", variants: ["cevâbında", "bi’l-muvâcehe cevâb"], category: procedure, en: "answer of the defendant", tr: "cevap", keep: false}
+  - {term: "inkâr", variants: ["inkâr edicek", "inkâr etmeğin"], category: procedure, en: "denial", tr: "inkâr", keep: false}
+  - {term: "ikrâr", variants: ["ikrâr ve i‘tirâf", "ikrâr-ı sahîh-i şer‘î", "takrîr-i kelâm"], category: evidence, en: "acknowledgement, formal admission", tr: "ikrar, kabul beyanı", keep: true, note: "A unilateral declaration binding on the declarant; evidence type 'acknowledgement'."}
+  - {term: "beyyine", variants: ["beyyine-i âdile", "beyyine taleb olundukda"], category: evidence, en: "proof by witnesses", tr: "delil (şahitlerle ispat)", keep: true}
+  - {term: "şehâdet", variants: ["şehâdet-i şer‘iyye", "edâ-yı şehâdet"], category: evidence, en: "testimony", tr: "şahitlik", keep: false}
+  - {term: "şâhid", variants: ["şuhûd", "şâhidler"], category: evidence, en: "witness", tr: "şahit", keep: false}
+  - {term: "şuhûdü’l-hâl", variants: ["şuhûd", "şühûdü’l-hâl"], category: formula, en: "witnesses present at the session (attestation list)", tr: "hazır bulunan şahitler", keep: false, note: "Instrumental witnesses of the registration, not witnesses to the facts."}
+  - {term: "tezkiye", variants: ["ta‘dîl ve tezkiye"], category: evidence, en: "vetting of witnesses' probity", tr: "şahitlerin güvenilirliğinin tespiti", keep: false}
+  - {term: "yemîn", variants: ["yemîn-i billâh", "tahlîf"], category: evidence, en: "oath", tr: "yemin", keep: false}
+  - {term: "nükûl", variants: ["yeminden nükûl"], category: evidence, en: "refusal to take the oath", tr: "yeminden kaçınma", keep: true}
+  - {term: "keşf", variants: ["keşf ü tahrîr", "mu‘âyene ve müşâhede"], category: evidence, en: "on-site inspection by a court officer", tr: "keşif", keep: false}
+  - {term: "hüküm", variants: ["hükm olundu", "hükm-i şer‘î"], category: procedure, en: "judgment", tr: "hüküm, karar", keep: false, note: "Also 'imperial order' (hükm-i şerîf) depending on context."}
+  - {term: "tenbîh", variants: ["tenbîh olundu", "tenbîh olunmak matlûbdur"], category: procedure, en: "admonition / order by the court to comply", tr: "ihtar", keep: false, note: "A court order; does not prove the order was carried out."}
+  - {term: "men‘-i mu‘ârada", variants: ["men‘ olundu"], category: procedure, en: "injunction against interference", tr: "müdahalenin men'i", keep: false}
+  - {term: "sulh", variants: ["sulh ve salâh", "mâl-i sulh", "bedel-i sulh"], category: legal, en: "amicable settlement", tr: "sulh, uzlaşma", keep: false}
+  - {term: "ibrâ", variants: ["ibrâ-i âmm", "ibrâ-i âmm-ı kātı‘ü’n-nizâ‘", "ibrâ ve iskāt"], category: legal, en: "release from all claims", tr: "ibra, aklama", keep: true}
+  - {term: "fasl-ı husûmet", variants: [], category: procedure, en: "resolution of the dispute", tr: "uyuşmazlığın çözümü", keep: false}
+  - {term: "mâ-vaka‘a bi’t-taleb ketb olundu", variants: ["mâ vaka‘a bi’t-taleb ketb olundu", "mâ-hüve’l-vâki‘ deftere sebt olundu", "kayd-ı sicil olundu"], category: formula, en: "what took place was written down upon request", tr: "olan talep üzerine yazıldı", keep: false, note: "Registration formula; date follows."}
+  - {term: "gıbbe’t-tasdîki’ş-şer‘î", variants: ["gıbbe’t-tasdîk"], category: formula, en: "after legal confirmation", tr: "şer‘î tasdikten sonra", keep: false}
+  - {term: "vekîl", variants: ["vekâlet", "vekîl-i sâbitü’l-vekâle", "vekâleti sâbit"], category: legal, en: "legal agent, proxy", tr: "vekil", keep: false}
+  - {term: "vasî", variants: ["vasî-i muhtâr", "vasî-i mansûb", "vesâyet"], category: family, en: "guardian (testamentary or court-appointed)", tr: "vasi", keep: false}
+  - {term: "kefîl", variants: ["kefâlet", "kefil bi’n-nefs", "kefil bi’l-mâl", "vücûh ile kefil"], category: legal, en: "surety; guarantor (of a person's appearance or of a debt)", tr: "kefil", keep: false, note: "Distinguish kefâlet bi’n-nefs (for the person) from bi’l-mâl (for the money)."}
+  - {term: "havâle", variants: ["havâle-i mezbûre"], category: finance, en: "transfer of debt (assignment)", tr: "havale", keep: false}
+  - {term: "ta‘zîr", variants: ["ta‘zîr olundu", "ta‘zîre müstehak"], category: legal, en: "discretionary punishment", tr: "tazir cezası", keep: true}
+  - {term: "hadd", variants: ["had", "hadd-i şürb"], category: legal, en: "fixed Quranic penalty", tr: "had cezası", keep: true}
+  - {term: "kısas", variants: [], category: legal, en: "retaliation", tr: "kısas", keep: true}
+  - {term: "diyet", variants: ["diyet-i şer‘iyye"], category: legal, en: "blood money", tr: "diyet", keep: true}
+  - {term: "kürek", variants: ["kürek cezası", "küreğe vaz‘"], category: legal, en: "galley service (penal labour)", tr: "kürek cezası", keep: true}
+  - {term: "nefy", variants: ["nefy ve iclâ", "sürgün"], category: legal, en: "banishment", tr: "sürgün", keep: false}
+  - {term: "katl", variants: ["maktûl", "kātil"], category: legal, en: "homicide; victim; killer", tr: "öldürme; maktul; katil", keep: false}
+  - {term: "şürb-i hamr", variants: ["şürb-i müskirât", "hamr"], category: legal, en: "drinking wine/alcohol (offence)", tr: "şarap içme", keep: false}
+  - {term: "sirkat", variants: ["sârık", "serika"], category: legal, en: "theft; thief", tr: "hırsızlık", keep: false}
+  - {term: "şetm", variants: ["şetm eyledi", "küfür"], category: legal, en: "verbal abuse, insult", tr: "sövme", keep: false}
+  - {term: "mevt", variants: ["fevt", "vefât", "hâlik", "müteveffâ", "merhûm", "merhûme"], category: status, en: "death; deceased", tr: "ölüm; ölmüş", keep: false, note: "merhûm/merhûme = deceased Muslim man/woman; hâlik/hâlike = deceased non-Muslim."}
+  - {term: "bülûğ", variants: ["bâliğ", "bâliğa", "ikrâr-ı bülûğ"], category: status, en: "legal majority (puberty)", tr: "ergenlik, rüşt", keep: false}
+  - {term: "sagīr", variants: ["sagīre", "sıgār", "yetîm"], category: status, en: "minor (male / female); orphan", tr: "küçük; yetim", keep: false}
+
+  # ------------------------------------------------------------------ documents
+  - {term: "hüccet", variants: ["hüccet-i şer‘iyye", "temessük"], category: document, en: "court-issued deed / certificate of a transaction", tr: "hüccet (mahkeme belgesi)", keep: true}
+  - {term: "i‘lâm", variants: ["ilâm"], category: document, en: "judicial report / judgment sent to authorities", tr: "ilam", keep: true}
+  - {term: "ferman", variants: ["fermân-ı âlî", "emr-i şerîf", "hükm-i şerîf", "emr-i âlî", "berât"], category: document, en: "imperial order / decree", tr: "ferman", keep: true, note: "Copies of orders sent to the kadı; an order is not evidence of compliance."}
+  - {term: "buyruldu", variants: ["buyuruldu", "buyruldı"], category: document, en: "order of a high official (grand vizier, governor)", tr: "buyruldu", keep: true}
+  - {term: "arz", variants: ["arzuhâl", "mahzar", "i‘lâm"], category: document, en: "petition / report submitted upward", tr: "arzuhal, dilekçe", keep: true}
+  - {term: "tezkire", variants: ["tezkere"], category: document, en: "memorandum, note, certificate", tr: "tezkere", keep: true}
+  - {term: "vakfiye", variants: ["vakf-nâme"], category: waqf, en: "endowment deed", tr: "vakfiye", keep: true}
+  - {term: "tereke", variants: ["muhallefât", "metrûkât", "tereke defteri"], category: property, en: "estate of a deceased person; probate inventory", tr: "tereke, miras", keep: true}
+  - {term: "narh", variants: ["narh defteri", "narh-ı rûzî"], category: finance, en: "officially fixed price (price ceiling)", tr: "narh, resmi fiyat", keep: true}
+  - {term: "derkenar", variants: [], category: document, en: "marginal annotation", tr: "derkenar, kenar notu", keep: true}
+
+  # ------------------------------------------------------------------ contracts & property
+  - {term: "bey‘", variants: ["bey‘-i bâtt", "bey‘-i bâtt-ı sahîh-i şer‘î", "bey‘ u teslîm ve temlîk", "füruht"], category: legal, en: "sale (definitive sale)", tr: "satış", keep: false}
+  - {term: "iştirâ", variants: ["iştirâ ve tesellüm ve temellük", "müşterî", "şirâ"], category: legal, en: "purchase; buyer", tr: "satın alma; alıcı", keep: false}
+  - {term: "bâyi‘", variants: ["bâyi‘a"], category: legal, en: "seller", tr: "satıcı", keep: false}
+  - {term: "semen", variants: ["semen-i mezbûr", "semen-i misl"], category: finance, en: "price (sale price)", tr: "bedel, fiyat", keep: false}
+  - {term: "bey‘ bi’l-vefâ", variants: ["bey‘-i vefâ", "istiğlâl"], category: finance, en: "sale with right of redemption (credit device)", tr: "vefaen satış", keep: true, note: "Functions as a secured loan; often combined with lease-back (istiğlâl)."}
+  - {term: "icâre", variants: ["icâre-i vâhide", "icâreteyn", "îcâr", "isticâr", "kirâ"], category: property, en: "lease", tr: "kira", keep: false, note: "icâreteyn = double-rent lease of waqf property (lump sum mu‘accele + annual mü’eccele)."}
+  - {term: "mu‘accele", variants: ["icâre-i mu‘accele"], category: waqf, en: "advance lump-sum rent (icâreteyn)", tr: "peşin kira", keep: true}
+  - {term: "mü’eccele", variants: ["icâre-i mü’eccele"], category: waqf, en: "deferred annual rent (icâreteyn)", tr: "taksitli yıllık kira", keep: true}
+  - {term: "mülk", variants: ["mülk-i müşterâ", "hakk-ı sırf", "milk"], category: property, en: "freehold property", tr: "mülk", keep: true}
+  - {term: "arz-ı mîrî", variants: ["mîrî", "arâzî-i mîriyye"], category: property, en: "state-owned land (usufruct held by tenants)", tr: "miri arazi", keep: true}
+  - {term: "tasarruf", variants: ["mutasarrıf", "bi’t-tasarruf"], category: property, en: "possession / usufruct; holder", tr: "kullanım hakkı; tasarruf eden", keep: true}
+  - {term: "tapu", variants: ["resm-i tapu", "tapu-yı zemîn"], category: tax, en: "entry fine for state land tenure", tr: "tapu resmi", keep: true}
+  - {term: "menzil", variants: ["menzil-i mülk", "beyt", "ev"], category: property, en: "house (residential compound)", tr: "ev", keep: false}
+  - {term: "fevkānî", variants: [], category: property, en: "upper-storey (room)", tr: "üst kat", keep: false}
+  - {term: "tahtânî", variants: [], category: property, en: "ground-floor (room)", tr: "alt kat", keep: false}
+  - {term: "bâb", variants: ["bâb oda", "bâb dükkân"], category: measure, en: "counter for rooms/shops/doors ('unit')", tr: "adet (oda, dükkân)", keep: false}
+  - {term: "kenîf", variants: [], category: property, en: "privy, latrine", tr: "hela", keep: false}
+  - {term: "sâye-bend", variants: ["sâyebân"], category: property, en: "shed / awning", tr: "sundurma", keep: false}
+  - {term: "arsa", variants: ["arsa-i hâliye"], category: property, en: "building plot", tr: "arsa", keep: false}
+  - {term: "bağ", variants: ["kürûm", "kerm"], category: property, en: "vineyard", tr: "bağ", keep: false}
+  - {term: "bostan", variants: ["bağçe", "bahçe"], category: property, en: "vegetable garden / orchard", tr: "bostan, bahçe", keep: false}
+  - {term: "tarla", variants: ["mezra‘a", "zemîn"], category: property, en: "field, arable land", tr: "tarla", keep: false}
+  - {term: "çiftlik", variants: ["çift"], category: property, en: "farm / plough-unit holding", tr: "çiftlik", keep: false, note: "çift may mean a plough unit of land, not a modern farm."}
+  - {term: "dükkân", variants: ["dükkân-ı mülk", "dekâkîn"], category: property, en: "shop", tr: "dükkân", keep: false}
+  - {term: "gedik", variants: ["gedik-i mülk"], category: property, en: "monopoly licence / right to operate a shop or trade (often with its fixtures)", tr: "gedik", keep: true}
+  - {term: "hudûd", variants: ["bir tarafı ... ile mahdûd", "tarîk-i âm"], category: property, en: "boundaries (by named neighbours); public road", tr: "sınırlar; umumi yol", keep: false}
+  - {term: "hisse", variants: ["sehim", "nısf hisse", "hısas"], category: property, en: "share", tr: "hisse, pay", keep: false, note: "sehim = numerical share in a fraction (e.g. 3 sehim of 24)."}
+  - {term: "şuf‘a", variants: ["hakk-ı şuf‘a", "şefî‘"], category: legal, en: "right of pre-emption", tr: "şufa hakkı", keep: true}
+  - {term: "hibe", variants: ["hibe ve temlîk", "teberru‘"], category: legal, en: "gift", tr: "bağış, hibe", keep: false}
+  - {term: "vasiyyet", variants: ["vasiyet", "îsâ", "sülüs"], category: legal, en: "bequest (up to one third: sülüs)", tr: "vasiyet", keep: false}
+  - {term: "karz", variants: ["karz-ı hasen", "ödünç", "deyn"], category: finance, en: "loan; debt", tr: "borç, ödünç", keep: false}
+  - {term: "deyn", variants: ["düyûn", "deyn-i sâbit", "zimmet", "der-zimmet"], category: finance, en: "debt; liability (zimmet = obligation owed)", tr: "borç", keep: false}
+  - {term: "rehin", variants: ["rehn", "merhûn"], category: finance, en: "pledge, collateral", tr: "rehin", keep: false}
+  - {term: "ribh", variants: ["ribh-i şer‘î", "murâbaha", "ribâ"], category: finance, en: "profit / interest charge on credit", tr: "kâr, faiz", keep: true, note: "Cash-waqf lending often at 10-15% ('onu on bir buçuk')."}
+  - {term: "mudârebe", variants: ["mudârabe"], category: finance, en: "commenda partnership (capital + labour)", tr: "mudarebe ortaklığı", keep: true}
+  - {term: "şirket", variants: ["şerîk", "şirket-i inân"], category: finance, en: "partnership; partner", tr: "ortaklık; ortak", keep: false}
+  - {term: "ahz ü kabz", variants: ["ahz u kabz", "kabz", "tesellüm"], category: finance, en: "receipt (payment received)", tr: "teslim alma", keep: false}
+  - {term: "edâ ve teslîm", variants: ["edâ"], category: finance, en: "payment and delivery", tr: "ödeme ve teslim", keep: false}
+
+  # ------------------------------------------------------------------ family
+  - {term: "nikâh", variants: ["akd-i nikâh", "tezvîc", "nikâh-ı şer‘î"], category: family, en: "marriage contract", tr: "nikâh", keep: false}
+  - {term: "mehr", variants: ["mehr-i mu‘accel", "mehr-i mü’eccel", "mehr-i misl", "kalın"], category: family, en: "dower (prompt / deferred)", tr: "mehir", keep: true}
+  - {term: "nafaka", variants: ["nafaka-i iddet", "nafaka-i sagīr", "kisve"], category: family, en: "maintenance (support payment)", tr: "nafaka", keep: false}
+  - {term: "talâk", variants: ["talâk-ı selâse", "talâk-ı bâin", "talâk-ı ric‘î", "boşanma"], category: family, en: "repudiation (divorce by husband)", tr: "talak, boşama", keep: true}
+  - {term: "muhâla‘a", variants: ["hul‘", "muhâla‘a-i şer‘iyye"], category: family, en: "divorce by mutual consent with compensation from the wife (khul‘)", tr: "muhalaa (bedel karşılığı boşanma)", keep: true}
+  - {term: "iddet", variants: [], category: family, en: "waiting period after divorce/widowhood", tr: "iddet", keep: true}
+  - {term: "zevc", variants: ["zevce", "zevcesi", "halîle", "avrat"], category: family, en: "husband / wife", tr: "koca / karı", keep: false}
+  - {term: "veled", variants: ["evlâd", "ibn", "b.", "bin", "bint", "bt.", "v."], category: family, en: "child; son of; daughter of", tr: "çocuk; oğlu; kızı", keep: false, note: "'b.' = bin (son of), 'bt.' = bint (daughter of), 'v.' = veled (son of, used for non-Muslims)."}
+  - {term: "verese", variants: ["vâris", "vârise", "verâset", "inhisâr-ı verâset"], category: family, en: "heirs; heir; inheritance", tr: "mirasçılar", keep: false}
+  - {term: "ahîh", variants: ["ah", "uht", "li-ebeveyn", "li-eb", "li-üm"], category: family, en: "brother; sister; full / paternal / maternal", tr: "kardeş; öz / baba bir / ana bir", keep: false}
+  - {term: "ümm", variants: ["vâlide", "ana"], category: family, en: "mother", tr: "anne", keep: false}
+  - {term: "eb", variants: ["peder", "baba"], category: family, en: "father", tr: "baba", keep: false}
+
+  # ------------------------------------------------------------------ status, religion, slavery
+  - {term: "zimmî", variants: ["zimmiye", "zimmiyân", "ehl-i zimmet", "nasrânî", "nasrâniye"], category: religion, en: "protected non-Muslim subject (zimmi); Christian (nasrânî)", tr: "zimmi (gayrimüslim tebaa); Hıristiyan", keep: true}
+  - {term: "yahûdî", variants: ["yehûdî", "yahûdiye"], category: religion, en: "Jew; Jewish woman", tr: "Yahudi", keep: false}
+  - {term: "müste’men", variants: ["harbî", "efrenc", "frenk"], category: status, en: "foreigner under safe-conduct; foreign (European)", tr: "eman almış yabancı", keep: true}
+  - {term: "müslim", variants: ["müslime", "müslimîn"], category: religion, en: "Muslim", tr: "Müslüman", keep: false}
+  - {term: "ihtidâ", variants: ["mühtedî", "İslâm ile müşerref"], category: religion, en: "conversion to Islam; convert", tr: "ihtida, Müslüman olma", keep: false}
+  - {term: "b. Abdullah", variants: ["bin Abdullah", "bt. Abdullah"], category: status, en: "patronymic often used for converts or freed slaves", tr: "Abdullah oğlu/kızı", keep: true, note: "Suggestive of convert/slave origin but NOT proof; do not infer status from it."}
+  - {term: "kul", variants: ["köle", "gulâm", "abd", "memlûk"], category: slavery, en: "male slave", tr: "köle", keep: false, note: "kul also means a servant of the sultan (askerî); disambiguate from context."}
+  - {term: "câriye", variants: ["câriyeler"], category: slavery, en: "female slave", tr: "cariye", keep: true}
+  - {term: "ıtk", variants: ["âzâd", "i‘tâk", "âzâdlı", "mu‘tak", "mu‘take", "ıtk-nâme"], category: slavery, en: "manumission; freed person; certificate of manumission", tr: "azat; azatlı", keep: false}
+  - {term: "mükâtebe", variants: ["mükâteb"], category: slavery, en: "contract of self-purchase by a slave", tr: "mükatebe", keep: true}
+  - {term: "tedbîr", variants: ["müdebber", "müdebbere"], category: slavery, en: "manumission effective at owner's death", tr: "tedbir (ölümle azat)", keep: true}
+  - {term: "ümm-i veled", variants: [], category: slavery, en: "slave woman who bore her master's child (freed at his death)", tr: "ümmüveled", keep: true}
+  - {term: "ebak", variants: ["âbık", "kaçkun"], category: slavery, en: "runaway slave", tr: "kaçak köle", keep: false}
+  - {term: "...iyyü’l-asl", variants: ["Rûsiyyü’l-asl", "Bosneviyyü’l-asl", "Çerkeziyyü’l-asl", "Gürciyyü’l-asl", "Macariyyü’l-asl"], category: status, en: "of [Russian/Bosnian/Circassian/Georgian/Hungarian] origin", tr: "... asıllı", keep: false, note: "Explicit origin statement; usable as recorded ethnicity/origin."}
+  - {term: "seyyid", variants: ["es-Seyyid", "şerîf", "seyyide"], category: status, en: "descendant of the Prophet (title)", tr: "seyyid", keep: true}
+  - {term: "el-Hâc", variants: ["Hacı", "el-Hâcc", "el-Hâce"], category: status, en: "pilgrim (title, performed the hajj)", tr: "hacı", keep: true}
+  - {term: "re‘âyâ", variants: ["reâyâ", "ra‘iyyet"], category: status, en: "tax-paying subjects", tr: "reaya", keep: true}
+  - {term: "askerî", variants: ["askerî tâifesi", "ehl-i örf"], category: status, en: "member of the military-administrative tax-exempt class", tr: "askeri zümre", keep: true}
+
+  # ------------------------------------------------------------------ titles & offices
+  - {term: "kadı", variants: ["kādı", "hâkim", "mevlânâ"], category: administration, en: "judge", tr: "kadı", keep: true}
+  - {term: "nâib", variants: ["nâib-i şer‘", "niyâbet"], category: administration, en: "deputy judge", tr: "naip", keep: true}
+  - {term: "muhzır", variants: ["muhzırbaşı"], category: administration, en: "court summoner / bailiff", tr: "mübaşir, mahkeme çavuşu", keep: true}
+  - {term: "subaşı", variants: ["sübaşı", "asesbaşı"], category: administration, en: "police chief / town officer", tr: "subaşı", keep: true}
+  - {term: "muhtesib", variants: ["ihtisâb", "ihtisâb ağası"], category: administration, en: "market inspector", tr: "muhtesip", keep: true}
+  - {term: "mütevellî", variants: ["tevliyet"], category: waqf, en: "waqf administrator", tr: "mütevelli", keep: true}
+  - {term: "câbî", variants: [], category: waqf, en: "waqf revenue collector", tr: "cabi", keep: true}
+  - {term: "nâzır", variants: ["nezâret"], category: waqf, en: "supervisor (of a waqf)", tr: "nazır", keep: true}
+  - {term: "imâm", variants: ["imâm-ı mahalle"], category: religion, en: "imam (also neighbourhood headman role)", tr: "imam", keep: false}
+  - {term: "kethüdâ", variants: ["kâhya", "kethüdâ-yı esnâf"], category: administration, en: "steward; guild warden", tr: "kethüda", keep: true}
+  - {term: "yiğitbaşı", variants: [], category: administration, en: "guild deputy warden", tr: "yiğitbaşı", keep: true}
+  - {term: "esnâf", variants: ["tâife", "ehl-i hıref"], category: occupation, en: "guild; craftsmen", tr: "esnaf", keep: false}
+  - {term: "beşe", variants: ["Beşe"], category: military, en: "title of a janissary / soldier", tr: "beşe (yeniçeri unvanı)", keep: true}
+  - {term: "ağa", variants: ["Ağa"], category: administration, en: "title (commander, official, notable)", tr: "ağa", keep: true}
+  - {term: "efendi", variants: ["Efendi"], category: administration, en: "title (scholar, official, educated man)", tr: "efendi", keep: true}
+  - {term: "çelebi", variants: ["Çelebi"], category: administration, en: "title (gentleman, educated man)", tr: "çelebi", keep: true}
+  - {term: "hâtun", variants: ["Hatun", "Hanım", "kadın"], category: status, en: "title of a woman", tr: "hatun", keep: true}
+  - {term: "yeniçeri", variants: ["dergâh-ı âlî yeniçerileri", "ocak"], category: military, en: "janissary", tr: "yeniçeri", keep: true}
+  - {term: "sipâhî", variants: ["sipahi", "tımâr", "ze‘âmet"], category: military, en: "cavalryman holding a revenue grant (tımar/zeamet)", tr: "sipahi; tımar; zeamet", keep: true}
+  - {term: "mukāta‘a", variants: ["mukataa", "iltizâm", "mültezim"], category: tax, en: "revenue unit farmed out; tax farm; tax farmer", tr: "mukataa; iltizam; mültezim", keep: true}
+
+  # ------------------------------------------------------------------ taxes & dues
+  - {term: "cizye", variants: ["harâc", "harâc-ı başlık"], category: tax, en: "poll tax on non-Muslims", tr: "cizye", keep: true}
+  - {term: "öşr", variants: ["a‘şâr", "a‘şâr-ı şer‘iyye"], category: tax, en: "tithe", tr: "öşür", keep: true}
+  - {term: "rüsûm", variants: ["resm", "rüsûm-ı örfiyye", "resm-i kısmet", "resm-i arûsâne"], category: tax, en: "dues, fees (customary; division fee; bride tax)", tr: "resimler, harçlar", keep: true}
+  - {term: "avârız", variants: ["avârız-ı dîvâniyye", "nüzül"], category: tax, en: "extraordinary levies", tr: "avarız", keep: true}
+  - {term: "beytü’l-mâl", variants: ["beytülmâl", "beytülmâl emîni"], category: tax, en: "public treasury (heirless estates)", tr: "beytülmal", keep: true}
+  - {term: "kısmet-i askeriye", variants: ["kassâm"], category: administration, en: "court dividing estates of askerî persons; estate divider", tr: "askeri kassam", keep: true}
+
+  # ------------------------------------------------------------------ waqf
+  - {term: "vakıf", variants: ["vakf", "evkāf", "vâkıf", "vâkıfe", "mevkūf"], category: waqf, en: "pious endowment; founder", tr: "vakıf; vakfeden", keep: true}
+  - {term: "nukūd vakfı", variants: ["vakf-ı nukūd", "para vakfı"], category: waqf, en: "cash waqf", tr: "para vakfı", keep: true}
+  - {term: "zâviye", variants: ["tekke", "hânkāh"], category: religion, en: "dervish lodge", tr: "zaviye, tekke", keep: true}
+  - {term: "mescid", variants: ["câmi‘", "câmi‘-i şerîf"], category: religion, en: "small mosque; Friday mosque", tr: "mescit; cami", keep: false}
+  - {term: "imâret", variants: ["dârü’z-ziyâfe"], category: waqf, en: "public kitchen (soup kitchen) of a mosque complex", tr: "imaret", keep: true}
+  - {term: "Haremeyn", variants: ["Haremeyn-i Şerîfeyn evkāfı"], category: waqf, en: "the two holy cities (Mecca, Medina) and their endowments", tr: "Mekke ve Medine", keep: true}
+
+  # ------------------------------------------------------------------ currencies
+  - {term: "akçe", variants: ["akça", "dirhem-i osmânî", "osmânî"], category: currency, en: "akçe (silver asper), the Ottoman unit of account", tr: "akçe", keep: true}
+  - {term: "guruş", variants: ["kuruş", "gurûş", "esedî guruş", "riyâl guruş", "zolota", "guruş-ı esedî"], category: currency, en: "piastre (kuruş); also foreign silver coins (esedî = Dutch lion thaler, riyâl = Spanish real)", tr: "kuruş", keep: true, note: "Akçe value changed over time (c. 80 akçe in early 17th c., 120 akçe after 1690s); do not convert without the record's own equivalence."}
+  - {term: "para", variants: ["pare"], category: currency, en: "para (1/40 guruş)", tr: "para", keep: true}
+  - {term: "filori", variants: ["flori", "efrencî altın"], category: currency, en: "florin / European gold ducat", tr: "flori (altın)", keep: true}
+  - {term: "sultânî", variants: ["altun", "altın", "şerîfî", "eşrefî", "zer-i mahbûb", "zincirli"], category: currency, en: "Ottoman gold coin (types vary by period)", tr: "sultani (altın)", keep: true}
+  - {term: "dînâr", variants: [], category: currency, en: "dinar (gold, often a nominal unit)", tr: "dinar", keep: true}
+  - {term: "mangır", variants: ["pul"], category: currency, en: "copper coin", tr: "mangır", keep: true}
+  - {term: "yük", variants: ["yük akçe"], category: currency, en: "'load' = 100,000 akçe (accounting unit)", tr: "yük (100.000 akçe)", keep: true}
+  - {term: "kese", variants: ["kîse"], category: currency, en: "'purse' (500 guruş in 18th c.; earlier 40,000 / 50,000 akçe)", tr: "kese", keep: true, note: "Value period-dependent; do not convert without context."}
+
+  # ------------------------------------------------------------------ weights & measures
+  - {term: "dirhem", variants: [], category: measure, en: "dirhem (weight, c. 3.2 g; also a silver coin unit)", tr: "dirhem", keep: true, note: "Ambiguous between weight and money; in narh lists usually weight."}
+  - {term: "okka", variants: ["vukıyye", "kıyye"], category: measure, en: "oka (400 dirhem, c. 1.28 kg)", tr: "okka", keep: true}
+  - {term: "kantar", variants: ["kantâr"], category: measure, en: "kantar (44 okka, c. 56 kg)", tr: "kantar", keep: true}
+  - {term: "lodra", variants: ["litre", "rıtl"], category: measure, en: "lodra / ritl (local weight)", tr: "lodra", keep: true}
+  - {term: "kile", variants: ["İstanbul kilesi"], category: measure, en: "kile (dry measure for grain, Istanbul kile c. 25.6 kg of wheat)", tr: "kile", keep: true}
+  - {term: "müdd", variants: ["müdür", "müdre"], category: measure, en: "müdd (large dry/liquid measure, regionally variable)", tr: "müd", keep: true, note: "müdre in wine/arak context is a liquid measure."}
+  - {term: "zirâ‘", variants: ["zirâ", "arşın", "zirâ‘-ı mi‘mârî"], category: measure, en: "cubit / arşın (c. 68-76 cm)", tr: "zira, arşın", keep: true}
+  - {term: "çubuk", variants: [], category: measure, en: "vine stock (counting unit for vineyards)", tr: "çubuk (asma kütüğü)", keep: false}
+  - {term: "dönüm", variants: ["dönim"], category: measure, en: "dönüm (land area, c. 900-1,000 m2)", tr: "dönüm", keep: true}
+  - {term: "kıt‘a", variants: ["kıt‘a-i"], category: measure, en: "plot / piece (counter)", tr: "kıta, parça", keep: false}
+  - {term: "re’s", variants: ["re’s koyun", "re’s gāv"], category: measure, en: "head (of livestock)", tr: "baş", keep: false}
+  - {term: "aded", variants: ["adet"], category: measure, en: "piece, count", tr: "adet", keep: false}
+  - {term: "top", variants: ["top kumaş"], category: measure, en: "bolt (of cloth)", tr: "top", keep: false}
+  - {term: "çeki", variants: [], category: measure, en: "çeki (weight for firewood/charcoal, 4 kantar)", tr: "çeki", keep: true}
+
+  # ------------------------------------------------------------------ geography
+  - {term: "mahalle", variants: ["mahallesi", "mahalle-i"], category: geography, en: "urban quarter (neighbourhood)", tr: "mahalle", keep: false}
+  - {term: "karye", variants: ["karyesi", "köy"], category: geography, en: "village", tr: "köy", keep: false}
+  - {term: "kazâ", variants: ["kazâsı", "kasaba"], category: geography, en: "judicial district (kaza); town", tr: "kaza; kasaba", keep: true}
+  - {term: "nâhiye", variants: ["nâhiyesi", "nevâhî"], category: geography, en: "sub-district", tr: "nahiye", keep: true}
+  - {term: "sancak", variants: ["livâ"], category: geography, en: "province (sub-province)", tr: "sancak", keep: true}
+  - {term: "eyâlet", variants: ["vilâyet", "beylerbeyilik"], category: geography, en: "province; region / homeland", tr: "eyalet; vilayet", keep: true, note: "vilâyet also means simply 'region' or 'home country'."}
+  - {term: "mahmiye-i İstanbul", variants: ["mahrûse-i İstanbul", "Kostantıniyye", "Der-aliyye", "Dersa‘âdet", "Âsitâne"], category: geography, en: "Istanbul (honorific names)", tr: "İstanbul", keep: false}
+  - {term: "medîne-i Üsküdar", variants: ["nefs-i Üsküdar", "Üsküdar"], category: geography, en: "the town of Üsküdar", tr: "Üsküdar", keep: false}
+  - {term: "nefs-i", variants: ["nefs-i İstanbul", "nefs-i Galata"], category: geography, en: "the town proper of", tr: "... merkezi", keep: false}
+  - {term: "sâkin", variants: ["sâkine", "mütemekkin", "mutavattın", "sâkinlerinden", "ahâlîsinden"], category: geography, en: "resident (of); native/inhabitant of", tr: "oturan, sakin", keep: false}
+  - {term: "tâbi‘", variants: ["muzâfe", "tâbi‘ ... nâhiyesi"], category: geography, en: "subordinate to, attached to (administrative hierarchy)", tr: "bağlı", keep: false}
+
+  # ------------------------------------------------------------------ time & dates
+  - {term: "gurre", variants: ["gurre-i", "fî-gurreti", "gurresinde"], category: time, en: "first day of the (lunar) month", tr: "ayın ilk günü", keep: false}
+  - {term: "selh", variants: ["salh", "selhi"], category: time, en: "last day of the month", tr: "ayın son günü", keep: false}
+  - {term: "evâil", variants: ["evâili", "evâil-i"], category: time, en: "first ten days of the month", tr: "ayın ilk on günü", keep: false}
+  - {term: "evâsıt", variants: ["evâsıtı", "evâsıt-ı"], category: time, en: "middle ten days of the month", tr: "ayın ortası (11-20)", keep: false}
+  - {term: "evâhir", variants: ["evâhiri", "evâhir-i"], category: time, en: "last part of the month (21st-end)", tr: "ayın son on günü", keep: false}
+  - {term: "tahrîren fî", variants: ["hurrire fî", "hurrire fi’l-yevmi", "fî"], category: time, en: "written on (date formula)", tr: "... tarihinde yazıldı", keep: false}
+  - {term: "Rûz-ı Kasım", variants: ["Kasım günü"], category: time, en: "St Demetrius' day (Nov 8 Julian), start of the winter half-year", tr: "Kasım günü", keep: true}
+  - {term: "Rûz-ı Hızır", variants: ["Hıdrellez", "Hızır günü"], category: time, en: "St George's day (Apr 23 Julian), start of the summer half-year", tr: "Hıdrellez", keep: true}
+  - {term: "sene", variants: ["senesi", "li-sene", "sene-i"], category: time, en: "year (Hijri unless stated)", tr: "yıl", keep: false}
+  - {term: "mi’e", variants: ["mi’ete", "mie"], category: time, en: "hundred (in date words)", tr: "yüz", keep: false}
+  - {term: "elf", variants: [], category: time, en: "thousand (in date words)", tr: "bin", keep: false}
+
+  # ------------------------------------------------------------------ agriculture & goods
+  - {term: "zahîre", variants: ["zahâir", "hınta", "şa‘îr"], category: property, en: "grain provisions; wheat (hınta); barley (şa‘îr)", tr: "zahire; buğday; arpa", keep: false}
+  - {term: "ganem", variants: ["koyun", "aganem"], category: property, en: "sheep", tr: "koyun", keep: false}
+  - {term: "bârgîr", variants: ["beygir", "esb", "at", "feres"], category: property, en: "horse (pack horse; mare = feres)", tr: "beygir, at", keep: false}
+  - {term: "katır", variants: ["bagl"], category: property, en: "mule", tr: "katır", keep: false}
+  - {term: "gāv", variants: ["öküz", "inek", "bakar"], category: property, en: "ox / cow", tr: "öküz / inek", keep: false}
+  - {term: "çuka", variants: ["çuha"], category: property, en: "broadcloth (wool)", tr: "çuha", keep: false}
+  - {term: "kaftan", variants: ["hil‘at"], category: property, en: "kaftan (robe); robe of honour", tr: "kaftan", keep: false}
+  - {term: "köhne", variants: [], category: property, en: "old, worn (inventory qualifier)", tr: "eski", keep: false}
+  - {term: "techîz ve tekfîn", variants: ["minhâ et-techîz ve’t-tekfîn"], category: finance, en: "funeral and shrouding expenses (deducted from estate)", tr: "cenaze ve kefen masrafı", keep: false}
+  - {term: "yekûn", variants: ["cem‘an yekûn", "el-yekûn"], category: finance, en: "total", tr: "toplam", keep: false}
+  - {term: "minhâ", variants: ["minhâ"], category: finance, en: "deducted from it (less)", tr: "ondan düşülen", keep: false}
+  - {term: "bâkī", variants: ["el-bâkī", "bâkī kalan"], category: finance, en: "remainder (balance)", tr: "kalan", keep: false}
+  - {term: "dellâliye", variants: ["dellâl"], category: finance, en: "auctioneer's / broker's fee; auctioneer", tr: "tellaliye; tellal", keep: false}
