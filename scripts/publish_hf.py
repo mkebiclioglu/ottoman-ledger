@@ -33,7 +33,7 @@ def quality_summary(parquet: Path) -> str:
                        from {f} group by 1) group by 1 order by 2 desc""").fetchall()
     top = con.sql(f"""select i.code, count(distinct source_record_id) from (select source_record_id, unnest(validation_issues) i from {f})
                       where i.level='error' group by 1 order by 2 desc limit 6""").fetchall()
-    n = con.sql(f"select count(distinct source_record_id) from {f}").fetchone()[0]
+    n = con.sql(f"select count(distinct source_record_id) from {f}").fetchall()[0][0]
     lines = ["Human gold-set evaluation has not been carried out yet. Every record went through deterministic checks "
              "against its own transcription (quotes, names, places, dates, amounts and currencies must occur in the source; "
              "gender, religion and status claims need explicit evidence; dates are re-parsed and converted independently of the model; "
@@ -42,8 +42,16 @@ def quality_summary(parquet: Path) -> str:
     if top:
         lines += ["", "Most frequent error-level checks (records affected): " + ", ".join(f"`{k}` {v}" for k, v in top) + ".",
                   "Filter with `validation_status` or inspect `validation_issues` per row."]
-    lines += ["", "On a 102-record pilot across all 100 registers, Hy4 Flash agreed with Claude Opus 5.5 on document type for "
-              "87% of records and on persons, amount values and registration dates for 81-84% (agreement F1). Agreement is not accuracy."]
+    warn = con.sql(f"""select i.code, count(distinct source_record_id) from (select source_record_id, unnest(validation_issues) i from {f})
+                       where i.level='warning' group by 1 order by 2 desc limit 5""").fetchall()
+    if warn:
+        lines += ["", "Most frequent warnings (records affected): " + ", ".join(f"`{k}` {v}" for k, v in warn) + ". "
+                  "Warnings flag items for review: e.g. a modern place name suggested by the model, a translation that writes a "
+                  "number in words, or Hijri date components where the model's reading differs from the deterministic parser "
+                  "(the published date columns always use the parser)."]
+    lines += ["", "On 79 records of a pilot sample drawn from all 100 registers, Hy4 Flash agreed with Claude Opus 5.5 on document "
+              "type for 87% of records and on persons, amount values and registration dates for 81-84% (agreement F1). "
+              "Agreement is not accuracy."]
     return "\n".join(lines)
 
 
@@ -52,7 +60,7 @@ def main():
     ap.add_argument("--parquet", required=True)
     ap.add_argument("--repo", required=True)
     ap.add_argument("--public", action="store_true")
-    ap.add_argument("--status", default="first release (1 of 100 registers), machine-generated, not human-verified")
+    ap.add_argument("--status", default="first release, 1 of 100 registers")
     ap.add_argument("--release-notes", default="")
     a = ap.parse_args()
     from huggingface_hub import HfApi

@@ -134,7 +134,7 @@ code are released by the dataset author; Wikidata-derived coordinates are CC0.
 def render(parquet: Path, metrics_file: Path | None, repo: str, status: str, release: str = "", evaluation: str | None = None) -> str:
     con = duckdb.connect()
     f = f"'{parquet}'"
-    n_rows, n_rec = con.sql(f"select count(*), count(distinct source_record_id) from {f}").fetchone()
+    n_rows, n_rec = con.sql(f"select count(*), count(distinct source_record_id) from {f}").fetchall()[0]
     by_court = con.sql(f"select court_name, count(distinct source_record_id) n from {f} group by 1 order by 2 desc").fetchall()
     by_cent = con.sql(f"select (volume_gregorian_start // 100) + 1 c, count(distinct source_record_id) from {f} group by 1 order by 1").fetchall()
     cov = [f"- {n_rec:,} court records, {n_rows:,} rows (events).",
