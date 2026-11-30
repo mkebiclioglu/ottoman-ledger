@@ -87,26 +87,61 @@ def _split_fused(tok: str) -> list[str]:
     return out
 
 
-def turkish_words_to_int(text: str) -> int | None:
-    toks = re.findall(r"[a-zçğıöşüâîû]+", text.lower().replace("â", "a").replace("î", "i").replace("û", "u"))
+def _num_tokens(text: str) -> list[str]:
+    # editorial brackets inside words ("yü[z]") are dropped before tokenising
+    t = re.sub(r"[\[\]]", "", text.lower()).replace("â", "a").replace("î", "i").replace("û", "u")
+    toks = re.findall(r"[a-zçğıöşüâîû]+", t)
     toks = [DISTRIBUTIVE.get(t.replace("altmis", "altmış"), t.replace("altmis", "altmış")) for t in toks]
-    toks = [x for t in toks for x in _split_fused(t)]
-    total, cur, seen = 0, 0, False
+    return [x for t in toks for x in _split_fused(t)]
+
+
+def _runs(toks: list[str]) -> list[tuple[int | None, int]]:
+    """Value of each maximal run of number words, with the index of the token that follows it.
+    A run followed by 'buçuk' (half) has value None (fractional; not checked)."""
     big = {"bin": 1000, "milyon": 1_000_000, "yük": 100_000}
-    for t in toks:
+    out, total, cur, seen, i = [], 0, 0, False, 0
+    while i < len(toks):
+        t = toks[i]
         if t in TR_UNITS:
             cur += TR_UNITS[t]; seen = True
         elif t in TR_TENS:
             cur += TR_TENS[t]; seen = True
-        elif t == "yüz" or t == "yuz":
+        elif t in ("yüz", "yuz"):
             cur = (cur or 1) * 100; seen = True
         elif t in big:
             total += (cur or 1) * big[t]; cur = 0; seen = True
-        elif t in ("buçuk", "bucuk") and seen:
-            return None  # fractional; skip check
-        elif seen and t not in ("ve",):
-            break
-    return total + cur if seen else None
+        elif t == "ve" and seen:
+            pass
+        elif seen:
+            out.append((None if t in ("buçuk", "bucuk") else total + cur, i))
+            total, cur, seen = 0, 0, False
+        i += 1
+    if seen:
+        out.append((total + cur, i))
+    return out
+
+
+def turkish_words_to_int(text: str) -> int | None:
+    runs = _runs(_num_tokens(text))
+    return runs[0][0] if runs else None
+
+
+def turkish_word_amounts(text: str) -> set[float]:
+    """Every value the number words in an amount text can stand for: each run on its own, and
+    'X guruş Y para' / 'X kuruş Y pâre' as X + Y/40 (40 para to the guruş)."""
+    toks = _num_tokens(text)
+    runs = _runs(toks)
+    out = {float(v) for v, _ in runs if v is not None}
+    for (v1, end1), (v2, end2) in zip(runs, runs[1:]):
+        if v1 is None or v2 is None:
+            continue
+        if end1 >= len(toks) or end2 >= len(toks):
+            continue
+        if re.match(r"(guruş|gurus|kuruş|kurus)", toks[end1]) and re.match(r"(para|pâre|pare)", toks[end2]):
+            out.add(v1 + v2 / 40)
+        if re.match(r"(forint|filori)", toks[end1]) and re.match(r"(kırisiye|kreuzer|kırayçer)", toks[end2]):
+            out.add(round(v1 + v2 / 60, 6))  # 60 kreuzer to the (conventional) forint
+    return out
 
 
 def digits_in(text: str) -> set[float]:
@@ -260,6 +295,8 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
                     num_words = a["value"]
                 elif num_words is not None and abs(num_words - a["value"] * 100_000) < 1e-6:
                     num_words = a["value"]
+            if num_words is not None and any(abs(w - a["value"]) < 1e-6 for w in turkish_word_amounts(vt)):
+                num_words = a["value"]
             if num_words is not None and not in_digits and abs(num_words - a["value"]) > 1e-6:
                 issues.append(_issue("error", "amount_value_mismatch", ap, f"value={a['value']} words={num_words} '{vt}'"))
             elif num_words is None and not in_digits:

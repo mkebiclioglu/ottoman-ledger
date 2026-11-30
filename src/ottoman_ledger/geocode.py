@@ -71,6 +71,17 @@ CURATED_ALIASES = {
     "adaikebir": "Büyükada", "buyukada": "Büyükada", "heybeliadasi": "Heybeliada", "heybeli": "Heybeliada",
     "burgazadasi": "Burgazada", "burgaz": "Burgazada", "kinaliadasi": "Kınalıada", "kinali": "Kınalıada", "engürü": "Ankara", "engurü": "Ankara", "engur": "Ankara",
 }
+# Names that are local villages / neighbourhoods under an Ottoman name (only for those place types)
+LOCAL_ALIASES = {"arnavud": "Arnavutköy", "arnavut": "Arnavutköy"}
+# Ottoman towns / judicial districts of greater Istanbul that are neighbourhoods today; only these
+# may match a modern quarter when the record calls them a town, kaza or nahiye.
+HISTORIC_ISTANBUL_TOWNS = {"galata": "Galata", "tophane": "Tophane", "kasimpasa": "Kasımpaşa", "eyub": "Eyüp",
+                           "eyyub": "Eyüp", "eyup": "Eyüp", "eyubsultan": "Eyüp", "hasköy": "Hasköy", "haskoy": "Hasköy",
+                           "besiktas": "Beşiktaş", "uskudar": "Üsküdar", "iskudar": "Üsküdar", "kadikoy": "Kadıköy",
+                           "beyoglu": "Beyoğlu", "ortakoy": "Ortaköy", "kartal": "Kartal", "pendik": "Pendik",
+                           "yenikoy": "Yeniköy", "sariyer": "Sarıyer", "bebek": "Bebek", "rumelihisari": "Rumelihisarı"}
+# Ethnonyms and similar words the model sometimes types as places: never geocoded on their own
+NOT_PLACES = {"arnavud", "arnavut", "rum", "frenk", "arab", "acem", "kurd", "tatar", "ordek", "ordekkasabi"}
 
 
 def _get(url: str, attempts: int = 5) -> dict:
@@ -114,6 +125,8 @@ def wikidata_candidates(name: str) -> list[dict]:
 def choose(name: str, place_type: str, cands: list[dict]) -> tuple[dict | None, str]:
     fn = fold(name)
     exact = [c for c in cands if fn in {fold(x) for x in c["labels"] + c["aliases"]} and SETTLEMENT_HINTS.search(c["description"] or "")]
+    if place_type in ("town", "kaza", "nahiye", "city"):
+        exact = [c for c in exact if not re.search(r"neighbo|mahalle|quarter", c["description"] or "", re.I)]
     if not exact:
         return None, "no_exact_settlement_match"
     if place_type in LOCAL_TYPES:
@@ -175,9 +188,23 @@ class Gazetteer:
                 continue
             name = base_name(pl["name_original"])
             alias = CURATED_ALIASES.get(fold(name))
+            if not alias and pl["place_type"] in ("village", "mahalle", "town"):
+                alias = LOCAL_ALIASES.get(fold(name))
+            if not alias and fold(name) in NOT_PLACES:
+                self.data[k] = {"name": name, "qid": None, "rule": "not_a_place_name"}
+                continue
             if len(fold(name)) < 3:
                 self.data[k] = {"name": name, "qid": None, "rule": "too_short"}
                 continue
+            hist = HISTORIC_ISTANBUL_TOWNS.get(fold(name))
+            if local and hist and not alias:
+                c, rule = local.match(hist, pl["place_type"] if pl["place_type"] in LOCAL_TYPES else "town", seats.get(court),
+                                      allow_quarter=True)
+                if c:
+                    stats["local_matched"] += 1
+                    self.data[k] = {"name": name, "qid": c["qid"], "label_tr": c["label_tr"] or hist, "lat": c["lat"],
+                                    "lon": c["lon"], "description": ", ".join(c["types"][:3]), "rule": "historic_town:" + rule}
+                    continue
             if local and alias:
                 c, rule = local.match(alias, pl["place_type"] if pl["place_type"] in LOCAL_TYPES else "town", seats.get(court))
                 if c:
@@ -204,6 +231,10 @@ class Gazetteer:
                     continue
                 if pl["place_type"] in LOCAL_TYPES and rule != "not_in_istanbul_index":
                     self.data[k] = {"name": name, "qid": None, "rule": rule}
+                    continue
+                if pl["place_type"] in ("mahalle", "village"):
+                    # a same-named neighbourhood or village elsewhere in the empire is not evidence
+                    self.data[k] = {"name": name, "qid": None, "rule": "local_type_not_in_istanbul_index"}
                     continue
             try:
                 cands = wikidata_candidates(alias or name)
@@ -251,7 +282,8 @@ class IstanbulIndex:
             return None
         return cls(json.loads(cls.FILE.read_text(encoding="utf-8"))["items"])
 
-    def match(self, name: str, place_type: str, near: tuple[float, float] | None = None) -> tuple[dict | None, str]:
+    def match(self, name: str, place_type: str, near: tuple[float, float] | None = None,
+              allow_quarter: bool = False) -> tuple[dict | None, str]:
         cands = self.by_name.get(fold(name), [])
         if not cands:
             return None, "not_in_istanbul_index"
@@ -271,6 +303,11 @@ class IstanbulIndex:
             d1, d2 = _km(near, (ranked[0]["lat"], ranked[0]["lon"])), _km(near, (ranked[1]["lat"], ranked[1]["lon"]))
             if d1 <= 25 and d1 * 2 <= d2:
                 return ranked[0], "istanbul_index_nearest_to_court"
+        if place_type in ("town", "kaza", "nahiye", "city") and not allow_quarter:
+            # a town / district named in a record is not an Istanbul neighbourhood that shares its name
+            uniq = {q: c for q, c in uniq.items() if not all(re.search(r"mahalle|neighbo|quarter", t, re.I) for t in c["types"])}
+            if not uniq:
+                return None, "not_in_istanbul_index"
         pref = TYPE_PREF.get(place_type)
         if pref and len(uniq) > 1:
             pool = [c for c in uniq.values() if any(pref.search(t) for t in c["types"])] or list(uniq.values())
@@ -288,6 +325,11 @@ def _km(a: tuple[float, float], b: tuple[float, float]) -> float:
     return 6371 * 2 * math.asin(math.sqrt(h))
 
 
+# Seats whose modern district name is ambiguous in Wikidata (e.g. "Fatih" also names villages
+# elsewhere in the province). Fatih = the historic peninsula, near Süleymaniye / Ağa Kapısı.
+FIXED_SEATS = {"Fatih": (41.0145, 28.9640)}
+
+
 def court_seat_coords(court_code: str) -> tuple[float, float] | None:
     from .volumes import COURT_SEAT
 
@@ -296,6 +338,8 @@ def court_seat_coords(court_code: str) -> tuple[float, float] | None:
         return None
     m = re.search(r"\(([^)]+)\)", seat)
     name = m.group(1) if m else seat
+    if name in FIXED_SEATS:
+        return FIXED_SEATS[name]
     ix = IstanbulIndex.load()
     c, _ = ix.match(name, "town") if ix else (None, None)
     return (c["lat"], c["lon"]) if c else None
