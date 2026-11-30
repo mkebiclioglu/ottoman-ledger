@@ -26,7 +26,7 @@ from pathlib import Path
 
 import pymupdf
 
-EXTRACTOR_VERSION = "6"  # bump to invalidate caches when extraction logic changes
+EXTRACTOR_VERSION = "7"  # bump to invalidate caches when extraction logic changes
 LIGATURE_SPACE_GAP = 0.6  # pt; a real space leaves a gap close to its own width (~2.3-2.6pt)
 
 # Private-use / presentation-form ligatures, normalised to plain letters.
@@ -93,7 +93,8 @@ def extract_page(page: pymupdf.Page) -> PageText:
     d = page.get_text("rawdict", flags=pymupdf.TEXT_PRESERVE_WHITESPACE | pymupdf.TEXT_MEDIABOX_CLIP)
     pt = PageText(page=page.number, width=page.rect.width, height=page.rect.height)
     raw_lines = []
-    for b in d["blocks"]:
+    block_of: dict[int, int] = {}  # id(Line) -> block index
+    for bi, b in enumerate(d["blocks"]):
         for ln in b.get("lines", []):
             spans = ln["spans"]
             if not spans:
@@ -119,6 +120,8 @@ def extract_page(page: pymupdf.Page) -> PageText:
                     text=unicodedata.normalize("NFC", text.rstrip()),
                 )
             )
+            block_of[id(raw_lines[-1])] = bi
+    raw_lines = _merge_table_cells(raw_lines, block_of, page.rect.width)
     # Merge fragments that share a baseline (PyMuPDF sometimes splits a visual line).
     raw_lines.sort(key=lambda l: (round(l.y1), l.x0))
     merged: list[Line] = []
@@ -133,6 +136,64 @@ def extract_page(page: pymupdf.Page) -> PageText:
             merged.append(l)
     pt.lines = merged
     return pt
+
+
+def _join_cell(parts: list[str]) -> str:
+    out = ""
+    for t in parts:
+        out = out + t if (out.endswith("-") or out.endswith("\u00ad") or not out) else out + " " + t
+    return out.replace("\u00ad", "")
+
+
+def _merge_table_cells(lines: list[Line], block_of: dict[int, int], page_width: float) -> list[Line]:
+    """Grid tables (narh lists, inventories, estate shares) are typeset cell by cell: item / unit /
+    price stacked inside a cell, cells side by side. Plain line order reads them column by column
+    or interleaved. Narrow lines with a side-by-side neighbour are treated as table material;
+    lines stacked directly under each other with similar centres form one cell; cells whose
+    vertical extents overlap form one row, emitted as a single line with cells joined by ' | '."""
+    W = page_width
+
+    def narrow(l):
+        return (l.x1 - l.x0) < 0.3 * W and not (l.bold and re.match(r"^\s*\d+\s*\[", l.text))
+
+    nar = [l for l in lines if narrow(l)]
+    cand = [l for l in nar if any(m is not l and abs(m.y0 - l.y0) < 8 and (m.x0 >= l.x1 - 1 or m.x1 <= l.x0 + 1) for m in nar)]
+    if len(cand) < 6:
+        return lines
+    cand_ids = {id(l) for l in cand}
+    cells: list[list[Line]] = []
+    for l in sorted(cand, key=lambda l: (l.y0, l.x0)):
+        cx = (l.x0 + l.x1) / 2
+        best = None
+        for c in cells:
+            last = c[-1]
+            gap = l.y0 - last.y1
+            if -1 <= gap < 2.8 and abs((last.x0 + last.x1) / 2 - cx) < 30:
+                best = c
+        if best is not None:
+            best.append(l)
+        else:
+            cells.append([l])
+    # also absorb narrow lines directly below a cell that had no side-by-side partner of their own
+    cell_lines = []
+    for c in cells:
+        cell_lines.append(Line(page=c[0].page, y0=min(x.y0 for x in c), y1=max(x.y1 for x in c), x0=min(x.x0 for x in c),
+                               x1=max(x.x1 for x in c), size=c[0].size, font=c[0].font, bold=all(x.bold for x in c),
+                               text=_join_cell([x.text.strip() for x in c])))
+    cell_lines.sort(key=lambda c: (c.y0, c.x0))
+    rows: list[list[Line]] = []
+    for c in cell_lines:
+        if rows and any(min(c.y1, r.y1) - max(c.y0, r.y0) > 0.3 * max(1.0, min(c.y1 - c.y0, r.y1 - r.y0)) for r in rows[-1]):
+            rows[-1].append(c)
+        else:
+            rows.append([c])
+    out = [l for l in lines if id(l) not in cand_ids]
+    for r in rows:
+        r.sort(key=lambda c: c.x0)
+        y0 = min(c.y0 for c in r)
+        out.append(Line(page=r[0].page, y0=y0, y1=y0 + 1.0, x0=r[0].x0, x1=r[-1].x1, size=r[0].size, font=r[0].font,
+                        bold=all(c.bold for c in r), text=" | ".join(c.text for c in r)))
+    return out
 
 
 def _norm_header(text: str) -> str:

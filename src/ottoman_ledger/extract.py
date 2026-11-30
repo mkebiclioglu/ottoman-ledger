@@ -135,8 +135,11 @@ TRANSLATE_SYSTEM = (
 
 # --------------------------------------------------------------------------- runner
 class Extractor:
-    def __init__(self, spec: ModelSpec, out_dir: Path, concurrency: int = 4):
+    def __init__(self, spec: ModelSpec, out_dir: Path, concurrency: int = 4, budget_usd: float | None = None):
         self.spec = spec
+        self.budget = budget_usd
+        self.spent = 0.0
+        self.budget_hit = False
         self.client = Client(spec)
         self.dir = out_dir / spec.name
         self.dir.mkdir(parents=True, exist_ok=True)
@@ -170,7 +173,12 @@ class Extractor:
         if hit:
             return hit
         async with self.sem:
-            return await self._run(rec, vol)
+            if self.budget is not None and self.spent >= self.budget:
+                self.budget_hit = True
+                return {"record_id": rec["record_id"], "status": "skipped_budget", "usage": self.new_usage(), "errors": []}
+            res = await self._run(rec, vol)
+            self.spent += res["usage"]["cost_usd"]
+            return res
 
     async def _call(self, rec_id: str, kind: str, system: str, user: str):
         r = await with_retries(lambda: self.client.complete(system, user, self.schema))
@@ -272,8 +280,8 @@ class Extractor:
 
 
 async def run_all(spec: ModelSpec, records: list[dict], volumes: dict[str, dict], out_dir: Path, concurrency: int = 4,
-                  progress: bool = True) -> list[dict]:
-    ex = Extractor(spec, out_dir, concurrency)
+                  progress: bool = True, budget_usd: float | None = None) -> list[dict]:
+    ex = Extractor(spec, out_dir, concurrency, budget_usd)
     done = 0
     results = []
 
@@ -281,8 +289,8 @@ async def run_all(spec: ModelSpec, records: list[dict], volumes: dict[str, dict]
         nonlocal done
         res = await ex.run_one(rec, volumes[rec["volume_id"]])
         done += 1
-        if progress and (done % 10 == 0 or done == len(records)):
-            print(f"[{spec.name}] {done}/{len(records)}", flush=True)
+        if progress and (done % 100 == 0 or done == len(records)):
+            print(f"[{spec.name}] {done}/{len(records)} spent=${ex.spent:.2f}" + (" BUDGET STOP" if ex.budget_hit else ""), flush=True)
         return res
 
     # warm the prompt cache with one uncached record before fanning out, so that concurrent

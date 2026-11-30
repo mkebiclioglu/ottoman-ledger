@@ -6,12 +6,29 @@ work_dir = "work"
 cache_dir = "cache/pdftext"
 
 [extraction]
-primary_model = "opus-5.5-medium"
-comparison_models = ["sonnet-5.5-medium", "haiku-5.5-medium"]
-concurrency = 6
+primary_model = "hy4-flash"
+comparison_models = []
+concurrency = 48
+budget_usd = 150         # safety limit for one run, based on logged usage
 
-# Prices in USD per million tokens (Anthropic first-party list prices, 2026-11).
-# cache_write = 1h-TTL write price (2x input); cache_read per published price (Opus 5.5 $0.20, Sonnet 5.5 $0.10).
+# Tencent Hy4 Flash through OpenRouter, pinned to Tencent's own endpoint (no provider fallback, so
+# every record is processed by the same deployment). Repeated prompt prefixes are cached by the
+# provider. Key: OPENROUTER_API_KEY.
+[models."hy4-flash"]
+provider = "openai_compatible"
+model = "tencent/hy4-flash"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+provider_order = ["Tencent"]
+allow_fallbacks = false
+reasoning = false
+input_per_mtok = 0.035
+output_per_mtok = 0.1405
+cache_read_per_mtok = 0.0015
+use_json_schema = false
+max_tokens = 64000
+
+# Token rates (USD per million) are used only for usage logging.
 [models."opus-5.5-medium"]
 provider = "anthropic"
 model = "claude-opus-5-5"

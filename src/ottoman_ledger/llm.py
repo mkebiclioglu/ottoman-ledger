@@ -34,6 +34,10 @@ class ModelSpec:
     base_url: str | None = None
     api_key_env: str | None = None
     use_json_schema: bool = True
+    # OpenAI-compatible extras (e.g. OpenRouter): pinned provider routing, reasoning switch
+    provider_order: list[str] | None = None
+    allow_fallbacks: bool = True
+    reasoning: bool | None = None
 
 
 @dataclass
@@ -52,6 +56,8 @@ class CallResult:
 
 
 def cost_of(spec: ModelSpec, r: CallResult) -> float:
+    if r.extra.get("provider_cost") is not None:  # cost reported by the router itself (authoritative)
+        return float(r.extra["provider_cost"])
     return (
         r.input_tokens * spec.input_per_mtok
         + r.output_tokens * spec.output_per_mtok
@@ -123,18 +129,35 @@ class Client:
         )
 
     async def _openai(self, system: str, user: str, json_schema: dict | None) -> CallResult:
-        kwargs: dict = dict(model=self.spec.model, max_tokens=self.spec.max_tokens,
+        extra: dict = {"usage": {"include": True}}
+        if self.spec.provider_order:
+            extra["provider"] = {"order": self.spec.provider_order, "allow_fallbacks": self.spec.allow_fallbacks}
+        if self.spec.reasoning is not None:
+            extra["reasoning"] = {"enabled": bool(self.spec.reasoning)}
+        kwargs: dict = dict(model=self.spec.model, max_tokens=self.spec.max_tokens, extra_body=extra,
                             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
-        if json_schema is not None:
-            kwargs["response_format"] = {"type": "json_object"}
+        kwargs["response_format"] = {"type": "json_object"}  # every prompt in this pipeline asks for JSON
         try:
             resp = await self._o.chat.completions.create(**kwargs)
-        except Exception as e:  # noqa: BLE001 - provider specific
+        except Exception as e:  # noqa: BLE001 - provider specific; status 4xx other than 408/429 are not retried
+            code = getattr(e, "status_code", None)
+            if code is not None and 400 <= code < 500 and code not in (408, 409, 429):
+                raise
             raise TransientError(str(e)) from e
+        if not resp.choices:
+            raise TransientError(f"empty response: {getattr(resp, 'error', None)}")
         ch = resp.choices[0]
-        return CallResult(text=ch.message.content or "", model=resp.model,
-                          input_tokens=resp.usage.prompt_tokens, output_tokens=resp.usage.completion_tokens,
-                          stop_reason=ch.finish_reason)
+        u = resp.usage
+        ptd = getattr(u, "prompt_tokens_details", None)
+        cached = (getattr(ptd, "cached_tokens", 0) or 0) if ptd else 0
+        ctd = getattr(u, "completion_tokens_details", None)
+        r = CallResult(text=ch.message.content or "", model=resp.model,
+                       input_tokens=(u.prompt_tokens or 0) - cached, output_tokens=u.completion_tokens or 0,
+                       cache_read_tokens=cached, stop_reason={"length": "max_tokens", "stop": "end_turn"}.get(ch.finish_reason, ch.finish_reason),
+                       request_id=getattr(resp, "id", None))
+        r.extra = {"provider_cost": getattr(u, "cost", None), "provider": getattr(resp, "provider", None),
+                   "reasoning_tokens": (getattr(ctd, "reasoning_tokens", 0) or 0) if ctd else 0}
+        return r
 
 
 async def with_retries(fn, attempts: int = 5, base: float = 2.0):

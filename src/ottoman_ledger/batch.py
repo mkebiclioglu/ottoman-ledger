@@ -34,7 +34,7 @@ def submit(spec: ModelSpec, records: list[dict], volumes: dict, out_dir: Path) -
     reqs, idmap = [], {}
     for i, rec in enumerate(todo):
         cid = f"r{i:06d}"
-        idmap[cid] = rec["record_id"]
+        idmap[cid] = {"record_id": rec["record_id"], "text_sha256_16": rec["text_sha256_16"]}
         params = dict(
             model=spec.model, max_tokens=spec.max_tokens,
             system=[{"type": "text", "text": ex.system, "cache_control": {"type": "ephemeral", "ttl": "1h"}}],
@@ -75,10 +75,14 @@ def collect(spec: ModelSpec, records: list[dict], volumes: dict, out_dir: Path, 
         async def handle_all():
             tasks = []
             for res in client.messages.batches.results(meta["batch_id"]):
-                rid = meta["idmap"].get(res.custom_id)
+                ent = meta["idmap"].get(res.custom_id)
+                rid = ent["record_id"] if isinstance(ent, dict) else ent
                 rec = by_id.get(rid)
                 if rec is None:
                     continue
+                if isinstance(ent, dict) and ent["text_sha256_16"] != rec["text_sha256_16"]:
+                    # record text changed after submission: keep the result but mark it stale so it is re-run
+                    rec = dict(rec, text_sha256_16=ent["text_sha256_16"])
                 vol = volumes[rec["volume_id"]]
                 if res.result.type != "succeeded":
                     stats["errored"] += 1

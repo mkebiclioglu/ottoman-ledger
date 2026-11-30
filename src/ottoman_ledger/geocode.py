@@ -16,6 +16,7 @@ import json
 import re
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -55,10 +56,34 @@ def base_name(name: str) -> str:
     return n.strip(" ,.")
 
 
-def _get(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode())
+# Standard identifications of Ottoman names with modern places (well established in the literature);
+# looked up under the modern name and marked rule=curated_alias.
+CURATED_ALIASES = {
+    "kostantiniyye": "İstanbul", "konstantiniyye": "İstanbul", "deraliyye": "İstanbul", "dersaadet": "İstanbul",
+    "asitane": "İstanbul", "istanbul": "İstanbul", "islambol": "İstanbul", "mahmiyeiistanbul": "İstanbul",
+    "sam": "Şam", "samiserif": "Şam", "haleb": "Halep", "misir": "Mısır", "kahire": "Kahire", "burusa": "Bursa",
+    "bursa": "Bursa", "edirne": "Edirne", "iznikmid": "İzmit", "izmid": "İzmit", "gekvize": "Gebze", "gegbuze": "Gebze",
+    "tekvurdagi": "Tekirdağ", "rodoscuk": "Tekirdağ", "kefe": "Feodosiya", "trabzon": "Trabzon", "sinob": "Sinop",
+    "sakiz": "Sakız Adası", "midilli": "Midilli", "selanik": "Selanik", "bagdad": "Bağdat", "kudus": "Kudüs",
+    "mekke": "Mekke", "medine": "Medine", "kayseriyye": "Kayseri", "kayseri": "Kayseri", "sivas": "Sivas",
+    "konya": "Konya", "ankara": "Ankara",
+    # Ottoman names of the Princes' Islands and nearby places (resolved in the Istanbul index)
+    "adaikebir": "Büyükada", "buyukada": "Büyükada", "heybeliadasi": "Heybeliada", "heybeli": "Heybeliada",
+    "burgazadasi": "Burgazada", "burgaz": "Burgazada", "kinaliadasi": "Kınalıada", "kinali": "Kınalıada", "engürü": "Ankara", "engurü": "Ankara", "engur": "Ankara",
+}
+
+
+def _get(url: str, attempts: int = 5) -> dict:
+    for i in range(attempts):
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503) and i < attempts - 1:
+                time.sleep(5 * (i + 1))
+                continue
+            raise
 
 
 def wikidata_candidates(name: str) -> list[dict]:
@@ -119,40 +144,158 @@ class Gazetteer:
         GAZ_FILE.write_text(json.dumps(self.data, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
 
     @staticmethod
-    def key(name: str, place_type: str) -> str:
-        return f"{fold(base_name(name))}|{place_type}"
+    def key(name: str, place_type: str, court: str | None = None) -> str:
+        k = f"{fold(base_name(name))}|{place_type}"
+        return f"{k}|{court}" if court and place_type in LOCAL_TYPES else k
 
-    def lookup(self, place: dict, parent: str | None = None) -> dict | None:
-        e = self.data.get(self.key(place["name_original"], place["place_type"]))
+    def lookup(self, place: dict, parent: str | None = None, court: str | None = None) -> dict | None:
+        e = self.data.get(self.key(place["name_original"], place["place_type"], court))
         if not e or not e.get("qid"):
             return None
         return {"lat": e["lat"], "lon": e["lon"], "modern_name": e["label_tr"], "country": None,
                 "precision": PRECISION.get(place["place_type"], "approximate"),
                 "source": f"wikidata:{e['qid']} ({e['rule']}; automatic, unreviewed)"}
 
-    def populate(self, places: list[dict], sleep: float = 0.3) -> dict:
-        stats = {"queried": 0, "matched": 0}
+    def populate(self, places: list[dict], sleep: float = 2.0) -> dict:
+        """Istanbul places are matched offline against data/wikidata_istanbul.json (one bulk SPARQL
+        export); only names not found there and of regional/city type use the rate-limited search API."""
+        local = IstanbulIndex.load()
+        stats = {"local_matched": 0, "queried": 0, "matched": 0}
+        seen_keys = set()
+        seats: dict[str, tuple | None] = {}
         for pl in places:
-            k = self.key(pl["name_original"], pl["place_type"])
-            if k in self.data:
+            court = pl.get("_court")
+            if court not in seats:
+                seats[court] = court_seat_coords(court) if court else None
+            k = self.key(pl["name_original"], pl["place_type"], court)
+            if k in seen_keys:
+                continue
+            seen_keys.add(k)
+            if k in self.data and not str(self.data[k].get("rule", "")).startswith("lookup_error"):
                 continue
             name = base_name(pl["name_original"])
+            alias = CURATED_ALIASES.get(fold(name))
             if len(fold(name)) < 3:
                 self.data[k] = {"name": name, "qid": None, "rule": "too_short"}
                 continue
+            if local and alias:
+                c, rule = local.match(alias, pl["place_type"] if pl["place_type"] in LOCAL_TYPES else "town", seats.get(court))
+                if c:
+                    stats["local_matched"] += 1
+                    self.data[k] = {"name": name, "qid": c["qid"], "label_tr": c["label_tr"] or alias, "lat": c["lat"],
+                                    "lon": c["lon"], "description": ", ".join(c["types"][:3]), "rule": "curated_alias:" + rule}
+                    continue
+            if pl["place_type"] in ("other", "building", "landmark", "market", "waterway") and not alias:
+                if local:
+                    c, rule = local.match(name, pl["place_type"], seats.get(court))
+                    if c:
+                        stats["local_matched"] += 1
+                        self.data[k] = {"name": name, "qid": c["qid"], "label_tr": c["label_tr"] or name, "lat": c["lat"],
+                                        "lon": c["lon"], "description": ", ".join(c["types"][:3]), "rule": rule}
+                        continue
+                self.data[k] = {"name": name, "qid": None, "rule": "generic_type_not_searched"}
+                continue
+            if local and not alias and pl["place_type"] in LOCAL_TYPES | {"city"}:
+                c, rule = local.match(name, pl["place_type"], seats.get(court))
+                if c:
+                    stats["local_matched"] += 1
+                    self.data[k] = {"name": name, "qid": c["qid"], "label_tr": c["label_tr"] or name, "lat": c["lat"],
+                                    "lon": c["lon"], "description": ", ".join(c["types"][:3]), "rule": rule}
+                    continue
+                if pl["place_type"] in LOCAL_TYPES and rule != "not_in_istanbul_index":
+                    self.data[k] = {"name": name, "qid": None, "rule": rule}
+                    continue
             try:
-                cands = wikidata_candidates(name)
-            except Exception as ex:  # noqa: BLE001
+                cands = wikidata_candidates(alias or name)
+            except Exception as ex:  # noqa: BLE001  (not cached as final: retried on the next run)
                 self.data[k] = {"name": name, "qid": None, "rule": f"lookup_error: {ex}"[:120]}
                 continue
             stats["queried"] += 1
-            c, rule = choose(name, pl["place_type"], cands)
+            if alias:
+                c, rule = choose(alias, "city", cands)
+                rule = "curated_alias:" + rule
+            else:
+                c, rule = choose(name, pl["place_type"], cands)
             if c:
                 stats["matched"] += 1
                 self.data[k] = {"name": name, "qid": c["qid"], "label_tr": c["label_tr"], "lat": round(c["lat"], 5),
                                 "lon": round(c["lon"], 5), "description": c["description"][:120], "rule": rule}
             else:
                 self.data[k] = {"name": name, "qid": None, "rule": rule, "n_candidates": len(cands)}
+            if stats["queried"] % 10 == 0:
+                self.save()  # incremental: a crash keeps everything looked up so far
             time.sleep(sleep)
         self.save()
         return stats
+
+
+MAX_LOCAL_KM = 15  # neighbourhoods / villages must lie within this distance of the court seat
+SETTLEMENT_TYPES = re.compile(r"mahalle|neighbo|quarter|village|human settlement|district|municipality|island|town|city|köy|belde|hamlet|suburb|locality", re.I)
+TYPE_PREF = {"mahalle": re.compile(r"mahalle|neighbo|quarter", re.I), "village": re.compile(r"village|mahalle|köy|neighbo", re.I),
+             "town": re.compile(r"town|district|municipality|neighbo|mahalle", re.I),
+             "kaza": re.compile(r"district|municipality", re.I), "nahiye": re.compile(r"district|municipality", re.I)}
+
+
+class IstanbulIndex:
+    FILE = ROOT / "data" / "wikidata_istanbul.json"
+
+    def __init__(self, items: list[dict]):
+        self.by_name: dict[str, list[dict]] = {}
+        for it in items:
+            for n in {x for x in [it.get("label_tr"), *it.get("aliases", [])] if x}:
+                self.by_name.setdefault(fold(n), []).append(it)
+
+    @classmethod
+    def load(cls):
+        if not cls.FILE.exists():
+            return None
+        return cls(json.loads(cls.FILE.read_text(encoding="utf-8"))["items"])
+
+    def match(self, name: str, place_type: str, near: tuple[float, float] | None = None) -> tuple[dict | None, str]:
+        cands = self.by_name.get(fold(name), [])
+        if not cands:
+            return None, "not_in_istanbul_index"
+        if place_type in ("building", "landmark", "market", "waterway"):
+            pool = cands
+        else:
+            pool = [c for c in cands if any(SETTLEMENT_TYPES.search(t) for t in c["types"])]
+        uniq = {c["qid"]: c for c in pool}
+        if near and place_type in ("mahalle", "village"):
+            # a neighbourhood or village named in a court record is local to that court's district
+            uniq = {q: c for q, c in uniq.items() if _km(near, (c["lat"], c["lon"])) <= MAX_LOCAL_KM}
+            if not uniq:
+                return None, "only_far_from_court"
+        if len(uniq) > 1 and near:
+            # same name in several parts of Istanbul: take the one clearly nearest the court's seat
+            ranked = sorted(uniq.values(), key=lambda c: _km(near, (c["lat"], c["lon"])))
+            d1, d2 = _km(near, (ranked[0]["lat"], ranked[0]["lon"])), _km(near, (ranked[1]["lat"], ranked[1]["lon"]))
+            if d1 <= 25 and d1 * 2 <= d2:
+                return ranked[0], "istanbul_index_nearest_to_court"
+        pref = TYPE_PREF.get(place_type)
+        if pref and len(uniq) > 1:
+            pool = [c for c in uniq.values() if any(pref.search(t) for t in c["types"])] or list(uniq.values())
+            uniq = {c["qid"]: c for c in pool}
+        if len(uniq) == 1:
+            return next(iter(uniq.values())), "istanbul_index_unique"
+        return None, "ambiguous_istanbul" if uniq else "no_settlement_in_istanbul_index"
+
+
+def _km(a: tuple[float, float], b: tuple[float, float]) -> float:
+    import math
+
+    la1, lo1, la2, lo2 = map(math.radians, (*a, *b))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(h))
+
+
+def court_seat_coords(court_code: str) -> tuple[float, float] | None:
+    from .volumes import COURT_SEAT
+
+    seat = COURT_SEAT.get(court_code)
+    if not seat:
+        return None
+    m = re.search(r"\(([^)]+)\)", seat)
+    name = m.group(1) if m else seat
+    ix = IstanbulIndex.load()
+    c, _ = ix.match(name, "town") if ix else (None, None)
+    return (c["lat"], c["lon"]) if c else None

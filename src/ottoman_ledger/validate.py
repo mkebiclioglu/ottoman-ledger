@@ -31,11 +31,20 @@ def fold(s: str) -> str:
 
 
 def supported(quote: str, source_folded: str, threshold: float = 0.85) -> bool:
+    """See _supported; retried without the model's own parenthetical glosses, e.g.
+    'b. merhûm Hüseyin (father, merhûm)', unless the parenthesis itself is in the source."""
+    if _supported(quote, source_folded, threshold):
+        return True
+    stripped = re.sub(r"\s*\([^()]*\)", "", quote or "")
+    return stripped != quote and bool(fold(stripped)) and _supported(stripped, source_folded, threshold)
+
+
+def _supported(quote: str, source_folded: str, threshold: float = 0.85) -> bool:
     """True if the quote (possibly with … / ... elisions, or several quotes joined by ';' / '|')
     occurs in the source."""
     if not quote:
         return False
-    pieces = [p for p in re.split(r"\.\.\.|…|\[\.\.\.\]|;|\|", quote) if fold(p)]
+    pieces = [p for p in re.split(r"\.\.\.|…|\[\.\.\.\]|;|\||\s/\s", quote) if fold(p)]
     if not pieces:
         return False
     for p in pieces:
@@ -244,14 +253,25 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
                 issues.append(_issue("error", "amount_text_not_in_source", ap, vt))
             num_words = turkish_words_to_int(vt)
             in_digits = a["value"] in digits_in(vt) or a["value"] in digits_in(src)
+            if re.search(r"\byük\b", vt.lower()):
+                # amounts counted in yük (100,000 akçe): accept the count of yük or its akçe value
+                n_wo = turkish_words_to_int(re.sub(r"\byük\b", " ", vt.lower()))
+                if n_wo is not None and a["value"] in (n_wo, n_wo * 100_000):
+                    num_words = a["value"]
+                elif num_words is not None and abs(num_words - a["value"] * 100_000) < 1e-6:
+                    num_words = a["value"]
             if num_words is not None and not in_digits and abs(num_words - a["value"]) > 1e-6:
                 issues.append(_issue("error", "amount_value_mismatch", ap, f"value={a['value']} words={num_words} '{vt}'"))
             elif num_words is None and not in_digits:
                 issues.append(_issue("warning", "amount_value_unverified", ap, f"value={a['value']} '{vt}'"))
             co = (a.get("currency_original") or "").lower()
             if co:
-                exp = next((n for rx, n in CURRENCY_MAP if re.search(rx, co)), None)
-                if exp and a["currency_normalized"] not in (exp, "foreign_silver_coin" if exp == "kurus" else exp):
+                named = {n for rx, n in CURRENCY_MAP if re.search(rx, co)}
+                if "dirhem" in co:
+                    named.add("dirhem_money")
+                if "kurus" in named:
+                    named.add("foreign_silver_coin")
+                if named and a["currency_normalized"] not in named:
                     issues.append(_issue("error", "currency_normalization_inconsistent", ap, f"{co} -> {a['currency_normalized']}"))
                 if not supported(co, sf):
                     issues.append(_issue("warning", "currency_not_in_source", ap, co))

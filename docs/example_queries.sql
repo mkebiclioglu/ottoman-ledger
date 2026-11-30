@@ -31,7 +31,7 @@ GROUP BY ALL ORDER BY hijri_decade, a.asset_type;
 
 -- 4. Women as parties: share of events with an explicitly female participant, by category
 SELECT primary_category,
-       avg(CASE WHEN list_contains(list_transform(participants, p -> p.gender_explicit), 'female') THEN 1 ELSE 0 END) AS share_with_female_party,
+       avg(CASE WHEN list_contains(list_transform(participants, lambda p: p.gender_explicit), 'female') THEN 1 ELSE 0 END) AS share_with_female_party,
        count(*) AS events
 FROM 'ottoman_ledger.parquet'
 WHERE event_index > 0
@@ -47,7 +47,7 @@ ORDER BY gregorian_date_start;
 
 -- 6. Probate inventories: estate totals and the stated vs summed check
 SELECT source_record_id, hijri_year, m.value AS stated_total, m.currency_normalized,
-       list_filter(validation_issues, i -> i.code LIKE 'inventory_total%')[1].detail AS reconciliation
+       list_filter(validation_issues, lambda i: i.code LIKE 'inventory_total%')[1].detail AS reconciliation
 FROM (SELECT *, unnest(amounts) AS m FROM 'ottoman_ledger.parquet')
 WHERE primary_category = 'inheritance_wealth' AND m.amount_kind = 'total';
 

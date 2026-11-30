@@ -99,13 +99,42 @@ def project_cost(fit: dict, chars: list[int], cache_write_once: float = 0.2) -> 
     return {"standard": round(std, 0), "batch": round(std * 0.5 + 0.05 * std * 0.5, 0)}  # +5% for sync repairs/translation chunks
 
 
+def _short(t, n=420):
+    t = (t or "").replace("\n", " ")
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + " ..."
+
+
+def _example(w, q, rid, show_issues=False):
+    head, doc, src, en, summ = q(f"""select any_value(subject_heading), any_value(document_type), any_value(source_transcription),
+                                       any_value(translation_en), any_value(record_summary_en) from PQ where source_record_id='{rid}'""")[0]
+    w(f"**{rid}** - {head} ({doc})\n")
+    w(f"> {_short(src)}\n")
+    w(f"EN: {_short(en, 360)}\n")
+    evs = q(f"""select event_index, primary_category, event_status, claim_or_evidence_type, event_description_en,
+                       list_transform(amounts, lambda a: a.value || ' ' || coalesce(a.currency_original, '') || ' (' || a.amount_kind || ')'),
+                       date_original_expression, hijri_year, hijri_month, hijri_day, date_precision, gregorian_date_start
+                from PQ where source_record_id='{rid}' order by event_index""")
+    for e in evs[:6]:
+        amt = "; ".join(e[5] or [])
+        dte = f" | date: '{e[6]}' -> {e[7]}-{e[8]}-{e[9]} ({e[10]}, {e[11]})" if e[6] else ""
+        w(f"- e{e[0]} `{e[1]}` / `{e[2]}` / `{e[3]}`: {e[4]}" + (f" | amounts: {amt}" if amt else "") + dte)
+    if len(evs) > 6:
+        w(f"- ... {len(evs) - 6} more events")
+    if show_issues:
+        iss = q(f"""select distinct i.level, i.code, i.detail from (select unnest(validation_issues) i from PQ where source_record_id='{rid}')
+                    where i.level in ('error','warning') limit 8""")
+        w("- issues: " + "; ".join(f"[{l}] {c}: {d[:110]}" for l, c, d in iss))
+    w("")
+
+
 def pilot_report(p: dict, cfg: dict, sample: str, primary: str) -> str:
     pilot_ids = json.loads((p["corpus"] / f"sample_{sample}.json").read_text())
     recs = {json.loads(l)["record_id"]: json.loads(l) for l in open(p["corpus"] / "records.jsonl", encoding="utf-8")}
     pilot = [recs[i] for i in pilot_ids]
     vols = {json.loads(l)["volume_id"]: json.loads(l) for l in open(p["corpus"] / "volumes.jsonl", encoding="utf-8")}
     cm = corpus_metrics(p)
-    models = [primary] + cfg["extraction"]["comparison_models"]
+    # every model that already has pilot outputs on disk is reported (no new API calls)
+    models = [primary] + [m for m in cfg["models"] if m != primary and (p["ext"] / m).exists()]
     mm = {m: model_metrics(p, cfg, m, pilot) for m in models}
     proj = {m: project_cost(mm[m]["cost_fit"], cm["records_by_chars"]) for m in models if mm[m]["ok"] > 2}
     pq = p["out"] / f"ottoman_ledger_{sample}_{primary}.parquet"
@@ -122,11 +151,7 @@ def pilot_report(p: dict, cfg: dict, sample: str, primary: str) -> str:
     agree = q("""select registration_date.parser_model_agree, count(distinct source_record_id) from PQ where registration_date is not null group by 1""")
     geo = q("""select p.geographic_precision, count(*) from (select unnest(places) p from PQ) group by 1 order by 2 desc""")
     cross = json.loads((p["out"] / f"crossmodel_{sample}.json").read_text()) if (p["out"] / f"crossmodel_{sample}.json").exists() else None
-    judges = {}
-    for f in sorted(p["out"].glob(f"judge_*_{sample}.json")):
-        from .judge import summarize
-
-        judges[f.stem] = summarize(json.loads(f.read_text()))
+    judges = {}  # LLM-judge step removed (cost)
     editor_pairs = json.loads((ROOT / "tests" / "data" / "editor_date_pairs.json").read_text())
     from . import dates as D
 
@@ -192,14 +217,37 @@ def pilot_report(p: dict, cfg: dict, sample: str, primary: str) -> str:
             w(f"| {m} | {s['records_compared']} | {s['document_type_agreement']} | " + " | ".join(str(s["micro"].get(k, {}).get("agreement_f1")) for k in keys) + " |")
         w("")
     if judges:
-        w("## 6. Translation quality (LLM judge, different model from the translator)\n")
-        w("| judge run | lang | n | adequacy | fluency | terminology | share adequacy >= 4 | problems / record | problem types |")
-        w("|---|---|---|---|---|---|---|---|---|")
-        for k, s in judges.items():
-            for lang, v in s.items():
-                w(f"| {k} | {lang[-2:]} | {v['n']} | {v['adequacy_mean']} | {v['fluency_mean']} | {v['terminology_mean']} | {v['share_adequacy_ge4']} | {v['problems_per_record']} | {v['problem_types']} |")
+        w("## 6. Translation quality (LLM judge)\n")
+        w("Each judge scores translations against the transcription (1-5). Compare models only within the same judge: "
+          "judges differ in strictness, and a judge scoring its own model's output may be biased (marked *self*). "
+          "Most listed problems are minor (the judge's own wording: 'acceptable', 'minor'), so 'major / record' is the more useful count. "
+          "These are model opinions, not human evaluation.\n")
+        w("| judge | translator | lang | n | adequacy | fluency | terminology | adequacy >= 4 | major problems / record | share minor |")
+        w("|---|---|---|---|---|---|---|---|---|---|")
+        for k, sm in sorted(judges.items()):
+            jm, tm = k.replace("judge_", "").replace(f"_{sample}", "").split("_on_")
+            for lang, v in sm.items():
+                w(f"| {jm} | {tm}{' *self*' if jm == tm else ''} | {lang[-2:]} | {v['n']} | {v['adequacy_mean']} | {v['fluency_mean']} | "
+                  f"{v['terminology_mean']} | {v['share_adequacy_ge4']} | {v.get('major_problems_per_record')} | {v.get('share_problems_minor')} |")
         w("")
-    w("## 7. Cost and speed projection for the full corpus\n")
+    w("## 7. Examples\n")
+    good = q("""select source_record_id, any_value(subject_heading), any_value(document_type), count(*) n,
+                       any_value(validation_status) from PQ where extraction_status='ok'
+                group by 1 having bool_and(validation_status='auto_checks_passed') order by n desc""")
+    bad = q("""select source_record_id, count(distinct i.code) from (select source_record_id, unnest(validation_issues) i from PQ)
+               where i.level='error' group by 1 order by 2 desc""")
+    seen_types = set()
+    picks = []
+    for rid, head, dt_, n, _ in good:
+        if dt_ not in seen_types and len(picks) < 4:
+            picks.append(rid); seen_types.add(dt_)
+    w("### Successful extractions (all automatic checks passed)\n")
+    for rid in picks:
+        _example(w, q, rid)
+    w("### Problematic extractions\n")
+    for rid, _ in bad[:4]:
+        _example(w, q, rid, show_issues=True)
+    w("## 8. Cost and speed projection for the full corpus\n")
     w(f"Fitted on actual pilot token usage (cost ~ a + b x characters), applied to all {cm['text_records']:,} records ({cm['total_chars']:,} characters). "
       "Standard = synchronous API list prices; batch = Message Batches API (50%) plus ~5% for synchronous repairs and long-record translation chunks.\n")
     w("| model | standard price | batch price |\n|---|---|---|")

@@ -19,7 +19,7 @@ COURT_CODES = {
 }
 # Approximate seat of each court, used as the default *court* location (not event location).
 COURT_SEAT = {
-    "ada": "Adalar", "ahi": "İstanbul (Fatih)", "ana": "İstanbul (Fatih)", "bab": "İstanbul (Fatih)",
+    "ada": "Adalar (Kartal)", "ahi": "İstanbul (Fatih)", "ana": "İstanbul (Fatih)", "bab": "İstanbul (Fatih)",
     "blt": "Balat (Fatih)", "bsk": "Beşiktaş", "dpm": "Davutpaşa (Fatih)", "evk": "İstanbul (Fatih)",
     "evm": "İstanbul (Fatih)", "eyp": "Eyüp", "glt": "Galata (Beyoğlu)", "has": "Hasköy (Beyoğlu)",
     "ist": "İstanbul (Fatih)", "krt": "Kartal", "ksm": "İstanbul (Fatih)", "mah": "İstanbul (Fatih)",

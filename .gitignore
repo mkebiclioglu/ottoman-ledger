@@ -15,3 +15,5 @@ scratch/
 annotation/packets/
 annotation/gold/
 *.egg-info/
+reports_draft.md
+reports/

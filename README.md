@@ -5,10 +5,18 @@ Istanbul's Islamic courts (16th to 19th century), about 54,600 court records. Ea
 translated into modern Turkish and English and broken down into atomic, source-supported events.
 The output is one denormalized Parquet file in which every row is one event.
 
-Status: **pilot**. The deterministic stage (PDF parsing, record segmentation, reconciliation,
-dates) covers the whole corpus. LLM extraction has run on a 102-record pilot only; see
-[reports/pilot_report.md](reports/pilot_report.md). The data has **not** been historically
-verified. Human annotation of a 520-record gold set is the next step.
+**First release: one register.** The published dataset currently covers a single register,
+*Adalar Mahkemesi 1 Numaralı Sicil* (Princes' Islands court, H. 1178-1184 / 1764-1771, 182
+records), with the full transcription and modern Turkish and English translations of every
+record. This is the first of the 100 registers; the others will follow in later releases. The
+deterministic stage (PDF parsing, record segmentation, reconciliation, dates) already covers all
+100 registers (54,592 records).
+
+Dataset: https://huggingface.co/datasets/mkebiclioglu/ottoman-ledger
+
+Translations and extractions are machine-generated with **Tencent Hy4 Flash** (`tencent/hy4-flash`
+via OpenRouter, reasoning off, JSON output validated against a Pydantic schema). They have **not**
+been verified by historians; human annotation of a 520-record gold set is planned.
 
 ## What is in a row
 
@@ -41,14 +49,14 @@ PDFs ──pdftext──► lines (roles: body/header/footnote/page no.)
 | `volumes.py` | volume metadata from title pages |
 | `dates.py` | Hijri expression parser + tabular calendar conversion (tested against editor pairs) |
 | `schema.py` | Pydantic schema of the extraction |
-| `extract.py`, `batch.py`, `llm.py` | async / Batch API runners, caching, repair, cost accounting, providers |
+| `extract.py`, `batch.py`, `llm.py` | async and batch runners, caching, schema repair, usage logging, providers |
 | `validate.py` | deterministic checks of every extraction against its source |
 | `dedupe.py` | corpus-wide near-duplicate records |
-| `crossmodel.py`, `judge.py` | cross-model agreement; translation quality judge |
+| `crossmodel.py` | agreement between models on the same records |
 | `geocode.py` | conservative Wikidata geocoding, cached in `data/gazetteer.json` |
 | `annotate.py`, `annotation/` | human gold-set workflow and scoring |
 | `build.py` | typed Arrow schema and Parquet writer |
-| `report.py` | pilot quality / cost report |
+| `report.py` | data-quality report |
 
 Methodology: [docs/methodology.md](docs/methodology.md). Terminology dictionary:
 [data/terminology.yaml](data/terminology.yaml). Example queries:
@@ -59,24 +67,20 @@ Methodology: [docs/methodology.md](docs/methodology.md). Terminology dictionary:
 ```bash
 python -m venv .venv && .venv/bin/pip install -e ".[dev]"
 export OTTOMAN_LEDGER_SOURCES=/path/to/kadisicilleri   # the 100 PDFs (not distributed here)
-export ANTHROPIC_API_KEY=...                            # only for LLM stages
+export OPENROUTER_API_KEY=...                           # only for LLM stages
 
 ottoman-ledger corpus                        # deterministic stage, ~2 min, no API
 ottoman-ledger dedupe
 ottoman-ledger sample                        # pilot (102) and annotation (520) samples
-ottoman-ledger batch-submit  --model opus-5.5-medium --sample pilot
-ottoman-ledger batch-collect --model opus-5.5-medium --sample pilot
-#   or synchronous: ottoman-ledger extract --model opus-5.5-medium --sample pilot
-ottoman-ledger geocode --model opus-5.5-medium
-ottoman-ledger build   --model opus-5.5-medium --sample pilot
-ottoman-ledger compare --models opus-5.5-medium,sonnet-5.5-medium,haiku-5.5-medium
-ottoman-ledger judge   --judge-model sonnet-5.5-medium --model opus-5.5-medium
-ottoman-ledger report  --sample pilot
+ottoman-ledger extract --model hy4-flash --sample volume:ada001   # one register
+#   other selections: --sample pilot | annotation | all | volume:usk001,ist003
+ottoman-ledger geocode --model hy4-flash --sample volume:ada001
+ottoman-ledger build   --model hy4-flash --sample volume:ada001 --out work/out/ottoman_ledger.parquet
 pytest
 ```
 
-Models, prices and concurrency live in [config/pipeline.toml](config/pipeline.toml). Any
-OpenAI-compatible endpoint can be configured as a provider. API keys are read from the
+Models and concurrency live in [config/pipeline.toml](config/pipeline.toml). Anthropic models
+and any OpenAI-compatible endpoint can be configured as providers. API keys are read from the
 environment only.
 
 The source PDFs are freely downloadable from kadisicilleri.org but are copyrighted
@@ -86,8 +90,9 @@ repository.
 ## Licensing and attribution
 
 Code: MIT. The transcriptions are © İSAM (2008-2012 series) and İstanbul Kültür ve Sanat Ürünleri
-A.Ş. (2019 series); see [NOTICE.md](NOTICE.md). Redistribution terms for the transcription text and
-derived translations must be settled with the rights holders before a public dataset release.
+A.Ş. (2019 series); see [NOTICE.md](NOTICE.md). They are included in the dataset with full
+attribution for non-commercial research and teaching, and will be removed on request of the
+rights holders.
 
 ## Known limitations
 
@@ -96,8 +101,8 @@ derived translations must be settled with the rights holders before a public dat
   sample of Ottoman Istanbul, still less of the empire.
 - Transcription: the editors normalise spelling, unify variant spellings of non-Muslim names and
   mark doubtful readings; errors in the published transcription carry over.
-- Translation and extraction are machine-generated. Cross-model agreement and automatic checks
-  locate problems but do not measure accuracy.
+- Translation and extraction are machine-generated by a compact model (Hy4 Flash). Automatic
+  checks locate problems but do not measure accuracy.
 - Coordinates are modern centroids from automatic, unreviewed Wikidata matches; historical
   neighbourhood extents differ.
 - Dates convert by the tabular calendar; real month starts could differ by up to two days.

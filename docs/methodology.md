@@ -51,8 +51,8 @@ abbreviations M S Ra R Ca C B Ş N L Za Z, `gurre` (1st), `selh` (last day), `ev
 Conversion uses the tabular Islamic calendar (civil epoch, 30-year cycle with leap years 2, 5, 7,
 10, 13, 16, 18, 21, 24, 26, 29), the scheme behind F. R. Unat's conversion tables used by the
 editors. Tests confirm agreement with the `convertdate` library and with 150 Hijri/Western pairs
-the editors themselves give in the volume introductions (exact for all but the editors' own typos;
-Julian before 1582, Gregorian after). Each date carries:
+the editors themselves give in the volume introductions: 138 of 150 agree to the day (Julian before
+1582, Gregorian after); the other 12 are off by a year, a month or more and are slips in the books. Each date carries:
 
 * precision: day / decade / month / year / unresolved; ranges for anything coarser than a day;
 * `uncertainty_days` = 2 for day precision (month starts depended on moon sighting);
@@ -72,15 +72,20 @@ Turkish and English translations, persons, places, dates, events with participan
 assets and attributes. Records longer than 8,000 characters get the extraction in one call and
 the translations in sentence-aligned chunks. Invalid JSON gets one deterministic clean-up (unknown
 keys dropped and logged) and, if still invalid, one LLM repair round. All results and every API
-attempt (tokens, cost, time, request id) are cached on disk: reruns skip completed records.
-Large runs use the Message Batches API (50% price).
+attempt (tokens, time, request id) are cached on disk: reruns skip completed records.
+
+Model: the released data uses Tencent Hy4 Flash (`tencent/hy4-flash` through OpenRouter, pinned to
+Tencent's endpoint, reasoning off, JSON mode). Before choosing it, the same 102-record pilot was run
+with Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5; on those records Hy4 Flash agreed with Opus 5.5 on
+document type for 87% of records and on persons, amount values and registration dates for 81-84%
+(agreement F1). Agreement is not accuracy.
 
 Key rules in the prompt: verbatim evidence for everything; no inferred gender / religion /
 occupation / relationship / identification; a strict epistemic status vocabulary (allegation,
 testimony, judicial finding, court order, imperial order, ...); one event per act and each amount
 in exactly one event; witness lists kept separately.
 
-## 6. Validation (`validate.py`, `dedupe.py`, `crossmodel.py`, `judge.py`)
+## 6. Validation (`validate.py`, `dedupe.py`, `crossmodel.py`)
 
 Deterministic checks per record: every quote, name, place, date expression and amount text must
 occur in the source (diacritic-folded, elisions allowed); gender / status claims need evidence
@@ -89,9 +94,8 @@ fused forms); currency normalisation is checked against the written currency; ak
 equivalences must be plausible; probate inventories are reconciled (sum of items vs stated total);
 referential integrity of all ids; same amount in several events (double counting); translation
 length ratio, numbers and names carried into both translations. Corpus-level near-duplicates are
-found with MinHash/LSH and exact Jaccard. Cross-model agreement (same prompt, other models) and an
-LLM judge of translation adequacy / fluency / terminology (judge model different from translator)
-locate likely problems. None of these is accuracy.
+found with MinHash/LSH and exact Jaccard. Cross-model agreement (same prompt, other models)
+locates likely problems. None of these is accuracy.
 
 ## 7. Human evaluation
 

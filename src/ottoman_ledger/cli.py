@@ -52,6 +52,9 @@ def load_volumes(p: dict) -> dict[str, dict]:
 def select(p: dict, records: list[dict], sample: str) -> list[dict]:
     if sample == "all":
         return records
+    if sample.startswith("volume:"):
+        vids = set(sample.split(":", 1)[1].split(","))
+        return [r for r in records if r["volume_id"] in vids]
     ids = json.loads((p["corpus"] / f"sample_{sample}.json").read_text())
     by = {r["record_id"]: r for r in records}
     return [by[i] for i in ids]
@@ -73,10 +76,6 @@ def main(argv=None):
     bc = sub.add_parser("batch-collect")
     bc.add_argument("--model", required=True)
     bc.add_argument("--sample", default="pilot")
-    j = sub.add_parser("judge")
-    j.add_argument("--judge-model", required=True)
-    j.add_argument("--model", required=True, help="model whose translations are judged")
-    j.add_argument("--sample", default="pilot")
     sub.add_parser("dedupe")
     g = sub.add_parser("geocode")
     g.add_argument("--model", required=True)
@@ -120,10 +119,12 @@ def main(argv=None):
         if args.limit:
             recs = recs[: args.limit]
         spec = model_spec(cfg, args.model)
-        res = asyncio.run(run_all(spec, recs, load_volumes(p), p["ext"], args.concurrency or cfg["extraction"]["concurrency"]))
+        res = asyncio.run(run_all(spec, recs, load_volumes(p), p["ext"], args.concurrency or cfg["extraction"]["concurrency"],
+                                  budget_usd=cfg["extraction"].get("budget_usd")))
         ok = sum(1 for x in res if x["status"] == "ok")
         cost = sum(x["usage"]["cost_usd"] for x in res if x.get("usage"))
-        print(f"{spec.name}: ok={ok}/{len(res)} cost_this_set=${cost:.2f}")
+        skipped = sum(1 for x in res if x["status"] == "skipped_budget")
+        print(f"{spec.name}: ok={ok}/{len(res)} skipped_budget={skipped} cost_this_set=${cost:.2f}")
     elif args.cmd == "batch-submit":
         from .batch import submit
 
@@ -132,12 +133,6 @@ def main(argv=None):
         from .batch import collect
 
         print(json.dumps(collect(model_spec(cfg, args.model), select(p, load_records(p), args.sample), load_volumes(p), p["ext"])))
-    elif args.cmd == "judge":
-        from .judge import judge_set, summarize
-
-        out = p["out"] / f"judge_{args.judge_model}_on_{args.model}_{args.sample}.json"
-        res = asyncio.run(judge_set(model_spec(cfg, args.judge_model), select(p, load_records(p), args.sample), p["ext"] / args.model, out))
-        print(json.dumps(summarize(res), indent=1))
     elif args.cmd == "dedupe":
         from .dedupe import run
 
@@ -152,7 +147,7 @@ def main(argv=None):
             if f.exists():
                 x = json.loads(f.read_text())
                 if x.get("extraction"):
-                    places += x["extraction"]["places"]
+                    places += [dict(pl, _court=r["volume_id"][:3]) for pl in x["extraction"]["places"]]
         print(json.dumps(Gazetteer.load().populate(places)))
     elif args.cmd == "build":
         from .build import build_parquet

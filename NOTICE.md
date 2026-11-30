@@ -12,8 +12,8 @@ Sicilleri*:
 Distributed online at https://kadisicilleri.org. The original manuscript registers are held by
 the İstanbul Müftülüğü Şer‘iyye Sicilleri Arşivi.
 
-The transcription text and translations derived from it may only be redistributed with the
-rights holders' permission (or under an applicable exception). This repository contains no
-source text; the dataset release is pending that clarification.
+The dataset reproduces the transcription text with full attribution for non-commercial research
+and teaching; it will be removed at the rights holders' request. This code repository contains no
+source text.
 
 Geocoding data in `data/gazetteer.json` is derived from Wikidata (CC0).
