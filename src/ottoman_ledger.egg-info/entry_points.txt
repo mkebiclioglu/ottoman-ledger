@@ -1,2 +1,0 @@
-[console_scripts]
-ottoman-ledger = ottoman_ledger.cli:main

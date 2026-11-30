@@ -14,3 +14,4 @@ scratch/
 # annotation packets/gold contain source text; keep them out of version control
 annotation/packets/
 annotation/gold/
+*.egg-info/
