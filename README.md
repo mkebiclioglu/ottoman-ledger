@@ -5,7 +5,7 @@ Istanbul's Islamic courts (16th to 19th century), about 54,600 court records. Ea
 translated into modern Turkish and English and broken down into atomic, source-supported events.
 The output is one denormalized Parquet file in which every row is one event.
 
-**Current release: 7 of the 100 registers** (1,880 court records). Each record comes with its
+**Current release: 9 of the 100 registers** (2,303 court records). Each record comes with its
 full transcription and modern Turkish and English translations.
 
 | register | court | years | records |
@@ -16,7 +16,9 @@ full transcription and modern Turkish and English translations.
 | eyp082 | Eyüp | H. 1081 / 1670-1671 | 233 |
 | bab151 | Bâb | H. 1143-1144 / 1731 | 461 |
 | ist147 | İstanbul | H. 1241-1242 / 1826 | 141 |
+| ana001 | Anadolu Sadâreti | H. 1247-1250 / 1831-1834 | 185 |
 | mah003 | Mahfel-i Şer‘iyyât | H. 1273-1274 / 1857 | 143 |
+| evk673 | Evkâf-ı Hümâyûn | H. 1300-1301 / 1883-1884 | 238 |
 
 The other registers will follow in later releases, each appended to the same Parquet file. The
 deterministic stage (PDF parsing, record segmentation, reconciliation, dates) already covers all
@@ -88,7 +90,7 @@ python scripts/repair_schema.py ist147      # deterministic fixes, no API calls:
 python scripts/curate_auto.py ist147        #   enum/schema repair, amounts as written,
 python scripts/curate_generic.py ist147     #   dangling references; scripts/curate_<vol>.py = hand fixes
 ottoman-ledger geocode --model hy4-flash --sample volume:ist147
-ottoman-ledger build   --model hy4-flash --sample volume:ada001,glt007,usk056,eyp082,bab151,ist147,mah003 --out work/out/ottoman_ledger.parquet
+ottoman-ledger build   --model hy4-flash --sample volume:ada001,glt007,usk056,eyp082,bab151,ist147,ana001,mah003,evk673 --out work/out/ottoman_ledger.parquet
 pytest
 ```
 

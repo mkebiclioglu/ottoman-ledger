@@ -66,7 +66,7 @@ CURATED_ALIASES = {
     "tekvurdagi": "Tekirdağ", "rodoscuk": "Tekirdağ", "kefe": "Feodosiya", "trabzon": "Trabzon", "sinob": "Sinop",
     "sakiz": "Sakız Adası", "midilli": "Midilli", "selanik": "Selanik", "bagdad": "Bağdat", "kudus": "Kudüs",
     "mekke": "Mekke", "medine": "Medine", "kayseriyye": "Kayseri", "kayseri": "Kayseri", "sivas": "Sivas",
-    "konya": "Konya", "ankara": "Ankara",
+    "konya": "Konya", "ankara": "Ankara", "ruha": "Şanlıurfa", "amid": "Diyarbakır",
     # Ottoman names of the Princes' Islands and nearby places (resolved in the Istanbul index)
     "adaikebir": "Büyükada", "buyukada": "Büyükada", "heybeliadasi": "Heybeliada", "heybeli": "Heybeliada",
     "burgazadasi": "Burgazada", "burgaz": "Burgazada", "kinaliadasi": "Kınalıada", "kinali": "Kınalıada", "engürü": "Ankara", "engurü": "Ankara", "engur": "Ankara",
@@ -86,7 +86,8 @@ NOT_PLACES = {"arnavud", "arnavut", "rum", "frenk", "arab", "acem", "kurd", "tat
 GENERIC_NAMES = {"hamam", "hammam", "carsi", "kilise", "eskikilise", "pinar", "ciftehavuz", "cami", "mescid", "han"}
 # Names reviewed by hand whose only search results are wrong (homonyms in other countries or modern
 # quarters); left unmatched rather than guessed
-REVIEWED_NO_MATCH = {"kite", "tarhala", "isim", "kuhistan", "haslar", "isbat", "sogudlu", "yenisehir", "fener"}
+REVIEWED_NO_MATCH = {"kite", "tarhala", "isim", "kuhistan", "haslar", "isbat", "sogudlu", "yenisehir", "fener",
+                     "murtazaabad", "sufla", "kesab"}
 
 
 def _get(url: str, attempts: int = 5) -> dict:

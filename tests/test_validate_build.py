@@ -89,3 +89,15 @@ def test_rows_conform_to_schema_and_never_drop_records():
     assert table.num_rows == 3
     assert rows[0]["amounts"][0]["value"] == 44480 and rows[0]["gregorian_date_start"] == dt.date(1764, 7, 14)
     assert failed[0]["event_type"] == "unextracted" and missing[0]["extraction_status"] == "not_processed"
+
+
+def test_ottoman_lira_is_not_akce():
+    x = extraction()
+    a = x["events"][0]["amounts"][0]
+    a["currency_original"] = "lira-yı Osmânî"
+    a["currency_normalized"] = "other"
+    codes = {i["code"] for i in validate(x, REC, VOL)[0]}
+    assert "currency_normalization_inconsistent" not in codes
+    a["currency_original"] = "akçe-i Osmânî"
+    codes = {i["code"] for i in validate(x, REC, VOL)[0]}
+    assert "currency_normalization_inconsistent" in codes

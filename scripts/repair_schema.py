@@ -5,6 +5,8 @@ missing evidence (no API calls). Each change is logged as 'curation (schema repa
 - invalid event status            -> nearest valid status (STATUS_MAP) or 'other'
 - invalid place type              -> 'other'
 - missing event evidence          -> empty string, flagged on the event
+- invalid primary category        -> first valid secondary category, else 'other'
+- null list field                 -> empty list
 
 Usage: python scripts/repair_schema.py <volume_id> ...   Idempotent (only touches failed records).
 """
@@ -46,6 +48,16 @@ def repair(obj: dict) -> tuple[dict | None, list[str]]:
             if "secondary_categories" in loc and isinstance(last, int):
                 notes.append(f"dropped invalid secondary category '{holder[last]}' at {where}")
                 del holder[last]
+            elif last == "category" and "events" in loc:
+                sec = holder.get("secondary_categories") or []
+                new = sec[0] if sec else "other"
+                notes.append(f"{where} '{holder[last]}' (not in schema) -> '{new}'")
+                holder[last] = new
+                if sec:
+                    holder["secondary_categories"] = sec[1:]
+            elif holder.get(last, 0) is None and er["type"] == "list_type":
+                holder[last] = []
+                notes.append(f"{where} null -> []")
             elif last == "status":
                 new = STATUS_MAP.get(holder[last], "other")
                 notes.append(f"{where} '{holder[last]}' (not in schema) -> '{new}'")

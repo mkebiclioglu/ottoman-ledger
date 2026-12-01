@@ -307,6 +307,8 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
             co = (a.get("currency_original") or "").lower()
             if co:
                 named = {n for rx, n in CURRENCY_MAP if re.search(rx, co)}
+                if re.search(r"\blira", co):  # lira-yı Osmânî (gold, after 1844), not akçe-i Osmânî
+                    named = (named - {"akce"}) | {"gold_coin", "other"}
                 if "dirhem" in co:
                     named |= {"dirhem_money", "other"}  # dirhem is also a weight (e.g. of silver)
                 if re.search(r"\byük\b", (a.get("value_text") or "").lower()):
