@@ -184,3 +184,16 @@ def test_struck_out_text_and_bade_elf():
 
 def test_fused_hundreds():
     assert D.parse_expression("sene seb‘a ve seb‘în ve tis‘ami’e", (966, 978)).year == 977
+
+
+def test_edition_spellings_usk001_tph002():
+    from ottoman_ledger.dates import parse_expression as P
+    assert P("Sene sitte ve sittin ve tis‘a-mi’e’nin yirmi yedinci günü", (966, 967)).year == 966
+    assert P("17 Ramażān li-seneti ›amsin ve ‘işrîne ve tis‘i-mi’e", (919, 927)).year == 925
+    assert P("min şühûri seneti ›amse ‘aşerate ve tis‘i-mi’e", (919, 927)).year == 915
+    assert P("evâsıtı Muharrem şuhûr-ı sene sittun ve işrîn ve tis‘a mi’e", (919, 927)).year == 926
+    assert P("sene erba‘a ve sittûn ve tis‘a mi’e", (1016, 1035)).year == 964
+    assert P("Cumâdelûlâ sene isney ve tis‘în ve tis‘a mi’e", (993, 995)).year == 992
+    assert P("min-şuhûr-i sene iseneteyn ve seb‘în ve elf", (1023, 1081)).year == 1072
+    assert P("evvel-i Rebî‘ayn li-seneselâsîn ve elf.", (1023, 1081)).year == 1030
+    assert P("Şa‘bani’l-mu‘azzam sene min şuhûr-ı sene seb‘a ve işrîn ve tis‘a mi’e", (919, 927)).year == 927

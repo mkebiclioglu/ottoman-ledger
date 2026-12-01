@@ -108,7 +108,8 @@ def fold(s: str) -> str:
     s = unicodedata.normalize("NFKD", s)
     s = "".join(c for c in s if not unicodedata.combining(c))
     s = s.replace("ı", "i")
-    s = re.sub(r"[‘’'`ʿʾ´]", "", s)
+    s = re.sub(r"(?<!\w)›(?=[a-z])", "h", s)  # usk001 prints ḫ as '›' ('›amse' = hamse); elsewhere '›' is an apostrophe
+    s = re.sub(r"[‘’'`ʿʾ´›]", "", s)
     s = s.replace("[", "").replace("]", "")
     s = re.sub(r"[-–]", " ", s)
     return re.sub(r"\s+", " ", s)
@@ -136,13 +137,13 @@ MONTH_RE = re.compile("|".join(f"(?P<m{i}_{n}>\\b(?:{p}))" for i, (n, p) in enum
 ABBR_MONTHS = {"m": 1, "s": 2, "ra": 3, "r": 4, "ca": 5, "c": 6, "b": 7, "ş": 8, "n": 9, "l": 10, "za": 11, "z": 12}
 
 UNITS = {
-    "vahid": 1, "ahad": 1, "ihda": 1, "ihdi": 1, "isneyn": 2, "isna": 2, "isneteyn": 2, "isnetey": 2, "isnetayn": 2, "isnetan": 2, "isnteyn": 2,
+    "vahid": 1, "ahad": 1, "ihda": 1, "ihdi": 1, "isneyn": 2, "isna": 2, "isneteyn": 2, "isnetey": 2, "isnetayn": 2, "isnetan": 2, "isnteyn": 2, "isney": 2, "iseneteyn": 2,
     "selas": 3, "selase": 3, "selese": 3, "erba": 4, "erbaa": 4, "hams": 5, "hamse": 5, "sitt": 6, "sitte": 6,
-    "seb": 7, "seba": 7, "seman": 8, "semani": 8, "semaniye": 8, "semane": 8, "semaniyye": 8, "tis": 9, "tisa": 9,
+    "seb": 7, "seba": 7, "seman": 8, "semani": 8, "semaniye": 8, "semane": 8, "semaniyye": 8, "tis": 9, "tisa": 9, "tisi": 9,
 }
-TEENS_TEN = {"aser": 10, "asere": 10, "asr": 10, "asar": 10, "aşer": 10, "aşere": 10, "aşr": 10}
+TEENS_TEN = {"aser": 10, "asere": 10, "aserate": 10, "asr": 10, "asar": 10, "aşer": 10, "aşere": 10, "aşr": 10}
 TENS = {
-    "isrin": 20, "işrin": 20, "selasin": 30, "erbain": 40, "hamsin": 50, "sittin": 60, "sebin": 70,
+    "isrin": 20, "işrin": 20, "isrine": 20, "sittun": 60, "selasin": 30, "erbain": 40, "hamsin": 50, "sittin": 60, "sebin": 70,
     "semanin": 80, "tisin": 90,
     "sitti": 60, "semamin": 80,  # edition typos 'sittî', 'semâmîn' (ahi001, bab011)
 }
@@ -162,7 +163,7 @@ CONNECTORS = {"ve", "vel", "v", "min", "li", "le", "mine", "fi", "fil", "sene", 
 
 
 _AR_WORDS = {**UNITS, **TENS, **HUNDREDS, **THOUSAND, **TEENS_TEN}
-_CASE_ENDINGS = ("nden", "ndan", "nde", "nda", "den", "dan", "de", "da", "ye", "ya")
+_CASE_ENDINGS = ("nin", "nun", "nden", "ndan", "nde", "nda", "den", "dan", "de", "da", "ye", "ya")
 
 
 def _clean_num_token(tok: str, words: dict) -> str:
@@ -481,6 +482,7 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
     f = fold(fixed)
     f = re.sub(r"\bbade(?:l)? elf\b", "ve elf", f)  # 'semân ba‘de elf' = eight after the thousand = 1008
     f = re.sub(r"\b(tisa|seba|sitte|hamse|erbaa|selase|semane|isna)mie\b", r"\1 mie", f)  # 'tis‘ami’e' = tis‘a mi’e
+    f = re.sub(r"\bsene(?=(?:selas|erba|hams|sitt|seba|seman|tisa|isna|ihda))", "sene ", f)  # 'li-seneselâsîn' (fused)
     month, mm = _month_in(f)
     if month is None and _parse_solar(hd, f):
         return hd
@@ -546,6 +548,15 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
                 val, n = arabic_number(toks)
                 if val is None:
                     val, n = turkish_number(toks)
+                if val is None:  # 'sene min şuhûr-ı sene seb‘a ve işrîn ...': the year follows a later 'sene'
+                    for sm2 in SENE_RE.finditer(f, sm.end(), sm.end() + 40):
+                        toks2 = f[sm2.end():].split()
+                        while toks2 and toks2[0] in ("li", "min", "mine"):
+                            toks2 = toks2[1:]
+                        v2, n2 = arabic_number(toks2)
+                        if v2 is not None and v2 >= 100:
+                            toks, val, n = toks2, v2, n2
+                            break
                 hd.year = val
                 words_used = [_strip_article(t) for t in toks[:n]]
                 gap = next((k for k in range(n, min(n + 2, len(toks))) if toks[k].startswith("(")), None)
