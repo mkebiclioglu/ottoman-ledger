@@ -3,7 +3,7 @@
 When an amount's quoted text contains exactly one run of number words directly before a
 currency word, that run is written in canonical Turkish order, the text has no digits, halves
 or sub-units (para, kreuzer), and the model's value differs from the run, the value is set to
-the written number. The source wording is authoritative. Each change is logged in the record's
+the written number - unless another amount in the record states the model's value in words (a back-reference such as 'meblağ-ı mezbûr' where the edition omits a word). The source wording is authoritative. Each change is logged in the record's
 record_ambiguity_flags as 'curation (automatic): ...'.
 
 Usage: python scripts/curate_auto.py ist147 glt007 ...   (volume ids). Idempotent.
@@ -16,14 +16,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from ottoman_ledger.validate import DISTRIBUTIVE, TR_TENS, TR_UNITS, _num_tokens, _runs, fold, supported  # noqa: E402
+from ottoman_ledger.validate import (DISTRIBUTIVE, TR_TENS, TR_UNITS, _num_tokens, _runs, fold, supported,
+                                     turkish_word_amounts)  # noqa: E402
 
 D = ROOT / "work" / "extractions" / "hy4-flash"
 CUR = re.compile(r"^(guruş|gurus|kuruş|kurus|akç|akça|forint|filori|flori|altın|altun|riyal|riyâl|esedi|zolota|dinar|dînâr|kese|kîse|sultani|şerifi|eşrefi)")
 # sub-units, fractions (sülüs = third, rub' = quarter, ...), counted coins ("34 aded 200 akçelik"),
+# possessive number words that give a rate ('yüz yirmisi bir guruş' = 120 akçe to the guruş),
 # vague quantities (birkaç bin = several thousand) and idioms ("bir akçe ve bir habbe" = nothing at all)
 SUB = re.compile(r"\b(para|pâre|pare|kırisiye|kreuzer|buçuk|bucuk|nısf|nıs|rub|sülüs|sulus|sümün|humus|habbe|"
-                 r"aded|adet|birkaç|kaç|nice|bir\s+akçe\s+ve)|\d|\byük\b|\w+lık\b|\w+lik\b|\w+luk\b|\w+lük\b")
+                 r"aded|adet|tane|tânesi|tanesi|birkaç|kaç|nice|bir\s+akçe\s+ve)|\d|\b(?:bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan|yüz|bin)(?:i|ı|u|ü|si|sı|su|sü)\b|\byük\b|\w+lık\b|\w+lik\b|\w+luk\b|\w+lük\b")
 U = {v: k for k, v in TR_UNITS.items()}
 T = {v: k for k, v in TR_TENS.items()}
 
@@ -109,10 +111,20 @@ def main(vols):
             continue
         sf = fold(rec["text"])
         changed = False
+        # values that some amount in the record states in words; if the model's value is one of them
+        # (given elsewhere in full), these words are likely a back-reference with an editorial
+        # omission ('meblağ-ı mezbûr dokuz [yüz]'), so the value is left alone
+        stated = set()
+        for e in x.get("events", []):
+            for a in e.get("amounts", []):
+                if supported(a.get("value_text") or "", sf):
+                    stated |= set(turkish_word_amounts(a.get("value_text") or ""))
         for e in x.get("events", []):
             for a in e.get("amounts", []):
                 vt = a.get("value_text") or ""
                 if a.get("value") is None or not supported(vt, sf):
+                    continue
+                if a["value"] in stated:
                     continue
                 new = proposal(vt, a["value"])
                 if new is None:

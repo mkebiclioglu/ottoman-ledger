@@ -7,6 +7,8 @@ missing evidence (no API calls). Each change is logged as 'curation (schema repa
 - missing event evidence          -> empty string, flagged on the event
 - invalid primary category        -> first valid secondary category, else 'other'
 - null list field                 -> empty list
+- invalid asset type              -> 'other'
+- invalid payment frequency / ownership status -> 'unknown'; invalid amount kind -> 'other'
 
 Usage: python scripts/repair_schema.py <volume_id> ...   Idempotent (only touches failed records).
 """
@@ -26,6 +28,8 @@ from ottoman_ledger.schema import RecordExtraction  # noqa: E402
 D = ROOT / "work" / "extractions" / "hy4-flash"
 STATUS_MAP = {"official_report": "inspection_report", "report": "inspection_report", "documentary": "reported_past_event",
               "order": "court_order", "claim": "allegation", "agreement": "settlement"}
+
+FALLBACK = {"asset_type": "other", "payment_frequency": "unknown", "ownership_status": "unknown", "amount_kind": "other"}
 
 
 def get(obj, loc):
@@ -62,6 +66,10 @@ def repair(obj: dict) -> tuple[dict | None, list[str]]:
                 new = STATUS_MAP.get(holder[last], "other")
                 notes.append(f"{where} '{holder[last]}' (not in schema) -> '{new}'")
                 holder[last] = new
+            elif last in FALLBACK and er["type"] == "literal_error":
+                new = FALLBACK[last]
+                notes.append(f"{where} '{holder[last]}' (not in schema) -> '{new}'")
+                holder[last] = new
             elif last == "place_type":
                 notes.append(f"{where} '{holder[last]}' (not in schema) -> 'other'")
                 holder[last] = "other"
@@ -91,7 +99,11 @@ def main(vols):
         d = json.loads(f.read_text())
         if d.get("status") == "ok" or not d.get("raw_output"):
             continue
-        obj, _ = lenient_clean(parse_json_text(d["raw_output"]))
+        try:
+            obj, _ = lenient_clean(parse_json_text(d["raw_output"]))
+        except ValueError as e:
+            print(d["record_id"], "NOT repaired: output is not parseable JSON:", str(e)[:80])
+            continue
         parsed, notes = repair(obj)
         if parsed is None:
             print(d["record_id"], "NOT repaired:", notes[-1])

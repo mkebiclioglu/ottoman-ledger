@@ -81,7 +81,12 @@ PINNED = {
     "Kayseri": ("Q48338", 38.7225, 35.4875), "Sinop": ("Q599416", 42.02667, 35.15111),
     "Tekirdağ": ("Q182009", 40.98333, 27.51667), "Şanlıurfa": ("Q133118", 37.15833, 38.79167),
     "Boğaziçi": ("Q35958", 41.12, 29.08), "Kahire": ("Q85", 30.04444, 31.23583),
+    # Princes' Islands: farther than the local radius from most courts, and the global search finds
+    # other islands of the same name (Heybeliada off Kaş), so pinned for every place type
+    "Büyükada": ("Q989883", 40.85778, 29.12), "Heybeliada": ("Q253317", 40.875, 29.08944),
+    "Burgazada": ("Q6043285", 40.88028, 29.06855), "Kınalıada": ("Q579117", 40.91306, 29.05),
 }
+ANY_TYPE_PINS = {"Büyükada", "Heybeliada", "Burgazada", "Kınalıada"}
 # Ottoman 'Mısır' called as a city is Cairo (Mısır-ı Kâhire), as a region/country Egypt
 CITY_ONLY_ALIASES = {"misir": "Kahire"}
 PIN_TYPES = {"city", "town", "kaza", "nahiye", "other", "region"}
@@ -100,12 +105,15 @@ HISTORIC_ISTANBUL_TOWNS = {"galata": "Galata", "tophane": "Tophane", "kasimpasa"
 # Ethnonyms and similar words the model sometimes types as places: never geocoded on their own
 NOT_PLACES = {"arnavud", "arnavut", "rum", "frenk", "arab", "acem", "kurd", "tatar", "ordek", "ordekkasabi"}
 # Generic nouns (bath, market, church, spring, pool) that only identify a place together with its context
-GENERIC_NAMES = {"hamam", "hammam", "carsi", "kilise", "eskikilise", "pinar", "ciftehavuz", "cami", "mescid", "han"}
+GENERIC_NAMES = {"hamam", "hammam", "carsi", "kilise", "eskikilise", "pinar", "ciftehavuz", "cami", "mescid", "han", "orta"}
 # Names reviewed by hand whose only search results are wrong (homonyms in other countries or modern
 # quarters); left unmatched rather than guessed
 REVIEWED_NO_MATCH = {"hamid",  # Hamid sancak (Isparta); search returns a village in Iran
                      "kite", "tarhala", "isim", "kuhistan", "haslar", "isbat", "sogudlu", "yenisehir", "fener",
-                     "murtazaabad", "sufla", "kesab"}
+                     "murtazaabad", "sufla", "kesab",
+                     "samako",  # Samokov (Bulgaria); search returns a stream in Mali
+                     "lefke",   # Lefke (Bilecik) or Cyprus; ambiguous, and Cyprus is not Ottoman before 1571
+                     "ulus"}    # Ulus kaza (Bartın); only the modern Beşiktaş quarter is found
 
 
 def _get(url: str, attempts: int = 5) -> dict:
@@ -216,7 +224,7 @@ class Gazetteer:
                 alias = "İstanbul"
             if pl["place_type"] in ("city", "town") and fold(name) in CITY_ONLY_ALIASES:
                 alias = CITY_ONLY_ALIASES[fold(name)]
-            if alias in PINNED and pl["place_type"] in PIN_TYPES:
+            if alias in PINNED and (pl["place_type"] in PIN_TYPES or alias in ANY_TYPE_PINS):
                 qid, lat, lon = PINNED[alias]
                 self.data[k] = {"name": name, "qid": qid, "label_tr": alias, "lat": lat, "lon": lon,
                                 "description": f"{alias} (pinned by hand)", "rule": "curated_alias:pinned"}

@@ -33,10 +33,122 @@ def SOURCES() -> dict:
 
 
 # released registers; add new ones here
-VOLS = ("glt007", "usk056", "eyp082", "bab151", "ada001", "ist147", "ana001", "mah003", "evk673")
+VOLS = ("glt007", "usk056", "eyp082", "bab151", "ada001", "ist147", "ana001", "mah003", "evk673", "has010", "blt001", "evm001", "rsm080", "bsk063", "ahi001", "krt001", "ksm059")
 
 # (record, old text, new text): replaced in every string field of the extraction
 TEXT = [
+    ("ksm059-00037", "guardianship, the效 efendi,", "guardianship, the said efendi,"),
+    ("ksm059-00039", "by virtue of代理 [agency]", "by virtue of vekâlet [agency]"),
+    ("ksm059-00063", "the noble签名 of the chief", "the noble signature of the chief"),
+    ("ksm059-00063", "around ‘noble签名’;", "around ‘noble signature’;"),
+    ("ksm059-00073", "şahsiyeti同样 şer‘î", "şahsiyeti yine şer‘î"),
+    ("ksm059-00073", "the sublime门槛, the", "the sublime threshold (Porte), the"),
+    ("ksm059-00102", "zimmetlerini作为 asâletle", "zimmetlerini asâletle"),
+    ("ksm059-00114", "The性别 of Ali", "The gender of Ali"),
+    ("ksm059-00158", "doğru sözlü自由 Müslüman", "doğru sözlü hür Müslüman"),
+    ("ksm059-00180", "appurtenances and附属, all", "appurtenances and dependencies, all"),
+    ("ksm059-00224", "the实际情况 in his", "the actual situation in his"),
+    ("ksm059-00288", "salih尊敬的 hür", "salih, saygın hür"),
+    ("ksm059-00341", "benim选择 vasiyy-i muhtârımın", "benim seçtiğim vasiyy-i muhtârımın"),
+    ("ksm059-00380", "terekе_inventory_beyтülm al", "tereke_inventory_beytulmal"),
+    ("ksm059-00410", "hasta管控 olduğum", "hasta olduğum"),
+    ("ksm059-00426", "by代理 on behalf", "by proxy on behalf"),
+    ("krt001-00047", "torch-faggots足够的 to", "torch-faggots sufficient for"),
+    ("krt001-00072", "mezkûr yıl书写ıldı.", "mezkûr yıl yazıldı."),
+    ("krt001-00085", "jewellery,金属 and household", "jewellery, metalware and household"),
+    ("krt001-00119", "calendar date;状态 describes", "calendar date; the status describes"),
+    ("krt001-00143", "Halil Ağa as代理 to receive", "Halil Ağa as agent to receive"),
+    ("krt001-00147", "Large铜? tray", "Large copper? tray"),
+    ("krt001-00152", "whose代理 (legal agency)", "whose vekâlet (legal agency)"),
+    ("krt001-00280", "several物品 terms", "several item terms"),
+    ("krt001-00322", "The closing处的 reference", "The closing reference"),
+    ("krt001-00332", "the current银 akçe", "the current silver akçe"),
+    ("krt001-00380", "naip车辆的örneklerinden", "naiplerin örneklerinden"),
+    ("krt001-00395", "Emir,官ollarını uyarmak", "Emir, yetkilileri uyarmak"),
+    ("krt001-00408", "may your稳定的 status", "may your stable status"),
+    ("krt001-00433", "A group of非-Muslim villagers", "A group of non-Muslim villagers"),
+    ("krt001-00447", "the事务 men of the", "the men of affairs of the"),
+    ("krt001-00459", "mezbûr yediyle凝胶", "mezbûr yediyle"),
+    ("krt001-00461", "dörtte üçü则 beytülmale", "dörtte üçü ise beytülmale"),
+    ("ahi001-00102", "precise份额/hisse values", "precise hisse values"),
+    ("ahi001-00185", "by virtue of代理 and said", "by virtue of agency and said"),
+    ("ahi001-00243", "erba‘în平安? (kırk günlük)", "erba‘în (kırk günlük)"),
+    ("ahi001-00243", "as erba‘în平安?;", "as erba‘în;"),
+    ("ahi001-00281", "ikrar edenin cf正确的有kelimâtını", "ikrar edenin söylediği sözleri"),
+    ("ahi001-00406", "1064;语的 ArabicRendering may", "1064; the Arabic rendering may"),
+    ("ahi001-00413", "a代理 established", "an agency established"),
+    ("ahi001-00429", "verip指定的 zikirleri", "verip belirlenen zikirleri"),
+    ("ahi001-00436", "was made,面对面 confirmed", "was made, confirmed face to face"),
+    ("ahi001-00455", "yerinde各自 şer‘î", "yerinde her biri şer‘î"),
+    ("ahi001-00455", "söyleyerek各自 şer‘î", "söyleyerek her biri şer‘î"),
+    ("ahi001-00458", "ve указанный Ramazan", "ve mezbûr Ramazan"),
+    ("ahi001-00477", "Saltana;温度和 the text", "Saltana; the text"),
+    ("ahi001-00493", "mülküm锌incirinden", "mülkümden"),
+    ("bsk063-00010", "eşi/veкili", "eşi/vekili"),
+    ("bsk063-00036", "was made,面对面 confirmed", "was made, confirmed face to face"),
+    ("bsk063-00054", "separate完成 transaction", "separate completed transaction"),
+    ("bsk063-00074", "by回指 rather", "by back-reference rather"),
+    ("bsk063-00138", "o时间的 geçerli", "o zamanki geçerli"),
+    ("bsk063-00158", "奴隶_azad_ve_itak", "slave_azad_ve_itak"),
+    ("bsk063-00159", "and陈述ed as follows", "and stated as follows"),
+    ("bsk063-00193", "Beşiktaş附属 to Galata", "Beşiktaş attached to Galata"),
+    ("bsk063-00205", "gördüklerini各自 bildirdiler", "gördüklerini ayrı ayrı bildirdiler"),
+    ("bsk063-00213", "çubuk容量为 five dönüm", "çubuk, beş dönüm"),
+    ("bsk063-00317", "and必要 to be paid", "and necessary to be paid"),
+    ("bsk063-00330", "Pîrî/Piri Bešе", "Pîrî/Piri Beşe"),
+    ("bsk063-00331", "as地点 names", "as place names"),
+    ("bsk063-00344", "the保护区 of Galata", "the jurisdiction of Galata"),
+    ("bsk063-00346", "Mahkeme görevlisi,缺陷rather: bu", "Mahkeme görevlisi: bu"),
+    ("rsm080-00010", "When the突发 death", "When the sudden death"),
+    ("rsm080-00031", "The exact就读 of", "The exact reading of"),
+    ("rsm080-00115", "oturacak,然后从 after him mezkûr", "oturacak, ondan sonra mezkûr"),
+    ("rsm080-00127", "the正确 appraisers", "the correct appraisers"),
+    ("rsm080-00162", "and核实ed it verbally", "and confirmed it verbally"),
+    ("rsm080-00179", "(编辑者标题，现代土耳其语：", "(Editör başlığı: "),
+    ("rsm080-00186", "Mehmed Çelebi'ye,两个人 tarafından", "Mehmed Çelebi'ye, iki kişi tarafından"),
+    ("rsm080-00213", "sublime门槛, who", "sublime threshold (Porte), who"),
+    ("rsm080-00236", "部分_payment_receipt", "partial_payment_receipt"),
+    ("rsm080-00259", "yüz çevirme旧旧 oldu;", "yüz çevirme oldu;"),
+    ("rsm080-00261", "olan两 yüz yirmi", "olan iki yüz yirmi"),
+    ("rsm080-00288", "uncertain数字 appear", "uncertain numbers appear"),
+    ("evm001-00023", "Geçmiş hesap控制 için", "Geçmiş hesabın denetimi için"),
+    ("evm001-00071", "listed as电荷/items without", "listed as items without"),
+    ("evm001-00073", "no容量的 or descriptive", "no capacity or descriptive"),
+    ("evm001-00075", "iki进一步 Fâtıma kaydı", "iki ayrı Fâtıma kaydı"),
+    ("evm001-00096", "the end/最后 part", "the end part"),
+    ("evm001-00132", "geçmişтен", "geçmişten"),
+    ("evm001-00168", "stated;工资 amounts", "stated; wage amounts"),
+    ("evm001-00174", "gerekli masraf名称: yılda", "gerekli masraf: yılda"),
+    ("evm001-00242", "keyl of透镜? [erz]", "keyl of rice [erz]"),
+    ("evm001-00280", "The重复 entry", "The duplicate entry"),
+    ("blt001-00014", "The语法 of", "The grammar of"),
+    ("blt001-00019", "future管理人员 are", "future administrators are"),
+    ("blt001-00054", "and附属 things", "and dependent things"),
+    ("blt001-00060", "through代理 authority", "through proxy authority"),
+    ("blt001-00073", "No份额/division", "No division"),
+    ("blt001-00157", "Arabic文本;", "Arabic text;"),
+    ("blt001-00161", "the的具体 kasaba", "the specific kasaba"),
+    ("blt001-00169", "The具体内容 of", "The specific content of"),
+    ("blt001-00208", "müteveffâ azatlı成本控制ının", "müteveffâ azatlısının"),
+    ("blt001-00231", "istişhad 이후 şöyle", "istişhad sonrası şöyle"),
+    ("blt001-00244", "The食盐/ulûfe", "The ulûfe"),
+    ("blt001-00280", "by代理人 Ahmed", "by agent Ahmed"),
+    ("blt001-00362", "inkârın确切 lafzı", "inkârın tam lafzı"),
+    ("blt001-00373", "as代理 (legal", "as vekîl (legal"),
+    ("blt001-00375", "a代理ship established", "an agency established"),
+    ("blt001-00415", "whose代理 (agency)", "whose vekâlet (agency)"),
+    ("blt001-00432", "acknowledgement面对面 and", "acknowledgement face to face and"),
+    ("blt001-00508", "exalted门槛/porte.", "exalted threshold (porte)."),
+    ("blt001-00530", "The代理 of the exalted", "On behalf of the exalted"),
+    ("blt001-00561", "No价格为 stated", "No price is stated"),
+    ("blt001-00568", "made a的决定 regarding", "made a decision regarding"),
+    ("has010-00004", "The文本 distinguishes", "The text distinguishes"),
+    ("has010-00098", "all its附属 and", "all its dependencies and"),
+    ("has010-00155", "The动因/legal effect", "The legal effect"),
+    ("ada001-00085", "Bešе", "Beşe"),
+    ("ana001-00053", "kimselerден", "kimselerden"),
+    ("evk673-00173", "гыyabımda", "gıyabımda"),
+    ("ist147-00018", "22 L [Recep]", "22 L [Şevvâl]"),
     ("ada001-00065", "kendi nefsi作为 asâleten", "kendi nefsinden asâleten"),
     ("ana001-00013", "The语 phrase", "The phrase"),
     ("ana001-00056", "within the连续 sequence", "within the continuous sequence"),
@@ -168,6 +280,50 @@ AMOUNTS = [
     ("evk673-00030", "e4", 0, {"currency_original": "guruş"}, "amount is in guruş (lira named only as the rate)"),
     ("evk673-00030", "e4", 1, {"currency_original": "guruş"}, "rate '100 guruş per lira' is in guruş"),
     ("evk673-00171", "e1", 3, {"currency_original": "guruş"}, "rate '100 guruş per lira' is in guruş"),
+    ("bab151-00339", "e5", 0, {"value": 2.25}, "'iki keyl bir şinik' = 2 kile + 1 şinik (a quarter kile) = 2.25 (was 2.5)"),
+    ("bab151-00339", "e5", 1, {"value": 2.25}, "'iki keyl bir şinik' = 2 kile + 1 şinik (a quarter kile) = 2.25 (was 2.5)"),
+    ("bab151-00340", "e6", 0, {"value": 2.25}, "'iki keyl bir şinik' = 2 kile + 1 şinik (a quarter kile) = 2.25 (was 2.5)"),
+    ("bab151-00340", "e6", 1, {"value": 2.25}, "'iki keyl bir şinik' = 2 kile + 1 şinik (a quarter kile) = 2.25 (was 2.5)"),
+]
+AMOUNTS += [
+    ("ksm059-00010", "e8", 0, {"value": 121400.0}, "'bir yük yirmi bir bin dört yüz akçe' = 121,400 (was 121,000)"),
+    ("ksm059-00038", "e3", 0, {"value_text": "elli bir bin dört yüz altmış üç akçe"}, "value text as in the source ('elli bir bin' = 51,463)"),
+    ("ksm059-00074", "e8", 0, {"value": 391060.0}, "'üç yük doksan bir bin altmış akçe' = 391,060 (was 3,091,060)"),
+    ("ksm059-00226", "e2", 1, {"value_text": "bin sekiz yüz kırk dört guruş"}, "value text was the loan term; the amount is 1,844 guruş"),
+    ("ksm059-00239", "e2", 0, {"value_text": "meblağ-ı merkūm"}, "value text was a date phrase; the amount is the said sum"),
+    ("ksm059-00401", "e3", 0, {"value_text": "elli bir bin dört yüz yetmiş akçe"}, "value text as in the source ('elli bir bin' = 51,470)"),
+    ("krt001-00102", "e2", 0, {"value": 184.0}, "'yüz seksen dört kıt‘a esedî guruş' = 184 (was 164)"),
+    ("ahi001-00016", "e1", 0, {"value": 1350000.0}, "'on üç yük elli bin akçe' = 1,350,000 (was 1,305,000)"),
+    ("ahi001-00142", "e1", 0, {"value": 890.0},
+     "unit price per cow: 'dokuzar yü[z] onar' is garbled in the edition; 890 = the stated total 22,250 / 25 cows (was 91)"),
+    ("ahi001-00300", "e9", 0, {"value": 395049.0}, "'üç yük <<bin>> doksan beş bin kırk dokuz' = 395,049; << >> marks a deleted word (was 3,095,049)"),
+    ("ahi001-00300", "e9", 2, {"value": 279788.0}, "'iki yük yetmiş dokuz bin yedi yüz seksen sekiz' = 279,788 (was 2,079,788)"),
+    ("ahi001-00412", "e4", 1, {"value": 210000.0}, "'iki yük on bin' = 210,000; with 45,000 in cash it makes the stated 255,000 (was 215,000)"),
+    ("ahi001-00423", "e6", 1, {"value": 12000.0}, "'on [i]ki bin fâide' = 12,000; its half is the 6,000 claimed (was 11,000)"),
+    ("ahi001-00480", "e8", 0, {"value": 416.3125}, "416 guruş + rub‘ (1/4) + nısf sümün (1/16) = 416.3125 (was 416.5625)"),
+    ("bsk063-00223", "e4", 1, {"value": 120.0}, "yearly rent 'yüz yirmi akçe' = 120 (was 125, the advance in guruş)"),
+    ("bsk063-00342", "e1", 0, {"value": 1055.0}, "'bin elli beş ... akçe' = 1,055 (was 1,155)"),
+    ("bsk063-00237", "e1", 2, {"value": 0.5}, "'iki tanesi bir akçeye' = two for one akçe, a unit price of 0.5; automatic change to 1 reverted"),
+    ("rsm080-00213", "e2", 0, {"value_text": "meblağ-ı mezbûrun cümlesine"}, "value text was a date phrase; the amount is the said 5,200 kuruş"),
+    ("bab151-00035", "e8", 0, {"value": 2500.0},
+     "price 'iki bin beş guruş' is the later 'meblağ-ı mezbûr iki bin beş yüz guruş' (edition omits 'yüz'); automatic change to 2,005 reverted"),
+    ("mah003-00029", "e3", 0, {"value": 4001.0}, "'ol mikdâr' refers back to 'dört bin bir guruş' = 4,001 (was 4,100)"),
+    ("blt001-00562", "e6", 0, {"value": 20248.0}, "refers back to 'yirmi bin iki yüz kırk sekiz akçe' = 20,248 (was 22,248)"),
+    ("blt001-00562", "e6", 1, {"value": 20248.0}, "refers back to 'yirmi bin iki yüz kırk sekiz akçe' = 20,248 (was 22,248)"),
+    ("blt001-00562", "e7", 0, {"value": 20248.0}, "refers back to 'yirmi bin iki yüz kırk sekiz akçe' = 20,248 (was 22,248)"),
+    ("rsm080-00185", "e7", 0, {"value": 900.0},
+     "'meblağ-ı mezbûr dokuz riyâlî kuruş' is the earlier 'dokuz yüz riyâlî kuruş' (edition omits 'yüz'); automatic change to 9 reverted"),
+    ("rsm080-00268", "e3", 1, {"value": 520000.0}, "'beş yük yirmi bin akçe' = 520,000 (a yük is 100,000; was 52,000)"),
+    ("blt001-00086", "e2", 0, {"value": 116.0, "value_text": "yüz on altı altın sikke",
+                               "evidence": "tâmmü’l-vezn sahîhü’l-ayâr yüz on altı altın sikke hakkı vardır"},
+     "'yüz on altı altın sikke' = 116 gold coins (was 110; the model dropped 'altı')"),
+    ("blt001-00103", "e2", 0, {"value_text": "yevmî on altı akçe", "evidence": "yevmî on altı akçe ulûfeye mutasarrıf olan"},
+     "value text as in the source ('on altı akçe' = 16)"),
+    ("has010-00021", "e2", 23, {"value_text": "üç aded direk yüz elli akçe"}, "value text as in the source ('aded')"),
+    ("has010-00112", "e3", 0, {"value_text": "3770 yalnız üç bin"},
+     "value text as in the source; the words continue in the next table cell ('yedi yüz yetmiş akçedir')"),
+    ("has010-00010", "e2", 1, {"value": 120.0},
+     "'yüz yirmisi bir guruş olmak vechi üzre' is the rate (120 akçe to the guruş), not 121; automatic change reverted"),
 ]
 # (record, event, value texts, note): amount entries that are not amounts
 DROP_AMOUNTS = [
@@ -177,8 +333,20 @@ DROP_AMOUNTS = [
     ("usk056-00339", "e1", ("bir mikdâr akçe",), "'bir mikdâr akçe' (some money) has no exact value; model had 0"),
 ]
 
+# (record, field, item prefix): list items that carry no information (stray words from the model)
+DROP_ITEMS = [
+    ("ahi001-00281", "missing_information", "The edited Turkish rendering includes the phrase"),
+    ("mah003-00009", "missing_information", "первый Arabic-origin record marker"),
+]
+# Cyrillic letters that look like Latin ones, typed by the model inside Latin words ('ibrа', 'indе')
+HOMOGLYPHS = str.maketrans("аеорсхуіАЕОРСКМТНВ", "aeopcxyiAEOPCKMTHB")
+MIXED = re.compile(r"\w*[a-zA-Zçğıöşüâîû][\w’']*")
+CYR = re.compile(r"[\u0400-\u04ff]")
+
 # (record, old flag prefix): model flags that only described the stray token, now fixed
 DROP_FLAGS = [
+    ("ksm059-00410", "The phrase 'alîle olup' is followed in the user-provided transcription by the token"),
+    ("ahi001-00281", "The transcription contains the anomalous phrase"),
     ("ada001-00065", "The transcription appears to contain a stray non-Ottoman phrase"),
     ("bab151-00214", "A token '"),
     ("evk673-00106", "The English translation field includes the non-English word"),
@@ -187,6 +355,8 @@ DROP_FLAGS = [
 
 # (record, event id, old key, new key)
 ATTR_KEYS = [
+    ("krt001-00042", None, "目的", "purpose"),
+    ("rsm080-00262", None, "土地owner_knowledge_turkish", "landowner_knowledge_turkish"),
     ("ana001-00161", None, "credibility描述", "credibility_description"),
     ("evk673-00109", None, "代理_number", "proxy_number"),
     ("eyp082-00211", None, "petition为什么说", "petition_statement"),
@@ -295,6 +465,37 @@ def main():
             note(x, f"attribute key renamed to '{new}'" + ("" if CJK.search(old) else f" (was '{old}')"))
             save(f, d)
             changed[rid] = changed.get(rid, 0) + n
+    for rid, fld, prefix in DROP_ITEMS:
+        f, d = load(rid)
+        x = d["extraction"]
+        keep = [v for v in x.get(fld, []) if not v.startswith(prefix)]
+        if len(keep) != len(x.get(fld, [])):
+            x[fld] = keep
+            note(x, f"removed a {fld} item that was a stray phrase from the model")
+            save(f, d)
+            changed[rid] = changed.get(rid, 0) + 1
+    # Cyrillic look-alike letters inside Latin words
+    for f in sorted(D.glob("*.json")):
+        if not f.name.startswith(VOLS):
+            continue
+        d = json.loads(f.read_text())
+        x = d.get("extraction")
+        if not x:
+            continue
+        n = 0
+        for obj, k in list(walk(x)):
+            v = obj[k]
+            if not CYR.search(v):
+                continue
+            new = MIXED.sub(lambda m: m.group(0).translate(HOMOGLYPHS) if CYR.search(m.group(0)) and not CYR.search(
+                m.group(0).translate(HOMOGLYPHS)) else m.group(0), v)
+            if new != v:
+                obj[k] = new
+                n += 1
+        if n:
+            note(x, "Cyrillic look-alike letters typed by the model inside Latin words replaced")
+            save(f, d)
+            changed[f.stem] = changed.get(f.stem, 0) + n
     # amounts
     for rid, eid, idx, upd, msg in AMOUNTS:
         f, d = load(rid)

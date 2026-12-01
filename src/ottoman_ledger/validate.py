@@ -334,7 +334,8 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
                 if "dirhem" in co:
                     named |= {"dirhem_money", "other"}  # dirhem is also a weight (e.g. of silver)
                 if re.search(r"\byük\b", (a.get("value_text") or "").lower()):
-                    named.add("yuk")
+                    # yük (100,000) also counts non-money units, e.g. inheritance shares ('kırk yük ... sehm')
+                    named |= {"yuk"} if named else {"yuk", "other", "none"}
                 if "kurus" in named:
                     named.add("foreign_silver_coin")
                 if named and a["currency_normalized"] not in named:

@@ -5,16 +5,24 @@ Istanbul's Islamic courts (16th to 19th century), about 54,600 court records. Ea
 translated into modern Turkish and English and broken down into atomic, source-supported events.
 The output is one denormalized Parquet file in which every row is one event.
 
-**Current release: 9 of the 100 registers** (2,303 court records). Each record comes with its
+**Current release: 17 of the 100 registers** (5,548 court records, 1557 to 1884). Each record comes with its
 full transcription and modern Turkish and English translations.
 
 | register | court | years | records |
 |---|---|---|---|
-| ada001 | Adalar (Princes' Islands) | H. 1178-1184 / 1764-1771 | 182 |
+| blt001 | Balat | H. 964-965 / 1557-1558 | 572 |
 | glt007 | Galata | H. 985-986 / 1577-1578 | 223 |
 | usk056 | Üsküdar | H. 990-991 / 1582-1583 | 497 |
+| evm001 | Evkâf Muhasebesi | H. 1042-1044 / 1632-1635 | 282 |
+| rsm080 | Rumeli Sadâreti | H. 1057-1059 / 1647-1649 | 292 |
+| bsk063 | Beşiktaş | H. 1061-1062 / 1651-1652 | 381 |
+| ahi001 | Ahî Çelebi | H. 1063-1064 / 1652-1653 | 534 |
 | eyp082 | Eyüp | H. 1081 / 1670-1671 | 233 |
+| has010 | Hasköy | H. 1085-1090 / 1674-1679 | 262 |
+| krt001 | Kartal | H. 1128-1133 / 1716-1721 | 491 |
+| ksm059 | Kısmet-i Askeriyye | H. 1143 / 1730-1731 | 431 |
 | bab151 | Bâb | H. 1143-1144 / 1731 | 461 |
+| ada001 | Adalar (Princes' Islands) | H. 1178-1184 / 1764-1771 | 182 |
 | ist147 | İstanbul | H. 1241-1242 / 1826 | 141 |
 | ana001 | Anadolu Sadâreti | H. 1247-1250 / 1831-1834 | 185 |
 | mah003 | Mahfel-i Şer‘iyyât | H. 1273-1274 / 1857 | 143 |
@@ -91,8 +99,9 @@ python scripts/repair_schema.py ist147      # deterministic fixes, no API calls:
 python scripts/curate_auto.py ist147        #   enum/schema repair, amounts as written,
 python scripts/curate_generic.py ist147     #   dangling references; scripts/curate_<vol>.py = hand fixes
 python scripts/curate_manual.py             # hand fixes across registers: stray non-Latin words, misreadings, Istanbul names
+python scripts/retranslate.py <record_id>   # re-translate a record whose translation a hand check found incomplete (API)
 ottoman-ledger geocode --model hy4-flash --sample volume:ist147
-ottoman-ledger build   --model hy4-flash --sample volume:ada001,glt007,usk056,eyp082,bab151,ist147,ana001,mah003,evk673 --out work/out/ottoman_ledger.parquet
+ottoman-ledger build   --model hy4-flash --sample volume:blt001,glt007,usk056,evm001,rsm080,bsk063,ahi001,eyp082,has010,krt001,ksm059,bab151,ada001,ist147,ana001,mah003,evk673 --out work/out/ottoman_ledger.parquet
 pytest
 ```
 

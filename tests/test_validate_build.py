@@ -110,3 +110,12 @@ def test_number_words_with_endings_typos_and_folios():
     assert T("elliş beş guruş") == 55
     assert T("seksen altına") == 80
     assert 18.75 in A("on sekiz guruş üç rub‘ guruşdan")
+
+
+def test_yuk_of_shares_is_not_money():
+    x = extraction()
+    a = x["events"][0]["amounts"][0]
+    a.update(value=4976640, value_text="kırk dokuz yük yetmiş altı bin altı yüz kırk sehm",
+             currency_original="sehm", currency_normalized="other")
+    codes = {i["code"] for i in validate(x, REC, VOL)[0]}
+    assert "currency_normalization_inconsistent" not in codes
