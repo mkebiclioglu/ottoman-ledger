@@ -82,6 +82,7 @@ export OTTOMAN_LEDGER_SOURCES=/path/to/kadisicilleri   # the 100 PDFs (not distr
 export OPENROUTER_API_KEY=...                           # only for LLM stages
 
 ottoman-ledger corpus                        # deterministic stage, ~2 min, no API
+python scripts/refresh_corpus_dates.py       # after changing dates.py: re-parse corpus dates only
 ottoman-ledger dedupe
 ottoman-ledger sample                        # pilot (102) and annotation (520) samples
 ottoman-ledger extract --model hy4-flash --sample volume:ist147   # one register

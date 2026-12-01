@@ -73,6 +73,20 @@ DISTRIBUTIVE = {"birer": "bir", "ikişer": "iki", "üçer": "üç", "dörder": "
                 "otuzar": "otuz", "kırkar": "kırk", "ellişer": "elli", "altmışar": "altmış", "yetmişer": "yetmiş",
                 "seksener": "seksen", "doksanar": "doksan", "yüzer": "yüz", "biner": "bin"}
 NUM_MORPH = sorted(list(TR_UNITS) + list(TR_TENS) + ["yüz", "bin", "yük"], key=len, reverse=True)
+# typos in the printed editions ('elliş beş', 'otanz', 'kırı bir')
+NUM_TYPOS = {"elliş": "elli", "otanz": "otuz", "otaz": "otuz", "kırı": "kırk"}
+# case / possessive endings on a number word: 'dört yüzünü', 'iki binini', 'yüz kırkını', 'beş yüzden'
+NUM_ENDINGS = ("ünü", "ünün", "ü", "ün", "unu", "u", "ini", "ını", "inin", "ının", "i", "ı", "in", "ın", "sini", "sın",
+               "sin", "si", "sı", "den", "dan", "ten", "tan", "e", "a", "ye", "ya", "de", "da", "ne", "na")
+
+
+def _strip_num_ending(tok: str) -> str:
+    if tok in NUM_MORPH or tok.startswith("altın"):  # altın (gold coin), not altı + ending
+        return tok
+    for m in NUM_MORPH:
+        if m != "on" and tok.startswith(m) and tok[len(m):] in NUM_ENDINGS:
+            return m
+    return tok
 
 
 def _split_fused(tok: str) -> list[str]:
@@ -89,9 +103,11 @@ def _split_fused(tok: str) -> list[str]:
 
 def _num_tokens(text: str) -> list[str]:
     # editorial brackets inside words ("yü[z]") are dropped before tokenising
-    t = re.sub(r"[\[\]]", "", text.lower()).replace("â", "a").replace("î", "i").replace("û", "u")
+    t = re.sub(r"\[\d{1,3}[ab]\]", " ", text.lower())  # folio markers '[29a]'
+    t = re.sub(r"[\[\]]", "", t).replace("â", "a").replace("î", "i").replace("û", "u")
     toks = re.findall(r"[a-zçğıöşüâîû]+", t)
     toks = [DISTRIBUTIVE.get(t.replace("altmis", "altmış"), t.replace("altmis", "altmış")) for t in toks]
+    toks = [_strip_num_ending(NUM_TYPOS.get(t, t)) for t in toks]
     return [x for t in toks for x in _split_fused(t)]
 
 
@@ -132,9 +148,15 @@ def turkish_word_amounts(text: str) -> set[float]:
     toks = _num_tokens(text)
     runs = _runs(toks)
     out = {float(v) for v, _ in runs if v is not None}
-    for word, frac in (("sülüs", 1 / 3), ("sulus", 1 / 3), ("rub", 0.25), ("nısf", 0.5), ("nisf", 0.5)):
+    for word, frac in (("sülüsan", 2 / 3), ("sulusan", 2 / 3), ("sülüs", 1 / 3), ("sulus", 1 / 3), ("rub", 0.25),
+                       ("nısf", 0.5), ("nisf", 0.5)):
         if any(t.startswith(word) for t in toks):
             out |= {float(v) + frac for v, _ in runs if v is not None}
+            break
+    # 'on sekiz guruş üç rub‘' = 18 3/4
+    for (v1, _), (v2, end2) in zip(runs, runs[1:]):
+        if v1 is not None and v2 in (1, 2, 3) and end2 < len(toks) and toks[end2].startswith("rub"):
+            out.add(float(v1) + v2 / 4)
     for (v1, end1), (v2, end2) in zip(runs, runs[1:]):
         if v1 is None or v2 is None:
             continue

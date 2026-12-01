@@ -102,3 +102,53 @@ def test_editor_supplied_pairs_agree():
 def test_impossible_day_falls_back_to_month():
     hd = D.parse_expression("sene 991, 12 2200 Zilka‘desinin va‘desi", (990, 991))
     assert hd.precision in ("month", "unresolved")
+
+
+def test_number_words_with_punctuation_and_case_endings():
+    assert D.parse_expression("li-sene hamse ve sittîn ve mi’ete ve elf.", (1178, 1184)).year == 1165
+    assert D.parse_expression("sene hamse ve semânîn ve tis‘a mi’e.", (985, 986)).year == 985
+    assert D.parse_expression("sene sitte ve semânîn ve tis‘a mi’e’de", (985, 986)).year == 986
+
+
+def test_elided_thousand_and_century():
+    # earlier deeds quoted in a later register fall outside its own years
+    assert D.parse_expression("iki yüz otuz iki senesi Zilka‘de’sinde", (1247, 1250)).year == 1232
+    assert D.parse_expression("yüz bir senesi", (1247, 1250)).year == 1101
+    assert D.parse_expression("otuz yedi senesi Şevvali’nin yirmi yedinci günü", (1241, 1242)).year == 1237
+    assert D.parse_expression("li-sene ihdâ ve selâse mi’ete", (1300, 1301)).year == 1301
+    assert D.parse_expression("sene tis‘a ve tis‘în ve tis‘a mi’e", (1241, 1242)).year == 999
+    assert D.parse_expression("787 senesi R 11 günü", (1247, 1250)).year == 787  # explicit digits kept
+
+
+def test_year_words_before_senesi_win():
+    assert D.parse_expression("işbu seksen senesi on iki ay tamâmına değin", (1178, 1184)).year == 1180
+
+
+def test_relative_period_is_not_a_year():
+    hd = D.parse_expression("târîh-i kitâbdan iki sene üç ay mukaddem", (1178, 1184))
+    assert hd.year is None and hd.precision == "unresolved"
+
+
+def test_solar_month_dates():
+    hd = D.parse_expression("fi 22 Temmuz sene [1]340", (1300, 1301))
+    assert (hd.calendar, hd.gregorian_start) == ("rumi", "1924-07-22")
+    hd = D.parse_expression("14 Kânûn-ı sânî sene [1]929", (1300, 1301))
+    assert (hd.calendar, hd.gregorian_start) == ("gregorian", "1929-01-14")
+    hd = D.parse_expression("1 Mart sene 1290", (1289, 1290))
+    assert (hd.calendar, hd.gregorian_start) == ("rumi", "1874-03-13")
+
+
+def test_unresolvable_abbreviated_year():
+    hd = D.parse_expression("Cemâziyelevvel sene 12", (1300, 1301))
+    assert hd.year is None and hd.precision == "unresolved"
+
+
+def test_in_volume_reading_wins_and_durations_are_not_years():
+    assert D.parse_expression("li-sene sitte ve erba‘în ve mi’ete", (1246, 1247)).year == 1246
+    assert D.parse_expression("li-sene hamse ve mi’e", (1000, 1027)).year == 1005
+    assert D.parse_expression("Muharreminden bir sene tamâmına", (964, 965)).year is None
+
+
+def test_folio_marker_and_typo_inside_year():
+    assert D.parse_expression("li-sene ihdâ [40b] ve semânîn ve elf", (1081, 1081)).year == 1081
+    assert D.parse_expression("li-sene ihdâ ve semâmîn ve elf", (1081, 1081)).year == 1081

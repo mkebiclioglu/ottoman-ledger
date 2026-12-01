@@ -144,6 +144,7 @@ TEENS_TEN = {"aser": 10, "asere": 10, "asr": 10, "asar": 10, "aşer": 10, "aşer
 TENS = {
     "isrin": 20, "işrin": 20, "selasin": 30, "erbain": 40, "hamsin": 50, "sittin": 60, "sebin": 70,
     "semanin": 80, "tisin": 90,
+    "sitti": 60, "semamin": 80,  # edition typos 'sittî', 'semâmîn' (ahi001, bab011)
 }
 HUNDREDS = {"mie": 100, "miete": 100, "mia": 100, "miet": 100, "mieteyn": 200, "mietey": 200, "mieteyni": 200}
 THOUSAND = {"elf": 1000, "elfeyn": 2000}
@@ -160,9 +161,25 @@ ORDINAL_DAYS = {
 CONNECTORS = {"ve", "vel", "v", "min", "li", "le", "mine", "fi", "fil", "sene", "senete", "seneti", "senesi", "i", "l", "el", "ul"}
 
 
+_AR_WORDS = {**UNITS, **TENS, **HUNDREDS, **THOUSAND, **TEENS_TEN}
+_CASE_ENDINGS = ("nden", "ndan", "nde", "nda", "den", "dan", "de", "da", "ye", "ya")
+
+
+def _clean_num_token(tok: str, words: dict) -> str:
+    """'mie.' -> 'mie', 'miede' -> 'mie' (punctuation and Turkish case endings after a number word)."""
+    tok = re.sub(r"[^0-9a-zçğöşü]", "", tok)
+    if tok in words:
+        return tok
+    for end in _CASE_ENDINGS:
+        if tok.endswith(end) and tok[: -len(end)] in words:
+            return tok[: -len(end)]
+    return tok
+
+
 def _strip_article(tok: str) -> str:
+    tok = _clean_num_token(tok, _AR_WORDS)
     for pre in ("ve", "l", "el"):
-        if tok.startswith(pre) and tok[len(pre):] in {**UNITS, **TENS, **HUNDREDS, **THOUSAND, **TEENS_TEN}:
+        if tok.startswith(pre) and tok[len(pre):] in _AR_WORDS:
             return tok[len(pre):]
     return tok
 
@@ -177,6 +194,9 @@ def arabic_number(tokens: list[str]) -> tuple[int | None, int]:
     i = 0
     while i < len(tokens):
         raw = tokens[i]
+        if re.fullmatch(r"\d{1,3}[ab]", raw):  # folio marker inside the year: 'ihdâ [40b] ve semânîn'
+            i += 1
+            continue
         t = _strip_article(raw)
         if t in ("ve", "vel"):
             ve_since_unit = True
@@ -217,6 +237,7 @@ def arabic_number(tokens: list[str]) -> tuple[int | None, int]:
 def turkish_number(tokens: list[str]) -> tuple[int | None, int]:
     total, cur, consumed, any_num = 0, 0, 0, False
     for i, t in enumerate(tokens):
+        t = _clean_num_token(t, TR_NUM)
         if t not in TR_NUM:
             break
         v = TR_NUM[t]
@@ -253,6 +274,7 @@ class HijriDate:
     uncertainty_days: int | None = None
     method: str = "tabular-islamic-civil-epoch; Unat-equivalent; +/-2 days for lunar sighting"
     notes: list[str] = field(default_factory=list)
+    calendar: str = "hijri"  # hijri | rumi | gregorian
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -323,11 +345,75 @@ def _month_in(folded: str):
     return None, None
 
 
+RELATIVE_RE = re.compile(r"\b(?:tarih\w*|kitabdan|ilamdan)\b(?:\s+\S+){0,5}?\s+sene\w*\b.*\b(?:mukaddem\w*|evvel|sonra\w*|tamamina|zarfinda|muddet\w*)")
+SOLAR_MONTHS = [(1, r"kanun\s*i?\s*sani"), (12, r"kanun\s*i?\s*evvel"), (10, r"tesrin\s*i?\s*evvel"),
+                (11, r"tesrin\s*i?\s*sani"), (2, r"subat"), (3, r"mart"), (4, r"nisan"), (5, r"mayis"),
+                (6, r"haziran"), (7, r"temmuz"), (8, r"agustos"), (9, r"eylul")]
+SOLAR_RE = re.compile(r"\b(\d{1,2})\s+(" + "|".join(f"(?P<s{m}>{p})" for m, p in SOLAR_MONTHS)
+                      + r")\w*\s+(?:sene\s+)?(\d{3,4})\b")
+
+
+def _infer_elided(hd: "HijriDate", year: int, words: list[str], vy: tuple[int, int] | None) -> int:
+    """Years written in words often leave out the thousand ('iki yüz otuz beş senesi' = 1235) or the
+    thousand and the century ('otuz yedi senesi'). Earlier deeds quoted in a register fall outside its
+    own years, so the century is the latest one that does not pass the volume's end."""
+    if vy is None or any(w in ("bin", "elf", "elfeyn") for w in words):
+        return year
+    has_hundreds = any(w in ("yuz", "yüz") or w in HUNDREDS for w in words)
+    if year < 1000:
+        # a reading inside the volume's own years wins (also rescues slips such as 'mi'ete' for 'mi'eteyn')
+        for base in (900, 1000, 1100, 1200, 1300):
+            if vy[0] - 2 <= base + year <= vy[1] + 2 and (year < 300 or vy[0] >= 1000):
+                hd.year_inferred_from_volume = True
+                hd.notes.append("century of abbreviated year inferred from volume date range")
+                return base + year
+    if year < 100 and not has_hundreds:
+        cands = [base + year for base in (900, 1000, 1100, 1200, 1300) if base + year <= vy[1] + 2]
+        if cands:
+            hd.year_inferred_from_volume = True
+            hd.notes.append("thousand and century left out in the text; latest century before the volume taken")
+            return max(cands)
+    elif has_hundreds and year < 1000 and vy[0] >= 1000 and year + 1000 <= vy[1] + 50:
+        hd.year_inferred_from_volume = True
+        hd.notes.append("thousand left out in the text ('iki yüz ...' = 1200 ...)")
+        return year + 1000
+    return year
+
+
+def _parse_solar(hd: "HijriDate", f: str) -> bool:
+    """Solar-month dates ('22 Temmuz sene [1]340', '14 Kânûn-ı sânî [1]929'): Rumi (fiscal) years below
+    1900, Gregorian years from 1900. Rumi: +584 years (+585 in Jan-Feb) on the Julian calendar until
+    the 1917 reform, then Gregorian months with year + 584."""
+    m = SOLAR_RE.search(f)
+    if not m:
+        return False
+    day, year = int(m.group(1)), int(m.group(len(SOLAR_MONTHS) + 3))
+    month = next(int(k[1:]) for k, v in m.groupdict().items() if v)
+    if year >= 1900:
+        jdn, hd.calendar, hd.method = gregorian_to_jdn(year, month, day), "gregorian", "gregorian year with Ottoman month name"
+    elif year >= 1333:
+        jdn, hd.calendar, hd.method = gregorian_to_jdn(year + 584, month, day), "rumi", "rumi after the 1917 reform: year + 584"
+    elif year >= 1200:
+        gy = year + 584 if month >= 3 else year + 585
+        jdn, hd.calendar, hd.method = julian_to_jdn(gy, month, day), "rumi", "rumi before 1917: Julian calendar, year + 584 (+585 Jan-Feb)"
+    else:
+        return False
+    hd.precision = "day"
+    hd.gregorian_start = hd.gregorian_end = iso(jdn_to_gregorian(jdn))
+    hd.julian_start = hd.julian_end = iso(jdn_to_julian(jdn))
+    hd.western_civil_start = hd.western_civil_end = western_civil(jdn)
+    hd.uncertainty_days = 0
+    hd.notes.append(f"{hd.calendar} date ({day}.{month}.{year} as written)")
+    return True
+
+
 def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> HijriDate:
     """Parse one date expression (the verbatim passage) into Hijri components."""
     hd = HijriDate(expression=expr, span=None)
     f = fold(expr)
     month, mm = _month_in(f)
+    if month is None and _parse_solar(hd, f):
+        return hd
     # numeric abbreviated month: "15 Ra 1178", "Fî 3 Za sene 1180"
     if month is None:
         low = expr.lower().replace("[", "").replace("]", "").replace("i̇", "i")
@@ -359,32 +445,45 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
 
     # year: digits after "sene" (with [1]178 style editor brackets already folded) or Arabic/Turkish words
     ym = YEAR_DIGITS_RE.search(f)
+    words_used: list[str] = []
     if ym:
         hd.year = int(ym.group(1) or ym.group(2))
+        if hd.year < 300 and volume_years:
+            # abbreviated year ("sene 78"): take the century that falls inside the volume's range
+            for base in (900, 1000, 1100, 1200, 1300):
+                if volume_years[0] - 2 <= base + hd.year <= volume_years[1] + 2:
+                    hd.year = base + hd.year
+                    hd.year_inferred_from_volume = True
+                    hd.notes.append("century of abbreviated year inferred from volume date range")
+                    break
+            else:
+                hd.notes.append(f"abbreviated year {hd.year}: century not inferable from the volume")
+                hd.year = None
     else:
-        sm = SENE_RE.search(f)
-        if sm:
-            toks = f[sm.end():].split()
-            # skip 'li', 'min'
-            while toks and toks[0] in ("li", "min", "mine"):
-                toks = toks[1:]
-            val, n = arabic_number(toks)
-            if val is None:
-                val, n = turkish_number(toks)
-            hd.year = val
-        if hd.year is None:
-            # "bin yüz yetmiş yedi senesi" (Turkish words before 'senesi')
-            tm = re.search(r"((?:\b(?:bin|yuz|yüz|bir|iki|uc|üç|dort|dört|bes|beş|alti|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kirk|kırk|elli|altmis|altmış|yetmis|yetmiş|seksen|doksan)\b\s*)+)senesi", f)
-            if tm:
-                hd.year, _ = turkish_number(tm.group(1).split())
-    if hd.year is not None and hd.year < 300 and volume_years:
-        # abbreviated year ("sene 78"): take the century that falls inside the volume's range
-        for base in (900, 1000, 1100, 1200, 1300):
-            if volume_years[0] - 2 <= base + hd.year <= volume_years[1] + 2:
-                hd.year = base + hd.year
-                hd.year_inferred_from_volume = True
-                hd.notes.append("century of abbreviated year inferred from volume date range")
-                break
+        # "bin yüz yetmiş yedi senesi", "iki yüz otuz beş senesi" (Turkish words before 'sene...')
+        # 'senesi...' only: a bare 'bir sene' / 'iki sene üç ay' is a duration, not a year label
+        tm = re.search(r"((?:\b(?:bin|yuz|yüz|bir|iki|uc|üç|dort|dört|bes|beş|alti|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kirk|kırk|elli|altmis|altmış|yetmis|yetmiş|seksen|doksan)\b\s*)+)senesi\w*", f)
+        if tm:
+            words_used = tm.group(1).split()
+            hd.year, _ = turkish_number(words_used)
+        else:
+            sm = SENE_RE.search(f)
+            if sm:
+                toks = f[sm.end():].split()
+                # skip 'li', 'min'
+                while toks and toks[0] in ("li", "min", "mine"):
+                    toks = toks[1:]
+                val, n = arabic_number(toks)
+                if val is None:
+                    val, n = turkish_number(toks)
+                hd.year = val
+                words_used = [_strip_article(t) for t in toks[:n]]
+        if hd.year is not None:
+            if hd.year < 100 and RELATIVE_RE.search(f):
+                hd.notes.append(f"relative period ({hd.year} years) counted from the document, not a calendar year")
+                hd.year = None
+            else:
+                hd.year = _infer_elided(hd, hd.year, words_used, volume_years)
 
     # day
     for q, rx in QUAL_PATTERNS:
@@ -505,7 +604,7 @@ def find_dates(text: str, volume_years: tuple[int, int] | None = None) -> list[H
 def registration_date(text: str, volume_years: tuple[int, int] | None = None) -> HijriDate | None:
     """The record's own date: conventionally the last date formula of the record,
     usually introduced by 'Tahrîren', 'Hurrire', 'Fî' and followed by the witness list."""
-    ds = [d for d in find_dates(text, volume_years) if d.precision != "unresolved"]
+    ds = [d for d in find_dates(text, volume_years) if d.precision != "unresolved" and d.calendar == "hijri"]
     if not ds:
         return None
     last = ds[-1]

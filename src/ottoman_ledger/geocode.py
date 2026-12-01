@@ -52,15 +52,15 @@ def fold(s: str) -> str:
 def base_name(name: str) -> str:
     n = re.sub(r"[‘’'`]", "’", name.strip())
     n = TYPE_SUFFIX.sub("", n)
-    n = re.sub(r"^(?:medîne-i|mahmiye-i|nefs-i|kasaba-i|karye-i|kazâ-i|nâhiye-i)\s*", "", n, flags=re.I)
+    n = re.sub(r"^(?:medîne-i|mahmiye-i|mahmiye-yi|mahrûse-i|mahruse-i|nefs-i|kasaba-i|karye-i|kazâ-i|nâhiye-i)\s*", "", n, flags=re.I)
     return n.strip(" ,.")
 
 
 # Standard identifications of Ottoman names with modern places (well established in the literature);
 # looked up under the modern name and marked rule=curated_alias.
 CURATED_ALIASES = {
-    "kostantiniyye": "İstanbul", "konstantiniyye": "İstanbul", "deraliyye": "İstanbul", "dersaadet": "İstanbul",
-    "asitane": "İstanbul", "asitaneialiyye": "İstanbul", "asitaneisaadet": "İstanbul", "istanbul": "İstanbul", "islambol": "İstanbul", "mahmiyeiistanbul": "İstanbul",
+    "bogazici": "Boğaziçi", "kostantiniyye": "İstanbul", "konstantiniyye": "İstanbul", "deraliyye": "İstanbul", "dersaadet": "İstanbul",
+    "asitane": "İstanbul", "deralliye": "İstanbul", "asitaneialiyye": "İstanbul", "asitaneisaadet": "İstanbul", "istanbul": "İstanbul", "islambol": "İstanbul", "mahmiyeiistanbul": "İstanbul",
     "sam": "Şam", "samiserif": "Şam", "haleb": "Halep", "misir": "Mısır", "kahire": "Kahire", "burusa": "Bursa",
     "bursa": "Bursa", "edirne": "Edirne", "iznikmid": "İzmit", "izmid": "İzmit", "gekvize": "Gebze", "gegbuze": "Gebze",
     "tekvurdagi": "Tekirdağ", "rodoscuk": "Tekirdağ", "kefe": "Feodosiya", "trabzon": "Trabzon", "sinob": "Sinop",
@@ -80,8 +80,11 @@ PINNED = {
     "Trabzon": ("Q45301", 41.005, 39.7225), "Şam": ("Q3766", 33.51306, 36.29194),
     "Kayseri": ("Q48338", 38.7225, 35.4875), "Sinop": ("Q599416", 42.02667, 35.15111),
     "Tekirdağ": ("Q182009", 40.98333, 27.51667), "Şanlıurfa": ("Q133118", 37.15833, 38.79167),
+    "Boğaziçi": ("Q35958", 41.12, 29.08), "Kahire": ("Q85", 30.04444, 31.23583),
 }
-PIN_TYPES = {"city", "town", "kaza", "nahiye", "other"}
+# Ottoman 'Mısır' called as a city is Cairo (Mısır-ı Kâhire), as a region/country Egypt
+CITY_ONLY_ALIASES = {"misir": "Kahire"}
+PIN_TYPES = {"city", "town", "kaza", "nahiye", "other", "region"}
 # Long Ottoman epithets of Istanbul (folded), e.g. Dârü'l-hilâfeti'l-aliyye Kostantıniyyeti'l-mahmiye
 ISTANBUL_EPITHET = re.compile(r"^(?:medineti|bemakami|darulhilafetilaliyye(?:i|ve)?)?kostantiniyye(?:t[iu]l|i|e?l)?(?:mahmiy+e|mahruse)?$")
 
@@ -100,7 +103,8 @@ NOT_PLACES = {"arnavud", "arnavut", "rum", "frenk", "arab", "acem", "kurd", "tat
 GENERIC_NAMES = {"hamam", "hammam", "carsi", "kilise", "eskikilise", "pinar", "ciftehavuz", "cami", "mescid", "han"}
 # Names reviewed by hand whose only search results are wrong (homonyms in other countries or modern
 # quarters); left unmatched rather than guessed
-REVIEWED_NO_MATCH = {"kite", "tarhala", "isim", "kuhistan", "haslar", "isbat", "sogudlu", "yenisehir", "fener",
+REVIEWED_NO_MATCH = {"hamid",  # Hamid sancak (Isparta); search returns a village in Iran
+                     "kite", "tarhala", "isim", "kuhistan", "haslar", "isbat", "sogudlu", "yenisehir", "fener",
                      "murtazaabad", "sufla", "kesab"}
 
 
@@ -210,10 +214,12 @@ class Gazetteer:
             alias = CURATED_ALIASES.get(fold(name))
             if not alias and ISTANBUL_EPITHET.match(fold(name)):
                 alias = "İstanbul"
+            if pl["place_type"] in ("city", "town") and fold(name) in CITY_ONLY_ALIASES:
+                alias = CITY_ONLY_ALIASES[fold(name)]
             if alias in PINNED and pl["place_type"] in PIN_TYPES:
                 qid, lat, lon = PINNED[alias]
                 self.data[k] = {"name": name, "qid": qid, "label_tr": alias, "lat": lat, "lon": lon,
-                                "description": "city (pinned by hand)", "rule": "curated_alias:pinned"}
+                                "description": f"{alias} (pinned by hand)", "rule": "curated_alias:pinned"}
                 stats["local_matched"] += 1
                 continue
             if not alias and pl["place_type"] in ("village", "mahalle", "town"):

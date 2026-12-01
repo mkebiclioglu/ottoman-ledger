@@ -11,11 +11,29 @@
 Every change is logged in record_ambiguity_flags as 'curation: ...'.
 Run after curate_auto.py / curate_generic.py, then geocode and build.
 """
+import functools
 import json
 import re
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from ottoman_ledger.validate import fold, supported  # noqa: E402
+
 D = Path(__file__).resolve().parents[1] / "work" / "extractions" / "hy4-flash"
+@functools.cache
+def SOURCES() -> dict:
+    """record id -> transcription text, from the corpus."""
+    out = {}
+    for line in (D.parents[1] / "corpus" / "records.jsonl").read_text(encoding="utf-8").split("\n"):
+        if line.strip():
+            r = json.loads(line)
+            out[r["record_id"]] = r["text"]
+    return out
+
+
+# released registers; add new ones here
+VOLS = ("glt007", "usk056", "eyp082", "bab151", "ada001", "ist147", "ana001", "mah003", "evk673")
 
 # (record, old text, new text): replaced in every string field of the extraction
 TEXT = [
@@ -126,6 +144,39 @@ TEXT_NOTES = {
     "mah003-00126": "registration month 'Ra' = Rebî‘ülevvel (3), model value 9 corrected",
 }
 
+# (record, event, amount index, field updates, note): amounts checked by hand against the transcription
+AMOUNTS = [
+    ("bab151-00268", "e2", 0, {"value": 231410.0}, "'iki yük otuz bir bin dört yüz on akçe' = 231,410 (was 210,410)"),
+    ("bab151-00279", "e2", 1, {"value": 1140036.0}, "'on bir yük kırk bin otuz altı akçe' = 1,140,036 (was 11,040,036)"),
+    ("bab151-00279", "e2", 2, {"value": 1142036.0}, "'on bir yük kırk iki bin otuz altı akçe' = 1,142,036 (was 11,042,036)"),
+    ("bab151-00279", "e3", 0, {"value": 1142036.0}, "'on bir yük kırk iki bin otuz altı akçe' = 1,142,036 (was 11,042,036)"),
+    ("bab151-00285", "e6", 0, {"value": 146.0, "value_text": "yüz kırk altı sehim"},
+     "share is 146 of 160 sehim ('yüz altmış sehimden ... yüz kırk altı sehim'), was 180"),
+    ("evk673-00071", "e2", 2, {"value": 3006.0}, "'üç bin altı zirâ‘' = 3,006 as written (was 3,606)"),
+    ("evk673-00071", "e6", 0, {"value": 200.0}, "20,000 guruş at 100 guruş per lira = 200 lira (was 20)"),
+    ("eyp082-00113", "e5", 0, {"value_text": "beş yük yirmi bin akçe", "currency_original": "akçe", "currency_normalized": "akce"},
+     "520,000 is 'beş yük yirmi bin akçe', in akçe, not esedî guruş"),
+    ("ist147-00019", "e15", 1, {"value": 1747.0},
+     "'bin yedi kırk yedi forint' read 1,747 (edition omits 'yüz'): the stated total 6,520 only adds up with 1,747"),
+    ("ist147-00019", "e15", 9, {"value": 2117.0}, "'iki bin yüz on yedi' = 2,117 = 1,526 + 441 + 150 (was 2,217)"),
+    ("mah003-00122", "e1", 0, {"value": 2000.0, "value_text": "iki bin guruş"}, "principal 'iki bin guruş' = 2,000 (was 2,200)"),
+    ("mah003-00127", "e6", 0, {"value": 728.583333, "currency_original": "guruş", "currency_normalized": "kurus"},
+     "728 guruş 23 para 1 akçe = 728 + 23/40 + 1/120 guruş"),
+    ("usk056-00024", "e1", 0, {"value_text": "kırk altı altın"}, "value_text as in the source ('kırk altı altın' = 46)"),
+    ("evk673-00030", "e3", 0, {"currency_original": "guruş"}, "amount is in guruş (lira named only as the rate)"),
+    ("evk673-00030", "e3", 1, {"currency_original": "guruş"}, "rate '100 guruş per lira' is in guruş"),
+    ("evk673-00030", "e4", 0, {"currency_original": "guruş"}, "amount is in guruş (lira named only as the rate)"),
+    ("evk673-00030", "e4", 1, {"currency_original": "guruş"}, "rate '100 guruş per lira' is in guruş"),
+    ("evk673-00171", "e1", 3, {"currency_original": "guruş"}, "rate '100 guruş per lira' is in guruş"),
+]
+# (record, event, value texts, note): amount entries that are not amounts
+DROP_AMOUNTS = [
+    ("ist147-00007", "e1", ("sekizinci", "on dördüncü"), "room ordinals 'sekizinci', 'on dördüncü' are not quantities"),
+    ("usk056-00047", "e4", ("birkaç bin akçe",), "'birkaç bin akçe' (several thousand) has no exact value; model had 3,000"),
+    ("usk056-00047", "e5", ("birkaç bin akçe",), "'birkaç bin akçe' (several thousand) has no exact value; model had 3,000"),
+    ("usk056-00339", "e1", ("bir mikdâr akçe",), "'bir mikdâr akçe' (some money) has no exact value; model had 0"),
+]
+
 # (record, old flag prefix): model flags that only described the stray token, now fixed
 DROP_FLAGS = [
     ("ada001-00065", "The transcription appears to contain a stray non-Ottoman phrase"),
@@ -148,7 +199,6 @@ CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
 ISTANBUL = re.compile(r"^(?:der[-‘']?al+iy+e|dersa[‘']?[âa]det|[âa]sit[âa]ne(?:-i (?:aliyye|sa[‘']?[âa]det))?|[İIi]sl[âa]mbol)", re.I)
 # endings the model copied from the running text (case + 1st-person possessive of imperial orders)
 ENDING = re.compile(r"(?:’|')?(?:imden|imde|ime|im|mden|meden|me|m)?(?:’|')?(?:ye|yi|de|den|da|dan|e|a)?$")
-CANON = {"deralliye": "Der-aliyye"}
 
 
 def canonical_istanbul(name: str) -> str | None:
@@ -159,8 +209,7 @@ def canonical_istanbul(name: str) -> str | None:
     if rest and not ENDING.fullmatch(rest):
         return None  # longer phrase (a market, a street): leave as written
     base = m.group(0)
-    key = re.sub(r"[^a-z]", "", base.lower().replace("‘", ""))
-    return CANON.get(key, base)
+    return base
 
 
 def walk(o):
@@ -246,6 +295,33 @@ def main():
             note(x, f"attribute key renamed to '{new}'" + ("" if CJK.search(old) else f" (was '{old}')"))
             save(f, d)
             changed[rid] = changed.get(rid, 0) + n
+    # amounts
+    for rid, eid, idx, upd, msg in AMOUNTS:
+        f, d = load(rid)
+        x = d["extraction"]
+        a = next(e for e in x["events"] if e["event_id"] == eid)["amounts"][idx]
+        if any(a.get(k) != v for k, v in upd.items()):
+            a.update(upd)
+            note(x, f"{eid} amount {idx}: {msg}")
+            save(f, d)
+            changed[rid] = changed.get(rid, 0) + 1
+    for rid, eid, texts, msg in DROP_AMOUNTS:
+        f, d = load(rid)
+        x = d["extraction"]
+        e = next(e for e in x["events"] if e["event_id"] == eid)
+        if any(a.get("value_text") in texts for a in e["amounts"]):
+            keep = [i for i, a in enumerate(e["amounts"]) if a.get("value_text") not in texts]
+            remap = {old: new for new, old in enumerate(keep)}
+            e["amounts"] = [e["amounts"][i] for i in keep]
+            for a in e["amounts"]:
+                if a.get("equivalent_to_index") is not None:
+                    a["equivalent_to_index"] = remap.get(a["equivalent_to_index"])
+            for s_ in e.get("assets", []):
+                if s_.get("value_amount_index") is not None:
+                    s_["value_amount_index"] = remap.get(s_["value_amount_index"])
+            note(x, f"{eid}: amount removed: {msg}")
+            save(f, d)
+            changed[rid] = changed.get(rid, 0) + 1
     # single-field fixes
     f, d = load("mah003-00126")
     for dt in d["extraction"]["dates"]:
@@ -263,11 +339,53 @@ def main():
         note(d["extraction"], "e1 category religious_conversion -> civil_justice (a claim of legal majority, no conversion)")
         save(f, d)
         changed["evk673-00058"] = changed.get("evk673-00058", 0) + 1
+    # event types: stray spaces / capitals / spaces inside ('  Appointment of agent' -> 'appointment_of_agent')
+    for f in sorted(D.glob("*.json")):
+        if not f.name.startswith(VOLS):
+            continue
+        d = json.loads(f.read_text())
+        x = d.get("extraction")
+        if not x:
+            continue
+        fixed = []
+        for e in x.get("events", []):
+            for i, s_ in enumerate(e.get("assets", [])):
+                j = s_.get("value_amount_index")
+                if j is not None and not (0 <= j < len(e.get("amounts", []))):
+                    s_["value_amount_index"] = None
+                    fixed.append(f"{e['event_id']} asset {i} value reference {j} removed (no such amount)")
+            t = e.get("event_type") or ""
+            n = re.sub(r"[\s\-]+", "_", t.replace("İ", "i").strip().lower()).strip("_")
+            if n != t:
+                fixed.append(f"{e['event_id']} '{t}' -> '{n}'")
+                e["event_type"] = n
+        src = None
+        for p in x.get("persons", []):
+            vals = p.get("religion_or_status_explicit") or []
+            bad = [v for v in vals if "?" in v or re.search(r"\bno\b|\bnot\b", v)]
+            if bad:
+                p["religion_or_status_explicit"] = [v for v in vals if v not in bad]
+                fixed.append(f"{p['person_id']} uncertain/negated status values removed {bad}")
+            for fld, flag in (("gender_evidence", "gender_explicit"), ("status_evidence", "religion_or_status_explicit")):
+                ev = p.get(fld) or ""
+                if not p.get(flag) or not ev:
+                    continue
+                if src is None:
+                    src = fold(SOURCES()[f.stem])
+                if supported(ev, src):
+                    continue
+                quotes = re.findall(r"[“\"]([^”\"]{3,})[”\"]", ev)
+                if quotes and all(supported(q, src) for q in quotes):
+                    p[fld] = " | ".join(quotes)
+                    fixed.append(f"{p['person_id']} {fld} reduced to the verbatim quote(s)")
+        if fixed:
+            note(x, "tidied: " + "; ".join(fixed))
+            save(f, d)
+            changed[f.stem] = changed.get(f.stem, 0) + len(fixed)
     # Istanbul names
-    vols = ("glt007", "usk056", "eyp082", "bab151", "ada001", "ist147", "ana001", "mah003", "evk673")
     renamed = {}
     for f in sorted(D.glob("*.json")):
-        if not f.name.startswith(vols):
+        if not f.name.startswith(VOLS):
             continue
         d = json.loads(f.read_text())
         x = d.get("extraction")

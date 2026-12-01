@@ -101,3 +101,12 @@ def test_ottoman_lira_is_not_akce():
     a["currency_original"] = "akçe-i Osmânî"
     codes = {i["code"] for i in validate(x, REC, VOL)[0]}
     assert "currency_normalization_inconsistent" in codes
+
+
+def test_number_words_with_endings_typos_and_folios():
+    from ottoman_ledger.validate import turkish_words_to_int as T, turkish_word_amounts as A
+    assert T("üç bin [29a] üç yüz guruş") == 3300
+    assert T("meblağ-ı merkūmun dört yüzünü") == 400
+    assert T("elliş beş guruş") == 55
+    assert T("seksen altına") == 80
+    assert 18.75 in A("on sekiz guruş üç rub‘ guruşdan")

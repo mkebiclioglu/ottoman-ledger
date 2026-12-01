@@ -52,6 +52,7 @@ DESC = {
     "district": "Kaza / nahiye, as written.", "city": "City or town, as written.", "modern_country": "Modern country when identified.",
     "latitude": "WGS84 latitude of the first geocoded event place (modern centroid).", "longitude": "WGS84 longitude.",
     "geographic_precision": "neighborhood_modern_centroid | village_modern_centroid | town | district | city | region | country | unlocated.",
+    "located_place_name": "The place (as written) that latitude/longitude belong to; differs from historical_location_name when the first place is not geocoded.",
     "geocoding_source": "e.g. `wikidata:Q123 (unique_istanbul_match; automatic, unreviewed)`; null when unlocated.",
     "primary_category": "Main thematic category (real_estate, finance_credit_debt, inheritance_wealth, slavery_manumission, ... other).",
     "secondary_categories": "Further applicable categories.", "subcategory": "Free-text snake_case subcategory.",

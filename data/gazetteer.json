@@ -937,7 +937,7 @@
   "rule": "no_exact_settlement_match"
  },
  "ankara|city": {
-  "description": "city (pinned by hand)",
+  "description": "Ankara (pinned by hand)",
   "label_tr": "Ankara",
   "lat": 39.93576,
   "lon": 32.83869,
@@ -946,7 +946,7 @@
   "rule": "curated_alias:pinned"
  },
  "ankara|kaza|ana": {
-  "description": "city (pinned by hand)",
+  "description": "Ankara (pinned by hand)",
   "label_tr": "Ankara",
   "lat": 39.93576,
   "lon": 32.83869,
@@ -961,7 +961,7 @@
   "rule": "curated_alias:ambiguous"
  },
  "ankara|town|ana": {
-  "description": "city (pinned by hand)",
+  "description": "Ankara (pinned by hand)",
   "label_tr": "Ankara",
   "lat": 39.93576,
   "lon": 32.83869,
@@ -970,7 +970,7 @@
   "rule": "curated_alias:pinned"
  },
  "ankara|town|bab": {
-  "description": "city (pinned by hand)",
+  "description": "Ankara (pinned by hand)",
   "label_tr": "Ankara",
   "lat": 39.93576,
   "lon": 32.83869,
@@ -979,7 +979,7 @@
   "rule": "curated_alias:pinned"
  },
  "ankara|town|evk": {
-  "description": "city (pinned by hand)",
+  "description": "Ankara (pinned by hand)",
   "label_tr": "Ankara",
   "lat": 39.93576,
   "lon": 32.83869,
@@ -988,7 +988,7 @@
   "rule": "curated_alias:pinned"
  },
  "ankara|town|usk": {
-  "description": "city (pinned by hand)",
+  "description": "Ankara (pinned by hand)",
   "label_tr": "Ankara",
   "lat": 39.93576,
   "lon": 32.83869,
@@ -1315,7 +1315,7 @@
   "rule": "no_exact_settlement_match"
  },
  "asitaneialiyye|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -1324,7 +1324,7 @@
   "rule": "curated_alias:pinned"
  },
  "asitaneialiyye|other": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -1363,7 +1363,7 @@
   "rule": "no_exact_settlement_match"
  },
  "asitaneisaadet|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -1372,7 +1372,7 @@
   "rule": "curated_alias:pinned"
  },
  "asitane|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -2427,6 +2427,15 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "belgrad|city": {
+  "description": "capital and largest city of Serbia Sırbistan'ın başkenti ve en büyük şehri",
+  "label_tr": "Belgrad",
+  "lat": 44.81778,
+  "lon": 20.45694,
+  "name": "Belgrad",
+  "qid": "Q3711",
+  "rule": "unique_or_dominant_match"
+ },
  "bemakamiislambolelmahruse|city": {
   "n_candidates": 0,
   "name": "Be-Makām-ı İslambol el-Mahrûse?",
@@ -2440,7 +2449,7 @@
   "rule": "no_exact_settlement_match"
  },
  "bemakamikostantiniyyetilmahruse|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -2937,13 +2946,13 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "bogazici|region": {
-  "description": "city in Crimea, Ukraine Kırım'da kent",
-  "label_tr": "Kerç",
-  "lat": 45.33861,
-  "lon": 36.46806,
+  "description": "Boğaziçi (pinned by hand)",
+  "label_tr": "Boğaziçi",
+  "lat": 41.12,
+  "lon": 29.08,
   "name": "Boğaziçi",
-  "qid": "Q157065",
-  "rule": "unique_or_dominant_match"
+  "qid": "Q35958",
+  "rule": "curated_alias:pinned"
  },
  "bogazici|waterway|evk": {
   "description": "",
@@ -3268,8 +3277,19 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "bursasehri|city": {
+  "n_candidates": 0,
+  "name": "Bursa şehri",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "bursayamuzafegemlikkazasinatabikabakli|village|mah": {
+  "name": "Bursa’ya muzâfe Gemlik kazâsına tâbi’ Kabaklı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "bursa|city": {
-  "description": "city (pinned by hand)",
+  "description": "Bursa (pinned by hand)",
   "label_tr": "Bursa",
   "lat": 40.19133,
   "lon": 29.08054,
@@ -3278,7 +3298,7 @@
   "rule": "curated_alias:pinned"
  },
  "bursa|other": {
-  "description": "city (pinned by hand)",
+  "description": "Bursa (pinned by hand)",
   "label_tr": "Bursa",
   "lat": 40.19133,
   "lon": 29.08054,
@@ -3287,7 +3307,7 @@
   "rule": "curated_alias:pinned"
  },
  "bursa|town|ana": {
-  "description": "city (pinned by hand)",
+  "description": "Bursa (pinned by hand)",
   "label_tr": "Bursa",
   "lat": 40.19133,
   "lon": 29.08054,
@@ -3296,7 +3316,7 @@
   "rule": "curated_alias:pinned"
  },
  "bursa|town|bab": {
-  "description": "city (pinned by hand)",
+  "description": "Bursa (pinned by hand)",
   "label_tr": "Bursa",
   "lat": 40.19133,
   "lon": 29.08054,
@@ -4524,7 +4544,7 @@
   "rule": "generic_type_not_searched"
  },
  "darulhilafetilaliyyeikostantiniyyetulmahmiyye|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -4533,7 +4553,7 @@
   "rule": "curated_alias:pinned"
  },
  "darulhilafetilaliyyekostantiniyyetilmahmiye|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -4542,7 +4562,7 @@
   "rule": "curated_alias:pinned"
  },
  "darulhilafetilaliyyekostantiniyyetulmahmiyye|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -4551,7 +4571,7 @@
   "rule": "curated_alias:pinned"
  },
  "darulhilafetilaliyyevekostantiniyyetilmahmiye|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -4874,7 +4894,7 @@
   "rule": "no_exact_settlement_match"
  },
  "deraliyye|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -4896,6 +4916,15 @@
   "name": "Der’alliyem’e",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "deralliye|city": {
+  "description": "İstanbul (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
+  "name": "Der’alliye",
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "derasitane|city": {
   "n_candidates": 0,
@@ -5018,7 +5047,7 @@
   "rule": "generic_type_not_searched"
  },
  "dersaadet|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -5551,6 +5580,16 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "edirnedekincifiruz|mahalle|bab": {
+  "name": "Edirne’de Kıncı Firuz",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "edirnedeuskubcuhizir|mahalle|bab": {
+  "name": "Edirne’de Üskübcü Hızır",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "edirneelmahruse|city": {
   "n_candidates": 0,
   "name": "Edirne el-mahrûse",
@@ -5609,6 +5648,11 @@
   "qid": "Q135479137",
   "rule": "istanbul_index_unique"
  },
+ "edirnemahallatindankasimpasayicedid|mahalle|bab": {
+  "name": "Edirne mahallâtından Kasım Paşa-yı cedîd",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "edirnemakaminda|city": {
   "n_candidates": 0,
   "name": "Edirne makamında",
@@ -5627,7 +5671,7 @@
   "rule": "no_exact_settlement_match"
  },
  "edirne|city": {
-  "description": "city (pinned by hand)",
+  "description": "Edirne (pinned by hand)",
   "label_tr": "Edirne",
   "lat": 41.67304,
   "lon": 26.57361,
@@ -5636,7 +5680,7 @@
   "rule": "curated_alias:pinned"
  },
  "edirne|other": {
-  "description": "city (pinned by hand)",
+  "description": "Edirne (pinned by hand)",
   "label_tr": "Edirne",
   "lat": 41.67304,
   "lon": 26.57361,
@@ -5651,7 +5695,7 @@
   "rule": "curated_alias:ambiguous"
  },
  "edirne|town|bab": {
-  "description": "city (pinned by hand)",
+  "description": "Edirne (pinned by hand)",
   "label_tr": "Edirne",
   "lat": 41.67304,
   "lon": 26.57361,
@@ -5660,7 +5704,7 @@
   "rule": "curated_alias:pinned"
  },
  "edirne|town|evk": {
-  "description": "city (pinned by hand)",
+  "description": "Edirne (pinned by hand)",
   "label_tr": "Edirne",
   "lat": 41.67304,
   "lon": 26.57361,
@@ -6659,6 +6703,17 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "galataamalindenkasabaikasimpasadakertehoryedemeklemarufmahalle|mahalle|eyp": {
+  "name": "Galata a’mâlinden kasaba-i Kasımpaşa’da Kertehorye demekle ma’rûf mahalle",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "galataamalindenkasabaikasimpasa|town|eyp": {
+  "n_candidates": 0,
+  "name": "Galata a’mâlinden kasaba-i Kasımpaşa",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "galatacibayetinetabikasabaibesiktas|town|evk": {
   "n_candidates": 0,
   "name": "Galata cibâyetine tâbi’ kasaba-i Beşiktaş",
@@ -6681,6 +6736,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "galataharicindebeyoglunammahaldehuseyinaga|mahalle|ist": {
+  "name": "Galata hâricinde Beyoğlu nâm mahalde Hüseyin Ağa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "galataharicindedortyolagzi|other": {
   "name": "Galata hâricinde Dörtyol ağzı",
   "qid": null,
@@ -6701,10 +6761,25 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "galatakazasinatabikasabaikasimpasadakucukpiyalepasa|mahalle|bab": {
+  "name": "Galata kazâsına tâbi’ kasaba-i Kasım Paşa’da Küçük Piyale Paşa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "galatali|other": {
   "name": "Galatalı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "galatamahallatindankaramustafapasa|mahalle|bab": {
+  "name": "Galata mahallâtından Kara Mustafa Paşa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "galatamahallatindansultanbayezid|mahalle|bab": {
+  "name": "Galata mahallâtından Sultan Bâyezid",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "galatamahkemesi|other": {
   "name": "Galata Mahkemesi",
@@ -6720,6 +6795,11 @@
   "name": "Galatasarayı’ndan",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "galatayamuzafeistinyenahiyesindenefsiistinye|village|mah": {
+  "name": "Galata’ya muzâfe İstinye nâhiyesinde nefs-i İstinye",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "galatayamuzafeistinyenahiyesinetabiyenikoydeosmanreis|mahalle|evk": {
   "name": "Galata’ya muzâfe İstinye nâhiyesine tâbi’ Yeniköy’de Osman Reis",
@@ -6743,8 +6823,19 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "galatayamuzafekasabaikasimpasa|town|evk": {
+  "n_candidates": 0,
+  "name": "Galata’ya muzâfe kasaba-i Kasımpaşa",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "galatayamuzafekasabaitophanedecihangir|mahalle|evk": {
   "name": "Galata’ya muzâfe kasaba-i Tophâne’de Cihangir",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "galatayamuzafekasabaitophanededefterdarebulfazlmahallesi|mahalle|mah": {
+  "name": "Galata’ya muzâfe kasaba-i Tophane’de Defterdâr Ebulfazl mahâllesi",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -6754,7 +6845,22 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "galatayamuzafeordekkasabasikasabmahallesi|town|ist": {
+  "n_candidates": 0,
+  "name": "Galata’ya muzâfe Ördek kasabası [kasab mahallesi]",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "galata|city": {
+  "description": "quarter",
+  "label_tr": "Galata",
+  "lat": 41.02278,
+  "lon": 28.97361,
+  "name": "Galata",
+  "qid": "Q501817",
+  "rule": "historic_town:istanbul_index_unique"
+ },
+ "galata|kaza|bab": {
   "description": "quarter",
   "label_tr": "Galata",
   "lat": 41.02278,
@@ -6818,6 +6924,24 @@
   "rule": "historic_town:istanbul_index_unique"
  },
  "galata|town|glt": {
+  "description": "quarter",
+  "label_tr": "Galata",
+  "lat": 41.02278,
+  "lon": 28.97361,
+  "name": "Galata",
+  "qid": "Q501817",
+  "rule": "historic_town:istanbul_index_unique"
+ },
+ "galata|town|ist": {
+  "description": "quarter",
+  "label_tr": "Galata",
+  "lat": 41.02278,
+  "lon": 28.97361,
+  "name": "Galata",
+  "qid": "Q501817",
+  "rule": "historic_town:istanbul_index_unique"
+ },
+ "galata|town|mah": {
   "description": "quarter",
   "label_tr": "Galata",
   "lat": 41.02278,
@@ -7568,13 +7692,9 @@
   "rule": "generic_type_not_searched"
  },
  "hamid|sancak": {
-  "description": "village in Baruq Rural District, Baruq District, Miandoab County, West Azerbaijan Province, Iran",
-  "label_tr": "Hamid",
-  "lat": 36.99417,
-  "lon": 46.34694,
   "name": "Hamid",
-  "qid": "Q5822843",
-  "rule": "unique_or_dominant_match"
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
  },
  "hammamisufla|mahalle|ana": {
   "name": "Hammâm-ı Süflâ",
@@ -9212,6 +9332,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "iskenderiyemahkemesi|building|evk": {
+  "name": "İskenderiye Mahkemesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "iskenderiye|city": {
   "description": "port city on the Mediterranean coast of Egypt Mısır'ın Akdeniz kıyısında bulunan, ikinci büyük şehri",
   "label_tr": "İskenderiye",
@@ -9286,6 +9411,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "islamboldamustafapasa|mahalle|usk": {
+  "name": "İslâmbol’da Mustafa Paşa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "islamboldan|city": {
   "n_candidates": 0,
   "name": "İslâmbol’dan",
@@ -9310,7 +9440,7 @@
   "rule": "generic_type_not_searched"
  },
  "islambol|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -9993,7 +10123,16 @@
   "rule": "generic_type_not_searched"
  },
  "istanbul|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
+  "name": "İstanbul",
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
+ },
+ "istanbul|kaza|bab": {
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -11546,7 +11685,7 @@
   "rule": "no_exact_settlement_match"
  },
  "kayseriyye|kaza|usk": {
-  "description": "city (pinned by hand)",
+  "description": "Kayseri (pinned by hand)",
   "label_tr": "Kayseri",
   "lat": 38.7225,
   "lon": 35.4875,
@@ -12378,7 +12517,7 @@
   "rule": "no_exact_settlement_match"
  },
  "konya|other": {
-  "description": "city (pinned by hand)",
+  "description": "Konya (pinned by hand)",
   "label_tr": "Konya",
   "lat": 37.87277,
   "lon": 32.49214,
@@ -12393,7 +12532,7 @@
   "rule": "curated_alias:ambiguous"
  },
  "konya|town|ada": {
-  "description": "city (pinned by hand)",
+  "description": "Konya (pinned by hand)",
   "label_tr": "Konya",
   "lat": 37.87277,
   "lon": 32.49214,
@@ -12402,7 +12541,7 @@
   "rule": "curated_alias:pinned"
  },
  "konya|town|ana": {
-  "description": "city (pinned by hand)",
+  "description": "Konya (pinned by hand)",
   "label_tr": "Konya",
   "lat": 37.87277,
   "lon": 32.49214,
@@ -12411,7 +12550,7 @@
   "rule": "curated_alias:pinned"
  },
  "konya|town|bab": {
-  "description": "city (pinned by hand)",
+  "description": "Konya (pinned by hand)",
   "label_tr": "Konya",
   "lat": 37.87277,
   "lon": 32.49214,
@@ -12420,7 +12559,7 @@
   "rule": "curated_alias:pinned"
  },
  "konya|town|evk": {
-  "description": "city (pinned by hand)",
+  "description": "Konya (pinned by hand)",
   "label_tr": "Konya",
   "lat": 37.87277,
   "lon": 32.49214,
@@ -12490,7 +12629,7 @@
   "rule": "generic_type_not_searched"
  },
  "kostantiniyyeelmahruse|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -12499,7 +12638,7 @@
   "rule": "curated_alias:pinned"
  },
  "kostantiniyyeimahmiye|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -12508,7 +12647,7 @@
   "rule": "curated_alias:pinned"
  },
  "kostantiniyyelmahmiye|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -12517,7 +12656,7 @@
   "rule": "curated_alias:pinned"
  },
  "kostantiniyyetilmahmiye|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -12526,7 +12665,7 @@
   "rule": "curated_alias:pinned"
  },
  "kostantiniyyetilmahruse|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -13777,18 +13916,6 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
- "mahmiyeyiislambol|city": {
-  "n_candidates": 0,
-  "name": "Mahmiye-yi İslâmbol",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahmiyeyiuskudar|city": {
-  "n_candidates": 0,
-  "name": "mahmiye-yi Üsküdar",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
  "mahmudlar|village|bab": {
   "name": "Mahmudlar",
   "qid": null,
@@ -13838,261 +13965,6 @@
   "name": "Mahmud Paşa",
   "qid": null,
   "rule": "generic_type_not_searched"
- },
- "mahruseibelgrad|city": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Belgrad",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseibursasehri|city": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Bursa şehri",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseibursayamuzafegemlikkazasinatabikabakli|village|mah": {
-  "name": "mahrûse-i Bursa’ya muzâfe Gemlik kazâsına tâbi’ Kabaklı",
-  "qid": null,
-  "rule": "local_type_not_in_istanbul_index"
- },
- "mahruseibursa|city": {
-  "n_candidates": 0,
-  "name": "Mahrûse-i Bursa",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseiedirnedekincifiruz|mahalle|bab": {
-  "name": "Mahrûse-i Edirne’de Kıncı Firuz",
-  "qid": null,
-  "rule": "local_type_not_in_istanbul_index"
- },
- "mahruseiedirnedeuskubcuhizir|mahalle|bab": {
-  "name": "mahrûse-i Edirne’de Üskübcü Hızır",
-  "qid": null,
-  "rule": "local_type_not_in_istanbul_index"
- },
- "mahruseiedirnemahallatindankasimpasayicedid|mahalle|bab": {
-  "name": "Mahrûse-i Edirne mahallâtından Kasım Paşa-yı cedîd",
-  "qid": null,
-  "rule": "local_type_not_in_istanbul_index"
- },
- "mahruseiedirne|city": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Edirne",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseigalataamalindenkasabaikasimpasadakertehoryedemeklemarufmahalle|mahalle|eyp": {
-  "name": "Mahrûse-i Galata a’mâlinden kasaba-i Kasımpaşa’da Kertehorye demekle ma’rûf mahalle",
-  "qid": null,
-  "rule": "local_type_not_in_istanbul_index"
- },
- "mahruseigalataamalindenkasabaikasimpasa|town|eyp": {
-  "n_candidates": 0,
-  "name": "Mahrûse-i Galata a’mâlinden kasaba-i Kasımpaşa",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseigalataharicindebeyoglunammahaldehuseyinaga|mahalle|ist": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Galata hâricinde Beyoğlu nâm mahalde Hüseyin Ağa",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseigalatakazasinatabikasabaikasimpasadakucukpiyalepasa|mahalle|bab": {
-  "name": "mahrûse-i Galata kazâsına tâbi’ kasaba-i Kasım Paşa’da Küçük Piyale Paşa",
-  "qid": null,
-  "rule": "local_type_not_in_istanbul_index"
- },
- "mahruseigalatamahallatindankaramustafapasa|mahalle|bab": {
-  "name": "Mahrûse-i Galata mahallâtından Kara Mustafa Paşa",
-  "qid": null,
-  "rule": "local_type_not_in_istanbul_index"
- },
- "mahruseigalatamahallatindansultanbayezid|mahalle|bab": {
-  "name": "mahrûse-i Galata mahallâtından Sultan Bâyezid",
-  "qid": null,
-  "rule": "local_type_not_in_istanbul_index"
- },
- "mahruseigalatayamuzafeistinyenahiyesindenefsiistinye|village|mah": {
-  "name": "mahrûse-i Galata’ya muzâfe İstinye nâhiyesinde nefs-i İstinye",
-  "qid": null,
-  "rule": "local_type_not_in_istanbul_index"
- },
- "mahruseigalatayamuzafekasabaikasimpasa|town|evk": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Galata’ya muzâfe kasaba-i Kasımpaşa",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseigalatayamuzafekasabaitophanededefterdarebulfazlmahallesi|mahalle|mah": {
-  "name": "Mahrûse-i Galata’ya muzâfe kasaba-i Tophane’de Defterdâr Ebulfazl mahâllesi",
-  "qid": null,
-  "rule": "local_type_not_in_istanbul_index"
- },
- "mahruseigalatayamuzafeordekkasabasikasabmahallesi|town|ist": {
-  "n_candidates": 0,
-  "name": "Mahrûse-i Galata’ya muzâfe Ördek kasabası [kasab mahallesi]",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseigalata|city": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Galata",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseigalata|kaza|bab": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Galata",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseigalata|town|ada": {
-  "n_candidates": 0,
-  "name": "Mahrûse-i Galata",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseigalata|town|bab": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Galata",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseigalata|town|evk": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Galata",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseigalata|town|glt": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Galata",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseigalata|town|ist": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Galata",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseigalata|town|mah": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Galata",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseiiskenderiyemahkemesi|building|evk": {
-  "name": "mahrûse-i İskenderiye Mahkemesi",
-  "qid": null,
-  "rule": "generic_type_not_searched"
- },
- "mahruseiiskenderiye|city": {
-  "n_candidates": 0,
-  "name": "Mahrûse-i İskenderiye",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseiislamboldamustafapasa|mahalle|usk": {
-  "name": "mahrûse-i İslâmbol’da Mustafa Paşa",
-  "qid": null,
-  "rule": "local_type_not_in_istanbul_index"
- },
- "mahruseiislambol|city": {
-  "n_candidates": 0,
-  "name": "Mahrûse-i İslâmbol",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseiistanbul|city": {
-  "n_candidates": 0,
-  "name": "Mahrûse-i İstanbul",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseiistanbul|kaza|bab": {
-  "n_candidates": 0,
-  "name": "mahrûse-i İstanbul",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseikostantiniyye|city": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Kostantıniyye",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseimezburede|city": {
-  "n_candidates": 0,
-  "name": "mahrûse-i mezbûrede",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseimezbure|city": {
-  "n_candidates": 0,
-  "name": "mahrûse-i mezbûre",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseimezkureden|city": {
-  "n_candidates": 0,
-  "name": "mahrûse-i mezkûreden",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseimezkureyemuzafebuyukderekaryesionu|village|mah": {
-  "name": "mahrûse-i mezkûreye muzâfe Büyükdere karyesi önü",
-  "qid": null,
-  "rule": "local_type_not_in_istanbul_index"
- },
- "mahruseimezkure|city": {
-  "n_candidates": 0,
-  "name": "mahrûse-i mezkûre",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseimisir|city": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Mısır",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseiselanikdekalimerakapisinammahalde|other": {
-  "name": "mahrûse-i Selanik’de Kalimerakapısı? nâm mahâlde",
-  "qid": null,
-  "rule": "generic_type_not_searched"
- },
- "mahruseiselanik|city": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Selânik",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseiuskudardamahalleimamure|mahalle|usk": {
-  "name": "mahrûse-i Üsküdar’da mahalle-i Ma’mûre",
-  "qid": null,
-  "rule": "local_type_not_in_istanbul_index"
- },
- "mahruseiuskudar|city": {
-  "n_candidates": 0,
-  "name": "Mahrûse-i Üsküdar",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseiuskudar|town|bab": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Üsküdar",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
- },
- "mahruseiuskudar|town|usk": {
-  "n_candidates": 0,
-  "name": "mahrûse-i Üsküdar",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
  },
  "makamiedirne|city": {
   "n_candidates": 0,
@@ -14518,7 +14390,7 @@
   "rule": "no_exact_settlement_match"
  },
  "medinetikostantiniyyetilmahmiye|city": {
-  "description": "city (pinned by hand)",
+  "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
   "lat": 41.01,
   "lon": 28.96028,
@@ -15217,6 +15089,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "mezbure|city": {
+  "n_candidates": 0,
+  "name": "mezbûre",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "mezbure|kaza|usk": {
   "n_candidates": 0,
   "name": "mezbûre",
@@ -15338,6 +15216,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "mezkureden|city": {
+  "n_candidates": 0,
+  "name": "mezkûreden",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "mezkuredeselimiye|mahalle|evk": {
   "name": "mezkûrede Selîmiye",
   "qid": null,
@@ -15374,6 +15258,11 @@
   "name": "mezkûre hudûdu dâhilinde",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "mezkureyemuzafebuyukderekaryesionu|village|mah": {
+  "name": "mezkûreye muzâfe Büyükdere karyesi önü",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "mezkure|city": {
   "n_candidates": 0,
@@ -15571,6 +15460,15 @@
   "name": "Mısır paşalığı",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "misir|city": {
+  "description": "Kahire (pinned by hand)",
+  "label_tr": "Kahire",
+  "lat": 30.04444,
+  "lon": 31.23583,
+  "name": "Mısır",
+  "qid": "Q85",
+  "rule": "curated_alias:pinned"
  },
  "misir|other": {
   "description": "country in Northeast Africa and Southwest Asia Kuzey Afrika ve Batı Asya ülkesi",
@@ -17013,7 +16911,7 @@
   "rule": "generic_type_not_searched"
  },
  "rodoscuk|town|mah": {
-  "description": "city (pinned by hand)",
+  "description": "Tekirdağ (pinned by hand)",
   "label_tr": "Tekirdağ",
   "lat": 40.98333,
   "lon": 27.51667,
@@ -17027,7 +16925,7 @@
   "rule": "generic_type_not_searched"
  },
  "ruha|kaza|ana": {
-  "description": "city (pinned by hand)",
+  "description": "Şanlıurfa (pinned by hand)",
   "label_tr": "Şanlıurfa",
   "lat": 37.15833,
   "lon": 38.79167,
@@ -17397,7 +17295,7 @@
   "rule": "no_exact_settlement_match"
  },
  "samiserif|city": {
-  "description": "city (pinned by hand)",
+  "description": "Şam (pinned by hand)",
   "label_tr": "Şam",
   "lat": 33.51306,
   "lon": 36.29194,
@@ -17406,7 +17304,7 @@
   "rule": "curated_alias:pinned"
  },
  "samiserif|town|ada": {
-  "description": "city (pinned by hand)",
+  "description": "Şam (pinned by hand)",
   "label_tr": "Şam",
   "lat": 33.51306,
   "lon": 36.29194,
@@ -17442,7 +17340,7 @@
   "rule": "ambiguous"
  },
  "sam|other": {
-  "description": "city (pinned by hand)",
+  "description": "Şam (pinned by hand)",
   "label_tr": "Şam",
   "lat": 33.51306,
   "lon": 36.29194,
@@ -17884,6 +17782,11 @@
   "name": "Selami Ali Efendi",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "selanikdekalimerakapisinammahalde|other": {
+  "name": "Selanik’de Kalimerakapısı? nâm mahâlde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "selanikkislagi|other": {
   "name": "Selânik Kışlağı",
@@ -18398,7 +18301,7 @@
   "rule": "curated_alias:ambiguous"
  },
  "sinob|town|evk": {
-  "description": "city (pinned by hand)",
+  "description": "Sinop (pinned by hand)",
   "label_tr": "Sinop",
   "lat": 42.02667,
   "lon": 35.15111,
@@ -18489,7 +18392,7 @@
   "rule": "no_exact_settlement_match"
  },
  "sivas|kaza|ana": {
-  "description": "city (pinned by hand)",
+  "description": "Sivas (pinned by hand)",
   "label_tr": "Sivas",
   "lat": 39.75,
   "lon": 37.01667,
@@ -18498,7 +18401,7 @@
   "rule": "curated_alias:pinned"
  },
  "sivas|other": {
-  "description": "city (pinned by hand)",
+  "description": "Sivas (pinned by hand)",
   "label_tr": "Sivas",
   "lat": 39.75,
   "lon": 37.01667,
@@ -18513,7 +18416,7 @@
   "rule": "curated_alias:ambiguous"
  },
  "sivas|town|ana": {
-  "description": "city (pinned by hand)",
+  "description": "Sivas (pinned by hand)",
   "label_tr": "Sivas",
   "lat": 39.75,
   "lon": 37.01667,
@@ -18522,7 +18425,7 @@
   "rule": "curated_alias:pinned"
  },
  "sivas|town|bab": {
-  "description": "city (pinned by hand)",
+  "description": "Sivas (pinned by hand)",
   "label_tr": "Sivas",
   "lat": 39.75,
   "lon": 37.01667,
@@ -20120,7 +20023,7 @@
   "rule": "no_exact_settlement_match"
  },
  "trabzon|other": {
-  "description": "city (pinned by hand)",
+  "description": "Trabzon (pinned by hand)",
   "label_tr": "Trabzon",
   "lat": 41.005,
   "lon": 39.7225,
@@ -20141,7 +20044,7 @@
   "rule": "curated_alias:ambiguous"
  },
  "trabzon|town|bab": {
-  "description": "city (pinned by hand)",
+  "description": "Trabzon (pinned by hand)",
   "label_tr": "Trabzon",
   "lat": 41.005,
   "lon": 39.7225,
@@ -20501,6 +20404,11 @@
  },
  "uskudardakassamcesmesikurbundeevliyahoca|mahalle|evk": {
   "name": "Üsküdar’da Kassâm çeşmesi kurbünde Evliyâhoca",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "uskudardamahalleimamure|mahalle|usk": {
+  "name": "Üsküdar’da mahalle-i Ma’mûre",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },

@@ -95,7 +95,7 @@ SCHEMA = pa.schema([
     ("places", pa.list_(PLACE_STRUCT)), ("historical_location_name", pa.string()), ("modern_location_name", pa.string()),
     ("neighborhood", pa.string()), ("village", pa.string()), ("district", pa.string()), ("city", pa.string()),
     ("modern_country", pa.string()), ("latitude", pa.float64()), ("longitude", pa.float64()),
-    ("geographic_precision", pa.string()), ("geocoding_source", pa.string()),
+    ("geographic_precision", pa.string()), ("geocoding_source", pa.string()), ("located_place_name", pa.string()),
     # event
     ("primary_category", pa.string()), ("secondary_categories", pa.list_(pa.string())), ("subcategory", pa.string()),
     ("event_type", pa.string()), ("event_status", pa.string()), ("claim_or_evidence_type", pa.string()),
@@ -138,7 +138,7 @@ def date_row(did: str | None, mention: dict | None, parsed: dict | None) -> dict
         agree = all(m.get(f"hijri_{k}") in (None, p.get(k)) for k in ("year", "month", "day"))
     return {
         "date_id": did, "expression": m.get("expression") or p.get("expression"), "date_type": m.get("date_type", "registration"),
-        "calendar": m.get("calendar", "hijri"),
+        "calendar": p.get("calendar") if p.get("calendar") not in (None, "hijri") else m.get("calendar", "hijri"),
         "hijri_year": p.get("year"), "hijri_month": p.get("month"), "hijri_day": p.get("day"),
         "hijri_day_range_start": dr[0], "hijri_day_range_end": dr[1], "qualifier": p.get("qualifier"),
         "precision": p.get("precision", "unresolved"),
@@ -294,6 +294,7 @@ def _flat_place(row: dict, ev_places: list[dict]):
     row["longitude"] = located["longitude"] if located else None
     row["geographic_precision"] = located["geographic_precision"] if located else ("unlocated" if ev_places else None)
     row["geocoding_source"] = located["geocoding_source"] if located else None
+    row["located_place_name"] = located["name_original"] if located else None
 
 
 def _flat_date(row: dict, d: dict | None):
