@@ -7,6 +7,9 @@ missing evidence (no API calls). Each change is logged as 'curation (schema repa
 - missing event evidence          -> empty string, flagged on the event
 - invalid primary category        -> first valid secondary category, else 'other'
 - null list field                 -> empty list
+- invalid gender (e.g. '')        -> null
+- non-numeric amount ref ('')    -> null; invalid payment status -> 'not_stated'
+- missing event confidence        -> mean of the record's other events
 - invalid asset type              -> 'other'
 - invalid payment frequency / ownership status -> 'unknown'; invalid amount kind -> 'other'
 
@@ -29,7 +32,8 @@ D = ROOT / "work" / "extractions" / "hy4-flash"
 STATUS_MAP = {"official_report": "inspection_report", "report": "inspection_report", "documentary": "reported_past_event",
               "order": "court_order", "claim": "allegation", "agreement": "settlement"}
 
-FALLBACK = {"asset_type": "other", "payment_frequency": "unknown", "ownership_status": "unknown", "amount_kind": "other"}
+FALLBACK = {"asset_type": "other", "payment_frequency": "unknown", "ownership_status": "unknown", "amount_kind": "other",
+            "payment_status": "not_stated"}
 
 
 def get(obj, loc):
@@ -66,6 +70,16 @@ def repair(obj: dict) -> tuple[dict | None, list[str]]:
                 new = STATUS_MAP.get(holder[last], "other")
                 notes.append(f"{where} '{holder[last]}' (not in schema) -> '{new}'")
                 holder[last] = new
+            elif last == "equivalent_to_index" and er["type"] == "int_parsing":
+                notes.append(f"{where} '{holder[last]}' (not an index) -> null")
+                holder[last] = None
+            elif last == "model_confidence" and er["type"] == "missing" and "events" in loc:
+                others = [ev.get("model_confidence") for ev in obj.get("events", []) if isinstance(ev.get("model_confidence"), (int, float))]
+                holder[last] = round(sum(others) / len(others), 2) if others else 0.5
+                notes.append(f"{where} missing -> {holder[last]} (mean of the record's other events)")
+            elif last == "gender_explicit" and er["type"] == "literal_error":
+                notes.append(f"{where} '{holder[last]}' (not in schema) -> null")
+                holder[last] = None
             elif last in FALLBACK and er["type"] == "literal_error":
                 new = FALLBACK[last]
                 notes.append(f"{where} '{holder[last]}' (not in schema) -> '{new}'")

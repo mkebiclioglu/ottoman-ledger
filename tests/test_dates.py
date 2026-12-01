@@ -174,3 +174,13 @@ def test_last_digit_only_and_otaz():
 def test_plain_yuz_is_literal_and_hand_years():
     assert D.parse_expression("yüz kırk yedi senesi", (1247, 1250)).year == 1147
     assert D.parse_expression("Fi’l-yevmi’t-tâsi‘ min-Cemâziyelûlâ li-sene erba‘a ve sittin ve mi’e ve elf", (1063, 1064)).year == 1064
+
+
+def test_struck_out_text_and_bade_elf():
+    assert D.parse_expression("sene <<seb‘>> semân ve elf Saferü’nin gurresinde", (1024, 1081)).year == 1008
+    assert D.parse_expression("li-sene semân ba‘de elf", (1024, 1081)).year == 1008
+    assert D.parse_expression("li-sene ihdâ ve selâsîn ba‘de’l-elf", (1024, 1081)).year == 1031
+
+
+def test_fused_hundreds():
+    assert D.parse_expression("sene seb‘a ve seb‘în ve tis‘ami’e", (966, 978)).year == 977

@@ -436,6 +436,8 @@ def _parse_solar(hd: "HijriDate", f: str) -> bool:
 # Hand readings for slips the rules cannot settle: (volume start, folded expression) -> (year, note).
 # Checked against the register: a year after the register ends is not possible for a registration date.
 HAND_YEARS = {
+    (919, "sene tisa aser ve isrin yillarinin"):
+        (919, "'tis‘a aşer ve işrîn yılları' = the years [9]19 and [9]20; the first is given"),
     (1063, "fi gurreti saferil hayr li sene erbaa ve hamsin ve mie ve elf"):
         (1054, "'mi’e' slipped into the year (1154 is after this 1063-64 register); read as 1054"),
     (1247, "doksan dokuz senesi"):
@@ -450,7 +452,9 @@ def _hand_key(expr: str) -> str:
 
 
 def _editor_corrections(expr: str) -> str:
-    """'sene 1023 [1043]' -> 'sene 1043'; 'selâse [erba‘a] ve sittîn' -> 'erba‘a ve sittîn'."""
+    """'sene 1023 [1043]' -> 'sene 1043'; 'selâse [erba‘a] ve sittîn' -> 'erba‘a ve sittîn';
+    'sene <<seb‘>> semân ve elf' -> 'sene semân ve elf' (<< >> marks text struck out in the register)."""
+    expr = re.sub(r"\s*<<[^<>]*>>\s*", " ", expr)
     expr = re.sub(r"\b\d{2,4}\s*\[(\d{2,4})\]", r"\1", expr)
 
     def kind(w):  # same kind of number word on both sides = a correction; otherwise an insertion
@@ -470,9 +474,13 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
     """Parse one date expression (the verbatim passage) into Hijri components."""
     hd = HijriDate(expression=expr, span=None)
     fixed = _editor_corrections(expr)
-    if fixed != expr:
+    if "<<" in expr:
+        hd.notes.append("text struck out in the register (<< >>) ignored")
+    if re.sub(r"\s*<<[^<>]*>>\s*", " ", expr) != fixed:
         hd.notes.append("editor's bracketed correction of the year used")
     f = fold(fixed)
+    f = re.sub(r"\bbade(?:l)? elf\b", "ve elf", f)  # 'semân ba‘de elf' = eight after the thousand = 1008
+    f = re.sub(r"\b(tisa|seba|sitte|hamse|erbaa|selase|semane|isna)mie\b", r"\1 mie", f)  # 'tis‘ami’e' = tis‘a mi’e
     month, mm = _month_in(f)
     if month is None and _parse_solar(hd, f):
         return hd

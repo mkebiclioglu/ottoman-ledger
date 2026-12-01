@@ -3,7 +3,7 @@
 - the volume's own court listed as a place although its name is not in the record -> place removed
   (the court is already given by the provenance columns)
 - places whose name has no letters ('(°)', the edition's mark for a missing name) -> removed
-- references to persons / places / amounts that do not exist in the record -> reference removed
+- references to persons / places / dates / amounts that do not exist in the record -> reference removed
 - gold coins (altın, filori, sultânî ...) normalised as 'foreign_silver_coin' -> 'gold_coin'
 - a currency word naming exactly one currency (kuruş, akçe ...) normalised as 'other' -> that currency
 
@@ -56,6 +56,11 @@ def clean(x: dict, rec: dict, court_name: str) -> list[str]:
             if pa["person_id"] not in persons:
                 notes.append(f"removed dangling participant {pa['person_id']} from {e['event_id']}")
         e["participants"] = keep
+        dates = {dd["date_id"] for dd in x.get("dates", [])}
+        bad_d = [did for did in e.get("date_ids", []) if did not in dates]
+        if bad_d:
+            e["date_ids"] = [did for did in e["date_ids"] if did in dates]
+            notes.append(f"removed dangling date refs {bad_d} from {e['event_id']}")
         bad = [pid for pid in e.get("place_ids", []) if pid not in places]
         if bad:
             e["place_ids"] = [pid for pid in e["place_ids"] if pid in places]
@@ -76,10 +81,18 @@ def clean(x: dict, rec: dict, court_name: str) -> list[str]:
             if named == {"gold_coin"} and a.get("currency_normalized") == "foreign_silver_coin":
                 a["currency_normalized"] = "gold_coin"
                 notes.append(f"{e['event_id']}.amounts[{i}] '{co}' normalised as gold_coin (was foreign_silver_coin)")
+            elif named == {"kurus", "para"} and a.get("currency_normalized") in ("other", "none"):
+                # 'X guruş Y para' given by the model as a decimal number of guruş
+                notes.append(f"{e['event_id']}.amounts[{i}] '{co}' normalised as kurus (was {a['currency_normalized']})")
+                a["currency_normalized"] = "kurus"
             elif len(named) == 1 and a.get("currency_normalized") in ("other", "none") and not re.search(r"\blira", co):
                 notes.append(f"{e['event_id']}.amounts[{i}] '{co}' normalised as {next(iter(named))} (was {a['currency_normalized']})")
                 a["currency_normalized"] = next(iter(named))
         for asset in e.get("assets", []):
+            vi = asset.get("value_amount_index")
+            if vi is not None and not (0 <= vi < len(amts)):
+                notes.append(f"removed dangling amount ref {vi} of an asset in {e['event_id']}")
+                asset["value_amount_index"] = None
             if asset.get("owner_person_id") and asset["owner_person_id"] not in persons:
                 notes.append(f"removed dangling asset owner {asset['owner_person_id']} in {e['event_id']}")
                 asset["owner_person_id"] = None

@@ -74,6 +74,8 @@ def proposal(vt: str, value: float):
         return pp
     if SUB.search(vt.lower()):
         return None
+    if re.search(r"\(\s*…?\s*\)|\(\.\.\.\)|\?", vt):
+        return None  # a gap or doubt in the edition ('on sekiz bin (…) yüz'): the number is not known
     if any(w in DISTRIBUTIVE for w in re.findall(r"[a-zçğıöşüâîû]+", vt.lower())):
         return None  # "ikişer yüz" = two hundred each
     toks = _num_tokens(vt)
@@ -122,10 +124,14 @@ def main(vols):
         for e in x.get("events", []):
             for a in e.get("amounts", []):
                 vt = a.get("value_text") or ""
-                if a.get("value") is None or not supported(vt, sf):
+                # the quote must appear verbatim: a near-match can hide a dropped word
+                # ('on bin dokuz yüz' quoted for 'on bir bin dokuz yüz')
+                if a.get("value") is None or not fold(vt) or fold(vt) not in sf:
                     continue
                 if a["value"] in stated:
                     continue
+                if a["value"] == 0:
+                    continue  # a deliberate zero: 'bir akçe bâkī kalmadı' = not one akçe remained
                 new = proposal(vt, a["value"])
                 if new is None:
                     continue

@@ -4,7 +4,7 @@ import pyarrow as pa
 
 from ottoman_ledger.build import SCHEMA, build_rows
 from ottoman_ledger.schema import RecordExtraction
-from ottoman_ledger.validate import fold, supported, turkish_words_to_int, validate
+from ottoman_ledger.validate import fold, supported, turkish_word_amounts, turkish_words_to_int, validate
 
 TEXT = ("Kartal kasabasında sâkin Pehlivan Mustafa b. Ömer meclis-i şer‘de Çömlekçi es-Seyyid Ali b. Ömer mahzarında "
         "dört bin dört yüz kırk sekiz çubuk bağımı beher çubuğu onar akçeden cem‘an kırk dört bin dört yüz seksen akçeye "
@@ -119,3 +119,18 @@ def test_yuk_of_shares_is_not_money():
              currency_original="sehm", currency_normalized="other")
     codes = {i["code"] for i in validate(x, REC, VOL)[0]}
     assert "currency_normalization_inconsistent" not in codes
+
+
+def test_capital_dotted_i_number_word():
+    # "İki".lower() is "i̇ki" in Python; the number must still read as 200, not 100
+    assert turkish_word_amounts("İki yüz akçesi bulundu") == {200.0}
+
+
+def test_loads_counted_in_yuk():
+    # 'yüz otuz yükü' = 130 loads of goods, not 13,000,000
+    x = extraction()
+    a = x["events"][0]["amounts"][0]
+    a.update(value=130, value_text="yüz otuz yükü", currency_original=None, currency_normalized="none")
+    rec = dict(REC, text=REC["text"] + " yüz otuz yükü altmışar üzre")
+    codes = {i["code"] for i in validate(x, rec, VOL)[0]}
+    assert "amount_value_mismatch" not in codes

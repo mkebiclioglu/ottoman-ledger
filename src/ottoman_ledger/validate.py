@@ -103,7 +103,8 @@ def _split_fused(tok: str) -> list[str]:
 
 def _num_tokens(text: str) -> list[str]:
     # editorial brackets inside words ("yü[z]") are dropped before tokenising
-    t = re.sub(r"\[\d{1,3}[ab]\]", " ", text.lower())  # folio markers '[29a]'
+    # Turkish dotted/dotless capitals first: "İki".lower() would give "i̇ki" and lose the number
+    t = re.sub(r"\[\d{1,3}[ab]\]", " ", text.replace("İ", "i").replace("I", "ı").lower())  # folio markers '[29a]'
     t = re.sub(r"[\[\]]", "", t).replace("â", "a").replace("î", "i").replace("û", "u")
     toks = re.findall(r"[a-zçğıöşüâîû]+", t)
     toks = [DISTRIBUTIVE.get(t.replace("altmis", "altmış"), t.replace("altmis", "altmış")) for t in toks]
@@ -313,9 +314,10 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
                 issues.append(_issue("error", "amount_text_not_in_source", ap, vt))
             num_words = turkish_words_to_int(vt)
             in_digits = a["value"] in digits_in(vt) or a["value"] in digits_in(src)
-            if re.search(r"\byük\b", vt.lower()):
-                # amounts counted in yük (100,000 akçe): accept the count of yük or its akçe value
-                n_wo = turkish_words_to_int(re.sub(r"\byük\b", " ", vt.lower()))
+            if re.search(r"\byük\w*", vt.lower()):
+                # amounts counted in yük (100,000 akçe, or a load of goods: 'yüz otuz yükü'): accept the
+                # count of yük or its akçe value
+                n_wo = turkish_words_to_int(re.sub(r"\byük\w*", " ", vt.lower()))
                 if n_wo is not None and a["value"] in (n_wo, n_wo * 100_000):
                     num_words = a["value"]
                 elif num_words is not None and abs(num_words - a["value"] * 100_000) < 1e-6:
@@ -333,7 +335,7 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
                     named = (named - {"akce"}) | {"gold_coin", "other"}
                 if "dirhem" in co:
                     named |= {"dirhem_money", "other"}  # dirhem is also a weight (e.g. of silver)
-                if re.search(r"\byük\b", (a.get("value_text") or "").lower()):
+                if re.search(r"\byük\w*", (a.get("value_text") or "").lower()):
                     # yük (100,000) also counts non-money units, e.g. inheritance shares ('kırk yük ... sehm')
                     named |= {"yuk"} if named else {"yuk", "other", "none"}
                 if "kurus" in named:

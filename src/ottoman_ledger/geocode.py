@@ -59,6 +59,7 @@ def base_name(name: str) -> str:
 # Standard identifications of Ottoman names with modern places (well established in the literature);
 # looked up under the modern name and marked rule=curated_alias.
 CURATED_ALIASES = {
+    "bozok": "Yozgat", "sultanselim": "Yavuz Sultan Selim",  # Bozok sancak; the search otherwise returns a site in Kazakhstan
     "bogazici": "Boğaziçi", "kostantiniyye": "İstanbul", "konstantiniyye": "İstanbul", "deraliyye": "İstanbul", "dersaadet": "İstanbul",
     "asitane": "İstanbul", "deralliye": "İstanbul", "asitaneialiyye": "İstanbul", "asitaneisaadet": "İstanbul", "istanbul": "İstanbul", "islambol": "İstanbul", "mahmiyeiistanbul": "İstanbul",
     "sam": "Şam", "samiserif": "Şam", "haleb": "Halep", "misir": "Mısır", "kahire": "Kahire", "burusa": "Bursa",
@@ -77,7 +78,9 @@ PINNED = {
     "İstanbul": ("Q406", 41.01, 28.96028), "Ankara": ("Q3640", 39.93576, 32.83869),
     "Bursa": ("Q40738", 40.19133, 29.08054), "Edirne": ("Q43387", 41.67304, 26.57361),
     "Konya": ("Q79857", 37.87277, 32.49214), "Sivas": ("Q107401", 39.75, 37.01667),
-    "Trabzon": ("Q45301", 41.005, 39.7225), "Şam": ("Q3766", 33.51306, 36.29194),
+    "Trabzon": ("Q45301", 41.005, 39.7225),
+    # Sultan Selim = the Yavuz Sultan Selim quarter in Fatih, not modern Sultanselim in Kağıthane
+    "Yavuz Sultan Selim": ("Q6070316", 41.02711, 28.95499), "Yozgat": ("Q210292", 39.82083, 34.80833), "Şam": ("Q3766", 33.51306, 36.29194),
     "Kayseri": ("Q48338", 38.7225, 35.4875), "Sinop": ("Q599416", 42.02667, 35.15111),
     "Tekirdağ": ("Q182009", 40.98333, 27.51667), "Şanlıurfa": ("Q133118", 37.15833, 38.79167),
     "Boğaziçi": ("Q35958", 41.12, 29.08), "Kahire": ("Q85", 30.04444, 31.23583),
@@ -87,6 +90,13 @@ PINNED = {
     "Burgazada": ("Q6043285", 40.88028, 29.06855), "Kınalıada": ("Q579117", 40.91306, 29.05),
 }
 ANY_TYPE_PINS = {"Büyükada", "Heybeliada", "Burgazada", "Kınalıada"}
+# (folded name, court) -> (qid, lat, lon, label): a name that means a different place depending on the
+# court. Maltepe under Üsküdar is the Asian-shore village, not the Zeytinburnu quarter across the water;
+# 'Sultan Selim' under Davud Paşa is the Yavuz Sultan Selim quarter in Fatih, not Sultanselim in Kağıthane.
+COURT_PINS = {
+    ("maltepe", "usk"): ("Q739547", 40.92472, 29.13083, "Maltepe"),
+    ("sultanselim", "dpm"): ("Q6070316", 41.02711, 28.95499, "Yavuz Sultan Selim"),
+}
 # Ottoman 'Mısır' called as a city is Cairo (Mısır-ı Kâhire), as a region/country Egypt
 CITY_ONLY_ALIASES = {"misir": "Kahire"}
 PIN_TYPES = {"city", "town", "kaza", "nahiye", "other", "region"}
@@ -105,10 +115,15 @@ HISTORIC_ISTANBUL_TOWNS = {"galata": "Galata", "tophane": "Tophane", "kasimpasa"
 # Ethnonyms and similar words the model sometimes types as places: never geocoded on their own
 NOT_PLACES = {"arnavud", "arnavut", "rum", "frenk", "arab", "acem", "kurd", "tatar", "ordek", "ordekkasabi"}
 # Generic nouns (bath, market, church, spring, pool) that only identify a place together with its context
-GENERIC_NAMES = {"hamam", "hammam", "carsi", "kilise", "eskikilise", "pinar", "ciftehavuz", "cami", "mescid", "han", "orta"}
+GENERIC_NAMES = {"hamam", "hammam", "carsi", "kilise", "eskikilise", "pinar", "ciftehavuz", "cami", "mescid", "han", "orta",
+                 "ciftlik", "turbe"}
 # Names reviewed by hand whose only search results are wrong (homonyms in other countries or modern
 # quarters); left unmatched rather than guessed
-REVIEWED_NO_MATCH = {"hamid",  # Hamid sancak (Isparta); search returns a village in Iran
+REVIEWED_NO_MATCH = {"kervansaray", "yeldegirmeni",  # a caravanserai / a windmill, not named places
+                     "akcahisar",  # Akçahisar = Krujë (Albania); search returns Anadolu Hisarı
+                     "seban", "karcik",  # uncertain; search returns a village in Papua / in Kütahya
+                     "fenar",  # kazâ-i Fenâr (Fanari in Thessaly); search returns a village in the Peloponnese
+                     "hamid",  # Hamid sancak (Isparta); search returns a village in Iran
                      "kite", "tarhala", "isim", "kuhistan", "haslar", "isbat", "sogudlu", "yenisehir", "fener",
                      "murtazaabad", "sufla", "kesab",
                      "samako",  # Samokov (Bulgaria); search returns a stream in Mali
@@ -224,6 +239,12 @@ class Gazetteer:
                 alias = "İstanbul"
             if pl["place_type"] in ("city", "town") and fold(name) in CITY_ONLY_ALIASES:
                 alias = CITY_ONLY_ALIASES[fold(name)]
+            if (fold(name), court) in COURT_PINS:
+                qid, lat, lon, label = COURT_PINS[(fold(name), court)]
+                self.data[k] = {"name": name, "qid": qid, "label_tr": label, "lat": lat, "lon": lon,
+                                "description": f"{label} (pinned by hand for this court)", "rule": "court_pin"}
+                stats["local_matched"] += 1
+                continue
             if alias in PINNED and (pl["place_type"] in PIN_TYPES or alias in ANY_TYPE_PINS):
                 qid, lat, lon = PINNED[alias]
                 self.data[k] = {"name": name, "qid": qid, "label_tr": alias, "lat": lat, "lon": lon,
