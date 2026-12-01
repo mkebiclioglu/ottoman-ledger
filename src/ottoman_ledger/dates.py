@@ -151,7 +151,7 @@ THOUSAND = {"elf": 1000, "elfeyn": 2000}
 # Turkish number words (used in some Turkish-language records and Rumi dates)
 TR_NUM = {
     "bir": 1, "iki": 2, "uc": 3, "üç": 3, "dort": 4, "dört": 4, "bes": 5, "beş": 5, "alti": 6, "altı": 6, "yedi": 7,
-    "sekiz": 8, "dokuz": 9, "on": 10, "yirmi": 20, "otuz": 30, "kirk": 40, "kırk": 40, "elli": 50, "altmis": 60,
+    "sekiz": 8, "dokuz": 9, "on": 10, "yirmi": 20, "otuz": 30, "otaz": 30, "kirk": 40, "kırk": 40, "elli": 50, "altmis": 60,
     "altmış": 60, "yetmis": 70, "yetmiş": 70, "seksen": 80, "doksan": 90, "yuz": 100, "yüz": 100, "bin": 1000,
 }
 ORDINAL_DAYS = {
@@ -191,6 +191,7 @@ def arabic_number(tokens: list[str]) -> tuple[int | None, int]:
     'seb'a ve semanin ve mi'ete ve elf' (1087) or 'sitte aşere ve elf' (1016)."""
     total, consumed, pending_unit, any_num = 0, 0, 0, False
     ve_since_unit = False
+    last_tens = 0  # a tens word directly before another tens word is a misspelt unit
     i = 0
     while i < len(tokens):
         raw = tokens[i]
@@ -205,23 +206,36 @@ def arabic_number(tokens: list[str]) -> tuple[int | None, int]:
         if raw != t and raw.startswith("ve"):
             ve_since_unit = True  # "vel-elf"
         if t in UNITS:
+            if pending_unit and raw.startswith("["):  # editor's correction: 'selâse [erba‘a]' = erba‘a
+                pending_unit = 0
             if pending_unit:
                 total += pending_unit
             pending_unit = UNITS[t]
             ve_since_unit = False
+            last_tens = 0
         elif t in TEENS_TEN:
             total += (pending_unit or 0) + 10
             pending_unit = 0
+            last_tens = 0
         elif t in TENS:
+            if last_tens and not pending_unit:  # 'seb‘în ve semânîn' for 'seb‘a ve semânîn' (87)
+                total += last_tens // 10 - last_tens
             total += TENS[t] + pending_unit
             pending_unit = 0
+            last_tens = TENS[t]
+            i += 1
+            consumed = i
+            any_num = True
+            continue
         elif t in HUNDREDS:
+            last_tens = 0
             if pending_unit and not ve_since_unit:  # "selâse mi'e" = 300 (multiplicative)
                 total += pending_unit * HUNDREDS[t]
             else:  # "hamse ve mi'ete" = 105 (additive)
                 total += pending_unit + HUNDREDS[t]
             pending_unit = 0
         elif t in THOUSAND:
+            last_tens = 0
             # In Hijri years of this corpus 'elf' is always the thousands place: "hamse ve elf" = 1005.
             total += pending_unit + THOUSAND[t]
             pending_unit = 0
@@ -357,16 +371,28 @@ def _infer_elided(hd: "HijriDate", year: int, words: list[str], vy: tuple[int, i
     """Years written in words often leave out the thousand ('iki yüz otuz beş senesi' = 1235) or the
     thousand and the century ('otuz yedi senesi'). Earlier deeds quoted in a register fall outside its
     own years, so the century is the latest one that does not pass the volume's end."""
-    if vy is None or any(w in ("bin", "elf", "elfeyn") for w in words):
+    if vy is None:
+        return year
+    if any(w in ("bin", "elf", "elfeyn") for w in words):
         return year
     has_hundreds = any(w in ("yuz", "yüz") or w in HUNDREDS for w in words)
-    if year < 1000:
+    # Turkish 'yüz elli' (no multiplier) is literally 150: only the thousand is left out
+    plain_yuz = 100 <= year < 200 and any(w in ("yuz", "yüz") for w in words)
+    if year < 1000 and not plain_yuz:
         # a reading inside the volume's own years wins (also rescues slips such as 'mi'ete' for 'mi'eteyn')
         for base in (900, 1000, 1100, 1200, 1300):
             if vy[0] - 2 <= base + year <= vy[1] + 2 and (year < 300 or vy[0] >= 1000):
                 hd.year_inferred_from_volume = True
                 hd.notes.append("century of abbreviated year inferred from volume date range")
                 return base + year
+    has_tens = any(w in TENS or w in TEENS_TEN or w in ("on", "yirmi", "otuz", "kirk", "kırk", "elli", "altmis",
+                   "altmış", "yetmis", "yetmiş", "seksen", "doksan") for w in words)
+    if year < 10 and not has_hundreds and not has_tens:
+        y = (vy[1] + 2 - year) // 10 * 10 + year  # only the last digit written: 'sene erba‘' = 964
+        if y >= vy[0] - 10:
+            hd.year_inferred_from_volume = True
+            hd.notes.append("only the last digit of the year written; decade taken from the volume")
+            return y
     if year < 100 and not has_hundreds:
         cands = [base + year for base in (900, 1000, 1100, 1200, 1300) if base + year <= vy[1] + 2]
         if cands:
@@ -407,16 +433,52 @@ def _parse_solar(hd: "HijriDate", f: str) -> bool:
     return True
 
 
+# Hand readings for slips the rules cannot settle: (volume start, folded expression) -> (year, note).
+# Checked against the register: a year after the register ends is not possible for a registration date.
+HAND_YEARS = {
+    (1063, "fi gurreti saferil hayr li sene erbaa ve hamsin ve mie ve elf"):
+        (1054, "'mi’e' slipped into the year (1154 is after this 1063-64 register); read as 1054"),
+    (1247, "doksan dokuz senesi"):
+        (1099, "listed between appointments of 1098 and 1100 in the same record"),
+    (1063, "fil yevmit tasi min cemaziyelula li sene erbaa ve sittin ve mie ve elf"):
+        (1064, "'mi’e' slipped into the registration year (1164 is after this 1063-64 register); read as 1064"),
+}
+
+
+def _hand_key(expr: str) -> str:
+    return " ".join(re.sub(r"[^a-z ]", "", fold(expr).replace("-", " ")).split())
+
+
+def _editor_corrections(expr: str) -> str:
+    """'sene 1023 [1043]' -> 'sene 1043'; 'selâse [erba‘a] ve sittîn' -> 'erba‘a ve sittîn'."""
+    expr = re.sub(r"\b\d{2,4}\s*\[(\d{2,4})\]", r"\1", expr)
+
+    def kind(w):  # same kind of number word on both sides = a correction; otherwise an insertion
+        for k, d in (("u", UNITS), ("t", TENS), ("x", TEENS_TEN), ("h", HUNDREDS), ("k", THOUSAND)):
+            if w in d:
+                return k
+        w = _clean_num_token(w, TR_NUM)
+        return ("tr", len(str(TR_NUM[w]))) if w in TR_NUM else None
+
+    def word(m):
+        a, b = kind(_strip_article(fold(m.group(1)))), kind(_strip_article(fold(m.group(2))))
+        return m.group(2) if a is not None and a == b else m.group(0)
+    return re.sub(r"(\S+)\s+\[([^\]\s\d]+)\]", word, expr)
+
+
 def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> HijriDate:
     """Parse one date expression (the verbatim passage) into Hijri components."""
     hd = HijriDate(expression=expr, span=None)
-    f = fold(expr)
+    fixed = _editor_corrections(expr)
+    if fixed != expr:
+        hd.notes.append("editor's bracketed correction of the year used")
+    f = fold(fixed)
     month, mm = _month_in(f)
     if month is None and _parse_solar(hd, f):
         return hd
     # numeric abbreviated month: "15 Ra 1178", "Fî 3 Za sene 1180"
     if month is None:
-        low = expr.lower().replace("[", "").replace("]", "").replace("i̇", "i")
+        low = fixed.lower().replace("[", "").replace("]", "").replace("i̇", "i")
         am = re.search(r"(\d{1,2}|gurre\w*|selh\w*|evâil\w*|evâsıt\w*|evâhir\w*)\s+(ra|ca|za|m|s|r|c|b|ş|n|l|z)\.?\s+(?:sene\s+)?(\d{2,4})\b", low)
         if am:
             month, hd.year = ABBR_MONTHS[am.group(2)], int(am.group(3))
@@ -462,7 +524,7 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
     else:
         # "bin yüz yetmiş yedi senesi", "iki yüz otuz beş senesi" (Turkish words before 'sene...')
         # 'senesi...' only: a bare 'bir sene' / 'iki sene üç ay' is a duration, not a year label
-        tm = re.search(r"((?:\b(?:bin|yuz|yüz|bir|iki|uc|üç|dort|dört|bes|beş|alti|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kirk|kırk|elli|altmis|altmış|yetmis|yetmiş|seksen|doksan)\b\s*)+)senesi\w*", f)
+        tm = re.search(r"((?:\b(?:bin|yuz|yüz|bir|iki|uc|üç|dort|dört|bes|beş|alti|altı|yedi|sekiz|dokuz|on|yirmi|otuz|otaz|kirk|kırk|elli|altmis|altmış|yetmis|yetmiş|seksen|doksan)\b\s*)+)senesi\w*", f)
         if tm:
             words_used = tm.group(1).split()
             hd.year, _ = turkish_number(words_used)
@@ -478,12 +540,21 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
                     val, n = turkish_number(toks)
                 hd.year = val
                 words_used = [_strip_article(t) for t in toks[:n]]
+                gap = next((k for k in range(n, min(n + 2, len(toks))) if toks[k].startswith("(")), None)
+                if val is not None and gap is not None and not re.search(r"\([^)]{0,3}\)\s*\[", fixed) and \
+                        any(_strip_article(t) in _AR_WORDS for t in toks[gap + 1:gap + 5] if t not in ("ve", ")")):
+                    hd.notes.append("part of the year is missing in the edition ('( )')")
+                    hd.year = None
         if hd.year is not None:
             if hd.year < 100 and RELATIVE_RE.search(f):
                 hd.notes.append(f"relative period ({hd.year} years) counted from the document, not a calendar year")
                 hd.year = None
             else:
                 hd.year = _infer_elided(hd, hd.year, words_used, volume_years)
+        hand = HAND_YEARS.get((volume_years[0] if volume_years else None, _hand_key(expr)))
+        if hand:
+            hd.year = hand[0]
+            hd.notes.append(hand[1])
 
     # day
     for q, rx in QUAL_PATTERNS:

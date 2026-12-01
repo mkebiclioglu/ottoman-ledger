@@ -152,3 +152,25 @@ def test_in_volume_reading_wins_and_durations_are_not_years():
 def test_folio_marker_and_typo_inside_year():
     assert D.parse_expression("li-sene ihdâ [40b] ve semânîn ve elf", (1081, 1081)).year == 1081
     assert D.parse_expression("li-sene ihdâ ve semâmîn ve elf", (1081, 1081)).year == 1081
+
+
+def test_tens_after_tens_is_a_misspelt_unit():
+    assert D.parse_expression("li sene hamsîn ve semânîn ve elf", (1085, 1090)).year == 1085
+    assert D.parse_expression("li sene seb‘în ve semânîn ve elf", (1085, 1090)).year == 1087
+    assert D.parse_expression("sene selâsin ve seb‘în ve elf târihinden", (1081, 1081)).year == 1073
+
+
+def test_editor_corrections_and_insertions():
+    assert D.parse_expression("li-sene selâse [erba‘a] ve sittin ve elf", (1063, 1064)).year == 1064
+    assert D.parse_expression("gurre-i Receb sene 1023 [1043]", (1042, 1044)).year == 1043
+    assert D.parse_expression("sene tis‘a [aşer] ve tis‘a mi’e", (919, 927)).year == 919
+
+
+def test_last_digit_only_and_otaz():
+    assert D.parse_expression("işbu sene erba‘ Recebi’nin on birinci günü", (964, 965)).year == 964
+    assert D.parse_expression("bin yüz otaz bir senesi Muharremi gurresi", (1128, 1133)).year == 1131
+
+
+def test_plain_yuz_is_literal_and_hand_years():
+    assert D.parse_expression("yüz kırk yedi senesi", (1247, 1250)).year == 1147
+    assert D.parse_expression("Fi’l-yevmi’t-tâsi‘ min-Cemâziyelûlâ li-sene erba‘a ve sittin ve mi’e ve elf", (1063, 1064)).year == 1064
