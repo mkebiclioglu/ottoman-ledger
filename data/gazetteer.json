@@ -937,16 +937,22 @@
   "rule": "no_exact_settlement_match"
  },
  "ankara|city": {
-  "n_candidates": 5,
+  "description": "city (pinned by hand)",
+  "label_tr": "Ankara",
+  "lat": 39.93576,
+  "lon": 32.83869,
   "name": "Ankara",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q3640",
+  "rule": "curated_alias:pinned"
  },
  "ankara|kaza|ana": {
-  "n_candidates": 5,
+  "description": "city (pinned by hand)",
+  "label_tr": "Ankara",
+  "lat": 39.93576,
+  "lon": 32.83869,
   "name": "Ankara",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q3640",
+  "rule": "curated_alias:pinned"
  },
  "ankara|sancak": {
   "n_candidates": 5,
@@ -955,28 +961,40 @@
   "rule": "curated_alias:ambiguous"
  },
  "ankara|town|ana": {
-  "n_candidates": 5,
+  "description": "city (pinned by hand)",
+  "label_tr": "Ankara",
+  "lat": 39.93576,
+  "lon": 32.83869,
   "name": "Ankara",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q3640",
+  "rule": "curated_alias:pinned"
  },
  "ankara|town|bab": {
-  "n_candidates": 5,
+  "description": "city (pinned by hand)",
+  "label_tr": "Ankara",
+  "lat": 39.93576,
+  "lon": 32.83869,
   "name": "Ankara",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q3640",
+  "rule": "curated_alias:pinned"
  },
  "ankara|town|evk": {
-  "n_candidates": 5,
+  "description": "city (pinned by hand)",
+  "label_tr": "Ankara",
+  "lat": 39.93576,
+  "lon": 32.83869,
   "name": "Ankara",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q3640",
+  "rule": "curated_alias:pinned"
  },
  "ankara|town|usk": {
-  "n_candidates": 5,
+  "description": "city (pinned by hand)",
+  "label_tr": "Ankara",
+  "lat": 39.93576,
+  "lon": 32.83869,
   "name": "Ankara",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q3640",
+  "rule": "curated_alias:pinned"
  },
  "antab|kaza|bab": {
   "n_candidates": 4,
@@ -1297,15 +1315,22 @@
   "rule": "no_exact_settlement_match"
  },
  "asitaneialiyye|city": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Âsitâne-i aliyye",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "asitaneialiyye|other": {
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Âsitâne-i aliyye",
-  "qid": null,
-  "rule": "generic_type_not_searched"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "asitaneisaadete|city": {
   "n_candidates": 0,
@@ -1338,16 +1363,22 @@
   "rule": "no_exact_settlement_match"
  },
  "asitaneisaadet|city": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Âsitâne-i saâdet",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "asitane|city": {
-  "n_candidates": 6,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Âsitâne",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "asiyehanimsokaginda|other": {
   "name": "Asiye Hanım sokağında",
@@ -2409,10 +2440,13 @@
   "rule": "no_exact_settlement_match"
  },
  "bemakamikostantiniyyetilmahruse|city": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Be-makām-ı Kostantıniyyeti’l-mahrûse",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "bendenoznamkaryede|village|eyp": {
   "name": "Bendenoz nâm karyede",
@@ -3235,28 +3269,40 @@
   "rule": "generic_type_not_searched"
  },
  "bursa|city": {
-  "n_candidates": 7,
+  "description": "city (pinned by hand)",
+  "label_tr": "Bursa",
+  "lat": 40.19133,
+  "lon": 29.08054,
   "name": "Bursa",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q40738",
+  "rule": "curated_alias:pinned"
  },
  "bursa|other": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "Bursa",
+  "lat": 40.19133,
+  "lon": 29.08054,
   "name": "Bursa(?)",
-  "qid": null,
-  "rule": "curated_alias:no_exact_settlement_match"
+  "qid": "Q40738",
+  "rule": "curated_alias:pinned"
  },
  "bursa|town|ana": {
-  "n_candidates": 7,
+  "description": "city (pinned by hand)",
+  "label_tr": "Bursa",
+  "lat": 40.19133,
+  "lon": 29.08054,
   "name": "Bursa",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q40738",
+  "rule": "curated_alias:pinned"
  },
  "bursa|town|bab": {
-  "n_candidates": 7,
+  "description": "city (pinned by hand)",
+  "label_tr": "Bursa",
+  "lat": 40.19133,
+  "lon": 29.08054,
   "name": "Bursa",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q40738",
+  "rule": "curated_alias:pinned"
  },
  "butarafa|region": {
   "n_candidates": 0,
@@ -4478,28 +4524,40 @@
   "rule": "generic_type_not_searched"
  },
  "darulhilafetilaliyyeikostantiniyyetulmahmiyye|city": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Dârü’l-hilâfeti’l-aliyye-i Kostantıniyyetü’l-mahmiyye",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "darulhilafetilaliyyekostantiniyyetilmahmiye|city": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Dârü’lhilâfeti’l-aliyye Kostantıniyyeti’l-mahmiye",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "darulhilafetilaliyyekostantiniyyetulmahmiyye|city": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Dârü’l-hilâfeti’l-aliyye, Kostantıniyyetü’l-mahmiyye",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "darulhilafetilaliyyevekostantiniyyetilmahmiye|city": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Dârü’l-hilâfeti’l-aliyye ve Kostantıniyyeti’l-mahmiye",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "darulhuffazvakfi|building|ana": {
   "name": "Dârü’l-huffâz Vakfı",
@@ -4816,10 +4874,13 @@
   "rule": "no_exact_settlement_match"
  },
  "deraliyye|city": {
-  "n_candidates": 6,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Der-aliyye",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "deraliyye|other": {
   "description": "megacity, port city, big city",
@@ -4957,10 +5018,13 @@
   "rule": "generic_type_not_searched"
  },
  "dersaadet|city": {
-  "n_candidates": 6,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Dersa’âdet",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "dersim|province": {
   "n_candidates": 3,
@@ -5563,16 +5627,22 @@
   "rule": "no_exact_settlement_match"
  },
  "edirne|city": {
-  "n_candidates": 10,
+  "description": "city (pinned by hand)",
+  "label_tr": "Edirne",
+  "lat": 41.67304,
+  "lon": 26.57361,
   "name": "Edirne",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q43387",
+  "rule": "curated_alias:pinned"
  },
  "edirne|other": {
-  "n_candidates": 10,
+  "description": "city (pinned by hand)",
+  "label_tr": "Edirne",
+  "lat": 41.67304,
+  "lon": 26.57361,
   "name": "Edirne",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q43387",
+  "rule": "curated_alias:pinned"
  },
  "edirne|province": {
   "n_candidates": 10,
@@ -5581,16 +5651,22 @@
   "rule": "curated_alias:ambiguous"
  },
  "edirne|town|bab": {
-  "n_candidates": 10,
+  "description": "city (pinned by hand)",
+  "label_tr": "Edirne",
+  "lat": 41.67304,
+  "lon": 26.57361,
   "name": "Edirne",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q43387",
+  "rule": "curated_alias:pinned"
  },
  "edirne|town|evk": {
-  "n_candidates": 10,
+  "description": "city (pinned by hand)",
+  "label_tr": "Edirne",
+  "lat": 41.67304,
+  "lon": 26.57361,
   "name": "Edirne",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q43387",
+  "rule": "curated_alias:pinned"
  },
  "efdalzade|mahalle|ist": {
   "n_candidates": 4,
@@ -9234,10 +9310,13 @@
   "rule": "generic_type_not_searched"
  },
  "islambol|city": {
-  "n_candidates": 6,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "[İslambol]",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "islimye|other": {
   "name": "İslimye",
@@ -9914,10 +9993,13 @@
   "rule": "generic_type_not_searched"
  },
  "istanbul|city": {
-  "n_candidates": 6,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "İstanbul",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "istanimeka|other": {
   "name": "İstanimeka",
@@ -11464,10 +11546,13 @@
   "rule": "no_exact_settlement_match"
  },
  "kayseriyye|kaza|usk": {
-  "n_candidates": 6,
+  "description": "city (pinned by hand)",
+  "label_tr": "Kayseri",
+  "lat": 38.7225,
+  "lon": 35.4875,
   "name": "Kayser[iyye]",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q48338",
+  "rule": "curated_alias:pinned"
  },
  "kazaimezkurmahallatindancorcob|mahalle|bab": {
   "name": "kazâ-i mezkûr mahallâtından Corcob",
@@ -12293,10 +12378,13 @@
   "rule": "no_exact_settlement_match"
  },
  "konya|other": {
-  "n_candidates": 8,
+  "description": "city (pinned by hand)",
+  "label_tr": "Konya",
+  "lat": 37.87277,
+  "lon": 32.49214,
   "name": "Konya",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q79857",
+  "rule": "curated_alias:pinned"
  },
  "konya|province": {
   "n_candidates": 8,
@@ -12305,28 +12393,40 @@
   "rule": "curated_alias:ambiguous"
  },
  "konya|town|ada": {
-  "n_candidates": 8,
+  "description": "city (pinned by hand)",
+  "label_tr": "Konya",
+  "lat": 37.87277,
+  "lon": 32.49214,
   "name": "Konya",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q79857",
+  "rule": "curated_alias:pinned"
  },
  "konya|town|ana": {
-  "n_candidates": 8,
+  "description": "city (pinned by hand)",
+  "label_tr": "Konya",
+  "lat": 37.87277,
+  "lon": 32.49214,
   "name": "Konya",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q79857",
+  "rule": "curated_alias:pinned"
  },
  "konya|town|bab": {
-  "n_candidates": 8,
+  "description": "city (pinned by hand)",
+  "label_tr": "Konya",
+  "lat": 37.87277,
+  "lon": 32.49214,
   "name": "Konya",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q79857",
+  "rule": "curated_alias:pinned"
  },
  "konya|town|evk": {
-  "n_candidates": 8,
+  "description": "city (pinned by hand)",
+  "label_tr": "Konya",
+  "lat": 37.87277,
+  "lon": 32.49214,
   "name": "Konya",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q79857",
+  "rule": "curated_alias:pinned"
  },
  "koprualtindaderegecidi|landmark|ana": {
   "name": "köprü altında dere geçidi",
@@ -12390,34 +12490,49 @@
   "rule": "generic_type_not_searched"
  },
  "kostantiniyyeelmahruse|city": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Kostantıniyye el-mahrûse",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "kostantiniyyeimahmiye|city": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Kostantıniyye-i mahmiye",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "kostantiniyyelmahmiye|city": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Kostantıniyye’l-mahmiye",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "kostantiniyyetilmahmiye|city": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Kostantıniyyeti’l-mahmiye",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "kostantiniyyetilmahruse|city": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "Kostantıniyyeti’l-mahrûse",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "kostantiniyye|city": {
   "description": "megacity, port city, big city",
@@ -14403,10 +14518,13 @@
   "rule": "no_exact_settlement_match"
  },
  "medinetikostantiniyyetilmahmiye|city": {
-  "n_candidates": 0,
+  "description": "city (pinned by hand)",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
   "name": "medîneti Kostantıniyyeti’l-mahmiye",
-  "qid": null,
-  "rule": "no_exact_settlement_match"
+  "qid": "Q406",
+  "rule": "curated_alias:pinned"
  },
  "medinetilmezbur|town|ada": {
   "n_candidates": 0,
@@ -16895,10 +17013,13 @@
   "rule": "generic_type_not_searched"
  },
  "rodoscuk|town|mah": {
-  "n_candidates": 10,
+  "description": "city (pinned by hand)",
+  "label_tr": "Tekirdağ",
+  "lat": 40.98333,
+  "lon": 27.51667,
   "name": "Rodoscuk",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q182009",
+  "rule": "curated_alias:pinned"
  },
  "rodos|other": {
   "name": "Rodos",
@@ -16906,10 +17027,13 @@
   "rule": "generic_type_not_searched"
  },
  "ruha|kaza|ana": {
-  "n_candidates": 11,
+  "description": "city (pinned by hand)",
+  "label_tr": "Şanlıurfa",
+  "lat": 37.15833,
+  "lon": 38.79167,
   "name": "Ruha",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q133118",
+  "rule": "curated_alias:pinned"
  },
  "rumelicanibi|region": {
   "n_candidates": 0,
@@ -17273,16 +17397,22 @@
   "rule": "no_exact_settlement_match"
  },
  "samiserif|city": {
-  "n_candidates": 6,
+  "description": "city (pinned by hand)",
+  "label_tr": "Şam",
+  "lat": 33.51306,
+  "lon": 36.29194,
   "name": "Şam-ı Şerîf",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q3766",
+  "rule": "curated_alias:pinned"
  },
  "samiserif|town|ada": {
-  "n_candidates": 6,
+  "description": "city (pinned by hand)",
+  "label_tr": "Şam",
+  "lat": 33.51306,
+  "lon": 36.29194,
   "name": "Şam-ı şerîf",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q3766",
+  "rule": "curated_alias:pinned"
  },
  "samizeameti|region": {
   "n_candidates": 0,
@@ -17312,10 +17442,13 @@
   "rule": "ambiguous"
  },
  "sam|other": {
-  "n_candidates": 6,
+  "description": "city (pinned by hand)",
+  "label_tr": "Şam",
+  "lat": 33.51306,
+  "lon": 36.29194,
   "name": "Şam",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q3766",
+  "rule": "curated_alias:pinned"
  },
  "sancaginda|sancak": {
   "n_candidates": 0,
@@ -18265,10 +18398,13 @@
   "rule": "curated_alias:ambiguous"
  },
  "sinob|town|evk": {
-  "n_candidates": 9,
+  "description": "city (pinned by hand)",
+  "label_tr": "Sinop",
+  "lat": 42.02667,
+  "lon": 35.15111,
   "name": "Sinob",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q599416",
+  "rule": "curated_alias:pinned"
  },
  "sinor|village|ana": {
   "name": "Sınor",
@@ -18353,16 +18489,22 @@
   "rule": "no_exact_settlement_match"
  },
  "sivas|kaza|ana": {
-  "n_candidates": 9,
+  "description": "city (pinned by hand)",
+  "label_tr": "Sivas",
+  "lat": 39.75,
+  "lon": 37.01667,
   "name": "Sivas",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q107401",
+  "rule": "curated_alias:pinned"
  },
  "sivas|other": {
-  "n_candidates": 9,
+  "description": "city (pinned by hand)",
+  "label_tr": "Sivas",
+  "lat": 39.75,
+  "lon": 37.01667,
   "name": "Sivas",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q107401",
+  "rule": "curated_alias:pinned"
  },
  "sivas|province": {
   "n_candidates": 9,
@@ -18371,16 +18513,22 @@
   "rule": "curated_alias:ambiguous"
  },
  "sivas|town|ana": {
-  "n_candidates": 9,
+  "description": "city (pinned by hand)",
+  "label_tr": "Sivas",
+  "lat": 39.75,
+  "lon": 37.01667,
   "name": "Sivas",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q107401",
+  "rule": "curated_alias:pinned"
  },
  "sivas|town|bab": {
-  "n_candidates": 9,
+  "description": "city (pinned by hand)",
+  "label_tr": "Sivas",
+  "lat": 39.75,
+  "lon": 37.01667,
   "name": "Sivas",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q107401",
+  "rule": "curated_alias:pinned"
  },
  "sivislikaryesinde|village|bab": {
   "name": "Şivişli karyesinde",
@@ -19972,10 +20120,13 @@
   "rule": "no_exact_settlement_match"
  },
  "trabzon|other": {
-  "n_candidates": 6,
+  "description": "city (pinned by hand)",
+  "label_tr": "Trabzon",
+  "lat": 41.005,
+  "lon": 39.7225,
   "name": "Trabzon",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q45301",
+  "rule": "curated_alias:pinned"
  },
  "trabzon|region": {
   "n_candidates": 6,
@@ -19990,10 +20141,13 @@
   "rule": "curated_alias:ambiguous"
  },
  "trabzon|town|bab": {
-  "n_candidates": 6,
+  "description": "city (pinned by hand)",
+  "label_tr": "Trabzon",
+  "lat": 41.005,
+  "lon": 39.7225,
   "name": "Trabzon",
-  "qid": null,
-  "rule": "curated_alias:ambiguous"
+  "qid": "Q45301",
+  "rule": "curated_alias:pinned"
  },
  "tronali|village|bab": {
   "name": "Tronalı",

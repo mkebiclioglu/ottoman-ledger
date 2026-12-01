@@ -60,7 +60,7 @@ def base_name(name: str) -> str:
 # looked up under the modern name and marked rule=curated_alias.
 CURATED_ALIASES = {
     "kostantiniyye": "İstanbul", "konstantiniyye": "İstanbul", "deraliyye": "İstanbul", "dersaadet": "İstanbul",
-    "asitane": "İstanbul", "istanbul": "İstanbul", "islambol": "İstanbul", "mahmiyeiistanbul": "İstanbul",
+    "asitane": "İstanbul", "asitaneialiyye": "İstanbul", "asitaneisaadet": "İstanbul", "istanbul": "İstanbul", "islambol": "İstanbul", "mahmiyeiistanbul": "İstanbul",
     "sam": "Şam", "samiserif": "Şam", "haleb": "Halep", "misir": "Mısır", "kahire": "Kahire", "burusa": "Bursa",
     "bursa": "Bursa", "edirne": "Edirne", "iznikmid": "İzmit", "izmid": "İzmit", "gekvize": "Gebze", "gegbuze": "Gebze",
     "tekvurdagi": "Tekirdağ", "rodoscuk": "Tekirdağ", "kefe": "Feodosiya", "trabzon": "Trabzon", "sinob": "Sinop",
@@ -71,6 +71,20 @@ CURATED_ALIASES = {
     "adaikebir": "Büyükada", "buyukada": "Büyükada", "heybeliadasi": "Heybeliada", "heybeli": "Heybeliada",
     "burgazadasi": "Burgazada", "burgaz": "Burgazada", "kinaliadasi": "Kınalıada", "kinali": "Kınalıada", "engürü": "Ankara", "engurü": "Ankara", "engur": "Ankara",
 }
+# Large cities whose modern name is ambiguous in Wikidata search (city / province / municipality share the
+# label), pinned by hand to the city item; used for city/town/kaza/nahiye/other places of a curated alias.
+PINNED = {
+    "İstanbul": ("Q406", 41.01, 28.96028), "Ankara": ("Q3640", 39.93576, 32.83869),
+    "Bursa": ("Q40738", 40.19133, 29.08054), "Edirne": ("Q43387", 41.67304, 26.57361),
+    "Konya": ("Q79857", 37.87277, 32.49214), "Sivas": ("Q107401", 39.75, 37.01667),
+    "Trabzon": ("Q45301", 41.005, 39.7225), "Şam": ("Q3766", 33.51306, 36.29194),
+    "Kayseri": ("Q48338", 38.7225, 35.4875), "Sinop": ("Q599416", 42.02667, 35.15111),
+    "Tekirdağ": ("Q182009", 40.98333, 27.51667), "Şanlıurfa": ("Q133118", 37.15833, 38.79167),
+}
+PIN_TYPES = {"city", "town", "kaza", "nahiye", "other"}
+# Long Ottoman epithets of Istanbul (folded), e.g. Dârü'l-hilâfeti'l-aliyye Kostantıniyyeti'l-mahmiye
+ISTANBUL_EPITHET = re.compile(r"^(?:medineti|bemakami|darulhilafetilaliyye(?:i|ve)?)?kostantiniyye(?:t[iu]l|i|e?l)?(?:mahmiy+e|mahruse)?$")
+
 # Names that are local villages / neighbourhoods under an Ottoman name (only for those place types)
 LOCAL_ALIASES = {"arnavud": "Arnavutköy", "arnavut": "Arnavutköy"}
 # Ottoman towns / judicial districts of greater Istanbul that are neighbourhoods today; only these
@@ -194,6 +208,14 @@ class Gazetteer:
                 continue
             name = base_name(pl["name_original"])
             alias = CURATED_ALIASES.get(fold(name))
+            if not alias and ISTANBUL_EPITHET.match(fold(name)):
+                alias = "İstanbul"
+            if alias in PINNED and pl["place_type"] in PIN_TYPES:
+                qid, lat, lon = PINNED[alias]
+                self.data[k] = {"name": name, "qid": qid, "label_tr": alias, "lat": lat, "lon": lon,
+                                "description": "city (pinned by hand)", "rule": "curated_alias:pinned"}
+                stats["local_matched"] += 1
+                continue
             if not alias and pl["place_type"] in ("village", "mahalle", "town"):
                 alias = LOCAL_ALIASES.get(fold(name))
             if not alias and fold(name) in NOT_PLACES:

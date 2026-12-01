@@ -89,6 +89,7 @@ ottoman-ledger extract --model hy4-flash --sample volume:ist147   # one register
 python scripts/repair_schema.py ist147      # deterministic fixes, no API calls:
 python scripts/curate_auto.py ist147        #   enum/schema repair, amounts as written,
 python scripts/curate_generic.py ist147     #   dangling references; scripts/curate_<vol>.py = hand fixes
+python scripts/curate_manual.py             # hand fixes across registers: stray non-Latin words, misreadings, Istanbul names
 ottoman-ledger geocode --model hy4-flash --sample volume:ist147
 ottoman-ledger build   --model hy4-flash --sample volume:ada001,glt007,usk056,eyp082,bab151,ist147,ana001,mah003,evk673 --out work/out/ottoman_ledger.parquet
 pytest
