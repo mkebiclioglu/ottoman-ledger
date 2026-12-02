@@ -334,6 +334,9 @@ TEXT = [
      "a slave concubine (câriye-i mevtû’a) from among the Chian captives"),
     ("ist147-00110", "a Muslim female slave of her deceased owner",
      "his Muslim slave concubine (câriye-i müslime-i memlûke-i mevtû’a)"),
+    # 'iki yüz doksan senesi' (290) is impossible in a 1196-97 record; keep the written year, flag it
+    ("dpm001-00139", "the latter part of 290", "the latter part of the year written as 290 (probably 1190)"),
+    ("dpm001-00139", "290 senesi evâhirinde", "290 (muhtemelen 1190) senesi evâhirinde"),
 ]
 TEXT_NOTES = {
     "bab151-00397": "the fifteen listed Muslims are the inspection party, not further victims "

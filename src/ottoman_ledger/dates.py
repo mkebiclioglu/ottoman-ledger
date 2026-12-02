@@ -445,11 +445,22 @@ HAND_YEARS = {
         (1099, "listed between appointments of 1098 and 1100 in the same record"),
     (1063, "fil yevmit tasi min cemaziyelula li sene erbaa ve sittin ve mie ve elf"):
         (1064, "'mi’e' slipped into the registration year (1164 is after this 1063-64 register); read as 1064"),
+    (1196, "fi 3 ra sene 119"):
+        (1197, "last digit missing in the edition ('sene 119'); the records around it are dated 1-11 Rebî‘ülevvel 1197"),
+    (1196, "iki yuz doksan senesi evahirinde"):
+        (None, "'iki yüz doksan' (290) cannot be a date in this 1196-97 record (perhaps [bin] yüz doksan, 1190); left unresolved"),
 }
 
 
 def _hand_key(expr: str) -> str:
-    return " ".join(re.sub(r"[^a-z ]", "", fold(expr).replace("-", " ")).split())
+    return " ".join(re.sub(r"[^a-z0-9 ]", "", fold(expr).replace("-", " ")).split())
+
+
+def _apply_hand(hd: "HijriDate", expr: str, volume_years) -> None:
+    hand = HAND_YEARS.get((volume_years[0] if volume_years else None, _hand_key(expr)))
+    if hand:
+        hd.year = hand[0]
+        hd.notes.append(hand[1])
 
 
 def _editor_corrections(expr: str) -> str:
@@ -505,6 +516,9 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
                 hd.qualifier = {"evâi": "evail", "evâs": "evasit", "evâh": "evahir"}[dtok[:4]]
                 hd.day_range = {"evail": (1, 10), "evasit": (11, 20), "evahir": (21, 30)}[hd.qualifier]
             hd.notes.append("abbreviated month name")
+            _apply_hand(hd, expr, volume_years)
+            if hd.year is None:
+                return hd
             if hd.year < 300 and volume_years:
                 for base in (900, 1000, 1100, 1200, 1300):
                     if volume_years[0] - 2 <= base + hd.year <= volume_years[1] + 2:
@@ -570,10 +584,7 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
                 hd.year = None
             else:
                 hd.year = _infer_elided(hd, hd.year, words_used, volume_years)
-        hand = HAND_YEARS.get((volume_years[0] if volume_years else None, _hand_key(expr)))
-        if hand:
-            hd.year = hand[0]
-            hd.notes.append(hand[1])
+        _apply_hand(hd, expr, volume_years)
 
     # day
     for q, rx in QUAL_PATTERNS:
