@@ -5,18 +5,27 @@ Istanbul's Islamic courts (16th to 19th century), about 54,600 court records. Ea
 translated into modern Turkish and English and broken down into atomic, source-supported events.
 The output is one denormalized Parquet file in which every row is one event.
 
-**Current release: 24 of the 100 registers** (9,524 court records, 1513 to 1884). Each record comes with its
+**Current release: 36 of the 100 registers** (19,727 court records, 1513 to 1884). Each record comes with its
 full transcription and modern Turkish and English translations.
 
 | register | court | years | records |
 |---|---|---|---|
 | usk001 | Üsküdar | H. 919-927 / 1513-1521 | 826 |
+| usk002 | Üsküdar | H. 924-927 / 1518-1521 | 902 |
+| usk005 | Üsküdar | H. 930-936 / 1524-1530 | 688 |
+| usk009 | Üsküdar | H. 940-942 / 1534-1536 | 1072 |
+| usk014 | Üsküdar | H. 953-955 / 1546-1549 | 657 |
+| usk017 | Üsküdar | H. 956-963 / 1549-1556 | 873 |
 | blt001 | Balat | H. 964-965 / 1557-1558 | 572 |
 | tph002 | Tophane | H. 966-967 / 1558-1559 | 893 |
+| bsk002 | Beşiktaş | H. 966-968 / 1558-1561 | 644 |
+| usk026 | Üsküdar | H. 970-971 / 1562-1563 | 1032 |
 | glt005 | Galata | H. 983-984 / 1575-1576 | 238 |
 | glt007 | Galata | H. 985-986 / 1577-1578 | 223 |
+| usk051 | Üsküdar | H. 987-988 / 1579-1580 | 750 |
 | usk056 | Üsküdar | H. 990-991 / 1582-1583 | 497 |
 | eyp003 | Eyüp | H. 993-995 / 1585-1587 | 346 |
+| usk084 | Üsküdar | H. 999-1000 / 1590-1591 | 1379 |
 | has003 | Hasköy | H. 1023-1081 / 1615-1670 | 314 |
 | evm001 | Evkâf Muhasebesi | H. 1042-1044 / 1632-1635 | 282 |
 | rsm080 | Rumeli Sadâreti | H. 1057-1059 / 1647-1649 | 292 |
@@ -27,8 +36,11 @@ full transcription and modern Turkish and English translations.
 | krt001 | Kartal | H. 1128-1133 / 1716-1721 | 491 |
 | ksm059 | Kısmet-i Askeriyye | H. 1143 / 1730-1731 | 431 |
 | bab151 | Bâb | H. 1143-1144 / 1731 | 461 |
+| usk403 | Üsküdar | H. 1154-1155 / 1740-1742 | 422 |
+| eyp182 | Eyüp | H. 1154-1161 / 1741-1748 | 1066 |
 | ada001 | Adalar (Princes' Islands) | H. 1178-1184 / 1764-1771 | 182 |
 | dpm001 | Davud Paşa | H. 1196-1197 / 1782-1783 | 788 |
+| glt580 | Galata | H. 1221-1222 / 1806-1808 | 718 |
 | mpm001 | Mahmud Paşa | H. 1240-1242 / 1825-1827 | 571 |
 | ist147 | İstanbul | H. 1241-1242 / 1826 | 141 |
 | ana001 | Anadolu Sadâreti | H. 1247-1250 / 1831-1834 | 185 |
@@ -108,7 +120,7 @@ python scripts/curate_generic.py ist147     #   dangling references; scripts/cur
 python scripts/curate_manual.py             # hand fixes across registers: stray non-Latin words, misreadings, Istanbul names
 python scripts/retranslate.py <record_id>   # re-translate a record whose translation a hand check found incomplete (API)
 ottoman-ledger geocode --model hy4-flash --sample volume:ist147
-ottoman-ledger build   --model hy4-flash --sample volume:usk001,blt001,tph002,glt005,glt007,usk056,eyp003,has003,evm001,rsm080,bsk063,ahi001,eyp082,has010,krt001,ksm059,bab151,ada001,dpm001,mpm001,ist147,ana001,mah003,evk673 --out work/out/ottoman_ledger.parquet
+ottoman-ledger build   --model hy4-flash --sample volume:usk001,usk002,usk005,usk009,usk014,usk017,blt001,tph002,bsk002,usk026,glt005,glt007,usk051,usk056,eyp003,usk084,has003,evm001,rsm080,bsk063,ahi001,eyp082,has010,krt001,ksm059,bab151,usk403,eyp182,ada001,dpm001,glt580,mpm001,ist147,ana001,mah003,evk673 --out work/out/ottoman_ledger.parquet
 pytest
 ```
 

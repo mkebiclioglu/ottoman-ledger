@@ -23,7 +23,7 @@ from ottoman_ledger.llm import parse_json_text  # noqa: E402
 
 D = ROOT / "work" / "extractions" / "hy4-flash"
 CHUNK = 2500
-FOREIGN = re.compile(r"[Ѐ-ӿ぀-ヿ㐀-鿿가-힯]")
+FOREIGN = re.compile(r"[Ѐ-ӿ؀-ۿ฀-๿぀-ヿ㐀-鿿가-힯]")
 
 
 def good(src: str, tr: str, en: str) -> bool:

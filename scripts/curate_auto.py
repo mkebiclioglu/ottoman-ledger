@@ -23,9 +23,10 @@ D = ROOT / "work" / "extractions" / "hy4-flash"
 CUR = re.compile(r"^(guruş|gurus|kuruş|kurus|akç|akça|forint|filori|flori|altın|altun|riyal|riyâl|esedi|zolota|dinar|dînâr|kese|kîse|sultani|şerifi|eşrefi)")
 # sub-units, fractions (sülüs = third, rub' = quarter, ...), counted coins ("34 aded 200 akçelik"),
 # possessive number words that give a rate ('yüz yirmisi bir guruş' = 120 akçe to the guruş),
-# vague quantities (birkaç bin = several thousand) and idioms ("bir akçe ve bir habbe" = nothing at all)
+# 'iki binin beş yüz akçe' (500 of 2,000) and 'on beş binden bini' (partitive), vague quantities (birkaç bin =
+# several thousand) and idioms ("bir akçe ve bir habbe" = nothing at all)
 SUB = re.compile(r"\b(para|pâre|pare|kırisiye|kreuzer|buçuk|bucuk|nısf|nıs|rub|sülüs|sulus|sümün|humus|habbe|"
-                 r"aded|adet|tane|tânesi|tanesi|birkaç|kaç|nice|bir\s+akçe\s+ve)|\d|\b(?:bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan|yüz|bin)(?:i|ı|u|ü|si|sı|su|sü)\b|\byük\b|\w+lık\b|\w+lik\b|\w+luk\b|\w+lük\b")
+                 r"aded|adet|tane|tânesi|tanesi|birkaç|kaç|nice|eksik|noksan|bir\s+akçe\s+ve)|\d|\b(?:bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan|yüz|bin)(?:i|ı|u|ü|si|sı|su|sü)\b|\b(?:bin|yüz)(?:in|ın|ün|den|dan|ten|tan)\b|\byük\b|\w+lık\b|\w+lik\b|\w+luk\b|\w+lük\b")
 U = {v: k for k, v in TR_UNITS.items()}
 T = {v: k for k, v in TR_TENS.items()}
 
@@ -81,8 +82,8 @@ def proposal(vt: str, value: float):
     toks = _num_tokens(vt)
     runs = _runs(toks)
     cur_runs = [(v, end) for v, end in runs if v is not None and end < len(toks) and CUR.match(toks[end])]
-    if len(cur_runs) != 1:
-        return None
+    if len(cur_runs) != 1 or len([v for v, _ in runs if v is not None]) != 1:
+        return None  # another number in the quote ('bin beş yüz râyic-i fi'l-vakt doksan akçe' = 1590)
     v, end = cur_runs[0]
     # tokens of the run, without 've'
     j = end - 1
@@ -93,6 +94,8 @@ def proposal(vt: str, value: float):
         j -= 1
     if run != canon(v) or abs(v - value) < 1e-6:
         return None
+    if j >= 0 and len(toks[j]) >= 2 and any(w.startswith(toks[j]) and w != toks[j] for w in list(TR_UNITS) + list(TR_TENS)):
+        return None  # a cut-off number word before the run ('yed bin üç yüz' = yedi bin, 7300)
     return float(v)
 
 

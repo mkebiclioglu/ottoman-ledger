@@ -77,7 +77,8 @@ NUM_MORPH = sorted(list(TR_UNITS) + list(TR_TENS) + ["yüz", "bin", "yük"], key
 NUM_TYPOS = {"elliş": "elli", "otanz": "otuz", "otaz": "otuz", "kırı": "kırk"}
 # case / possessive endings on a number word: 'dört yüzünü', 'iki binini', 'yüz kırkını', 'beş yüzden'
 NUM_ENDINGS = ("ünü", "ünün", "ü", "ün", "unu", "u", "ini", "ını", "inin", "ının", "i", "ı", "in", "ın", "sini", "sın",
-               "sin", "si", "sı", "den", "dan", "ten", "tan", "e", "a", "ye", "ya", "de", "da", "ne", "na")
+               "sin", "si", "sı", "den", "dan", "ten", "tan", "e", "a", "ye", "ya", "de", "da", "ne", "na",
+               "üne", "una", "ine", "ına", "sine", "sına")  # yüzüne, altısına: dative after the possessive
 
 
 def _strip_num_ending(tok: str) -> str:
@@ -104,9 +105,12 @@ def _split_fused(tok: str) -> list[str]:
 def _num_tokens(text: str) -> list[str]:
     # editorial brackets inside words ("yü[z]") are dropped before tokenising
     # Turkish dotted/dotless capitals first: "İki".lower() would give "i̇ki" and lose the number
+    text = re.sub(r"<<[^<>]*>>", " ", text)  # text struck out in the register ('<<elli>> beşer')
     t = re.sub(r"\[\d{1,3}[ab]\]", " ", text.replace("İ", "i").replace("I", "ı").lower())  # folio markers '[29a]'
     t = re.sub(r"[\[\]]", "", t).replace("â", "a").replace("î", "i").replace("û", "u")
     toks = re.findall(r"[a-zçğıöşüâîû]+", t)
+    # 'her biri / her birine' = each (one), a pronoun, not the number one
+    toks = [w for i, w in enumerate(toks) if not (i and toks[i - 1] == "her" and w.startswith("bir"))]
     toks = [DISTRIBUTIVE.get(t.replace("altmis", "altmış"), t.replace("altmis", "altmış")) for t in toks]
     toks = [_strip_num_ending(NUM_TYPOS.get(t, t)) for t in toks]
     return [x for t in toks for x in _split_fused(t)]

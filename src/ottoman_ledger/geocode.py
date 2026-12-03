@@ -113,9 +113,9 @@ HISTORIC_ISTANBUL_TOWNS = {"galata": "Galata", "tophane": "Tophane", "kasimpasa"
                            "beyoglu": "Beyoğlu", "ortakoy": "Ortaköy", "kartal": "Kartal", "pendik": "Pendik",
                            "yenikoy": "Yeniköy", "sariyer": "Sarıyer", "bebek": "Bebek", "rumelihisari": "Rumelihisarı"}
 # Ethnonyms and similar words the model sometimes types as places: never geocoded on their own
-NOT_PLACES = {"arnavud", "arnavut", "rum", "frenk", "arab", "acem", "kurd", "tatar", "ordek", "ordekkasabi"}
+NOT_PLACES = {"arnavud", "arnavut", "rum", "frenk", "arab", "acem", "kurd", "tatar", "ordek", "ordekkasabi", "beyti"}
 # Generic nouns (bath, market, church, spring, pool) that only identify a place together with its context
-GENERIC_NAMES = {"hamam", "hammam", "carsi", "kilise", "eskikilise", "pinar", "ciftehavuz", "cami", "mescid", "han", "orta",
+GENERIC_NAMES = {"kasaba", "yali", "baglar", "pasa", "hamam", "hammam", "carsi", "kilise", "eskikilise", "pinar", "ciftehavuz", "cami", "mescid", "han", "orta",
                  "ciftlik", "turbe"}
 # Names reviewed by hand whose only search results are wrong (homonyms in other countries or modern
 # quarters); left unmatched rather than guessed
@@ -128,7 +128,12 @@ REVIEWED_NO_MATCH = {"kervansaray", "yeldegirmeni",  # a caravanserai / a windmi
                      "murtazaabad", "sufla", "kesab",
                      "samako",  # Samokov (Bulgaria); search returns a stream in Mali
                      "lefke",   # Lefke (Bilecik) or Cyprus; ambiguous, and Cyprus is not Ottoman before 1571
-                     "ulus"}    # Ulus kaza (Bartın); only the modern Beşiktaş quarter is found
+                     "ulus",    # Ulus kaza (Bartın); only the modern Beşiktaş quarter is found
+                     # homonyms found for the 2026-12 registers: Borlı/Turgut kazas (Manisa), Çekmece, Istranca,
+                     # İnönü (Eskişehir), Görele near Yalakâbâd, Yeni(ce)hisar (Rumeli or Anadolu Hisarı),
+                     # Bahriye Kalesi; and village / quarter names matched to unrelated modern quarters
+                     "borli", "turgut", "cekmece", "istranca", "inonu", "gorele", "yenihisar", "yenicehisar",
+                     "bahriye", "pasak", "gultepe", "akbaba", "karaagac", "baglarbasi", "yunus", "alibey", "cavus"}
 
 
 def _get(url: str, attempts: int = 5) -> dict:

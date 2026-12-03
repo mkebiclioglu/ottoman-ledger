@@ -134,3 +134,14 @@ def test_loads_counted_in_yuk():
     rec = dict(REC, text=REC["text"] + " yüz otuz yükü altmışar üzre")
     codes = {i["code"] for i in validate(x, rec, VOL)[0]}
     assert "amount_value_mismatch" not in codes
+
+
+def test_dative_after_possessive_number_word():
+    from ottoman_ledger.validate import turkish_word_amounts
+    assert turkish_word_amounts("bin beş yüzüne") == {1500.0}
+    assert turkish_word_amounts("sekiz yüzüne") == {800.0}
+
+
+def test_her_birine_is_not_the_number_one():
+    from ottoman_ledger.validate import turkish_word_amounts
+    assert turkish_word_amounts("yevmî her birine ikişer para") == {2.0}

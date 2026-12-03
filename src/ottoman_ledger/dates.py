@@ -146,6 +146,8 @@ TENS = {
     "isrin": 20, "işrin": 20, "isrine": 20, "sittun": 60, "selasin": 30, "erbain": 40, "hamsin": 50, "sittin": 60, "sebin": 70,
     "semanin": 80, "tisin": 90,
     "sitti": 60, "semamin": 80,  # edition typos 'sittî', 'semâmîn' (ahi001, bab011)
+    # accusative/genitive '-e' forms: 'sene selâsîne ve tis‘a mi’e' (usk005), 'seb‘îne' (usk026)
+    "selasine": 30, "erbaine": 40, "hamsine": 50, "sittine": 60, "sebine": 70, "semanine": 80, "tisine": 90,
 }
 HUNDREDS = {"mie": 100, "miete": 100, "mia": 100, "miet": 100, "mieteyn": 200, "mietey": 200, "mieteyni": 200}
 THOUSAND = {"elf": 1000, "elfeyn": 2000}
@@ -449,6 +451,34 @@ HAND_YEARS = {
         (1197, "last digit missing in the edition ('sene 119'); the records around it are dated 1-11 Rebî‘ülevvel 1197"),
     (1196, "iki yuz doksan senesi evahirinde"):
         (None, "'iki yüz doksan' (290) cannot be a date in this 1196-97 record (perhaps [bin] yüz doksan, 1190); left unresolved"),
+    (940, "tahriren fi sene isrin min zilkade mines suhur sene ihda ve erbain ve tisa mie"):
+        (941, "'fî sene ışrîn min Zilka‘de' = on the 20th of Zilkade; the year is 'sene ihdâ [ve] erba‘în ve tis‘a mi’e' (941)"),
+    (940, "tahriren fi evahiri saferil muzaffer sene 491"):
+        (941, "the edition corrects 'sene 491' to [941] right after the date"),
+    (966, "hurrire fi gurreti recebil murecceb li sene seba ve sittin ve seba mie"):
+        (967, "'seb‘a mi’e' (767) in a 966-68 register; read as tis‘a mi’e, 967"),
+    (930, "tahriren fi evahiri muharremil haram sene 93"):
+        (930, "'sene 93' with the last digit missing; the register is 930-36 and the records around it are 930"),
+    (930, "cemaziyelevvelinin yirminci gununden uc yila her senesi uc bin"):
+        (931, "the year comes before the month ('sene ihdâ ve selâsîne ve tis‘a mi’e Cemâziyelevvelinin yirminci günü'); 'üç bin' is the yearly rent"),
+    (1154, "zilhiccetis serife asl i mal i vakf ba muhasebe i evvel sene 26400 an mahsul i murabaha 1800 mahsul i icarat sene 1560"):
+        (None, "an account table ('sene 1560' is an amount), not a date"),
+    (953, "sene isna ve hamsine ve tisa mie ve selase ve hamsine ve tisa mie iki senede"):
+        (952, "two years, 952 and 953 ('iki senede'); the first is given"),
+    (956, "sene hamse ve sitte yillarinin"):
+        (955, "'hamse ve sitte yılları' = the years [95]5 and [95]6; the first is given"),
+    (1154, "bin elli bes senesi muharremil harami gurresinden"):
+        (1155, "'yüz' left out ('bin elli ...' in this 1154-55 register, whose other records write 'bin yüz elli ...')"),
+    (1154, "bin elli dort senesi tarihiyle"):
+        (1154, "'yüz' left out ('bin elli ...' in this 1154-55 register, whose other records write 'bin yüz elli ...')"),
+    (1154, "bin elli bes senesi cemaziyelevvelinin yirmi sekizinci gunu"):
+        (1155, "'yüz' left out ('bin elli ...' in this 1154-55 register, whose other records write 'bin yüz elli ...')"),
+    (1154, "bin elli bes senesinde"):
+        (1155, "'yüz' left out ('bin elli ...' in this 1154-55 register, whose other records write 'bin yüz elli ...')"),
+    (1154, "bin yirmi uc senesi sehr i rebiulevvelinin yirmi ucuncu gunu"):
+        (1123, "'yüz' left out (cited with 1131 and 1154 documents in the same record); read as 1123"),
+    (1154, "bin elli dokuz senesi muharremi gurresinden"):
+        (1159, "'işbu bin elli dokuz senesi ... altmış senesi' in a 1154-61 register: 'yüz' left out, the account runs 1159-60"),
 }
 
 
@@ -467,7 +497,12 @@ def _editor_corrections(expr: str) -> str:
     """'sene 1023 [1043]' -> 'sene 1043'; 'selâse [erba‘a] ve sittîn' -> 'erba‘a ve sittîn';
     'sene <<seb‘>> semân ve elf' -> 'sene semân ve elf' (<< >> marks text struck out in the register)."""
     expr = re.sub(r"\s*<<[^<>]*>>\s*", " ", expr)
-    expr = re.sub(r"\b\d{2,4}\s*\[(\d{2,4})\]", r"\1", expr)
+    # 'sene 1023 [1043]', 'sene 491 [941]', '[1]220 [1221]' are corrections; 'sene 926 [1520]' adds the
+    # Gregorian year (about 580 more than the Hijri year in these centuries) and is left alone
+    def bracket(m):
+        a, b = int((m.group(1) or "") + m.group(2)), int(m.group(3))
+        return m.group(0)[: m.end(2) - m.start(0)] if 520 <= b - a <= 640 else m.group(3)
+    expr = re.sub(r"(?:\[(\d)\])?\b(\d{2,4})\s*\[(\d{2,4})\]", bracket, expr)
 
     def kind(w):  # same kind of number word on both sides = a correction; otherwise an insertion
         for k, d in (("u", UNITS), ("t", TENS), ("x", TEENS_TEN), ("h", HUNDREDS), ("k", THOUSAND)):
@@ -494,6 +529,8 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
     f = re.sub(r"\bbade(?:l)? elf\b", "ve elf", f)  # 'semân ba‘de elf' = eight after the thousand = 1008
     f = re.sub(r"\b(tisa|seba|sitte|hamse|erbaa|selase|semane|isna)mie\b", r"\1 mie", f)  # 'tis‘ami’e' = tis‘a mi’e
     f = re.sub(r"\bsene(?=(?:selas|erba|hams|sitt|seba|seman|tisa|isna|ihda))", "sene ", f)  # 'li-seneselâsîn' (fused)
+    # 'Cumâdelûlâsene 925', 'Rebî‘ülâhirsene 1154', 'şühûrisene seb‘a' (word fused to the following 'sene')
+    f = re.sub(r"(?<=[a-z])sene(?=\s+(?:\d{2,4}\b|selas|erba|hams|sitt|seba|seman|tisa|isna|isne|ihda))", " sene", f)
     month, mm = _month_in(f)
     if month is None and _parse_solar(hd, f):
         return hd
@@ -584,7 +621,7 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
                 hd.year = None
             else:
                 hd.year = _infer_elided(hd, hd.year, words_used, volume_years)
-        _apply_hand(hd, expr, volume_years)
+    _apply_hand(hd, expr, volume_years)
 
     # day
     for q, rx in QUAL_PATTERNS:

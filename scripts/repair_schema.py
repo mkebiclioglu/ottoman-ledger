@@ -2,6 +2,7 @@
 missing evidence (no API calls). Each change is logged as 'curation (schema repair): ...'.
 
 - invalid secondary category      -> dropped
+- malformed list item (a text fragment where an object belongs) -> dropped
 - invalid event status            -> nearest valid status (STATUS_MAP) or 'other'
 - invalid place type              -> 'other'
 - missing event evidence          -> empty string, flagged on the event
@@ -9,6 +10,7 @@ missing evidence (no API calls). Each change is logged as 'curation (schema repa
 - null list field                 -> empty list
 - invalid gender (e.g. '')        -> null
 - non-numeric amount ref ('')    -> null; invalid payment status -> 'not_stated'
+- non-numeric Hijri day/month/year ('') -> null
 - missing event confidence        -> mean of the record's other events
 - invalid asset type              -> 'other'
 - invalid payment frequency / ownership status -> 'unknown'; invalid amount kind -> 'other'
@@ -53,7 +55,10 @@ def repair(obj: dict) -> tuple[dict | None, list[str]]:
             *parent, last = loc
             holder = get(obj, parent)
             where = ".".join(map(str, loc))
-            if "secondary_categories" in loc and isinstance(last, int):
+            if isinstance(holder, list) and er["type"] == "model_type":
+                notes.append(f"dropped malformed item at {where} (a fragment of text, not an object)")
+                del holder[last]
+            elif "secondary_categories" in loc and isinstance(last, int):
                 notes.append(f"dropped invalid secondary category '{holder[last]}' at {where}")
                 del holder[last]
             elif last == "category" and "events" in loc:
@@ -63,13 +68,22 @@ def repair(obj: dict) -> tuple[dict | None, list[str]]:
                 holder[last] = new
                 if sec:
                     holder["secondary_categories"] = sec[1:]
-            elif holder.get(last, 0) is None and er["type"] == "list_type":
+            elif isinstance(holder, dict) and holder.get(last, 0) is None and er["type"] == "list_type":
                 holder[last] = []
                 notes.append(f"{where} null -> []")
             elif last == "status":
                 new = STATUS_MAP.get(holder[last], "other")
                 notes.append(f"{where} '{holder[last]}' (not in schema) -> '{new}'")
                 holder[last] = new
+            elif last in ("hijri_day", "hijri_month", "hijri_year") and er["type"] == "int_parsing":
+                notes.append(f"{where} '{holder[last]}' (not a number) -> null")
+                holder[last] = None
+            elif last == "value_amount_index" and er["type"] == "int_parsing":
+                notes.append(f"{where} '{holder[last]}' (not an index) -> null")
+                holder[last] = None
+            elif er["type"] == "list_type" and isinstance(holder.get(last), str):
+                holder[last] = [holder[last]] if holder[last].strip() else []
+                notes.append(f"{where} single string -> list")
             elif last == "equivalent_to_index" and er["type"] == "int_parsing":
                 notes.append(f"{where} '{holder[last]}' (not an index) -> null")
                 holder[last] = None
@@ -98,6 +112,9 @@ def repair(obj: dict) -> tuple[dict | None, list[str]]:
             elif last == "description" and "assets" in loc and er["type"] == "missing":
                 holder["description"] = holder.get("description_original") or ""
                 notes.append(f"{where} missing; filled from description_original")
+            elif last == "subcategory" and er["type"] == "missing":
+                holder["subcategory"] = ""
+                notes.append(f"{where} missing; left empty")
             elif last == "asset_type" and er["type"] == "missing":
                 holder["asset_type"] = "other"
                 notes.append(f"{where} missing; set to 'other'")

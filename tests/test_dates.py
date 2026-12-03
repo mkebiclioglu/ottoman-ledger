@@ -197,3 +197,19 @@ def test_edition_spellings_usk001_tph002():
     assert P("min-şuhûr-i sene iseneteyn ve seb‘în ve elf", (1023, 1081)).year == 1072
     assert P("evvel-i Rebî‘ayn li-seneselâsîn ve elf.", (1023, 1081)).year == 1030
     assert P("Şa‘bani’l-mu‘azzam sene min şuhûr-ı sene seb‘a ve işrîn ve tis‘a mi’e", (919, 927)).year == 927
+
+
+def test_tens_with_case_ending_and_fused_sene():
+    assert D.parse_expression("Tahrîren fî evâsıtı Zilka‘de sene selâsîne ve tis‘a mi’e", (930, 936)).year == 930
+    assert D.parse_expression("li-sene seb‘îne ve tis‘a-mi’e", (970, 971)).year == 970
+    assert D.parse_expression("Fî evâhiri Cumâdelûlâsene 925", (924, 927)).year == 925
+    assert D.parse_expression("Fî 28 Rebî‘ülâhirsene 1154", (1154, 1155)).year == 1154
+    assert D.parse_expression("min şühûrisene seb‘a ve semânîn ve tis‘a mi’e Zilhicce", (987, 988)).year == 987
+    # hand years also apply when the year is in digits
+    assert D.parse_expression("Tahrîren fî evâhiri Saferi’l-muzaffer sene 491", (940, 942)).year == 941
+
+
+def test_bracketed_gregorian_year_is_not_a_correction():
+    assert D.parse_expression("Tahrîren fî gurre-i (…) min şuhûri sene 926 [1520]", (924, 927)).year == 926
+    assert D.parse_expression("Fî 18 M sene [1]220 [1221].", (1221, 1222)).year == 1221
+    assert D.parse_expression("sene hamse ve sitte yıllarının", (956, 963)).year == 955

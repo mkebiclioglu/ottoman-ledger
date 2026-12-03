@@ -123,7 +123,8 @@ def join_lines(lines: list[str]) -> str:
         else:
             out += " " + line
         glue = soft
-    return re.sub(r"[ \t]+", " ", out).strip()
+    # Üsküdar 9 has Cyrillic 'і' typed for Latin 'i' throughout the transcription
+    return re.sub(r"[ \t]+", " ", out).strip().replace("\u0456", "i")
 
 
 def _line_iter(pages: list[PageText], start_page: int = 0):
