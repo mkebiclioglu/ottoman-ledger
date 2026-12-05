@@ -9,22 +9,24 @@ cache_dir = "cache/pdftext"
 primary_model = "hy4-flash"
 comparison_models = []
 concurrency = 48
-budget_usd = 150         # safety limit for one run, based on logged usage
+budget_usd = 18          # safety limit for one run, based on logged usage
 
-# Tencent Hy4 Flash through OpenRouter, pinned to Tencent's own endpoint (no provider fallback, so
-# every record is processed by the same deployment). Repeated prompt prefixes are cached by the
-# provider. Key: OPENROUTER_API_KEY.
+# Tencent Hy4 Flash through OpenRouter. Up to v0.6 every record went to Tencent's own endpoint, but
+# that endpoint load-balances without prefix-cache affinity (about 4% of input tokens were cache reads),
+# so from v0.7 requests go to Pearl Research (same model snapshot, fp8) with DeepInfra as fallback: both cache the
+# shared system prompt on every call. The serving provider is logged per call and per record.
+# Key: OPENROUTER_API_KEY.
 [models."hy4-flash"]
 provider = "openai_compatible"
 model = "tencent/hy4-flash"
 base_url = "https://openrouter.ai/api/v1"
 api_key_env = "OPENROUTER_API_KEY"
-provider_order = ["Tencent"]
+provider_order = ["Pearl Research", "DeepInfra"]
 allow_fallbacks = false
 reasoning = false
-input_per_mtok = 0.035
-output_per_mtok = 0.1405
-cache_read_per_mtok = 0.0015
+input_per_mtok = 0.05
+output_per_mtok = 0.20
+cache_read_per_mtok = 0.003
 use_json_schema = false
 max_tokens = 64000
 

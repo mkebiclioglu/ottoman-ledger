@@ -164,7 +164,8 @@ class Extractor:
             "status": status, "input_tokens": r.input_tokens if r else 0, "output_tokens": r.output_tokens if r else 0,
             "cache_read_tokens": r.cache_read_tokens if r else 0, "cache_write_tokens": r.cache_write_tokens if r else 0,
             "cost_usd": round(r.cost_usd, 6) if r else 0, "seconds": round(r.seconds, 2) if r else 0,
-            "stop_reason": r.stop_reason if r else None, "request_id": r.request_id if r else None, "error": err,
+            "stop_reason": r.stop_reason if r else None, "request_id": r.request_id if r else None,
+            "provider": r.extra.get("provider") if r else None, "error": err,
         }, ensure_ascii=False) + "\n")
         self.manifest.flush()
 
@@ -207,6 +208,9 @@ class Extractor:
         usage["cost_usd"] += r.cost_usd
         usage["seconds"] += r.seconds
         usage["calls"] += 1
+        prov = (r.extra or {}).get("provider")
+        if prov and prov not in usage.setdefault("providers", []):
+            usage["providers"].append(prov)
 
     async def post_process(self, rec: dict, vol: dict, r, mode: str) -> dict:
         """Validate the first response, repair once if needed, add split-mode translations, write the cache file.
