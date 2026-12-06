@@ -190,7 +190,6 @@ TEXT = [
     ('blt002-00435', 'by virtue of代理 (as agent).', 'by virtue of agency (as agent).'),
     ('blt002-00507', 'designated for后续 administration', 'designated for later administration'),
     ('blt002-00534', 'by virtue of代理 (as agent)', 'by virtue of agency (as agent)'),
-    ('blt002-00535', 'meblağın tamamını فقراء müslimîne', 'meblağın tamamını fukarâ-i müslimîne'),
     ('ist024-00021', 'above the current固定 price (narh-ı', 'above the current fixed price (narh-ı'),
     ('ist024-00112', 'No现代 place identification', 'No modern place identification'),
     ('ist024-00190', 'the individual中性 informants', 'the individual informants'),
@@ -204,7 +203,6 @@ TEXT = [
     ('ist024-00284', '空白/blank entries', 'blank entries'),
     ('ist211-00007', 'the excellent秩序 established', 'the excellent order established'),
     ('ist211-00016', 'right and by代理 [as agent]:', 'right and by agency [as agent]:'),
-    ('ist211-00031', 'daughter and my代理 [agent] the', 'daughter and my agent [agent] the'),
     ('ist211-00035', 'Satılan mahzenin短写lığını ve aldatma', 'Satılan mahzenin ve aldatma'),
     ('ist211-00052', 'implements known as附属 to them; of', 'implements known as belonging to them; of'),
     ('ist211-00064', 'he, acting by代理 (bi’l-vekâle),', 'he, acting by agency (bi’l-vekâle),'),
@@ -323,7 +321,6 @@ TEXT = [
     ('ana002-00222', 'Abdulkadir Efendi, by命令 with reservation', 'Abdulkadir Efendi, by order with reservation'),
     ('ana002-00241', 'requested that a缩短 [kıt‘a] fermân-ı', 'requested that a [kıt‘a] fermân-ı'),
     ('eyp061-00094', 'represented by her代理人 [agent] for', 'represented by her agent [agent] for'),
-    ('eyp061-00097', 'with all its附属 and appurtenances,', 'with all its dependencies and appurtenances,'),
     ('eyp061-00119', 'Beş adlı权利 sahibi kimse,', 'Beş adlı hak sahibi kimse,'),
     ('eyp061-00135', 'tüm hesaptan死后 söz konusu', 'tüm hesaptan sonra söz konusu'),
     ('eyp061-00141', 'with all its附属s and appurtenances;', 'with all its dependencies and appurtenances;'),
@@ -360,7 +357,6 @@ TEXT = [
     ('rsm056-00208', 'Rebî‘ilevvel或evâsıtı 1043', 'Rebî‘ilevvel evâsıtı 1043'),
     ('rsm056-00238', 'محل name and applicant', 'place name and applicant'),
     ('rsm056-00244', 'A代理 for Sâime', 'An agent for Sâime'),
-    ('rsm056-00282', 'previously mentioned [代理人] Mevlânâ Hasan', 'previously mentioned [agent] Mevlânâ Hasan'),
     ('rsm056-00283', 'The代理 of Kara Mehmed', 'The agent of Kara Mehmed'),
     ('rsm056-00312', 'by virtue of代理 (as agent).', 'by virtue of agency (as agent).'),
     ('rsm056-00318', 'support of the到达 hazreti Akşemseddin,', 'support of hazreti Akşemseddin,'),
@@ -374,7 +370,6 @@ TEXT = [
     ('eyp049-00148', "says Arabic; the转录 is the editors'", "says Arabic; the transcription is the editors'"),
     ('eyp049-00178', 'The named信息来源 persons are', 'The named informant persons are'),
     ('eyp049-00195', 'çешmenin târih', 'çeşmenin târih'),
-    ('eyp049-00205', 'riyâlî guruş它 hesabınca', 'riyâlî guruş hesabınca'),
     ('eyp049-00210', 'freehold house and附属 garden/vineyard', 'freehold house and attached garden/vineyard'),
     ('eyp049-00260', 'Nikorzo kendi adına作为 asil ve kardeşi', 'Nikorzo kendi adına asil olarak ve kardeşi'),
     ('eyp049-00298', 'rooms and various附属 spaces and', 'rooms and various annexed spaces and'),
@@ -401,7 +396,6 @@ TEXT = [
     ('ist044-00159', 'with prospective规 regulation;', 'with prospective regulation;'),
     ('ist044-00168', 'The收银 or mercantile', 'The commercial or mercantile'),
     ('ist044-00198', 'judges and the原因 of this document,', 'judges and the cause of this document,'),
-    ('ist044-00203', 'by virtue of代理 in the noble', 'by virtue of agency in the noble'),
     ('ist044-00214', 'No explicit姻 religion marker', 'No explicit religion marker'),
     ('ist044-00237', 'with all its附属 and appurtenances,', 'with all its dependencies and appurtenances,'),
     ('ist044-00239', 'celeb declarant们 undertook', 'celeb declarants undertook'),
@@ -780,7 +774,6 @@ TEXT = [
     ("usk002-00010", "establishment of his代理ship from", "establishment of his agency from"),
     ("usk002-00010", "the代理ship of the", "the agency of the"),
     ("usk002-00092", "No具体的 statement", "No specific statement"),
-    ("usk002-00209", "proving his代理ship in", "proving his agency in"),
     ("usk002-00253", "No个人 names", "No personal names"),
     ("usk002-00280", "acz之后, mezkûr", "aczinden sonra, mezkûr"),
     ("usk002-00359", "heading现代 Turkish", "heading in modern Turkish"),
@@ -865,8 +858,6 @@ TEXT = [
     ("usk084-00812", "The分担 of the 36,000", "The division of the 36,000"),
     ("usk084-00891", "The 형태/measure", "The form/measure"),
     ("usk084-00905", "kefîl oldu. Bu情况进行 ve mezkûr", "kefîl oldu. Bu durum üzerine mezkûr"),
-    ("usk084-00922", "kerem ve güzel双人{S}/ şekilleri", "kerem ve güzel şekilleri"),
-    ("usk084-00922", "sözüme斋 bağlı olsun", "sözüme bağlı olsun"),
     ("usk084-00983", "No数量的 detail is", "No quantitative detail is"),
     ("usk084-01018", "sâbit oldukdan之后 equals source:", "sâbit oldukdan sonra:"),
     ("usk084-01024", "a total of三十 akçe", "a total of thirty akçe"),
@@ -944,7 +935,6 @@ TEXT = [
     ("glt580-00537", "translation rendering of 'padişah写 hatt-ı hümâyûn' uncertain because of an apparent stray character in the transcription",
      "'bâ-hatt-ı hümâyûn' = by imperial rescript"),
     ("glt580-00537", "by代理 and by the", "by proxy and by the"),
-    ("glt580-00562", "its附属 Armenians", "its dependent Armenians"),
     ("glt580-00620", "is穆harrem", "is Muharrem"),
     ("glt580-00651", "meclis中可以归类为 hazır olmayan", "mecliste hazır olmayan"),
     ("glt580-00687", "The褶 location", "The location"),
@@ -973,8 +963,66 @@ TEXT = [
     ("eyp182-00894", "(judeциальный rapor)", "(mahkeme raporu)"),
     ("eyp182-01006", "Veli's酸奶-selling", "Veli's yoghurt-selling"),
     ("eyp182-01051", "No以及其他 non-instrumental", "No other non-instrumental"),
+    # sweep of 2026-12-06: the model's prose repeated amounts that were corrected in AMOUNTS
+    ("blt002-00272", "(38,808,208 akçe)", "(3,808,208 akçe)"), ("blt002-00272", "totalling 38,808,208 akçe", "totalling 3,808,208 akçe"),
+    ("blt002-00272", "toplam 38.808.208 akçe", "toplam 3.808.208 akçe"),
+    ("blt002-00272", "15,096,166", "1,596,166"), ("blt002-00272", "15.096.166", "1.596.166"),
+    ("blt002-00272", "14,053,935", "1,453,935"), ("blt002-00272", "14.053.935", "1.453.935"),
+    ("blt002-00272", "8,007,576", "807,576"), ("blt002-00272", "8.007.576", "807.576"),
+    ("blt002-00272", "4,003,787", "403,787"), ("blt002-00272", "4.003.787", "403.787"),
+    ("blt002-00272", "3,008,882", "308,882"), ("blt002-00272", "3.008.882", "308.882"),
+    ("rsm021-00245", "additionally endowed 18,000,000 current", "additionally endowed 1,800,000 current"),
+    ("dpm001-00645", "and ten guruş remained as a liability", "and ten [sic, for eleven] guruş remained as a liability"),
+    ("dpm001-00645", "the remaining amount of ten guruş", "the remaining amount of eleven guruş"),
+    ("dpm001-00645", "meblağ-ı bâkī-i mezkûr on guruşun", "meblağ-ı bâkī-i mezkûr on bir guruşun"),
+    ("dpm001-00645", "owed ten guruş from accumulated", "owed eleven guruş from accumulated"),
+    ("dpm001-00645", "pay the remaining ten guruş, and", "pay the remaining eleven guruş, and"),
+    ("dpm001-00645", "and that ten guruş remained outstanding", "and that ten guruş (eleven in the order) remained outstanding"),
+    ("dpm001-00645", "the remaining ten guruş to Fatıma Hatun", "the remaining eleven guruş to Fatıma Hatun"),
+    ("dpm001-00645", "kalan on guruşun Fatıma Hatun", "kalan on bir guruşun Fatıma Hatun"),
+    ("dpm001-00346", "after the mortgaged/freehold plot was sold for 2,752 guruş", "after the mortgaged/freehold plot was sold for 2,750 guruş"),
+    ("dpm001-00346", "The sale price of 2,752 guruş was set off", "The sale price of 2,750 guruş was set off"),
+    ("dpm001-00346", "Satış bedeli olan 2.752 guruş, kalan", "Satış bedeli olan 2.750 guruş, kalan"),
+    ("ist191-00456", "owed sixty thousand sikke-i hasene", "owed sixty sikke-i hasene"),
+    ("ist191-00456", "had received sixty thousand sikke-i hasene", "had received sixty sikke-i hasene"),
+    ("ist191-00456", "altmış bin sikke-i hasene aldığını", "altmış sikke-i hasene aldığını"),
+    ("rsm056-00160", "the remainder of 177,937 akçe", "the remainder of 1,772,937 akçe"), ("rsm056-00160", "geri kalan 177.937 akçenin", "geri kalan 1.772.937 akçenin"),
+    ("rsm056-00160", "126,516 akçe to each surviving wife", "620,516 akçe to each surviving wife"), ("rsm056-00160", "her birine 126.516 akçe", "her birine 620.516 akçe"),
+    ("rsm056-00160", "13,283 akçe to each minor son", "310,283 akçe to each minor son"), ("rsm056-00160", "her birine 13.283", "her birine 310.283"),
+    ("ksm059-00350", "3,700 guruş", "3,750 guruş"), ("ksm059-00350", "3.700 guruş", "3.750 guruş"),
+    ("ahi001-00142", "at ninety-one akçe per head", "at nine hundred ten akçe per head"),
+    ("ahi001-00142", "her biri doksan bir akçe olmak", "her biri dokuz yüz on akçe olmak"),
+    ("ahi001-00142", "each at ninety-one akçe", "each at nine hundred ten akçe"),
+    ("evm001-00220", "Mevâcib-i oda-i", "Mahsûl-i oda-i"), ("evm001-00220", "Mevâcib-i Âbirzâde fî şehr", "Mahsûl-i Âbirzâde fî şehr"),
+    ("blt001-00546", "o zamanın revaç床位 olan dokuz bin", "o zamanın revaçta olan dokuz bin"),
+    ("eyp061-00033", "I sold and delivered所有这些 [these] to", "I sold and delivered all these [these] to"),
+    # re-extracted records (2026-12-06): stray words in the new output
+    ("eyp049-00205", "for the保障 of the said residence", "for the security of the said residence"),
+    ("eyp049-00205", "The translation uses '保障' accidentally in the draft wording", "The draft translation had a stray word here"),
+    ("eyp061-00097", "金额 appears as yüz otuz beş", "The amount appears as yüz otuz beş"),
+    ("eyp082-00096", "unrestricted代理 [proxy]", "unrestricted proxy"),
+    ("eyp082-00096", "as his unrestricted代理 and deputy", "as his unrestricted agent and deputy"),
+    ("glt005-00232", "by virtue of代理 authority", "by virtue of agency authority"),
+    ("glt005-00232", "whose代理 authority", "whose agency authority"),
+    ("glt046-00114", "Шark seferinde", "Şark seferinde"),
+    ("ist138-00351", "the身份 of the seller", "the identity of the seller"),
+    ("ist211-00098", "attached to the高高 court of", "attached to the exalted court of"),
+    ("ist211-00098", "with the代理 (agent) sent by", "with the agent sent by"),
+    ("ist211-00098", "His Excellency the龋 foreign-protocol", "His Excellency the foreign-protocol"),
+    ("mpm001-00315", "The两侧 boundary description", "The boundary description"),
+    ("usk002-00698", "iki bin altىن يوز akçeye", "iki bin altı yüz akçeye"),
+    ("usk084-00922", "(tevâbi‘:附属 services/accessories)", "(tevâbi‘: dependencies, accessories)"),
 ]
 TEXT_NOTES = {
+    "evm001-00220": "room and house rents are 'Mahsûl-i oda-i ...' (income) in the source; the model wrote 'Mevâcib' (salaries)",
+    "ksm059-00350": "amount 3,700 in the model's text corrected to 3,750, the only figure in the source",
+    "blt002-00272": "estate sums in the model's text corrected ('kere yüz bin' = x 100,000)",
+    "rsm056-00160": "estate shares in the model's text corrected to the values in the source",
+    "ist191-00456": "'altmış <<bin>>': the struck-out 'bin' removed from the model's text (60 coins)",
+    "dpm001-00645": "balance of 11 guruş ordered by the court carried into the model's text",
+    "dpm001-00346": "sale price 2,750 as written; the set-off is 2,752",
+    "rsm021-00245": "endowed sum 1,800,000 akçe in the model's text",
+    "ahi001-00142": "unit price 910 akçe as written in the model's text",
     "glt046-00003": "the source is only a date line; the translations had added a sentence about deeds recorded at Eyüp that is not in it",
     "bab151-00397": "the fifteen listed Muslims are the inspection party, not further victims "
                     "('cerîdede mastûrü'l-esâmî on beş nefer Müslimîn ile ... üzerine varılıp'); "
@@ -1283,8 +1331,9 @@ AMOUNTS += [
     ("ksm059-00401", "e3", 0, {"value_text": "elli bir bin dört yüz yetmiş akçe"}, "value text as in the source ('elli bir bin' = 51,470)"),
     ("krt001-00102", "e2", 0, {"value": 184.0}, "'yüz seksen dört kıt‘a esedî guruş' = 184 (was 164)"),
     ("ahi001-00016", "e1", 0, {"value": 1350000.0}, "'on üç yük elli bin akçe' = 1,350,000 (was 1,305,000)"),
-    ("ahi001-00142", "e1", 0, {"value": 890.0},
-     "unit price per cow: 'dokuzar yü[z] onar' is garbled in the edition; 890 = the stated total 22,250 / 25 cows (was 91)"),
+    ("ahi001-00142", "e1", 0, {"value": 910.0, "value_text": "dokuzar yü[z] onar akçeye"},
+     "unit price per cow as written, 'dokuzar yü[z] onar' = 910 each (model gave 91); 25 x 910 = 22,750, but the record "
+     "states the total as 22,250"),
     ("ahi001-00300", "e9", 0, {"value": 395049.0}, "'üç yük <<bin>> doksan beş bin kırk dokuz' = 395,049; << >> marks a deleted word (was 3,095,049)"),
     ("ahi001-00300", "e9", 2, {"value": 279788.0}, "'iki yük yetmiş dokuz bin yedi yüz seksen sekiz' = 279,788 (was 2,079,788)"),
     ("ahi001-00412", "e4", 1, {"value": 210000.0}, "'iki yük on bin' = 210,000; with 45,000 in cash it makes the stated 255,000 (was 215,000)"),
@@ -1313,6 +1362,175 @@ AMOUNTS += [
      "value text as in the source; the words continue in the next table cell ('yedi yüz yetmiş akçedir')"),
     ("has010-00010", "e2", 1, {"value": 120.0},
      "'yüz yirmisi bir guruş olmak vechi üzre' is the rate (120 akçe to the guruş), not 121; automatic change reverted"),
+    # sweep of 2026-12-06 (all released registers): every remaining amount_value_mismatch and
+    # amount_text_not_in_source read against the transcription
+    ("blt002-00272", "e3", 0, {"value": 3808208.0}, "'otuz sekiz kere yüz bin ve sekiz bin iki yüz sekiz' = 38 x 100,000 + 8,208 = 3,808,208 (model gave 38,808,208)"),
+    ("blt002-00272", "e4", 0, {"value": 1596166.0}, "'on beş kere yüz bin ve doksan altı bin yüz altmış altı' = 1,596,166 (model gave 15,096,166)"),
+    ("blt002-00272", "e7", 0, {"value": 1453935.0}, "'on dört kere yüz bin ve elli üç bin dokuz yüz otuz beş' = 1,453,935 (model gave 14,053,935)"),
+    ("blt002-00272", "e8", 0, {"value": 807576.0}, "'sekiz kere yüz bin ve yedi bin beş yüz yetmiş altı' = 807,576 (model gave 8,007,576)"),
+    ("blt002-00272", "e9", 0, {"value": 403787.0}, "'dört kere yüz bin ve üç bin yedi yüz seksen yedi' = 403,787 (model gave 4,003,787)"),
+    ("blt002-00272", "e9", 2, {"value": 308882.0}, "'üç kere yüz bin ve sekiz bin sekiz yüz seksen iki' = 308,882 (model gave 3,008,882)"),
+    ("rsm021-00245", "e7", 0, {"value": 1800000.0}, "'on sekiz kere yüz bin' = 1,800,000; the record gives its half as 900,000 (model gave 18,000,000)"),
+    ("dpm001-00346", "e21", 0, {"value_text": "iki bin yedi yüz elli iki guruşuna"}, "the set-off is 'iki bin yedi yüz elli iki' (2,752) of the 4,350 debt; the sale price just before it is written 2,750"),
+    ("dpm001-00645", "e3", 0, {"value": 11.0}, "the court orders 'on bir guruş' (11 = 17 1/2 - 6 1/2); the claim's 'on guruş' is the scribe's (model gave 10)"),
+    ("rsm080-00189", "e9", 2, {"value": 860.0}, "'sekiz yüz altmış sehimden' = 860 as written; the 432 sold is half of 864, so the scribe may have dropped a 'dört' (model gave 864)"),
+    ("ahi001-00017", "e3", 0, {"value_text": "cem‘an altı yüz yirmi beş akçe"}, "quote the sum itself, not 'bir akçe ve bir habbe bâkī kalmadı' (the value was right)"),
+    ("rsm040-00050", "e3", 0, {"value_text": "meblağ-ı mezkûr altı yük akçeyi"}, "quote the sum itself, not 'bir akçe ve bir habbe kalmadı' (the value was right)"),
+    ("glt015-00280", "e1", 0, {"value_text": "on üç bin beş yüz akçe"}, "the claim has a gap ('( ) bin beş yüz'); the defendant's answer gives 'on üç bin beş yüz' (the value was right)"),
+    ("glt020-00296", "e8", 4, {"value": 15000.0, "value_text": "on beş bin akçeyi"}, "'on beş bin akçe' = 15,000; the model added her eighth share into one figure (15,375)"),
+    ("glt065-00002", "e3", 0, {"value_text": "üç yük akçeyi"}, "'üç nakd-i fıddî ... akçe' omits 'yük'; 'üç yük akçeyi' follows (the value was right)"),
+    ("ist154-00238", "e3", 149, {"value": 40.0}, "'beç mermer dülbendinin beher topu kırkar guruşa' = 40 a bolt (model gave 35)"),
+    ("ist154-00252", "e9", 0, {"value_text": "elli beşer guruşdan"}, "quote as in the source (the value was right)"),
+    ("eyp138-00212", "e1", 1, {"value": 25.0}, "'binde yirmi beş akçe' = 25 per thousand (an automatic change to 1,025 reverted)"),
+    ("eyp163-00103", "e3", 1, {"value": 20.0}, "'her birine yirmişer akçe' = 20 for each minor (model gave the two together, 40)"),
+    ("ist191-00456", "e1", 0, {"value": 60.0}, "'altmış <<bin>> sikke-i hasene': 'bin' is struck out in the register, so 60 coins (model gave 60,000)"),
+    ("ist191-00458", "e5", 1, {"value": 100000.0, "value_text": "yüz bin akçeden"}, "'<<doksan beş bin>> yüz bin': 95,000 is struck out and replaced by 100,000 (model gave 95,000)"),
+    ("rsm056-00160", "e5", 3, {"value": 310283.0}, "'üç yük on bin iki yüz seksen üç akçe' = 310,283 each (model gave 13,283)"),
+    ("rsm127-00368", "e9", 1, {"value_text": "bin beş yüz guruşunu"}, "quote the deferred part, not the whole price (the value was right)"),
+    ("rsm127-00368", "e10", 1, {"value_text": "üç bin guruşunu"}, "quote the deferred part, not the whole price (the value was right)"),
+    ("usk017-00497", "e1", 0, {"value": 563.0}, "'beş yüz altmış üç beş akçe' has a stray 'beş'; 563 as written (model gave 563.5)"),
+    ("usk084-00107", "e1", 2, {"value": 1.0}, "'bir yüzlü guruş' is one coin (a yüzlük), not 100 guruş"),
+    ("usk084-01014", "e1", 0, {"value_text": "yüz yirmi yük akçeye"}, "quote the sum, without 'altı yıllık' (six years') before it (the value was right)"),
+    ("ist020-00258", "e2", 0, {"value": 40.0}, "'kırk elli guruş' is a range, 40 to 50; the value is its lower end (model gave 45)"),
+    ("ist154-00207", "e13", 0, {"value": 40.0}, "'kırk elli dirhem' is a range, 40 to 50; the value is its lower end (model gave 45)"),
+    ("ist056-00082", "e4", 1, {"value_text": "elli beşer ve altmışar pâreye"}, "quote as in the source (the value was right)"),
+    ("ksm059-00350", "e5", 0, {"value": 3750.0, "value_text": "üç bin yedi yüz elli guruş"}, "the witnesses say 'üç bin yedi yüz elli guruş' (3,750) like the claim; the model's 3,700 and the discrepancy it reported are not in the source"),
+    ("glt007-00128", "e1", 0, {"value_text": "yevmî iki akçe nafaka", "evidence": "yevmî iki akçe nafaka takdîr etti"}, "quote was a stray fragment ('ieve:'); the source says 'yevmî iki akçe nafaka' (the value was right)"),
+    ("evm001-00115", "e3", 12, {"value_text": "Mevâcib-i Ali Devlethân, evlâd-ı vâkıf [Yev]m: 2"}, "quote as in the source (the value was right)"),
+    ("evm001-00115", "e3", 14, {"value_text": "Mevâcib-i Fâtıma Hatun, evlâd-ı vâkıf [Yev]m: 3"}, "quote as in the source (the value was right)"),
+    ("evm001-00115", "e3", 16, {"value_text": "Mevâcib-i Ahmed Çelebi, ders-i âm [Yev]m: 10"}, "quote as in the source (the value was right)"),
+    ("evm001-00115", "e3", 18, {"value_text": "Mevâcib-i Abdi Çelebi, kâtib [Yev]m: 1"}, "quote as in the source (the value was right)"),
+    ("evm001-00220", "e4", 33, {"value_text": "oda-i Hüseyin Saraç fî şehr: 10"}, "quote as in the source: room rent income (mahsûl), not a salary (the value was right)"),
+    ('ahi001-00154', 'e2', 0, {'value_text': 'yüz kırk guruş'}, 'quote as in the source (the value was right)'),
+    ('ahi001-00226', 'e1', 1, {'value_text': 'beş yüz kırk riyâlî guruş'}, 'quote as in the source (the value was right)'),
+    ('ahi001-00263', 'e1', 2, {'value_text': 'cem‘an doksan [40a] esedî guruşa'}, 'quote as in the source (the value was right)'),
+    ('ahi001-00491', 'e1', 0, {'value_text': 'yüz otuz medre'}, 'quote as in the source (the value was right)'),
+    ('ana002-00093', 'e2', 0, {'value_text': 'bin beş yüz bir guruş'}, 'quote as in the source (the value was right)'),
+    ('ana002-00150', 'e5', 1, {'value_text': 'yüz seksener [42a] guruşa'}, 'quote as in the source (the value was right)'),
+    ('bab151-00142', 'e2', 0, {'value_text': 'elli beş guruş'}, 'quote as in the source (the value was right)'),
+    ('bab151-00222', 'e3', 0, {'value_text': 'yetmiş altı [56a] guruşu'}, 'quote as in the source (the value was right)'),
+    ('bab151-00366', 'e2', 0, {'value_text': 'beş yüz kırk bir guruşu'}, 'quote as in the source (the value was right)'),
+    ('bab151-00387', 'e1', 0, {'value_text': 'elli sekiz bin beş yüz akçeden'}, 'quote as in the source (the value was right)'),
+    ('bab151-00440', 'e1', 0, {'value_text': 'elli üç guruşa'}, 'quote as in the source (the value was right)'),
+    ('bab397-00042', 'e5', 0, {'value_text': 'bin dört yüz guruş on beş parayı'}, 'quote as in the source (the value was right)'),
+    ('bab397-00135', 'e1', 0, {'value_text': 'bin üç yüz yirmi [16b] üç guruş'}, 'quote as in the source (the value was right)'),
+    ('bab397-00229', 'e2', 0, {'value_text': 'mehr-i mu‘accel-i mezkûr iki yüz elli guruşu'}, 'quote as in the source (the value was right)'),
+    ('bab397-00263', 'e2', 1, {'value_text': 'ol mikdâr'}, 'quote as in the source (the value was right)'),
+    ('blt002-00237', 'e7', 0, {'value_text': 'ona on bir'}, 'quote as in the source (the value was right)'),
+    ('blt002-00534', 'e11', 0, {'value_text': 'Yevmî bir akçeyi vakıf mütevellîsine'}, 'quote as in the source (the value was right)'),
+    ('bsk063-00039', 'e3', 1, {'value_text': 'on üç bin fıddî râyic fi’l-vakt akçeye'}, 'quote as in the source (the value was right)'),
+    ('bsk063-00052', 'e4', 0, {'value_text': 'bin aded riyâlî guruş-ı kebîr'}, 'quote as in the source (the value was right)'),
+    ('dpm001-00607', 'e4', 2, {'value_text': 'elli üç guruş on iki para'}, 'quote as in the source (the value was right)'),
+    ('dpm001-00631', 'e1', 2, {'value_text': 'beş aded sekizer buçuk guruşluk'}, 'quote as in the source (the value was right)'),
+    ('evk673-00173', 'e4', 0, {'value_text': 'yevmî on iki akçe'}, 'quote as in the source (the value was right)'),
+    ('evk673-00225', 'e1', 2, {'value_text': 'iki bin yüz otuz dört guruş'}, 'quote as in the source (the value was right)'),
+    ('eyp003-00099', 'e2', 0, {'value_text': 'bir def‘a on bin'}, 'quote as in the source (the value was right)'),
+    ('eyp074-00216', 'e3', 0, {'value_text': 'mezbûrü’n-na‘t* [47a] dört yüz akçeyi'}, 'quote as in the source (the value was right)'),
+    ('eyp082-00031', 'e3', 0, {'value_text': 'iki yüz otuz sekiz esedîyi'}, 'quote as in the source (the value was right)'),
+    ('eyp138-00034', 'e1', 5, {'value_text': 'mezbûr ber-vech-i tahmîn 240.000'}, 'quote as in the source (the value was right)'),
+    ('eyp163-00016', 'e8', 0, {'value_text': '17.099 akçe'}, 'quote as in the source (the value was right)'),
+    ('eyp163-00016', 'e8', 1, {'value_text': '36.000 akçe'}, 'quote as in the source (the value was right)'),
+    ('eyp163-00016', 'e8', 3, {'value_text': '4.500 akçe'}, 'quote as in the source (the value was right)'),
+    ('eyp163-00016', 'e8', 5, {'value_text': '12.600 akçe'}, 'quote as in the source (the value was right)'),
+    ('eyp163-00016', 'e8', 7, {'value_text': '6.300 akçe'}, 'quote as in the source (the value was right)'),
+    ('eyp163-00016', 'e8', 9, {'value_text': '6.300 akçe'}, 'quote as in the source (the value was right)'),
+    ('eyp163-00016', 'e8', 11, {'value_text': '6.300 akçe'}, 'quote as in the source (the value was right)'),
+    ('eyp163-00132', 'e3', 61, {'value_text': 'Kara raht 1 [aded] 80 akçe'}, 'quote as in the source (the value was right)'),
+    ('eyp175-00117', 'e1', 35, {'value_text': 'Yekûnü’l-mesârif: 9.730'}, 'quote as in the source (the value was right)'),
+    ('eyp175-00141', 'e4', 0, {'value_text': 'akçe 24.000'}, 'quote as in the source (the value was right)'),
+    ('eyp175-00219', 'e8', 2, {'value_text': 'mezbûr yüz guruş'}, 'quote as in the source (the value was right)'),
+    ('eyp182-00588', 'e6', 0, {'value_text': 'evvelâ yedişer'}, 'quote as in the source (the value was right)'),
+    ('glt020-00241', 'e9', 0, {'value_text': 'otuz bin nakid akçe'}, 'quote as in the source (the value was right)'),
+    ('glt020-00470', 'e3', 0, {'value_text': 'meblağ-ı mezkûr'}, 'quote as in the source (the value was right)'),
+    ('glt032-00180', 'e3', 4, {'value_text': 'Yekûn yedi bin iki yüz altmış'}, 'quote as in the source (the value was right)'),
+    ('glt046-00141', 'e6', 3, {'value_text': 'beş yük [55b] ve beş bin yüz seksen dört akçedir'}, 'quote as in the source (the value was right)'),
+    ('glt065-00220', 'e4', 0, {'value_text': 'dirhem 890'}, 'quote as in the source (the value was right)'),
+    ('has003-00082', 'e2', 0, {'value_text': 'semen olan meblağ-ı mezbûru'}, 'quote as in the source (the value was right)'),
+    ('has005-00175', 'e2', 0, {'value_text': 'üç [104] bin akçe'}, 'quote as in the source (the value was right)'),
+    ('has005-00234', 'e1', 0, {'value_text': 'dört akçe fıddî [131] Osmânî'}, 'quote as in the source (the value was right)'),
+    ('has005-00300', 'e4', 0, {'value_text': 'üç bin altı yüz [167] yetmiş beş akçe'}, 'quote as in the source (the value was right)'),
+    ('ist020-00082', 'e3', 0, {'value_text': 'meblağ-ı mezbûr altmış dört [17b] bin beş yüz akçeyi'}, 'quote as in the source (the value was right)'),
+    ('ist024-00283', 'e2', 0, {'value_text': 'yüz altmış ve yüz yetmiş akçeye'}, 'quote as in the source (the value was right)'),
+    ('ist024-00283', 'e3', 0, {'value_text': 'yüz yirmi ve yüz otuz akçeye'}, 'quote as in the source (the value was right)'),
+    ('ist024-00283', 'e10', 2, {'value_text': 'kırk akçeye on vakıyye [89a] kepek'}, 'quote as in the source (the value was right)'),
+    ('ist056-00085', 'e3', 0, {'value_text': 'sekiz yüz doksan [22a] dokuz guruşu'}, 'quote as in the source (the value was right)'),
+    ('ist056-00211', 'e12', 0, {'value_text': 'beş yüz guruş üzerine sulh'}, 'quote as in the source (the value was right)'),
+    ('ist056-00252', 'e8', 0, {'value_text': 'bedel-i sulh-ı mezkûr otuz guruşu'}, 'quote as in the source (the value was right)'),
+    ('ist056-00294', 'e5', 1, {'value_text': 'beş yüz [81a] guruş mu‘accele'}, 'quote as in the source (the value was right)'),
+    ('ist147-00019', 'e15', 8, {'value_text': 'yüz elli gümüş [8a] forint'}, 'quote as in the source (the value was right)'),
+    ('ist147-00030', 'e6', 0, {'value_text': 'havâle olunan meblağ-ı merkūm'}, 'quote as in the source (the value was right)'),
+    ('ist147-00093', 'e1', 5, {'value_text': 'beş bin kızılcası? Arnavud hıntası'}, 'quote as in the source (the value was right)'),
+    ('ist154-00087', 'e2', 0, {'value_text': 'otuzar paraya'}, 'quote as in the source (the value was right)'),
+    ('ist154-00207', 'e7', 0, {'value_text': 'beher keyli on üçer'}, 'quote as in the source (the value was right)'),
+    ('ist154-00238', 'e3', 190, {'value_text': 'yetmiş guruşa'}, 'quote as in the source (the value was right)'),
+    ('ist191-00432', 'e4', 58, {'value_text': 'Barlı: 1'}, 'quote as in the source (the value was right)'),
+    ('ist211-00109', 'e9', 0, {'value_text': 'altı bin iki yüz guruşa'}, 'quote as in the source (the value was right)'),
+    ('ist211-00154', 'e9', 9, {'value_text': 'guruş 833'}, 'quote as in the source (the value was right)'),
+    ('krt001-00233', 'e1', 0, {'value_text': 'elli beş guruşa'}, 'quote as in the source (the value was right)'),
+    ('ksm059-00088', 'e5', 3, {'value_text': 'on dört bin dokuz yüz otuz sekiz akçe'}, 'quote as in the source (the value was right)'),
+    ('ksm059-00248', 'e5', 9, {'value_text': 'guruş 834'}, 'quote as in the source (the value was right)'),
+    ('ksm059-00275', 'e3', 20, {'value_text': 'fî: 110'}, 'quote as in the source (the value was right)'),
+    ('ksm059-00371', 'e2', 0, {'value_text': 'sekiz akçe'}, 'quote as in the source (the value was right)'),
+    ('mah003-00009', 'e3', 0, {'value_text': 'yüz elli bir guruş'}, 'quote as in the source (the value was right)'),
+    ('mah003-00039', 'e5', 1, {'value_text': 'bedel-i sulh-ı mezkûr bin guruşu'}, 'quote as in the source (the value was right)'),
+    ('mah003-00039', 'e7', 0, {'value_text': 'bedel-i sulh-ı mezkûr bin guruşu'}, 'quote as in the source (the value was right)'),
+    ('mah003-00074', 'e2', 1, {'value_text': 'üç yüz bir [14b] guruş'}, 'quote as in the source (the value was right)'),
+    ('mah003-00133', 'e6', 1, {'value_text': 'iki bin iki yüz otuz beş guruş'}, 'quote as in the source (the value was right)'),
+    ('rsm021-00200', 'e2', 0, {'value_text': 'meblağ-ı mezkûru'}, 'quote as in the source (the value was right)'),
+    ('rsm021-00262', 'e19', 1, {'value_text': 'yevmî ikişer [64b] akçe'}, 'quote as in the source (the value was right)'),
+    ('rsm021-00292', 'e10', 9, {'value_text': 'otuz altı aded fülûs-ı râyice-i hamrâ'}, 'quote as in the source (the value was right)'),
+    ('rsm080-00011', 'e5', 0, {'value_text': 'meblağ-ı mezbûr yedi yüz yirmi beş riyâlî kuruşa'}, 'quote as in the source (the value was right)'),
+    ('rsm080-00066', 'e1', 0, {'value_text': 'bir def‘a iki yüz'}, 'quote as in the source (the value was right)'),
+    ('rsm080-00288', 'e5', 39, {'value_text': 'iki yüz kırk akçe'}, 'quote as in the source (the value was right)'),
+    ('rsm080-00288', 'e5', 45, {'value_text': 'altı yüz kırk akçe'}, 'quote as in the source (the value was right)'),
+    ('rsm080-00288', 'e5', 46, {'value_text': 'altı yüz kırk akçe'}, 'quote as in the source (the value was right)'),
+    ('rsm127-00003', 'e1', 0, {'value_text': 'seksen dört esedî [2b] guruş'}, 'quote as in the source (the value was right)'),
+    ('rsm127-00118', 'e3', 1, {'value_text': 'sekizer akçe farz'}, 'quote as in the source (the value was right)'),
+    ('usk002-00390', 'e3', 0, {'value_text': 'zikr olan meblağ'}, 'quote as in the source (the value was right)'),
+    ('usk056-00135', 'e3', 2, {'value_text': 'cem‘an iki bin beş yüz otuz üç akçe'}, 'quote as in the source (the value was right)'),
+    ('usk056-00278', 'e3', 0, {'value_text': 'kiminden otuz ve kiminden kırk akçe'}, 'quote as in the source (the value was right)'),
+    ('usk396-00281', 'e3', 0, {'value_text': 'altmışar'}, 'quote as in the source (the value was right)'),
+    ('krt001-00406', 'e2', 1, {'value_text': 'dört yüz aded çapa-i demir'}, 'quote as in the source (the value was right)'),
+    ('krt001-00406', 'e2', 10, {'value_text': 'seksen aded makaslık-ı kalyata'}, 'quote as in the source (the value was right)'),
+    ('krt001-00406', 'e2', 12, {'value_text': 'yedi yüz aded vurdinar tahtalık-ı kalyon'}, 'quote as in the source (the value was right)'),
+    ('krt001-00407', 'e2', 1, {'value_text': 'dört yüz aded çapa-i demir'}, 'quote as in the source (the value was right)'),
+    ('krt001-00407', 'e2', 2, {'value_text': 'üç yüz aded preçol-ı palamut'}, 'quote as in the source (the value was right)'),
+    ('krt001-00407', 'e2', 3, {'value_text': 'üç yüz elli aded ıskarmoz-ı kalyon'}, 'quote as in the source (the value was right)'),
+    ('krt001-00407', 'e2', 4, {'value_text': 'yüz yirmi aded çapa-i ser-i kalyon'}, 'quote as in the source (the value was right)'),
+    ('krt001-00407', 'e2', 5, {'value_text': 'yüz seksen aded eğri tahta-i kalyon'}, 'quote as in the source (the value was right)'),
+    ('krt001-00407', 'e2', 6, {'value_text': 'seksen aded kol kayalık'}, 'quote as in the source (the value was right)'),
+    ('krt001-00407', 'e2', 7, {'value_text': 'dört yüz seksen aded oda kayalık'}, 'quote as in the source (the value was right)'),
+    ('krt001-00407', 'e2', 10, {'value_text': 'üç yüz aded engü-i kalyata ve fırkate'}, 'quote as in the source (the value was right)'),
+    ('krt001-00407', 'e2', 11, {'value_text': 'altı yüz aded kemere-i fırkate'}, 'quote as in the source (the value was right)'),
+    ('krt001-00407', 'e2', 12, {'value_text': 'iki yüz aded vilistralye-i fırkate'}, 'quote as in the source (the value was right)'),
+    ('krt001-00407', 'e2', 13, {'value_text': 'seksen aded makaslık-ı kalyata'}, 'quote as in the source (the value was right)'),
+    ('krt001-00407', 'e2', 15, {'value_text': 'yedi yüz aded vurdinar-ı tahta kalyon'}, 'quote as in the source (the value was right)'),
+    ("ist154-00238", "e3", 10, {"value_text": "Fındık: 25"}, "quote as in the source (the value was right)"),
+    ("ist154-00238", "e3", 144, {"value_text": "a‘lâsının bir topu yüz altmış"}, "quote as in the source; the edition interleaves two columns here (the value was right)"),
+    ("ist154-00238", "e3", 241, {"value_text": "yedi buçuk"}, "quote as in the source (the value was right)"),
+    ("ist154-00238", "e3", 243, {"value_text": "beş buçuk"}, "quote as in the source (the value was right)"),
+    ("ist154-00238", "e3", 249, {"value_text": "diğeri üç buçuk"}, "quote as in the source (the value was right)"),
+    ("ist154-00238", "e4", 7, {"value": 2.5, "value_text": "arabalardan iki tüccârların yapağı arabalarından ve koyun buçuk guruş"},
+     "the edition interleaves two columns: 'arabalardan iki ... buçuk guruş' = 2 1/2 guruş a cart (model gave 1.5)"),
+    ("glt020-00480", "e2", 113, {"value_text": "Kazgan aded 1 | 4.900"}, "quote as in the source (the value was right)"),
+    ("glt020-00480", "e2", 116, {"value_text": "Gümüş kadeh aded 1 fî 9 | 981"}, "quote as in the source (the value was right)"),
+    ("glt020-00480", "e2", 122, {"value_text": "Döşek aded 1 | 150"}, "quote as in the source (the value was right)"),
+    ("glt020-00480", "e2", 123, {"value_text": "Keten penbe aded 1 fî 109 | 310"}, "quote as in the source (the value was right)"),
+    ("glt020-00480", "e2", 96, {"value_text": "Kitâb nâmı nâ-ma‘lûm aded 1 | 80"}, "quote as in the source (the value was right)"),
+    ("ist191-00014", "e4", 125, {"currency_original": "sikke-i hasene"}, "gold coins counted (1,700 sikke-i hasene); their akçe value was in the currency field"),
+    ("rsm021-00275", "e1", 1, {"currency_normalized": "akce"}, "'sekizer Osmânî' = eight akçe-i Osmânî each, silver akçe, not gold"),
+    ("rsm040-00325", "e1", 1, {"currency_normalized": "kese"}, "'bir kîse Osmanî' is one purse (kîse), not one guruş"),
+    ("rsm040-00365", "e5", 0, {"currency_normalized": "akce"}, "1,500,000 is counted in akçe, not in yük"),
+    ("ksm059-00104", "e4", 19, {"value": 55.0}, "'55 guruş 6.600 akçe': the guruş amount is 55 (= 6,600 akçe at 120); the model gave 6,600 guruş"),
+    ("ahi001-00343", "e5", 4, {"value": 23660.0}, "'yirmi üç bin altı yüz altmış nakid akçe' = 23,660 (model gave 23,666); the sum is later written 23,664"),
+    ("ahi001-00343", "e6", 0, {"value": 23664.0}, "'yirmi üç bin altı yüz altmış dört akçe' = 23,664 as written here (model gave 23,666)"),
+    ("ist211-00031", "e8", 0, {"value": 12200.0}, "'on iki bin iki yüz guruşu' = 12,200 as written (model gave 11,200); the sale price is written 10,200 earlier"),
+    ("eyp074-00362", "e1", 29, {"value_text": "sekiz yüz akçesi"}, "quote as in the source (the value was right)"),
+    ("eyp074-00362", "e2", 1, {"value_text": "sekiz yüz akçesi"}, "quote as in the source (the value was right)"),
+    ("glt580-00510", "e1", 0, {"value_text": "bin iki yüz otuz altı guruş"}, "quote as in the source (the value was right)"),
+    ("mah003-00102", "e4", 0, {"value_text": "merkūm dört bin guruşu"}, "quote as in the source (the value was right)"),
+    ("rsm021-00021", "e1", 0, {"value_text": "elli beş bin mev‘ûd akçeye"}, "quote as in the source (the value was right)"),
+    ("rsm040-00214", "e1", 1, {"currency_normalized": "other"}, "'iki bin yüz aded sikkelenmemiş Osmânî' counts 2,100 unminted pieces (worth 21,000 akçe), not gold coins"),
 ]
 # (record, event, value texts, note): amount entries that are not amounts
 DROP_AMOUNTS = [
@@ -1335,6 +1553,19 @@ DROP_AMOUNTS = [
     ("usk056-00047", "e4", ("birkaç bin akçe",), "'birkaç bin akçe' (several thousand) has no exact value; model had 3,000"),
     ("usk056-00047", "e5", ("birkaç bin akçe",), "'birkaç bin akçe' (several thousand) has no exact value; model had 3,000"),
     ("usk056-00339", "e1", ("bir mikdâr akçe",), "'bir mikdâr akçe' (some money) has no exact value; model had 0"),
+    ("glt005-00117", "e4", ["Meblağ-ı mezbûrun tamâmını veya bir kısmını"], "words of the oath ('the whole or any part of the sum'), not an amount; the model gave 200"),
+    ("bsk063-00220", "e4", ["bir mikdâr akçe"], "'bir mikdâr akçe' = an unstated sum of money, not an amount of zero"),
+    ("mpm001-00524", "e1", ["adedi nâ-ma‘lûm bir kabza fülûs-ı mudî‘aya"], "a handful of copper coins of unknown number; no amount is stated (the model gave 0)"),
+    ("usk026-00249", "e1", ["bir yıl bir ay"], "'bir yıl bir ay' (a year and a month) is a duration, not an amount; the model gave 13"),
+    ("ist024-00243", "e2", ["yetmiş seksen seneden beri"], "'yetmiş seksen seneden beri' (for seventy or eighty years) is a duration, not an amount"),
+    ("has003-00076", "e2", ["on sekiz bin (…) yüz akçe", "(…) beşyüz akçe"], "the edition has gaps in these figures ('on sekiz bin (…) yüz', '(…) beşyüz'); the model gave 18,000 and 500"),
+    ("glt020-00460", "e5", ["( )"], "an empty gap in the edition with value 0, not an amount"),
+    ("glt065-00076", "e4", ["-"], "an empty amount with value 0"),
+    ("glt065-00223", "e7", ["(\xa0\xa0)"], "an empty gap in the edition with value 0, not an amount"),
+    ("has005-00023", "e1", ["( )"], "an empty gap in the edition with value 0, not an amount"),
+    ("bab151-00454", "e3", ["birer akçelerin"], "'birer mikdâr akçe' = some money from each, no number; the model gave 1"),
+    ("ist154-00238", "e3", ["yüz sek ... yüz kırkar guruşa"], "the price is cut off in the edition ('yüz sek'); the model gave 128"),
+    ("blt002-00042", "e3", ["( )"], "an empty gap in the edition with value 0, not an amount"),
 ]
 
 # (record, model year, year in the text): the model spelled out a Hijri year wrongly in its English/Turkish
@@ -1770,6 +2001,19 @@ YEARS = [
     ("usk084-01049", 1000, 1001),
     ("usk084-01239", 1000, 1001),
     ("usk084-01304", 999, 998),
+    ("ada001-00106", 1281, 1181),
+    ("bsk002-00574", 969, 967),
+    ("eyp061-00016", 1066, 1065),
+    ("eyp061-00097", 1060, 1065),
+    ("eyp061-00203", 1066, 1065),
+    ("eyp061-00205", 1064, 1065),
+    ("eyp061-00236", 1066, 1065),
+    ("glt007-00037", 989, 985),
+    ("glt015-00092", 990, 998),
+    ("has005-00008", 1030, 1038),
+    ("has005-00216", 1040, 1048),
+    ("ist191-00076", 1000, 1006),
+    ("ist191-00095", 1000, 1006),
 ]
 YEAR_SKIP_KEYS = {"expression", "evidence", "value_text", "description_original", "name_original"}
 YEAR_UNIT = re.compile(r"\s*(akçe|guruş|kuruş|para|riyal|esedî|dirhem|kile|zira|vakıyye)", re.I)
@@ -1778,6 +2022,34 @@ YEAR_UNIT = re.compile(r"\s*(akçe|guruş|kuruş|para|riyal|esedî|dirhem|kile|z
 # (record, person id, note): person entries that are stray model output, referenced nowhere else
 DROP_PERSONS = [
     ("glt037-00012", "h7", "an Arabic-script word with the comment '? no', not a person in the record"),
+    ('usk001-00634', 'h4', 'not in the record (a name from elsewhere)'),
+    ('usk001-00634', 'h5', 'not in the record (a name from elsewhere)'),
+    ('usk001-00634', 'h6', 'not in the record (a name from elsewhere)'),
+    ('bsk063-00268', 'h6', 'not in the record (a name from elsewhere)'),
+    ('bsk063-00268', 'h3', 'not in the record (a name from elsewhere)'),
+    ('bsk063-00268', 'h4', 'not in the record (a name from elsewhere)'),
+    ('bsk063-00268', 'h5', 'not in the record (a name from elsewhere)'),
+    ('ist138-00125', 'h4', "'Mahmûda? Hatun' is not in the record"),
+    ('ist138-00125', 'h5', "'Zeynep?' is not in the record"),
+    ('blt002-00022', 'h12', "'âyâtsız?' is not a person"),
+    ('evk673-00012', 'h15', "'el-Hâc? no' is not a person"),
+    ('ist147-00107', 'h9', "'izni yoktur' (has no permission) is not a person"),
+    ('ist211-00107', 'h9', "'diğerinin' (of the other) is not a person"),
+    ('mpm001-00007', 'h4', 'the court, not a person'),
+    ('bab151-00036', 'h21', "'vâkıf?' is not a person in the record"),
+    ('ist020-00087', 'h4', "'Muhammed' is not in the record"),
+    ('usk001-00499', 'h6', 'the court line, not a person in the record'),
+    ('glt020-00451', 'h6', 'the court line, not a person in the record'),
+    ('eyp061-00213', 'h10', "'Kassâm?' is not in the record"),
+    ('eyp182-00362', 'h4', "'el-Hâc' alone, not a person in the record"),
+    ('usk002-00525', 'h3', "an unreferenced guess ('Dranoz babası')"),
+    ('eyp074-00301', 'h8', 'an unreferenced description, not a person in the record'),
+    ('bab151-00137', 'h7', "'Muris' is a misreading of 'nehr-i Murad', not a person"),
+    ('eyp082-00195', 'h4', "'firâş' here is his bedding ('firâşından hâsıl edip'), not a servant"),
+    ('usk005-00356', 'h7', 'an unreferenced guess, not in the record'),
+    ('usk009-00443', 'h5', "'oğlan?' is an unreferenced guess"),
+    ('usk051-00662', 'p_alias_ignore', 'an empty entry'),
+    ('usk084-00707', 'h3', "'el-Hâc? no' is not a person"),
 ]
 DROP_ITEMS = [
     ("rsm127-00199", "missing_information", "The word '附属' in the English translation"),
@@ -1786,6 +2058,14 @@ DROP_ITEMS = [
     ("ahi001-00281", "missing_information", "The edited Turkish rendering includes the phrase"),
     ("mah003-00009", "missing_information", "первый Arabic-origin record marker"),
 ]
+# words in a name as written that state gender or status (for evidence that the model paraphrased)
+FEM = re.compile(r"\bbt\.|\bbint\b|hâtun|hatun|hâtûn|kadın|hanım|nasrâniye|nasraniye|yahûdiye|yahudiye|zimmiye|câriye|sagīre|"
+                 r"sagire|kızı|zevcesi|ermeniye|kıbtiye", re.I)
+MAL = re.compile(r"\bb\.|\bbin\b|\bv\.|\bveled|ağa|efendi|çelebi|beşe|\bbey\b|reis|çavuş|oğlu|zimmî\b|sagīr\b", re.I)
+STATUS_WORDS = {"zimmi": r"zimm", "christian": r"nasrân|nasran|nasârâ|keşiş|papas", "jewish": r"yahûd|yahud",
+                "deceased": r"merhûm|merhum|müteveffâ|müteveffa|hâlik|halik|fevt|vefât", "seyyid": r"seyyid|şerîfe|şerife",
+                "minor": r"sagīr|sagir", "slave": r"abd-i|câriye|cariye|memlûk|memluk", "freed_slave": r"mu[‘’']tak|âzâd|azâd|azad",
+                "convert": r"mühtedî|muhtedi", "armenian": r"ermeni", "askeri": r"beşe|sipâhî|sipahi|yeniçeri|çavuş|ağa"}
 # Cyrillic letters that look like Latin ones, typed by the model inside Latin words ('ibrа', 'indе')
 HOMOGLYPHS = str.maketrans("аеорсхуікАЕОРСКМТНВ", "aeopcxyikAEOPCKMTHB")
 MIXED = re.compile(r"\w*[a-zA-Zçğıöşüâîû][\w’']*")
@@ -1829,6 +2109,273 @@ DROP_EVENT_FLAGS = [
     ("usk084-00346", "value_text contains OCR-like Arabic-script fragment"),
     ("usk026-00956", "The amount appears in the transcription as 'يَوْمِيِّ"),
     ("usk005-00474", "The evidence text uses the spelling"),
+]
+
+# (record, event, amount index): equivalences ('X guruş = Y akçe') the model drew between amounts that are not
+# equal; the ratio is far outside 30-200 akçe to the guruş, and the source does not equate them
+UNLINK = [
+    ("evk673-00101", "e9", 3), ("evk673-00101", "e9", 6), ("eyp138-00054", "e5", 3), ("eyp138-00054", "e5", 4),
+    ("glt020-00454", "e1", 3), ("glt065-00083", "e2", 56), ("glt065-00098", "e3", 14), ("glt065-00098", "e3", 15),
+    ("glt065-00126", "e2", 75), ("ksm059-00110", "e2", 92), ("ksm059-00110", "e2", 94), ("ksm059-00110", "e2", 95),
+    ("ksm059-00141", "e27", 1), ("ksm059-00217", "e2", 339), ("ksm059-00400", "e3", 1), ("rsm127-00349", "e1", 0),
+    ("rsm127-00349", "e1", 1),
+]
+# (record, date id, field updates, note)
+DATE_FIELDS = [
+    ("glt015-00392", "d1", {"hijri_day": None}, "'evâhir-i Şa‘bân' names the last third of the month, no day; the model's day removed"),
+    ("glt065-00042", "d2", {"hijri_day": None}, "'evâil-i Şa‘bân' names the first third of the month, no day; the model's day removed"),
+    ("ist191-00153", "d1", {"hijri_day": None}, "'evâhir-i Şevvâl' names the last third of the month, no day; the model's day removed"),
+    ("usk009-00352", "d1", {"hijri_day": None}, "'evâsıt-ı Safer' names the middle third of the month, no day; the model's day removed"),
+    # sweep of 2026-12-06: date expressions that were not in the source, quoted again from it
+    ('ahi001-00499', 'd1', {'expression': 'târîh-i kitâbdan on iki sene mukaddem'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ana001-00019', 'd1', {'expression': 'iki yüz yirmi sekiz senesi'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ana001-00056', 'd15', {'expression': 'yetmiş dört sene sonra'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ana002-00016', 'd1', {'expression': 'iki yüz elli bir senesi Şa‘bânı’nda'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ana002-00027', 'd2', {'expression': '21 R sene [12]53.'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ana002-00032', 'd3', {'expression': 'elli üç senesi Rûz-ı Hızırı’na'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ana002-00055', 'd1', {'expression': 'elli bir târîhiyle'}, "'elli bir târîhiyle' = [12]51 as in the source (the model dropped 'bir')"),
+    ('ana002-00184', 'd1', {'expression': 'bin iki yüz otuz üç senesi hilâlinde'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('bab151-00068', 'd3', {'expression': 'ba‘de’l-yevm'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('blt002-00327', 'd1', {'expression': 'hurrire fi’l-mezbûr'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('bsk002-00116', 'd1', {'expression': 'fî yevmi’l-aşari’l-ahîr min-Zilka‘de sene sitte ve sittîn ve tis‘a mi’e'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('bsk002-00618', 'd3', {'expression': 'ol târihden'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('dpm001-00088', 'd2', {'expression': 'târih-i mezbûreden bir seneye dek'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('dpm001-00123', 'd3', {'expression': 'târih-i mezbûrdan beri'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('evm001-00046', 'd10', {'expression': 'gurre-i M.'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('eyp049-00163', 'd4', {'expression': 'târih-i mezbûr'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('eyp049-00170', 'd1', {'expression': 'fi’l-yevmi’r-râbi‘ min şehri Cumâdelûlâ li sene erba‘a ve hamsîn ve elf'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('eyp182-00926', 'd3', {'expression': 'sene-i mezbûrede'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('eyp182-01010', 'd2', {'expression': 'târîh-i hüccetden dört sene mukaddem'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('glt005-00010', 'd6', {'expression': '983 senesi Rebî‘ulâhir ayının sekizinci gününde'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('glt020-00290', 'd3', {'expression': 'ta‘yîn olunan yılı tamâm olmağın'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('glt032-00236', 'd3', {'expression': 'Yevmü’l-hamîs 18'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('has005-00160', 'd1', {'expression': 'Recebi’l-ferd li sene seb‘in ve erba‘în ve elf'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('has010-00145', 'd3', {'expression': 'müddet-i mezbûre tamâm oldukda'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ist024-00217', 'd1', {'expression': 'yüz otuz [64b] altı senesi târihiyle müverrah'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ist024-00242', 'd1', {'expression': 'bin yüz otuz üç senesinde'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ist056-00038', 'd2', {'expression': 'târîh-i mezkûrdan iki ay'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ist056-00044', 'd4', {'expression': 'târîh-i i‘lâm-ı mezkûrdan üç ay mukaddem'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ist056-00193', 'd1', {'expression': 'i‘lâmdan kırk yedi gün mukaddem'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ist147-00091', 'd1', {'expression': 'işbu târihden yedi ay mukaddem'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ist154-00036', 'd1', {'expression': 'iki yüz yirmi iki târihinde'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ist154-00047', 'd3', {'expression': 'iki yüz kırk senesi Muharrem’inden'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ist191-00072', 'd2', {'expression': 'vefâtı târihine gelinceyedek üç yılda'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ist191-00136', 'd1', {'expression': 'fî-evâsıtı şehri Şevvâl li-sene hamse ve elf'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ist191-00156', 'd1', {'expression': 'fî-evâsıtı Şevvâl li-sene hamse ve elf', 'hijri_year': 1005}, "'evâsıt-ı Şevvâl li-sene hamse ve elf' = mid-Şevvâl 1005 (the model's paraphrase said the year 1000)"),
+    ('ist191-00156', 'd2', {'expression': 'fî-evâsıtı Şevvâl li-sene hamse ve elf'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('krt001-00423', 'd2', {'expression': 'Kad vasale ileynâ fî 9'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('krt001-00457', 'd1', {'expression': 'Tahrîren fî-şehri’s-sâlis aşer Rebî‘ülevvel'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ksm059-00153', 'd4', {'expression': 'elli sekiz aylık'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ksm059-00199', 'd2', {'expression': 'fevtinden yirmi sene mukaddem'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('ksm059-00367', 'd2', {'expression': 'bin yüz kırk iki senesi Şa‘bâni’l-mu‘azzamın sekizinci günü'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('rsm127-00067', 'd3', {'expression': 'târih-i kitâbdan dört ay mukaddem'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('rsm127-00220', 'd2', {'expression': 'ihdâ ve semânîn ve elf senesi Cemâziyelûlâ’sında', 'hijri_year': 1081}, "'ihdâ ve semânîn ve elf' = 1081 as in the source (the model wrote 'tis‘în', 1091)"),
+    ('rsm127-00252', 'd2', {'expression': 'Mehmed Efendi vefâtından iki sene mukaddem'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('usk005-00520', 'd1', {'expression': 'yevmü’l-ahadda'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('usk017-00090', 'd1', {'expression': 'Recebi’lmürecceb'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('usk017-00426', 'd1', {'expression': 'Recebi’l-mürecceb sene 957'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('usk026-00479', 'd1', {'expression': 'elli beş gece'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('usk051-00253', 'd1', {'expression': 'Hurrire fi’t-târihi’l-mezbûr'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('usk056-00469', 'd1', {'expression': 'târih-i kitâbdan on bir ay tamamına değin'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('usk084-01057', 'd6', {'expression': 'sene elf Şevvâli’nin yirmi üçüncü günü'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('usk084-01199', 'd2', {'expression': 'fî 18 Rebî‘ilevvel'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+    ('usk403-00367', 'd2', {'expression': 'târih-i mezkûrda'}, 'expression quoted as in the source (the model reworded or mistyped it)'),
+]
+# (record, date ids, note): dates that are not in the record: the register's date range copied from the prompt's
+# context line, empty gaps in the edition ('( )'), per-day rates read as dates, and one date the model made up
+DROP_DATES = [
+    ("blt001-00098", ["d1"], "the register's date range, not a date in the record"),
+    ("eyp182-00804", ["d1"], "the register's date range, not a date in the record"),
+    ("has010-00197", ["d1"], "the register's date range, not a date in the record"),
+    ("ist191-00049", ["d2"], "the register's date range, not a date in the record"),
+    ("tph002-00760", ["d1"], "the register's date range, not a date in the record"),
+    ("usk001-00671", ["d1"], "the register's date range, not a date in the record"),
+    ("usk001-00675", ["d1"], "the register's date range, not a date in the record"),
+    ("usk002-00068", ["d1"], "the register's date range, not a date in the record"),
+    ("usk002-00107", ["d1"], "the register's date range, not a date in the record"),
+    ("usk084-00855", ["d1"], "the register's date range, not a date in the record"),
+    ("glt015-00137", ["d1"], "an empty gap '( )' in the edition, no date"),
+    ("glt020-00082", ["d1"], "an empty gap '( )' in the edition, no date"),
+    ("has003-00255", ["d1"], "an empty gap '( )' in the edition, no date"),
+    ("ist191-00342", ["d1"], "an empty gap '( )' in the edition, no date"),
+    ("tph002-00566", ["d1"], "an empty gap '( )' in the edition, no date"),
+    ("usk009-00813", ["d1"], "an empty gap '( )' in the edition, no date"),
+    ("usk009-00926", ["d1"], "an empty gap '( )' in the edition, no date"),
+    ("usk017-00344", ["d1"], "an empty gap '( )' in the edition, no date"),
+    ("evm001-00186", ["d8", "d9", "d10", "d13", "d14", "d15", "d16"], "'fî yevm: 10' etc. are daily rates in the account, not dates"),
+    ("ist056-00211", ["d4"], "'5 Safer 1203' is not in the record (it is dated 9 Zilka‘de 1202)"),
+    ("blt002-00061", ["d1"], "'mezkûr tarihte' is not in the record"),
+    ("ksm059-00183", ["d2"], "'mezkûr tarihte' is not in the record"),
+    ("eyp182-00673", ["d4", "d5", "d6"], "'Fî sene 4320', 'Sene 1800' are yearly sums in the account (per year: 4,320), not dates"),
+    ("eyp182-00689", ["d9", "d11"], "'Fî sene 1800', 'Fî sene 1440' are yearly sums in the account, not dates"),
+    ("eyp182-00695", ["d2"], "'sene 3112' is a yearly sum in the account, not a date"),
+    ("eyp182-00701", ["d3"], "'Fî sene 1440' is a yearly sum in the account, not a date"),
+    ("glt037-00100", ["d2"], "'fî sene 5000' (5,000 a year) is a yearly sum, not a date"),
+]
+# (record, person id, name): person names quoted again from the source (the model misspelled or invented the
+# wording); people the record mentions without a name get a source phrase, or a description in [brackets]
+PERSON_NAMES = [
+    ('rsm021-00237', 'h6', 'fahrü’l-a‘yân Mustafa Subaşı b. Osman'),
+    ('rsm021-00172', 'h2', 'fahrü’l-akrân Ahmed Çavuş'),
+    ('ist044-00174', 'h6', 'Sofya Nasrâniye[ye]'),
+    ('ist044-00137', 'h8', 'Muslı Beşe b. Cafer'),
+    ('mpm001-00042', 'h1', 'Arhondi bt. Kortis v. Adam Nasrâniyenin zevci'),
+    ('ist138-00278', 'h4', 'Ana Nasrâniye'),
+    ('usk005-00203', 'h1', 'Mehmedî'),
+    ('usk005-00203', 'h2', 'Ali ebnâ-i Ahmed'),
+    ('usk001-00046', 'h6', 'Yorgi Dimitri oğlı'),
+    ('bsk002-00635', 'h13', 'Tonit ile hatunu'),
+    ('glt037-00051', 'h5', 'zevcleri'),
+    ('ist056-00067', 'h24', 'Muslı Beşe'),
+    ('ist024-00268', 'h69', 'Kasab oğlanı Yanaki'),
+    ('ist024-00262', 'h4', 'yeniçeri ağası dâ‘îleri'),
+    ('dpm001-00417', 'h2', 'enserci Marat v. Abraham zimmî'),
+    ('eyp182-00458', 'h8', 'sâhib-i arzuhâlin zevci'),
+    ('ist154-00044', 'h4', 'arka hamalları'),
+    ('ist154-00096', 'h2', 'ümmet-i Muhammed'),
+    ('krt001-00092', 'h2', 'Kurtiş'),
+    ('krt001-00092', 'h3', 'Londazi veledeyn-i Petro'),
+    ('ist211-00028', 'h7', 'Karakahyaoğlu Hoca Kigork'),
+    ('eyp049-00057', 'h3', 'Frako'),
+    ('usk001-00167', 'h7', 'yoldaşları'),
+    ('ist024-00127', 'h7', 'zikr olunan dört aded kârhâne ustaları'),
+    ('evk673-00172', 'h5', 'zenciye Halime Kadın bt. Abdullah'),
+    ('ist056-00101', 'h4', 'kasabbaşı'),
+    ('eyp182-00910', 'h7', 'mütevellî'),
+    ('ist020-00216', 'h18', 'Hüseyin zevcesi'),
+    ('ist211-00035', 'h9', 'Ali Paşa hazretleri b. el-Hâc Osman Ağa’nın sulbî kebîr mahdûmu'),
+    ('tph002-00437', 'h5', 'mezbûr Hasan'),
+    ('ist024-00229', 'h25', 'Kethüdâzâde Mehmed'),
+    ('ist024-00295', 'h60', 'Ali Bey nâm müteveffânın veresesi'),
+    ('mpm001-00273', 'h4', 'Hıristo zimmî'),
+    ('evk673-00231', 'h8', 'mütevellî'),
+    ('evk673-00053', 'h8', 'Ömer Ağa b. Kadri'),
+    ('ist024-00140', 'h27', 'üstâd'),
+    ('bsk063-00313', 'h3', 'Palalogaoğlu'),
+    ('blt002-00018', 'h9', 'Mehmed b. Ömer'),
+    ('eyp175-00125', 'h5', 'Hüseyin'),
+    ('ist211-00072', 'h11', 'nizâm ustaları'),
+    ('glt007-00174', 'h5', 'üm'),
+    ('eyp138-00117', 'h4', 'hâkim-i muvakkı‘-ı sadr-ı kitâb'),
+    ('eyp182-01001', 'h5', 'Pîr Ahmed Bey'),
+    ('bab151-00199', 'h3', 'izzetlü sa‘âdetlü Ali Efendi'),
+    ('eyp182-00648', 'h8', 'Ömer Efendi'),
+    ('evk673-00125', 'h9', 'mütevellîleri'),
+    ('blt001-00040', 'h18', '(…)'),
+    ('ist020-00378', 'h8', 'ümmet-i Muhammed'),
+    ('rsm040-00074', 'h3', 'Menteş'),
+    ('eyp061-00206', 'h5', '[kadı]'),
+    ('eyp182-00327', 'h5', '[kadı]'),
+    ('usk001-00453', 'h5', 'dediği kimesne'),
+    ('mpm001-00059', 'h9', 'es-Seyyid Mehmed Nuri Efendi’nin vâlidesi'),
+    ('eyp049-00181', 'h8', '[Hristo nâm zimmînin babası]'),
+    ('evm001-00242', 'h17', 'evlâd-ı usta'),
+    ('ist138-00146', 'h6', 'âhar şerîklerim'),
+    ('rsm040-00208', 'h3', 'kazâ-i mezkûrda sâkin olan kefere'),
+    ('ist056-00170', 'h8', 'cümle mü’minîn ve mü’minât'),
+    ('rsm080-00084', 'h7', '[Memi Usta’nın li ebeveyn ammi]'),
+    ('ahi001-00037', 'h4', 'annesi'),
+    ('bab151-00141', 'h16', 'batnında hamle'),
+    ('eyp175-00101', 'h6', 'zeyl-i kitâbda muharrerü’l-esâmî Müslimîn'),
+    ('eyp061-00291', 'h7', 'muslihûn-ı müslimûn'),
+    ('usk002-00065', 'h2', '[the declarant, not named in the text]'),
+    ('blt002-00543', 'h15', '[name not given in the edition]'),
+    ('glt015-00280', 'h2', '[the guardian, not named in the text]'),
+    ('glt065-00020', 'h21', 'ibnen sagīren'),
+    ('ist024-00151', 'h53', '[Hüseyin Beşe’nin birâderi]'),
+    ('krt001-00384', 'h6', '(°)'),
+    ('usk005-00242', 'h4', 'Şâhî Hatun'),
+    ('usk005-00402', 'h8', '[ikinci abd-ı âbık]'),
+    ('usk005-00559', 'h1', 'Istamad nâm zimmî'),
+    ('usk009-00670', 'h3', 'muhzır Hızır'),
+    ('usk009-01040', 'h3', 'Budak nâm kimesne'),
+    ('usk014-00577', 'h5', '[Dimitri’nin kızı]'),
+    ('usk017-00248', 'h3', '[Kosta’nın kardeşi]'),
+    ('usk017-00408', 'h4', '[Argiri’nin ortağı]'),
+    ('usk017-00835', 'h2', '[zevcesi]'),
+    ('usk026-00127', 'h6', '[Emine Hâtun’un vekili]'),
+    ('usk026-00283', 'h3', '[Marola’nın annesi]'),
+    ('usk026-00474', 'h6', 'zikr olan bârgiri sâhibi'),
+    ('usk051-00199', 'h5', '[Yorgi’nin oğlu]'),
+    ('usk084-00400', 'h4', '[kadı]'),
+    ('usk084-00564', 'h6', 'muslihûn'),
+    ('usk084-00879', 'h11', '[Erkiro’nun annesi]'),
+    ('usk396-00284', 'h4', 'istihdâm kullarından ( )'),
+    ('usk403-00099', 'h4', '[Molla Mustafa’nın anası]'),
+    ('usk403-00349', 'h9', '[babası]'),
+]
+# (record, place id, name, (modern name, country) or None): place names the model misspelled or invented, quoted
+# from the source; where the model put the wrong city (İstanbul for Galata or Üsküdar), the modern name follows
+PLACE_NAMES = [
+    ('ana002-00074', 'p1', 'medîne-i Halebü’ş-şehbâ’da', None),
+    ('glt065-00292', 'p3', 'Takyecibaşı mahallesinde', None),
+    ('usk403-00335', 'p2', 'Üsküdar kollluğunda', None),
+    ('blt002-00525', 'p2', 'bezzâzistânda', None),
+    ('eyp082-00141', 'p6', 'debbâğhânede', None),
+    ('eyp082-00190', 'p6', 'debbâğhâne', None),
+    ('glt580-00507', 'p2', 'Fermeneciler sükûnda', None),
+    ('ist044-00056', 'p4', 'Mezarlık karşusında', None),
+    ('ist138-00186', 'p5', 'bezzâzistân-ı atik', None),
+    ('ist154-00247', 'p15', 'Harameyn-i şerîfeyn', None),
+    ('usk084-00751', 'p3', 'Harameyn-i Şerîfeyn', None),
+    ('ist154-00263', 'p6', 'Harameyn-i Şerîfeyn Hazînesi', None),
+    ('dpm001-00426', 'p6', 'Harameyn-i şerîfeyn Vakfı', None),
+    ('ist024-00234', 'p2', 'Sarıgez sûkunda', None),
+    ('ist044-00224', 'p1', 'Küçük çarşusında', None),
+    ('rsm040-00164', 'p3', 'tevâbi‘i', None),
+    ('glt580-00716', 'p2', 'mahrûse-i Galata', None),
+    ('ist044-00210', 'p2', 'Mahmud Paşa çarşusının aşağı başı', None),
+    ('krt001-00384', 'p12', 'odalarına', None),
+    ('eyp138-00185', 'p4', 'makābir-i Müslimîn', None),
+    ('glt580-00520', 'p2', 'mahrûse-i Galata', None),
+    ('mpm001-00271', 'p1', 'Mahrûse-i Galata', None),
+    ('usk084-00350', 'p7', 'Hazret-i Ebâ Eyyûb el-Ensârî', None),
+    ('glt580-00110', 'p6', 'mahrûse-i Galata Mahkemesi', None),
+    ('ist056-00162', 'p10', 'İstanbul', None),
+    ('ist154-00165', 'p8', 'Anbâr-ı âmire', None),
+    ('usk017-00444', 'p3', 'karye-i mezbûr', None),
+    ('glt005-00200', 'p3', 'Hızâne-i âmire', None),
+    ('eyp061-00171', 'p2', 'mahrûse-i İstanbul', None),
+    ('ist020-00389', 'p4', 'mahrûse-i İstanbul', None),
+    ('usk084-01151', 'p3', 'mahrûse-i İstanbul', None),
+    ('usk084-00837', 'p1', 'mahrûse-i Üsküdar', None),
+    ('evm001-00126', 'p2', 'mahrûse-i İstanbul', None),
+    ('evm001-00277', 'p2', 'mahrûse-i İstanbul', None),
+    ('bsk063-00258', 'p1', 'mahrûse-i Galata', None),
+    ('eyp074-00040', 'p1', 'mahrûse-i Edirne', None),
+    ('ist044-00056', 'p2', 'mahrûse-i Galata', None),
+    ('ist138-00385', 'p2', 'mahrûse-i Galata', None),
+    ('usk051-00706', 'p3', 'mahrûse-i Galata', None),
+    ('eyp175-00012', 'p3', 'sûk-ı sultânî', None),
+    ('glt037-00132', 'p2', 'Mahmiye-i Galata', ('Galata', 'Türkiye')),
+    ('ist020-00261', 'p1', 'Mahmiye-i Üsküdar', ('Üsküdar', 'Türkiye')),
+    ('ana001-00185', 'p4', 'Der-aliyye', None),
+    ('ist056-00084', 'p1', 'İstanbul', None),
+    ('ist154-00216', 'p6', 'Der-aliyye', None),
+    ('usk084-01057', 'p23', 'Kostantıniyye', None),
+    ('tph002-00205', 'p3', 'onun evi', (None, None)),
+    ('ist044-00056', 'p1', 'mahrûse-i Galata', ('Galata', 'Türkiye')),
+    ('usk084-00853', 'p3', 'mahrûse-i mezbûre', (None, None)),
+]
+# (record, place id, note): places that are not in the record
+DROP_PLACES = [
+    ('ist138-00385', 'p1', "'mahmiye-i İstanbul' is not in the record"),
+    ('usk026-00696', 'p3', 'taken from the court line, not the record'),
+    ('ist024-00174', 'p11', "'Mahmudiyye' is not in the record"),
+    ('usk396-00283', 'p6', "'Beytü’l-mukaddes?' is not in the record"),
+    ('ana001-00057', 'p1', 'the court line, not a place in the record'),
+    ('eyp049-00100', 'p5', 'the court session, not a place'),
+]
+# (record, old note prefix): curation notes superseded by a later hand correction; dropped silently
+SUPERSEDED_NOTES = [
+    ("ahi001-00142", "curation: e1 amount 0: unit price per cow: 'dokuzar yü[z] onar' is garbled"),
+    ("eyp138-00212", "curation (automatic): e1 amount 25.0 -> 1025.0"),
+]
+# (record, old flag prefix): model flags describing a discrepancy that is not in the source
+DROP_FALSE_FLAGS = [
+    ("ksm059-00350", "Amount discrepancy: the claim and temessük passages say"),
+    ("ksm059-00350", "The transcribed amount phrase says 'üç bin yedi yüz elli guruşu' (= 3,750), while the late"),
+    ("ksm059-00350", "There is a discrepancy between 'üç bin yedi yüz elli guruşu'"),
 ]
 
 # (record, event id, old key, new key)
@@ -1929,6 +2476,99 @@ def main():
             note(x, "removed model flag about a stray token that has been corrected")
             save(f, d)
             changed[rid] = changed.get(rid, 0) + 1
+    for rid, eid, idx in UNLINK:
+        f, d = load(rid)
+        x = d["extraction"]
+        e = next(e for e in x["events"] if e["event_id"] == eid)
+        a = e["amounts"][idx]
+        if a.get("equivalent_to_index") is not None:
+            j = a["equivalent_to_index"]
+            a["equivalent_to_index"] = None
+            note(x, f"{eid} amount {idx}: link to amount {j} as its equivalent removed (not equal in the source)")
+            save(f, d)
+            changed[rid] = changed.get(rid, 0) + 1
+    for rid, did, upd, msg in DATE_FIELDS:
+        f, d = load(rid)
+        x = d["extraction"]
+        dt = next(t for t in x["dates"] if t["date_id"] == did)
+        if any(dt.get(k) != v for k, v in upd.items()):
+            dt.update(upd)
+            note(x, f"date {did}: {msg}")
+            save(f, d)
+            changed[rid] = changed.get(rid, 0) + 1
+    for rid, dids, msg in DROP_DATES:
+        f, d = load(rid)
+        x = d["extraction"]
+        gone = [t["date_id"] for t in x["dates"] if t["date_id"] in dids]
+        if gone:
+            x["dates"] = [t for t in x["dates"] if t["date_id"] not in dids]
+            for e in x["events"]:
+                e["date_ids"] = [i for i in e.get("date_ids", []) if i not in dids]
+            note(x, f"date(s) {', '.join(gone)} removed: {msg}")
+            save(f, d)
+            changed[rid] = changed.get(rid, 0) + 1
+    for rid, pid, name in PERSON_NAMES:
+        f, d = load(rid)
+        x = d["extraction"]
+        p_ = next(p_ for p_ in x["persons"] if p_["person_id"] == pid)
+        if p_["name_original"] != name:
+            old = p_["name_original"]
+            p_["name_original"] = name
+            if rid == "eyp182-00458" and p_.get("gender_explicit") == "female":
+                p_["gender_explicit"] = "male"  # 'sâhib-i arzuhâlin zevci' is the petitioner's husband
+            note(x, f"person {pid} name quoted from the source: '{name}' (was '{old}')")
+            save(f, d)
+            changed[rid] = changed.get(rid, 0) + 1
+    for rid, pid, name, mod in PLACE_NAMES:
+        f, d = load(rid)
+        x = d["extraction"]
+        pl = next(q for q in x["places"] if q["place_id"] == pid)
+        if pl["name_original"] != name:
+            old = pl["name_original"]
+            pl["name_original"] = name
+            if mod is not None:
+                pl["modern_name"], pl["modern_country"] = mod
+            note(x, f"place {pid} name quoted from the source: '{name}' (was '{old}')")
+            save(f, d)
+            changed[rid] = changed.get(rid, 0) + 1
+    for rid, pid, msg in DROP_PLACES:
+        f, d = load(rid)
+        x = d["extraction"]
+        if any(q["place_id"] == pid for q in x["places"]):
+            x["places"] = [q for q in x["places"] if q["place_id"] != pid]
+            for e in x["events"]:
+                e["place_ids"] = [i for i in e.get("place_ids", []) if i != pid]
+            for q in x["persons"]:
+                if q.get("residence_place_id") == pid:
+                    q["residence_place_id"] = None
+            for q in x["places"]:
+                if q.get("parent_place_id") == pid:
+                    q["parent_place_id"] = None
+            assert f'"{pid}"' not in json.dumps(x, ensure_ascii=False), (rid, pid, "still referenced")
+            note(x, f"place {pid} removed: {msg}")
+            save(f, d)
+            changed[rid] = changed.get(rid, 0) + 1
+    for rid, prefix in SUPERSEDED_NOTES:
+        f, d = load(rid)
+        x = d["extraction"]
+        keep = [v for v in x["record_ambiguity_flags"] if not v.startswith(prefix)]
+        if len(keep) != len(x["record_ambiguity_flags"]):
+            x["record_ambiguity_flags"] = keep
+            save(f, d)
+            changed[rid] = changed.get(rid, 0) + 1
+    for rid, prefix in DROP_FALSE_FLAGS:
+        f, d = load(rid)
+        x = d["extraction"]
+        n = 0
+        for holder in [x] + x["events"]:
+            key = "record_ambiguity_flags" if holder is x else "ambiguity_flags"
+            keep = [v for v in holder.get(key, []) if not v.startswith(prefix)]
+            n += len(holder.get(key, [])) - len(keep)
+            holder[key] = keep
+        if n:
+            note(x, "removed model flag reporting a discrepancy that the source does not contain")
+            save(f, d)
+            changed[rid] = changed.get(rid, 0) + n
     for rid, eid, old, new in ATTR_KEYS:
         f, d = load(rid)
         x = d["extraction"]
@@ -1969,8 +2609,16 @@ def main():
         f, d = load(rid)
         x = d["extraction"]
         if any(p_["person_id"] == pid for p_ in x["persons"]):
-            assert json.dumps(x, ensure_ascii=False).count(f'"{pid}"') == 1, (rid, pid, "still referenced")
             x["persons"] = [p_ for p_ in x["persons"] if p_["person_id"] != pid]
+            for p_ in x["persons"]:
+                p_["relations"] = [r_ for r_ in p_.get("relations", []) if r_.get("target_person_id") != pid]
+            for e in x["events"]:
+                e["participants"] = [q for q in e.get("participants", []) if q["person_id"] != pid]
+                for a in e.get("amounts", []):
+                    for k in ("payer_person_id", "payee_person_id"):
+                        if a.get(k) == pid:
+                            a[k] = None
+            assert f'"{pid}"' not in json.dumps(x, ensure_ascii=False), (rid, pid, "still referenced")
             note(x, f"removed person {pid}: {msg}")
             save(f, d)
             changed[rid] = changed.get(rid, 0) + 1
@@ -2101,6 +2749,20 @@ def main():
                 if quotes and all(supported(q, src) for q in quotes):
                     p[fld] = " | ".join(quotes)
                     fixed.append(f"{p['person_id']} {fld} reduced to the verbatim quote(s)")
+                    continue
+                # 'bt. Canik; Nasrâniye; kızları? For deceased ...': keep the pieces that are in the source
+                pieces = [q.strip(" '\"“”‘’") for q in re.split(r"[;|]|\s+/\s+|, (?=[A-ZÇŞÖÜİÂ])", ev)]
+                good = list(dict.fromkeys(q for q in pieces if len(fold(q)) >= 3 and supported(q, src)))
+                nm = p.get("name_original") or ""
+                if good:
+                    p[fld] = " | ".join(good)
+                    fixed.append(f"{p['person_id']} {fld} reduced to the verbatim part(s)")
+                elif fold(nm) and supported(nm, src) and (
+                        (fld == "gender_evidence" and ((p[flag] == "female" and FEM.search(nm))
+                                                       or (p[flag] == "male" and MAL.search(nm) and not FEM.search(nm))))
+                        or (fld == "status_evidence" and all(re.search(STATUS_WORDS.get(v, r"$^"), nm, re.I) for v in p[flag]))):
+                    p[fld] = nm  # the name as written carries the marker ('Fâtıma bt. Ali', 'Yani zimmî')
+                    fixed.append(f"{p['person_id']} {fld} set to the name as written, which states it")
         if fixed:
             note(x, "tidied: " + "; ".join(fixed))
             save(f, d)

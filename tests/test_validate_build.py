@@ -145,3 +145,26 @@ def test_dative_after_possessive_number_word():
 def test_her_birine_is_not_the_number_one():
     from ottoman_ledger.validate import turkish_word_amounts
     assert turkish_word_amounts("yevmî her birine ikişer para") == {2.0}
+
+
+def test_number_words_sweep_2026_12():
+    from ottoman_ledger.validate import turkish_word_amounts as A, turkish_words_to_int as T, _ordinal_day
+    assert T("cem‘an otuz sekiz kere yüz bin ve sekiz bin iki yüz sekiz akçesin") == 3808208  # kere yüz bin = x 100,000
+    assert A("yüzde dört") == {4.0} and A("binde yirmi beş akçe") == {25.0}  # rates: the base is not a number
+    assert {10.0, 11.0} <= A("senede ona on bir rıbh üzre")  # 10 for 11
+    assert A("kırk elli guruş") == {40.0, 50.0}  # a range, not 90
+    assert 0.25 in A("bir rub‘ guruş") and 22.5 in A("yirmi iki buçuk esedî guruşa")
+    assert A("yüz kırq guruş") == {140.0} and A("beş yüz altmışlık") == {560.0}  # edition typo, -lık suffix
+    assert _ordinal_day("fî evâili Şa‘bân fî yevmi’s-sâlis sene seb‘a") == 3
+
+
+def test_hand_checked_amount_is_info_not_error():
+    from ottoman_ledger.validate import HAND_CHECKED_AMOUNTS
+    assert ("bab151-00190", "e1", 0, 1329.0) in HAND_CHECKED_AMOUNTS
+
+
+def test_country_names_normalized():
+    from ottoman_ledger.build import normalize_country as n
+    assert n(" TR") == n("Turkey") == n("Türkiye") == "Türkiye"
+    assert n("Yunanistan") == "Greece" and n("Suudi Arabistan") == "Saudi Arabia"
+    assert n("Türkiye/Yunanistan/Bulgaristan") is None and n("null") is None and n("Türkiye?") is None

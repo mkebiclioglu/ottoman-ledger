@@ -110,7 +110,9 @@ year); coarser dates are ranges; day-precise dates carry +/-2 days uncertainty f
   (`?`), illegible passages (`(…)`); facsimiles are not included.
 - **Translation**: machine translation of formulaic legal Ottoman Turkish; terms without a modern
   equivalent are kept with a gloss; Arabic records are known only through the editors' Turkish.
-- **Extraction**: model omissions and misclassifications remain; see `validation_issues`.
+- **Extraction**: model omissions and misclassifications remain; see `validation_issues`. Some 330
+  events quote a `supporting_passage` the checks cannot find verbatim in the source, and 12 records
+  (unreadable pages, fragments, and a few deeds the model failed on repeatedly) have no events.
 - **Geography**: coordinates are modern centroids from automatic, unreviewed Wikidata matches.
 - **Allegations vs facts**: filter on `event_status` before treating events as having happened.
 

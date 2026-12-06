@@ -90,11 +90,16 @@ in exactly one event; witness lists kept separately.
 Deterministic checks per record: every quote, name, place, date expression and amount text must
 occur in the source (diacritic-folded, elisions allowed); gender / status claims need evidence
 containing the marker; amounts are re-derived from Turkish number words (incl. distributive and
-fused forms); currency normalisation is checked against the written currency; akçe/kuruş
+fused forms, 'kere yüz bin' = x 100,000, rates such as 'yüzde dört' and 'ona on bir', ranges such as
+'kırk elli', fractions and sub-units); amounts read by hand and found right although their words do
+not parse to the value are listed in `HAND_CHECKED_AMOUNTS` and reported as info; currency normalisation is checked against the written currency; akçe/kuruş
 equivalences must be plausible; probate inventories are reconciled (sum of items vs stated total);
 referential integrity of all ids; same amount in several events (double counting); translation
 length ratio, numbers and names carried into both translations. Corpus-level near-duplicates are
-found with MinHash/LSH and exact Jaccard. Cross-model agreement (same prompt, other models)
+found with MinHash/LSH and exact Jaccard; records written out again in other words are found by
+idf-weighted overlap of word stems within a register (>= 0.85, or >= 0.75 when the closing lines
+match), and a few pairs are confirmed by hand. About a third of the reworded matches are closely
+related records rather than copies, so the column is "possible" duplicates. Cross-model agreement (same prompt, other models)
 locates likely problems. None of these is accuracy.
 
 ## 7. Human evaluation

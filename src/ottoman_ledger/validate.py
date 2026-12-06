@@ -15,7 +15,7 @@ CURRENCY_MAP = [
     (r"akç|akça|osmânî|osmani", "akce"),
     (r"guruş|gurûş|kuruş|gurus|kurus|riyâl|riyal|esedî|esedi|zolota", "kurus"),
     (r"\bpara\b|pâre", "para"),
-    (r"filori|flori|altın|altun|sultânî|sultani|şerîfî|şerifi|eşrefî|zer-i|zincirli|mahbûb|fındık", "gold_coin"),
+    (r"filori|flori|altın|altun|sultânî|sultani|şerîfî|şerifi|eşrefî|zer-i|zincirli|mahbûb|fındık|zeheb", "gold_coin"),
     (r"kese|kîse", "kese"),
     (r"\byük\b", "yuk"),
     (r"dînâr|dinar", "dinar"),
@@ -74,11 +74,14 @@ DISTRIBUTIVE = {"birer": "bir", "ikişer": "iki", "üçer": "üç", "dörder": "
                 "seksener": "seksen", "doksanar": "doksan", "yüzer": "yüz", "biner": "bin"}
 NUM_MORPH = sorted(list(TR_UNITS) + list(TR_TENS) + ["yüz", "bin", "yük"], key=len, reverse=True)
 # typos in the printed editions ('elliş beş', 'otanz', 'kırı bir')
-NUM_TYPOS = {"elliş": "elli", "otanz": "otuz", "otaz": "otuz", "kırı": "kırk"}
+NUM_TYPOS = {"elliş": "elli", "otanz": "otuz", "otaz": "otuz", "kırı": "kırk", "kırq": "kırk", "kırç": "kırk",
+             "kırık": "kırk", "eli": "elli", "ellü": "elli", "otmaz": "otuz", "otu": "otuz", "dörd": "dört",
+             "yed": "yedi", "atmış": "altmış", "dörde": "dört"}
 # case / possessive endings on a number word: 'dört yüzünü', 'iki binini', 'yüz kırkını', 'beş yüzden'
 NUM_ENDINGS = ("ünü", "ünün", "ü", "ün", "unu", "u", "ini", "ını", "inin", "ının", "i", "ı", "in", "ın", "sini", "sın",
                "sin", "si", "sı", "den", "dan", "ten", "tan", "e", "a", "ye", "ya", "de", "da", "ne", "na",
-               "üne", "una", "ine", "ına", "sine", "sına")  # yüzüne, altısına: dative after the possessive
+               "üne", "una", "ine", "ına", "sine", "sına", "lık", "lik", "luk", "lük", "sını", "sunu", "sünü", "dir", "dır",
+               "dür", "dur", "dı", "di")  # yüzüne, altısına: dative after the possessive
 
 
 def _strip_num_ending(tok: str) -> str:
@@ -106,6 +109,12 @@ def _num_tokens(text: str) -> list[str]:
     # editorial brackets inside words ("yü[z]") are dropped before tokenising
     # Turkish dotted/dotless capitals first: "İki".lower() would give "i̇ki" and lose the number
     text = re.sub(r"<<[^<>]*>>", " ", text)  # text struck out in the register ('<<elli>> beşer')
+    # 'otuz sekiz kere yüz bin' = 38 x 100,000, the same as 'otuz sekiz yük'
+    text = re.sub(r"\bker+e\s+yüz\s+bin\b", " yük ", text, flags=re.I)
+    # rates: 'yüzde dört' (4 in 100), 'binde elli', 'onda bir', 'ona on bir' (10 for 11): the base is not part
+    # of the number
+    text = re.sub(r"\b(yüzde|binde|onda)\b", " | ", text, flags=re.I)
+    text = re.sub(r"\bon[au]\b", " on | ", text, flags=re.I)
     t = re.sub(r"\[\d{1,3}[ab]\]", " ", text.replace("İ", "i").replace("I", "ı").lower())  # folio markers '[29a]'
     t = re.sub(r"[\[\]]", "", t).replace("â", "a").replace("î", "i").replace("û", "u")
     toks = re.findall(r"[a-zçğıöşüâîû]+", t)
@@ -120,22 +129,29 @@ def _runs(toks: list[str]) -> list[tuple[int | None, int]]:
     """Value of each maximal run of number words, with the index of the token that follows it.
     A run followed by 'buçuk' (half) has value None (fractional; not checked)."""
     big = {"bin": 1000, "milyon": 1_000_000, "yük": 100_000}
-    out, total, cur, seen, i = [], 0, 0, False, 0
+    # word order inside a group (below bin): [unit] yüz, ten, unit. A word out of that order starts a new run:
+    # 'kırk elli' (forty or fifty), 'üç dört guruş', 'bir bir akçe' are two numbers, not their sum.
+    after = {"unit": {None, "ten", "hund"}, "ten": {None, "hund"}, "hund": {None, "unit"}}
+    out, total, cur, seen, last, i = [], 0, 0, False, None, 0
     while i < len(toks):
         t = toks[i]
+        cls = "unit" if t in TR_UNITS else "ten" if t in TR_TENS else "hund" if t in ("yüz", "yuz") else None
+        if cls and seen and last not in after[cls]:
+            out.append((total + cur, i))
+            total, cur, seen, last = 0, 0, False, None
         if t in TR_UNITS:
-            cur += TR_UNITS[t]; seen = True
+            cur += TR_UNITS[t]; seen = True; last = "unit"
         elif t in TR_TENS:
-            cur += TR_TENS[t]; seen = True
+            cur += TR_TENS[t]; seen = True; last = "ten"
         elif t in ("yüz", "yuz"):
-            cur = (cur or 1) * 100; seen = True
+            cur = (cur or 1) * 100; seen = True; last = "hund"
         elif t in big:
-            total += (cur or 1) * big[t]; cur = 0; seen = True
+            total += (cur or 1) * big[t]; cur = 0; seen = True; last = None
         elif t == "ve" and seen:
             pass
         elif seen:
             out.append((None if t in ("buçuk", "bucuk") else total + cur, i))
-            total, cur, seen = 0, 0, False
+            total, cur, seen, last = 0, 0, False, None
         i += 1
     if seen:
         out.append((total + cur, i))
@@ -158,6 +174,17 @@ def turkish_word_amounts(text: str) -> set[float]:
         if any(t.startswith(word) for t in toks):
             out |= {float(v) + frac for v, _ in runs if v is not None}
             break
+    # 'bir rub‘ guruş' = 1/4, 'üç rub‘' = 3/4, 'bir sülüs' = 1/3 (a fraction on its own)
+    for v, end in runs:
+        if v is not None and end < len(toks):
+            for word, den in (("rub", 4), ("sülüs", 3), ("sulus", 3), ("nısf", 2), ("nisf", 2)):
+                if toks[end].startswith(word) and not toks[end].startswith("sülüsan"):
+                    out.add(v / den)
+    # 'yirmi iki buçuk' = 22 1/2 ('buçuk' ends a run with no value in _runs)
+    btoks = ["|" if t in ("buçuk", "bucuk") else t for t in toks]
+    for v, end in _runs(btoks):
+        if v is not None and end < len(btoks) and btoks[end] == "|" and end < len(toks) and toks[end] in ("buçuk", "bucuk"):
+            out.add(v + 0.5)
     # 'on sekiz guruş üç rub‘' = 18 3/4
     for (v1, _), (v2, end2) in zip(runs, runs[1:]):
         if v1 is not None and v2 in (1, 2, 3) and end2 < len(toks) and toks[end2].startswith("rub"):
@@ -172,6 +199,100 @@ def turkish_word_amounts(text: str) -> set[float]:
         if re.match(r"(forint|filori)", toks[end1]) and re.match(r"(kırisiye|kreuzer|kırayçer)", toks[end2]):
             out.add(round(v1 + v2 / 60, 6))  # 60 kreuzer to the (conventional) forint
     return out
+
+
+# (record, event, amount index, value) -> note: amounts read by hand against the transcription and found right,
+# though the number words do not parse to the value (a scribe's omitted 'yüz', a sum of two figures, a
+# range, a share in a table). The validator reports them as 'amount_value_hand_checked' (info), not as errors.
+HAND_CHECKED_AMOUNTS: dict[tuple[str, str, int, float], str] = {
+    ('ist154-00220', 'e2', 0, 7000.0): "'yedi sekiz bin' = 7,000 to 8,000, a range; the lower end",
+    ('ist154-00220', 'e3', 0, 700.0): "'yedi sekiz yüz' = 700 to 800, a range; the lower end",
+    ('ist154-00220', 'e5', 0, 4000.0): "'lâ-ekal dört-beş bin' = at least 4,000 to 5,000; the lower end",
+    ('ahi001-00364', 'e2', 0, 2400.0): "'iki bin dört' with the scribe's 'yüz' left out (as in 'bin üç yirmi dokuz')",
+    ('ahi001-00423', 'e6', 1, 12000.0): "'on [i]ki bin': the edition drops a letter; its half is the 6,000 claimed",
+    ('bab151-00035', 'e8', 0, 2500.0): "'iki bin beş' with the scribe's 'yüz' left out",
+    ('bab151-00190', 'e1', 0, 1329.0): "'bin üç yirmi dokuz' with the scribe's 'yüz' left out",
+    ('bab151-00352', 'e1', 2, 43.0): "30 guruş plus the 13 guruş added ('dahi zam'), stated as one sum",
+    ('bab397-00059', 'e1', 2, 927.5): "'dokuz yirmi yedi buçuk' (yüz left out) = 777 1/2 + 150, the two sums it totals",
+    ('bab397-00195', 'e2', 0, 301.0): "the editors correct the figure to 'üç yüz bir', and the record repeats 'üç yüz bir guruş'",
+    ('blt001-00124', 'e4', 0, 637.0): "'altı yüzyedi otuz yedi': a slip in the edition for 'altı yüz otuz yedi'",
+    ('blt001-00535', 'e1', 0, 15300.0): "'on beş bin üç üz': 'üz' is a misprint of 'yüz'",
+    ('bsk063-00237', 'e1', 2, 0.5): 'two for one akçe = half an akçe each',
+    ('bsk063-00237', 'e6', 1, 0.5): 'two for one akçe = half an akçe each',
+    ('bsk063-00237', 'e8', 2, 0.5): 'two for one akçe = half an akçe each',
+    ('dpm001-00606', 'e2', 1, 19.0417): '18 guruş + 38 para + 11 akçe = 19.0417 guruş',
+    ('evk673-00024', 'e3', 2, 11.3): '1,130 guruş at 100 guruş to the Ottoman lira = 11.3 lira',
+    ('evk673-00071', 'e6', 0, 200.0): '20,000 guruş at 100 guruş to the Ottoman lira = 200 lira',
+    ('eyp003-00042', 'e1', 0, 700.0): "'yedi yüz? [bin]': the editors doubt the reading; 700 as read, the bracketed 'bin' noted",
+    ('eyp049-00141', 'e6', 0, 0.5): 'half (buçuk) a masura of water',
+    ('eyp061-00072', 'e4', 0, 0.5): 'half (buçuk) a masura of water',
+    ('eyp061-00197', 'e1', 0, 11500.0): "'on bir bin [39b(1)] beş yüz' = 11,500; a folio marker splits the number",
+    ('eyp074-00395', 'e9', 0, 14500.0): '10,000 principal plus 4,500 interest, stated as one sum',
+    ('eyp082-00198', 'e1', 1, 450.0): '150 plus 300 esedî guruş interest on the two loans, stated as one sum',
+    ('eyp163-00039', 'e3', 1, 1170.0): "'bin yüz seksen [yetmiş]': the editors correct seksen to yetmiş, 1,170",
+    ('eyp163-00039', 'e4', 0, 1170.0): "'bin yüz seksen [yetmiş]': the editors correct seksen to yetmiş, 1,170",
+    ('eyp182-00119', 'e1', 0, 0.1): "'onda bir' = one tenth",
+    ('glt005-00188', 'e3', 0, 3294.0): "'doksan dö rt' = doksan dört, split in the edition",
+    ('glt020-00555', 'e1', 61, 1070.0): "table value '1 070' = 1,070 akçe",
+    ('glt037-00096', 'e2', 1, 0.125): "'sekizde bir' = one eighth",
+    ('glt046-00141', 'e6', 2, 505184.0): '500,000 + 5,184, written as two parts',
+    ('glt046-00141', 'e6', 4, 642816.0): 'altı yük (600,000) + 42,816, written as two parts',
+    ('glt046-00142', 'e1', 0, 505184.0): '500,000 + 5,184, written as two parts',
+    ('glt046-00145', 'e2', 0, 302388.0): '300,000 + 2,388, written as two parts',
+    ('glt065-00160', 'e7', 0, 220000.0): "'iki yük yirmi' with 'bin' left out; the same sum is 'iki kere yüz bin ve yirmi bin' in e5",
+    ('has003-00164', 'e1', 0, 56.0): "'elli alt(…)' completed as elli altı; the edition has a gap in the last word",
+    ('has010-00010', 'e2', 1, 120.0): "'yüz yirmisi bir guruş' = 120 akçe to the guruş, a rate",
+    ('ist020-00354', 'e4', 0, 21025.0): "'yirmi bir bin ile yirmi beş' = 21,025",
+    ('ist020-00354', 'e9', 0, 21025.0): "'yirmi bir bin ile yirmi beş' = 21,025",
+    ('ist033-00119', 'e8', 0, 594.0): "'beş doksan dört' with the scribe's 'yüz' left out",
+    ('ist044-00118', 'e5', 2, 400.0): 'half (nısf) of 800',
+    ('ist044-00176', 'e2', 0, 750.0): "'dört yüz [yedi yüz] elli': the editors correct to 750",
+    ('ist056-00068', 'e5', 1, 392.0): 'two payments of 196',
+    ('ist138-00278', 'e11', 1, 0.375): '6 mıh of a horse share (16 mıh) = 0.375',
+    ('ist138-00278', 'e7', 2, 0.375): '6 mıh of a horse share (16 mıh) = 0.375',
+    ('ist147-00019', 'e15', 1, 1747.0): "'bin yedi kırk yedi' with the scribe's 'yüz' left out",
+    ('ist147-00034', 'e1', 7, 2500.0): "'iki beş yüz' with the scribe's 'bin' left out",
+    ('ist154-00033', 'e6', 0, 300.0): "'üç beş yüz' = 300 to 500, a range; this is its lower end",
+    ('ist154-00035', 'e2', 0, 150000.0): "'yüz elli iki yüz binden ziyâde' = 150,000 to 200,000; the lower end",
+    ('ist154-00108', 'e5', 0, 0.25): "'birer çeyrek' = a quarter each",
+    ('ist191-00458', 'e6', 2, 100000.0): "'doksan beş bin [yüz bin]': the editors correct to 100,000",
+    ('ist191-00476', 'e5', 0, 485600.0): "with the editors' [bin], 485,600",
+    ('ist211-00126', 'e5', 0, 5850.0): "'beş bin sekiz elli' with the scribe's 'yüz' left out",
+    ('mah003-00025', 'e1', 2, 2000.0): '20 French gold coins at 100 guruş, to be changed into twenty-guruş notes: 2,000 guruş',
+    ('mah003-00033', 'e3', 1, 5964.0): "'beş dokuz yüz altmış dört' with the scribe's 'bin' left out",
+    ('mpm001-00050', 'e5', 0, 17446.0): 'the record gives this share as 17,446 (= 50,000 - 26,710 - 5,844) and later as 17,444',
+    ('mpm001-00151', 'e2', 0, 3500.0): "'beş yüzguruş' written as one word in the edition",
+    ('mpm001-00571', 'e14', 0, 800.0): "'yüzguruş' written as one word in the edition",
+    ('rsm021-00043', 'e4', 1, 6000.0): "'altı yedi bin' = 6,000 to 7,000, a range; the lower end",
+    ('rsm040-00209', 'e5', 0, 27000.0): "'yedi ile yirmi bin' = seven and twenty thousand, 27,000",
+    ('rsm040-00209', 'e5', 1, 137000.0): "'yedi ile yüz otuz bin' = seven and a hundred and thirty thousand, 137,000",
+    ('rsm080-00037', 'e2', 3, 1300.0): "'bin riyâlî üç yüz riyâlî' = 1,000 + 300",
+    ('rsm080-00170', 'e4', 1, 1254.0): "the first 'bin' is repeated text; 1,254 as stated after it",
+    ('rsm080-00185', 'e7', 0, 900.0): "'meblağ-ı mezbûr dokuz' refers back to 'dokuz yüz riyâlî kuruş' earlier in the record",
+    ('rsm080-00266', 'e5', 0, 25.0): "'beşakçeyi' = beş akçeyi, run together in the edition",
+    ('rsm080-00288', 'e5', 26, 1430.0): "'bir dört yüz otuz' with the scribe's 'bin' left out",
+    ('rsm080-00288', 'e5', 35, 75.0): "'beşakçe' = beş akçe, run together in the edition",
+    ('usk001-00614', 'e3', 3, 1.0): 'one akçe for two or three loads, a rate',
+    ('usk001-00689', 'e2', 0, 453.0): "'dört yüz altmış [elli üç]': the editors correct to 453",
+    ('usk002-00188', 'e1', 0, 124.0): "'dör [t]' = dört, the editors complete the word",
+    ('usk002-00729', 'e1', 0, 34.0): "'[dö] rt' = dört, the editors complete the word",
+    ('usk005-00005', 'e1', 0, 4900.0): "'beşbinden yüz akçe eksik' = 100 short of 5,000",
+    ('usk005-00473', 'e2', 1, 3000.0): "'üç bin ve üç binden aşağısın' = 3,000 or less",
+    ('usk017-00188', 'e1', 0, 4400.0): "'dört bin dört yüz üç yüz' is garbled; 4,000 of it is a loan, and 4,400 is the debt the model read",
+    ('usk017-00518', 'e1', 1, 1600.0): '50 sheep at 32 akçe each = 1,600',
+    ('usk026-00706', 'e1', 0, 1590.0): "'bin beş yüz ... doksan' = 1,590",
+    ('usk026-00740', 'e5', 0, 3000.0): "'üç verdik' = we paid three [thousand]; the settlement was 'üç bin akçe'",
+    ('usk084-00264', 'e1', 0, 1960.0): "'iki binden kırk akçe eksik' = 40 short of 2,000",
+    ('usk084-00270', 'e2', 2, 1200.0): 'two at six hundred each',
+    ('usk084-00464', 'e4', 0, 1000.0): "'on beş binden bini' = 1,000 of 15,000",
+    ('usk084-01082', 'e1', 1, 500.0): "'iki binin beş yüz' = 500 of 2,000",
+    ('usk084-01145', 'e3', 1, 12.0): 'two at six each',
+    ('usk084-01167', 'e5', 1, 3.5): 'three whole and one half guruş',
+}
+
+NOTHING_LEFT = re.compile(r"\bbir\s+(akçe|habbe)|\bbir\s+nesne\b")
+FRACTION_WORDS = re.compile(r"buçu|bucu|rub|sülüs|sulus|nısf|nisf|sümün|sumun|çeyrek|parmak|şinik|dirhem|pul\b|mıh|"
+                            r"(guruş|gurus|kuruş|kurus)\w*\s+.*\b(akçe|akce|para|pâre|pare)")
 
 
 def digits_in(text: str) -> set[float]:
@@ -229,6 +350,20 @@ def _issue(level, code, path, detail=""):
     return {"level": level, "code": code, "path": path, "detail": str(detail)[:300]}
 
 
+ORDINAL_DAYS = {"evvel": 1, "sânî": 2, "sani": 2, "sâlis": 3, "salis": 3, "râbi": 4, "rabi": 4, "hâmis": 5, "hamis": 5,
+                "sâdis": 6, "sadis": 6, "sâbi": 7, "sabi": 7, "sâmin": 8, "samin": 8, "tâsi": 9, "tasi": 9, "âşir": 10, "asir": 10}
+
+
+def _ordinal_day(expr: str) -> int | None:
+    """'fî yevmi's-sâlis' (on the third day) -> 3."""
+    m = re.search(r"yevm\w*\W+(?:\w{1,2}-)?(\w+)", expr.lower())
+    if m:
+        for k, v in ORDINAL_DAYS.items():
+            if m.group(1).startswith(k):
+                return v
+    return None
+
+
 def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dict], dict]:
     """Returns (issues, derived) where derived holds deterministic enrichments (date conversions)."""
     issues: list[dict] = []
@@ -241,7 +376,12 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
     vy = (volume["hijri_start"], volume["hijri_end"]) if volume and volume.get("hijri_start") else None
 
     # -- support of quotes
+    gap_in_source = bool(re.search(r"\(\s*\)|\(\s*(…|\.\.\.|°)\s*\)|…\?|\.\.+\?", src))
     for pid, p in persons.items():
+        if re.fullmatch(r"\s*\[[^\]]+\]\s*", p["name_original"]):
+            continue  # '[kadı]': a person the record mentions without a name, described in brackets (not a quote)
+        if not fold(p["name_original"]) and gap_in_source:
+            continue  # '( )', '(…)': the name is a gap in the edition, as the person entry says
         if not supported(p["name_original"], sf):
             toks = [fold(t) for t in re.findall(r"[^\s.]+", p["name_original"]) if len(fold(t)) > 2 and fold(t) not in ("ibn", "bin", "bint", "veled")]
             level = "warning" if toks and all(t in sf for t in toks) else "error"
@@ -265,7 +405,12 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
             issues.append(_issue("warning", "witness_name_not_in_source", "instrumental_witnesses", w))
     for plid, pl in places.items():
         if not supported(pl["name_original"], sf):
-            issues.append(_issue("error", "place_name_not_in_source", f"places.{plid}", pl["name_original"]))
+            # the dictionary form of an inflected name ('Sarıgez sûkı' for 'Sarıgez sûkunda', 'Kostantıniyye-i
+            # mahrûse' for 'Kostantıniyyeti'l-mahrûse'): every word's stem is in the source
+            stems = [fold(t)[:max(3, len(fold(t)) - 3)] for t in re.findall(r"[^\s\-’'‘]+", pl["name_original"]) if len(fold(t)) > 2]
+            level = "warning" if stems and all(st in sf for st in stems) else "error"
+            issues.append(_issue(level, "place_name_not_verbatim" if level == "warning" else "place_name_not_in_source",
+                                 f"places.{plid}", pl["name_original"]))
         if pl.get("modern_name") and fold(pl["modern_name"]) != fold(pl["name_original"]):
             issues.append(_issue("warning", "modern_identification_by_model", f"places.{plid}", f"{pl['name_original']} -> {pl['modern_name']}"))
         if pl.get("parent_place_id") and pl["parent_place_id"] not in places:
@@ -283,7 +428,10 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
             for fld, val in (("hijri_year", hd.year), ("hijri_month", hd.month), ("hijri_day", hd.day)):
                 if d.get(fld) is not None and val is not None and d[fld] != val:
                     issues.append(_issue("warning", "date_component_model_vs_parser", f"dates.{did}.{fld}", f"model={d[fld]} parser={val}"))
-            if d.get("hijri_day") and hd.day is None and hd.day_range:
+            if d.get("hijri_day") and hd.day is None and hd.day_range and not (
+                    str(d["hijri_day"]) in re.findall(r"\d+", expr) or _ordinal_day(expr) == d["hijri_day"]):
+                # a day the model gave although the text names only a third of the month ('evâhir-i Şa‘bân');
+                # 'fî 7 evâhır-ı Cumâdeyn' or 'evâil ... fî yevmi's-sâlis' do state the day
                 issues.append(_issue("error", "model_fabricated_day_for_range", f"dates.{did}", expr))
         elif d.get("hijri_year"):
             issues.append(_issue("warning", "date_unparsed_model_only", f"dates.{did}", expr))
@@ -326,9 +474,20 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
                     num_words = a["value"]
                 elif num_words is not None and abs(num_words - a["value"] * 100_000) < 1e-6:
                     num_words = a["value"]
-            if num_words is not None and any(abs(w - a["value"]) < 1e-6 for w in turkish_word_amounts(vt)):
+            wa = turkish_word_amounts(vt)
+            if a["value"] == 0 and NOTHING_LEFT.search(vt.lower()):
+                wa = wa | {0.0}  # 'bir akçe ve bir habbe bâkī kalmadı': not one akçe remained, a balance of zero
+            if num_words is not None and any(abs(w - a["value"]) < 1e-6 for w in wa):
                 num_words = a["value"]
-            if num_words is not None and not in_digits and abs(num_words - a["value"]) > 1e-6:
+            elif (num_words is not None and a["value"] != int(a["value"]) and FRACTION_WORDS.search(vt.lower())
+                  and any(w == int(a["value"]) for w in wa)):
+                # whole part matches and the text names a fraction or a smaller unit ('iki yüz on altı guruş
+                # seksen akçe' = 216.67, 'elli üç zirâ‘ sekiz parmak' = 53.33): the fraction is not checked
+                num_words = a["value"]
+            hand = HAND_CHECKED_AMOUNTS.get((rec.get("record_id"), eid, i, a["value"]))
+            if hand and num_words is not None and not in_digits and abs(num_words - a["value"]) > 1e-6:
+                issues.append(_issue("info", "amount_value_hand_checked", ap, f"value={a['value']} '{vt}': {hand}"))
+            elif num_words is not None and not in_digits and abs(num_words - a["value"]) > 1e-6:
                 issues.append(_issue("error", "amount_value_mismatch", ap, f"value={a['value']} words={num_words} '{vt}'"))
             elif num_words is None and not in_digits:
                 issues.append(_issue("warning", "amount_value_unverified", ap, f"value={a['value']} '{vt}'"))
@@ -339,6 +498,10 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
                     named = (named - {"akce"}) | {"gold_coin", "other"}
                 if "dirhem" in co:
                     named |= {"dirhem_money", "other"}  # dirhem is also a weight (e.g. of silver)
+                    if re.search(r"fidd|fıdd|râyic|rayic", co):
+                        named.add("akce")  # 'dirhemen fiddıyyen' (silver dirhams) = akçe in Arabic-language records
+                if named and (len(named) > 1 or re.search(r"\baded\b|\badet\b", (a.get("value_text") or "").lower())):
+                    named.add("other")  # several currencies in one sum ('akçe filori ile guruş'), or counted coins
                 if re.search(r"\byük\w*", (a.get("value_text") or "").lower()):
                     # yük (100,000) also counts non-money units, e.g. inheritance shares ('kırk yük ... sehm')
                     named |= {"yuk"} if named else {"yuk", "other", "none"}

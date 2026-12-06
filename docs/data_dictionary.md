@@ -31,7 +31,7 @@ Generated from `ottoman_ledger.build.SCHEMA`. One row = one atomic event; rows o
 | `record_language_note` | string | Editors' note in the folio reference, e.g. `Arapça` = record written in Arabic, text is the editors' rendering. |
 | `record_cancelled_in_manuscript` | bool | True when the editors mark the record as crossed out (<< >>). |
 | `record_flags` | list<item: string> | Segmentation flags: dup_number, heading_differs_from_index, folio_ref_differs_from_index, not_in_index, empty_text, cancelled_in_manuscript. |
-| `possible_duplicate_record_ids` | list<item: string> | Records with near-identical text (MinHash, Jaccard >= 0.8); flagged, not removed. |
+| `possible_duplicate_record_ids` | list<item: string> | Records of the same register with near-identical text (MinHash, Jaccard >= 0.8), or written out again in other words (idf-weighted word-stem overlap >= 0.85, or >= 0.75 when the closing lines match), plus pairs confirmed by hand. About a third of the reworded matches are closely related records rather than copies (the same order sent to several districts, consecutive deeds of one party). Flagged, not removed. |
 | `document_type` | string | Diplomatic type of the record (hüccet, i‘lâm, ferman_or_hüküm, buyruldu, tereke_inventory, narh_price_list, ...). |
 | `source_language` | string | ottoman_turkish | arabic_translated_by_editors | mixed | other. |
 | `supporting_passage` | string | Verbatim quote from the transcription that supports this event. |
@@ -65,6 +65,7 @@ Generated from `ottoman_ledger.build.SCHEMA`. One row = one atomic event; rows o
 | `longitude` | double | WGS84 longitude. |
 | `geographic_precision` | string | neighborhood_modern_centroid | village_modern_centroid | town | district | city | region | country | unlocated. |
 | `geocoding_source` | string | e.g. `wikidata:Q123 (unique_istanbul_match; automatic, unreviewed)`; null when unlocated. |
+| `located_place_name` | string | The place (as written) that latitude/longitude belong to; differs from historical_location_name when the first place is not geocoded. |
 | `primary_category` | string | Main thematic category (real_estate, finance_credit_debt, inheritance_wealth, slavery_manumission, ... other). |
 | `secondary_categories` | list<item: string> | Further applicable categories. |
 | `subcategory` | string | Free-text snake_case subcategory. |
@@ -75,7 +76,7 @@ Generated from `ottoman_ledger.build.SCHEMA`. One row = one atomic event; rows o
 | `event_description_tr` | string | Modern Turkish description. |
 | `depends_on_event_id` | string | Event this one rests on (e.g. a judicial finding on an allegation). |
 | `event_attributes` | list<item: struct<key: string, value: string>> | Event-specific key/value facts without a dedicated column. |
-| `participants` | list<struct ...> | Persons in the event (struct list): role, names, titles, occupations, explicit gender/religion/status with evidence, origin, residence, relations. |
+| `participants` | list<struct ...> | Persons in the event (struct list): role, names, titles, occupations, explicit gender/religion/status with evidence, origin, residence, relations. name_original is quoted from the source; a person the record mentions without a name is described in square brackets, e.g. '[kadı]'. |
 | `instrumental_witnesses` | list<item: string> | Names in the attestation list (şuhûdü'l-hâl) of the record. |
 | `amounts` | list<struct ...> | Monetary amounts of this event (struct list): value, verbatim text, currency as written and normalized, kind, purpose, frequency, payment status, payer/payee, equivalence link. |
 | `assets` | list<struct ...> | Assets of this event (struct list): type, descriptions, quantity, original unit, characteristics, ownership status, owner, location, value link. |
@@ -92,7 +93,7 @@ Generated from `ottoman_ledger.build.SCHEMA`. One row = one atomic event; rows o
 | `extraction_timestamp` | timestamp[s, tz=UTC] | When the extraction finished (UTC). |
 | `pipeline_version` | string | Pipeline + PDF extractor version. |
 | `validation_status` | string | auto_checks_passed | auto_checks_passed_with_warnings | auto_checks_failed | not_validated. Automatic checks only. |
-| `validation_issues` | list<struct ...> | Issues found by deterministic checks (level, code, path, detail). |
+| `validation_issues` | list<struct ...> | Issues found by deterministic checks (level, code, path, detail). 'amount_value_hand_checked' (info) marks an amount read by hand against the source and found right although its number words do not parse to the value. |
 | `ambiguity_flags` | list<item: string> | Model-reported doubts about this event. |
 | `record_ambiguity_flags` | list<item: string> | Model-reported doubts about the record. |
 | `missing_information` | list<item: string> | Information the model reports as absent (date torn, price not stated, ...). |

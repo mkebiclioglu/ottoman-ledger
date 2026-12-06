@@ -436,9 +436,70 @@ def _parse_solar(hd: "HijriDate", f: str) -> bool:
     return True
 
 
+def _parse_christian_era(hd: "HijriDate", f: str) -> bool:
+    """'mîlâd-ı İseviyye'nin bin sekiz yüz otuz beş senesi Martı'nın yedinci günü': a year of the Christian era
+    (in records about European merchants and consuls), taken as Gregorian. Not a Hijri year."""
+    if not re.search(r"\bmilad|iseviyye|\bisevi\b", f):
+        return False
+    toks = f.split()
+    year = None
+    m = re.search(r"\b(1[5-9]\d\d)\b", f)
+    if m:
+        year = int(m.group(1))
+    else:
+        for i, t in enumerate(toks):
+            if t.startswith("sene") and i:
+                j = i
+                while j > 0 and _clean_num_token(toks[j - 1], TR_NUM) in TR_NUM:
+                    j -= 1
+                v, _ = turkish_number(toks[j:i])
+                if v and 1400 <= v <= 1950:
+                    year = v
+                    break
+    if year is None:
+        return False
+    month = next((mo for mo, pat in SOLAR_MONTHS if re.search(r"\b" + pat, f)), None)
+    day = None
+    ords = {"birinci": 1, "ikinci": 2, "ucuncu": 3, "dorduncu": 4, "besinci": 5, "altinci": 6, "yedinci": 7,
+            "sekizinci": 8, "dokuzuncu": 9, "onuncu": 10, "yirminci": 20, "otuzuncu": 30}
+    dm = re.search(r"(?:\b(on|yirmi|otuz) )?(\w+)\s+gun", f)
+    if dm and dm.group(2) in ords:
+        day = ords[dm.group(2)] + {"on": 10, "yirmi": 20, "otuz": 30}.get(dm.group(1) or "", 0)
+        day = day if 1 <= day <= 31 else None
+    if month and day:
+        a = b = gregorian_to_jdn(year, month, day)
+        hd.precision = "day"
+    elif month:
+        a = gregorian_to_jdn(year, month, 1)
+        b = gregorian_to_jdn(year + (month == 12), month % 12 + 1, 1) - 1
+        hd.precision = "month"
+    else:
+        a, b = gregorian_to_jdn(year, 1, 1), gregorian_to_jdn(year, 12, 31)
+        hd.precision = "year"
+    hd.calendar, hd.method = "gregorian", "Christian-era year (mîlâd-ı İseviyye) as written, taken as Gregorian"
+    hd.gregorian_start, hd.gregorian_end = iso(jdn_to_gregorian(a)), iso(jdn_to_gregorian(b))
+    hd.julian_start, hd.julian_end = iso(jdn_to_julian(a)), iso(jdn_to_julian(b))
+    hd.western_civil_start, hd.western_civil_end = western_civil(a), western_civil(b)
+    hd.uncertainty_days = 0
+    hd.notes.append(f"Christian-era date ({year}{'-%02d' % month if month else ''}{'-%02d' % day if day else ''} as written)")
+    return True
+
+
 # Hand readings for slips the rules cannot settle: (volume start, folded expression) -> (year, note).
 # Checked against the register: a year after the register ends is not possible for a registration date.
 HAND_YEARS = {
+    (1138, 'fil yevmis sadis min muharremil haram li sene seba ve selasin ve elf'):
+        (1137, "'mi’e' omitted from the year (1037 is a century before this 1138-1151 register); read as 1137"),
+    (985, 'fi evasiti ramazanil mubarek sene hamse ve semanin ve elf'):
+        (985, "'ve elf' where the register (985-986) needs 've tis‘a mi’e': 1085 is a century after it; read as 985"),
+    (1042, 'tahriren fil yevmil asir min muharremil haram li sene 1143'):
+        (1043, "the editors' '[1]143' in a register of 1042-1043; the year is 1043, the editors' added digit gives 1143"),
+    (1042, 'tahriren fil yevmi sehri rebiilahir li sene 1143'):
+        (1043, "the editors' '[1]143' in a register of 1042-1043; the year is 1043, the editors' added digit gives 1143"),
+    (1020, 'tahriren fil yevmil hamis vel isrin min cumadelula sene 1550'):
+        (1050, "'1550' in a register of 1020-1053; a misprint for 1050"),
+    (1099, 'fil yevmil sadis vel isrin min saferil hayr li sene sitte mie ve elf'):
+        (1106, "'sitte mi’e ve elf' reads literally as 1600; 'sitte [ve] mi’e ve elf' = 1106, just after this 1099-1100 register"),
     (1251, 'fi 22 ca sene 1156'):
         (1256, "'[1]156' in a register of 1251-1257; the hundreds digit is a slip, read as 1256"),
     (1138, 'evasiti sabanil muazzam li sene semanin ve selasin ve elf'):
@@ -545,6 +606,8 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
     f = re.sub(r"\bsene(?=(?:selas|erba|hams|sitt|seba|seman|tisa|isna|ihda))", "sene ", f)  # 'li-seneselâsîn' (fused)
     # 'Cumâdelûlâsene 925', 'Rebî‘ülâhirsene 1154', 'şühûrisene seb‘a' (word fused to the following 'sene')
     f = re.sub(r"(?<=[a-z])sene(?=\s+(?:\d{2,4}\b|selas|erba|hams|sitt|seba|seman|tisa|isna|isne|ihda))", " sene", f)
+    if _parse_christian_era(hd, f):
+        return hd
     month, mm = _month_in(f)
     if month is None and _parse_solar(hd, f):
         return hd

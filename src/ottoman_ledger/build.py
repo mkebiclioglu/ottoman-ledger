@@ -265,12 +265,39 @@ def build_rows(rec: dict, vol: dict, res: dict | None, gaz: Gazetteer | None, mo
     return rows
 
 
+# the model's modern_country, in Turkish, English or as an ISO code: one English name per country (Türkiye is
+# the country's English name); several countries ('Türkiye/Yunanistan/...'), guesses ('?') and 'null' -> None
+COUNTRY = {
+    "tr": "Türkiye", "turkey": "Türkiye", "türkiye": "Türkiye", "gr": "Greece", "yunanistan": "Greece", "greece": "Greece",
+    "bulgaristan": "Bulgaria", "bulgaria": "Bulgaria", "arnavutluk": "Albania", "albania": "Albania",
+    "bosna-hersek": "Bosnia and Herzegovina", "bosnia and herzegovina": "Bosnia and Herzegovina",
+    "birleşik krallık": "United Kingdom", "cy": "Cyprus", "kıbrıs": "Cyprus", "cyprus": "Cyprus", "dz": "Algeria",
+    "cezayir": "Algeria", "egypt": "Egypt", "mısır": "Egypt", "filistin": "Palestine", "palestine": "Palestine",
+    "fransa": "France", "georgia": "Georgia", "gürcistan": "Georgia", "germany": "Germany", "hungary": "Hungary",
+    "iq": "Iraq", "irak": "Iraq", "iraq": "Iraq", "israel": "Israel", "italy": "Italy", "italya": "Italy", "İtalya": "Italy",
+    "kosovo": "Kosovo", "kosova": "Kosovo", "kuzey makedonya": "North Macedonia", "north macedonia": "North Macedonia",
+    "lebanon": "Lebanon", "lübnan": "Lebanon", "libya": "Libya", "malta": "Malta", "moldova": "Moldova",
+    "romania": "Romania", "romanya": "Romania", "russia": "Russia", "rusya": "Russia", "saudi arabia": "Saudi Arabia",
+    "suudi arabistan": "Saudi Arabia", "serbia": "Serbia", "sırbistan": "Serbia", "syria": "Syria", "suriye": "Syria",
+    "tunus": "Tunisia", "tunisia": "Tunisia", "ukraine": "Ukraine", "iran": "Iran", "İran": "Iran", "pk": "Pakistan",
+}
+
+
+def normalize_country(c: str | None) -> str | None:
+    if not c:
+        return None
+    k = c.strip().replace("İ", "i").lower() if not c.strip().startswith("İ") else c.strip()
+    if "?" in k or "/" in k or "," in k:
+        return None
+    return COUNTRY.get(k) or COUNTRY.get(k.lower())
+
+
 def _place_row(pl: dict, places: dict, gaz: Gazetteer | None, court: str | None = None) -> dict:
     parent = places.get(pl.get("parent_place_id") or "", {}).get("name_original")
     g = gaz.lookup(pl, parent, court) if gaz else None
     return {
         "place_id": pl["place_id"], "name_original": pl["name_original"], "place_type": pl["place_type"], "parent_name": parent,
-        "modern_name": pl.get("modern_name") or (g or {}).get("modern_name"), "modern_country": pl.get("modern_country") or (g or {}).get("country"),
+        "modern_name": pl.get("modern_name") or (g or {}).get("modern_name"), "modern_country": normalize_country(pl.get("modern_country") or (g or {}).get("country")),
         "latitude": (g or {}).get("lat"), "longitude": (g or {}).get("lon"),
         "geographic_precision": (g or {}).get("precision") or ("unlocated"),
         "geocoding_source": (g or {}).get("source"), "evidence": pl.get("evidence"),
