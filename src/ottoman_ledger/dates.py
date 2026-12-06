@@ -439,6 +439,20 @@ def _parse_solar(hd: "HijriDate", f: str) -> bool:
 # Hand readings for slips the rules cannot settle: (volume start, folded expression) -> (year, note).
 # Checked against the register: a year after the register ends is not possible for a registration date.
 HAND_YEARS = {
+    (1251, 'fi 22 ca sene 1156'):
+        (1256, "'[1]156' in a register of 1251-1257; the hundreds digit is a slip, read as 1256"),
+    (1138, 'evasiti sabanil muazzam li sene semanin ve selasin ve elf'):
+        (1138, "'mi’e' omitted from the year (1038 is a century before this 1138-1151 register); read as 1138"),
+    (1138, 'fil yevmil hadi vel isrin min sabanil muazzam li sene semanin ve selasin ve elf'):
+        (1138, "'mi’e' omitted from the year (1038 is a century before this 1138-1151 register); read as 1138"),
+    (1138, 'fil yevmil hamis min muharremil haram li sene seba ve selasin ve elf'):
+        (1137, "'mi’e' omitted from the year; read as 1137, a year before the register's stated start (1138)"),
+    (1138, 'fil yevmis sadis vel isrin min muharremil haram ve li sene tisa ve selasin ve elf'):
+        (1139, "'mi’e' omitted from the year (1039 is a century before this 1138-1151 register); read as 1139"),
+    (1150, 'bin elli senesi muharremil haraminin ucuncu gunu duhul eden ruz i hizirdan senesi tamamina degin'):
+        (1150, "'bin elli' omits 'yüz' (1050 is a century before this 1150-1151 register); read as 1150"),
+    (1150, 'tahriren fil yevmis salis aser min sevval li seneti hamse ve miete ve elf'):
+        (1150, "'hamse ve mi’ete' (1105) omits 'hamsîn'; this register is 1150-1151, read as 1150"),
     (919, "sene tisa aser ve isrin yillarinin"):
         (919, "'tis‘a aşer ve işrîn yılları' = the years [9]19 and [9]20; the first is given"),
     (1063, "fi gurreti saferil hayr li sene erbaa ve hamsin ve mie ve elf"):

@@ -88,7 +88,7 @@ def repair(obj: dict) -> tuple[dict | None, list[str]]:
                 notes.append(f"{where} '{holder[last]}' (not an index) -> null")
                 holder[last] = None
             elif last == "model_confidence" and er["type"] == "missing" and "events" in loc:
-                others = [ev.get("model_confidence") for ev in obj.get("events", []) if isinstance(ev.get("model_confidence"), (int, float))]
+                others = [ev.get("model_confidence") for ev in obj.get("events", []) if isinstance(ev, dict) and isinstance(ev.get("model_confidence"), (int, float))]
                 holder[last] = round(sum(others) / len(others), 2) if others else 0.5
                 notes.append(f"{where} missing -> {holder[last]} (mean of the record's other events)")
             elif last == "gender_explicit" and er["type"] == "literal_error":

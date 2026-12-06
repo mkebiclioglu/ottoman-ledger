@@ -70,7 +70,7 @@ def main():
     ap.add_argument("--parquet", required=True)
     ap.add_argument("--repo", required=True)
     ap.add_argument("--public", action="store_true")
-    ap.add_argument("--status", default="36 of 100 registers released")
+    ap.add_argument("--status", default="66 of 100 registers released")
     ap.add_argument("--release-notes", default="")
     a = ap.parse_args()
     from huggingface_hub import HfApi

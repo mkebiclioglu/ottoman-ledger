@@ -128,6 +128,17 @@ REVIEWED_NO_MATCH = {"kervansaray", "yeldegirmeni",  # a caravanserai / a windmi
                      "murtazaabad", "sufla", "kesab",
                      "samako",  # Samokov (Bulgaria); search returns a stream in Mali
                      "lefke",   # Lefke (Bilecik) or Cyprus; ambiguous, and Cyprus is not Ottoman before 1571
+                     "abaza",   # Abkhazia / Abaza people; search returns a town in Siberia
+                     "akra",    # sancak name; search returns Accra (Ghana)
+                     "kolina",  # search returns a barangay in Davao City
+                     "tasra",   # taşra = the provinces; search returns a village in Iran
+                     "hanicedid",  # hân-ı cedîd = 'the new inn'; search returns Koza Hanı in Bursa
+                     "sagman", "teman", "hisaronu", "iskender",  # uncertain; search returns villages in Tunceli, Albania, Kars, Edirne
+                     "livadiye",  # Livadya (Boeotia); search returns a village on Andros
+                     "sark",    # şark = the East; search returns the Channel Island of Sark
+                     "megri",   # Meğri = Fethiye; search returns a town in Armenia
+                     "pecin", "velesin",  # Peçin (Muğla), Veles (Macedonia); search returns places in Czechia
+                     "hora", "kotar", "mud", "rusi", "degirmen", "sugla",  # homonyms in Ukraine, India, Iran, Romania, Erzincan; Sığla read as Suvla
                      "ulus",    # Ulus kaza (Bartın); only the modern Beşiktaş quarter is found
                      # homonyms found for the 2026-12 registers: Borlı/Turgut kazas (Manisa), Çekmece, Istranca,
                      # İnönü (Eskişehir), Görele near Yalakâbâd, Yeni(ce)hisar (Rumeli or Anadolu Hisarı),
