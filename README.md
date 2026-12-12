@@ -1,12 +1,35 @@
 # OttomanLedger
 
-A machine-readable dataset of the **İstanbul Kadı Sicilleri**: 100 published registers of
-Istanbul's Islamic courts (16th to 19th century), about 54,600 court records. Each record is
-translated into modern Turkish and English and broken down into atomic, source-supported events.
-The output is one denormalized Parquet file in which every row is one event.
+[Download the Parquet dataset](https://huggingface.co/datasets/mkebiclioglu/ottoman-ledger) · [Data dictionary](docs/data_dictionary.md) · [DuckDB examples](docs/example_queries.sql) · [Methodology](docs/methodology.md)
 
-**Current release: 66 of the 100 registers** (30,331 court records, 1513 to 1884). Each record comes with its
-full transcription and modern Turkish and English translations.
+OttomanLedger turns published transcriptions of Istanbul’s Ottoman court registers (*İstanbul Kadı Sicilleri*) into a searchable dataset. Follow a sale, debt, testimony or court order back to the register, printed page and passage it came from. Each record includes a transcription and machine translations in modern Turkish and English.
+
+**The current release covers 30,331 records from 66 registers, spanning 1513–1884.** The initial PDF parsing stage covers all 100 published registers and 54,592 records. The remaining registers are outside this release.
+
+> The translations and event classifications have not been verified by historians. Check the source passage and published edition before citing a record. See [known limitations](#known-limitations) and [source rights](NOTICE.md).
+
+## Count records and events separately
+
+One record can contain several events. For example, the same dispute might include an allegation, testimony and a court order. Use `source_record_id` to count records, `event_index > 0` to count extracted events and `event_status` to distinguish claims from findings. A row with `event_index = 0` preserves a record for which no event was extracted.
+
+Download `ottoman_ledger.parquet` from the dataset link above. Run this query in DuckDB from the directory containing the file. You don’t need the PDFs or an API key.
+
+```sql
+SELECT
+    volume_id,
+    count(DISTINCT source_record_id) AS records,
+    count(*) FILTER (WHERE event_index > 0) AS events
+FROM read_parquet('ottoman_ledger.parquet')
+GROUP BY volume_id
+ORDER BY records DESC;
+```
+
+In this release, `usk084` should have **1,379 records**. Summing the records column across the 66 registers should give 30,331. A plain row count can overstate the number of records.
+
+For money, inspect the nested `amounts` field and filter by `amount_kind` before summing. A total and its individual items can appear together. The [example queries](docs/example_queries.sql) show how to work with nested data.
+
+<details>
+<summary>All 66 registers, courts, dates and record counts</summary>
 
 | register | court | years | records |
 |---|---|---|---|
@@ -77,42 +100,25 @@ full transcription and modern Turkish and English translations.
 | ist211 | İstanbul | H. 1278-1279 / 1862-1863 | 250 |
 | evk673 | Evkâf-ı Hümâyûn | H. 1300-1301 / 1883-1884 | 238 |
 
-The other registers will follow in later releases, each appended to the same Parquet file. The
-deterministic stage (PDF parsing, record segmentation, reconciliation, dates) already covers all
-100 registers (54,592 records).
+</details>
 
-Dataset: https://huggingface.co/datasets/mkebiclioglu/ottoman-ledger
+## Reading a row
 
-Translations and extractions are machine-generated with **Tencent Hy4 Flash** (`tencent/hy4-flash`
-via OpenRouter, reasoning off, JSON output validated against a Pydantic schema). The first 36 registers
-were processed on Tencent's own endpoint; the registers added in December 2026 (from the 66-register
-release on) on Pearl Research's deployment of the same model, with DeepInfra as fallback. The serving
-provider is logged for every call. They have **not**
-been verified by historians; human annotation of a 520-record gold set is planned.
+| Question | What to check |
+| --- | --- |
+| Where did the text come from? | Register, court, folio, printed page, editor’s heading, full transcription and `supporting_passage`. |
+| What happened? | Read `event_type` with `event_status`. A court order alone cannot establish that anyone carried it out. |
+| When and where? | Compare the original date expression with the converted range and precision. The court’s location can differ from the event location. |
+| Who took part? | Participant entries include roles and evidence for attributes such as religion or status when stated in the source. |
 
-## What is in a row
+## How the dataset is built
 
-One event: a sale, a debt acknowledgement, an allegation, a witness statement, a judicial finding,
-a court order, an appointment, an inventory, a price list. Each row carries its record's
-provenance (court, register, folio, printed page, editor heading), dates (verbatim expression,
-Hijri components, Gregorian/Julian ranges, precision, uncertainty), places, participants (nested,
-with explicit-only gender, religion and status, each with evidence), monetary amounts and assets
-(nested, so no transaction is multiplied), the full transcription and its translations, and
-data-quality fields. The [data dictionary](docs/data_dictionary.md) has all 94 columns.
+The pipeline reconstructs text from PDFs, checks record boundaries against the subject index and parses Hijri dates. Tencent Hy4 Flash generates translations and structured events. Pydantic and source checks flag schema, numeric and citation problems before export.
 
-Each event's `event_status` says what kind of claim it is. An allegation is never recorded as a
-fact, and a court order is never taken as evidence that it was carried out.
+The first 36 registers used Tencent’s endpoint. The December 2026 additions used Pearl Research with DeepInfra as fallback through OpenRouter. The pipeline logs the serving provider. A planned 520-record human review will help measure accuracy.
 
-## Pipeline
-
-```
-PDFs ──pdftext──► lines (roles: body/header/footnote/page no.)
-     ──records──► records + subject index, reconciled          work/corpus/records.jsonl
-     ──dates────► deterministic Hijri parsing and conversion
-     ──extract──► LLM translation + structured extraction       work/extractions/<model>/
-     ──validate─► source-support, numeric, currency, date, integrity checks
-     ──build────► ottoman_ledger.parquet
-```
+<details>
+<summary>Pipeline modules and responsibilities</summary>
 
 | module | role |
 |---|---|
@@ -130,45 +136,40 @@ PDFs ──pdftext──► lines (roles: body/header/footnote/page no.)
 | `build.py` | typed Arrow schema and Parquet writer |
 | `report.py` | data-quality report |
 
-Methodology: [docs/methodology.md](docs/methodology.md). Terminology dictionary:
-[data/terminology.yaml](data/terminology.yaml). Example queries:
-[docs/example_queries.sql](docs/example_queries.sql).
+</details>
 
-## Reproducing
+## Rebuild one register
+
+Use Python 3.11+ from the repository root. Download the source PDFs from [İstanbul Kadı Sicilleri](https://www.kadisicilleri.org/) and set `OTTOMAN_LEDGER_SOURCES` to their directory. The PDFs and local caches are excluded from Git.
 
 ```bash
-python -m venv .venv && .venv/bin/pip install -e ".[dev]"
-export OTTOMAN_LEDGER_SOURCES=/path/to/kadisicilleri   # the 100 PDFs (not distributed here)
-export OPENROUTER_API_KEY=...                           # only for LLM stages
-
-ottoman-ledger corpus                        # deterministic stage, ~2 min, no API
-python scripts/refresh_corpus_dates.py       # after changing dates.py: re-parse corpus dates only
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev,openai]"
+export OTTOMAN_LEDGER_SOURCES=/path/to/kadisicilleri
+ottoman-ledger corpus
 ottoman-ledger dedupe
-ottoman-ledger sample                        # pilot (102) and annotation (520) samples
-ottoman-ledger extract --model hy4-flash --sample volume:ist147   # one register
-#   other selections: --sample pilot | annotation | all | volume:usk001,ist003
-python scripts/repair_schema.py ist147      # deterministic fixes, no API calls:
-python scripts/curate_auto.py ist147        #   enum/schema repair, amounts as written,
-python scripts/curate_generic.py ist147     #   dangling references; scripts/curate_<vol>.py = hand fixes
-python scripts/curate_manual.py             # hand fixes across registers: stray non-Latin words, misreadings, Istanbul names
-python scripts/retranslate.py <record_id>   # re-translate a record whose translation a hand check found incomplete (API)
-ottoman-ledger geocode --model hy4-flash --sample volume:ist147
-ottoman-ledger build   --model hy4-flash --sample volume:usk001,usk002,usk005,usk009,usk014,usk017,blt001,tph002,bsk002,usk026,glt005,glt007,usk051,usk056,eyp003,usk084,has003,evm001,rsm080,bsk063,ahi001,eyp082,has010,krt001,ksm059,bab151,usk403,eyp182,ada001,dpm001,glt580,mpm001,ist147,ana001,mah003,evk673,glt046,glt037,glt032,eyp138,eyp163,usk396,ist044,ist056,glt065,eyp049,ana002,ist033,eyp061,rsm056,rsm021,ist020,glt015,eyp175,blt002,ist211,rsm040,ist024,ist138,bab397,ist154,has005,rsm127,ist191,glt020,eyp074 --out work/out/ottoman_ledger.parquet
+ottoman-ledger sample
 pytest
 ```
 
-Models and concurrency live in [config/pipeline.toml](config/pipeline.toml). Anthropic models
-and any OpenAI-compatible endpoint can be configured as providers. API keys are read from the
-environment only.
+The next stage sends text to a model provider and can incur charges. Configure `OPENROUTER_API_KEY` in your environment and review [pipeline.toml](config/pipeline.toml) first. This example processes the 141 records in `ist147`.
 
-The source PDFs are freely downloadable from kadisicilleri.org but are copyrighted
-publications; they, and caches derived from them (`cache/`, `work/`), are excluded from the
-repository.
+```bash
+ottoman-ledger extract --model hy4-flash --sample volume:ist147
+python scripts/repair_schema.py ist147
+python scripts/curate_auto.py ist147
+python scripts/curate_generic.py ist147
+ottoman-ledger geocode --model hy4-flash --sample volume:ist147
+ottoman-ledger build --model hy4-flash --sample volume:ist147 --out work/out/ist147.parquet
+```
+
+Run the query above with `work/out/ist147.parquet` to check the output. For multiple registers, pass the same comma-separated selection to each stage, such as `--sample volume:usk001,usk002`. The published release also includes manual corrections and targeted retranslations, so fresh model output may differ. See the [terminology dictionary](data/terminology.yaml) and [methodology](docs/methodology.md).
 
 ## Licensing and attribution
 
-Code: MIT. The transcriptions are © İSAM (2008-2012 series) and İstanbul Kültür ve Sanat Ürünleri
-A.Ş. (2019 series); see [NOTICE.md](NOTICE.md). They are included in the dataset with full
+The code uses the MIT license. The transcriptions are © İSAM (2008-2012 series) and İstanbul Kültür ve Sanat Ürünleri
+A.Ş. (2019 series). See [NOTICE.md](NOTICE.md). They are included in the dataset with full
 attribution for non-commercial research and teaching, and will be removed on request of the
 rights holders.
 
