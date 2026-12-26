@@ -34,6 +34,10 @@ class ModelSpec:
     base_url: str | None = None
     api_key_env: str | None = None
     use_json_schema: bool = True
+    # Output cap for one record = base + per_char * characters (never above max_tokens). A model that starts repeating
+    # itself runs to the cap and bills all of it; a cut answer is asked once more with max_tokens.
+    cap_base: int | None = None
+    cap_per_char: float = 0.0
     # OpenAI-compatible extras (e.g. OpenRouter): pinned provider routing, reasoning switch
     provider_order: list[str] | None = None
     allow_fallbacks: bool = True
@@ -45,9 +49,10 @@ class ModelSpec:
     stream: bool = False
     timeout_s: float | None = None
     extra_body: dict | None = None  # sent with every request as is, e.g. chat_template_kwargs
-    # The server constrains decoding to the schema (Latin script only), so an invalid answer is a truncated one
-    # and asking the model to repair it is pointless.
+    # The server constrains decoding to the schema (Latin script only): no faulty fields, no stray CJK or Cyrillic words.
     constrained: bool = False
+    # For small models: ask for the facts first, then for exactly one event per act (see Extractor._facts_then_events).
+    two_step: bool = False
     reminder: str | None = None  # appended to every record's message; part of the logged prompt version
 
 
@@ -95,20 +100,21 @@ class Client:
         else:
             raise ValueError(f"unknown provider {spec.provider}")
 
-    async def complete(self, system: str, user: str, json_schema: dict | None, history: list[dict] | None = None) -> CallResult:
+    async def complete(self, system: str, user: str, json_schema: dict | None, history: list[dict] | None = None,
+                       max_tokens: int | None = None) -> CallResult:
         t0 = time.time()
         if self.spec.provider == "anthropic":
-            r = await self._anthropic(system, user, json_schema)
+            r = await self._anthropic(system, user, json_schema, max_tokens)
         else:
-            r = await self._openai(system, user, json_schema, history)
+            r = await self._openai(system, user, json_schema, history, max_tokens)
         r.seconds = time.time() - t0
         r.cost_usd = cost_of(self.spec, r)
         return r
 
-    async def _anthropic(self, system: str, user: str, json_schema: dict | None) -> CallResult:
+    async def _anthropic(self, system: str, user: str, json_schema: dict | None, max_tokens: int | None = None) -> CallResult:
         kwargs: dict = dict(
             model=self.spec.model,
-            max_tokens=self.spec.max_tokens,
+            max_tokens=max_tokens or self.spec.max_tokens,
             system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral", "ttl": "1h"}}],
             messages=[{"role": "user", "content": user}],
         )
@@ -141,13 +147,14 @@ class Client:
             request_id=getattr(msg, "_request_id", None),
         )
 
-    async def _openai(self, system: str, user: str, json_schema: dict | None, history: list[dict] | None = None) -> CallResult:
+    async def _openai(self, system: str, user: str, json_schema: dict | None, history: list[dict] | None = None,
+                      max_tokens: int | None = None) -> CallResult:
         extra: dict = {"usage": {"include": True}, **(self.spec.extra_body or {})}
         if self.spec.provider_order:
             extra["provider"] = {"order": self.spec.provider_order, "allow_fallbacks": self.spec.allow_fallbacks}
         if self.spec.reasoning is not None:
             extra["reasoning"] = {"enabled": bool(self.spec.reasoning)}
-        kwargs: dict = dict(model=self.spec.model, max_tokens=self.spec.max_tokens, extra_body=extra,
+        kwargs: dict = dict(model=self.spec.model, max_tokens=max_tokens or self.spec.max_tokens, extra_body=extra,
                             messages=[{"role": "system", "content": system}, *(history or []), {"role": "user", "content": user}])
         kwargs["response_format"] = {"type": "json_object"}  # every prompt in this pipeline asks for JSON
         if self.spec.constrained and json_schema is not None:

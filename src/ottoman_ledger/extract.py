@@ -18,6 +18,7 @@ import yaml
 from pydantic import ValidationError
 
 from .llm import Client, ModelSpec, parse_json_text, with_retries
+from .repair import PATCH_SYSTEM, apply_patch, patch_request, repair
 from .schema import PROMPT_SCHEMA_VERSION, TRANSLATION_SCHEMA, RecordExtraction, api_json_schema, events_schema, facts_schema, latin_only
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -106,10 +107,6 @@ def _sub_model(ann):
     return None
 
 
-REPAIR_INSTRUCTION = ("Your previous JSON did not validate against the schema. Errors:\n{errors}\n\n"
-                      "Return the corrected complete JSON object only. Do not change content that was valid.")
-
-
 def chunk_text(text: str, size: int = CHUNK_CHARS) -> list[str]:
     parts, cur = [], ""
     for sent in re.split(r"(?<=[.;:])\s+", text):
@@ -192,11 +189,14 @@ class Extractor:
             self.spent += res["usage"]["cost_usd"]
             return res
 
-    async def _call(self, rec_id: str, kind: str, system: str, user: str):
-        if self.spec.constrained:
-            return await self._facts_then_events(rec_id, user)
-        r = await with_retries(lambda: self.client.complete(system, user, self.schema))
-        return r
+    def cap(self, rec: dict) -> int:
+        s = self.spec
+        return s.max_tokens if s.cap_base is None else min(s.max_tokens, int(s.cap_base + s.cap_per_char * rec["n_chars"]))
+
+    async def _call(self, rec: dict, user: str, max_tokens: int | None = None):
+        if self.spec.two_step:
+            return await self._facts_then_events(rec["record_id"], user)
+        return await with_retries(lambda: self.client.complete(self.system, user, self.schema, max_tokens=max_tokens or self.cap(rec)))
 
     async def _facts_then_events(self, rec_id: str, user: str):
         """Two calls merged into one answer: the facts with a list of acts, then exactly one event per act."""
@@ -220,7 +220,7 @@ class Extractor:
         split = rec["n_chars"] > SPLIT_THRESHOLD_CHARS
         user = self.message(rec, vol, split)
         try:
-            r = await self._call(rec["record_id"], "extract", self.system, user)
+            r = await self._call(rec, user)
             self.log(rec["record_id"], "extract", r, r.stop_reason or "")
         except Exception as e:  # noqa: BLE001
             self.log(rec["record_id"], "extract", None, "error", str(e)[:500])
@@ -247,8 +247,11 @@ class Extractor:
             usage["providers"].append(prov)
 
     async def post_process(self, rec: dict, vol: dict, r, mode: str) -> dict:
-        """Validate the first response, repair once if needed, add split-mode translations, write the cache file.
-        Shared by the synchronous path and the Batch API path."""
+        """Validate the first response, repair it if needed, add split-mode translations, write the cache file.
+        Shared by the synchronous path and the Batch API path.
+
+        The answer is almost the whole cost of a record, so it is asked for again only when it is unusable (cut off, or not
+        JSON). Faulty fields are asked for on their own, and what is still wrong is settled by the rules in `repair`."""
         split = rec["n_chars"] > SPLIT_THRESHOLD_CHARS
         user = self.message(rec, vol, split)
         usage = self.new_usage()
@@ -259,19 +262,23 @@ class Extractor:
         if r.stop_reason == "refusal":
             errors.append("refusal")
         parsed, errors2, repairs = self._validate(raw)
-        errors += errors2
         try:
-            if errors2 and r.stop_reason != "refusal" and not self.spec.constrained:
-                msg = REPAIR_INSTRUCTION.format(errors="\n".join(errors2[:20]))
-                r2 = await with_retries(lambda: self.client.complete(
-                    self.system, user + "\n\n--- PREVIOUS OUTPUT ---\n" + raw[:200000] + "\n\n" + msg, self.schema))
-                self.add_usage(usage, r2)
-                self.log(rec["record_id"], "repair", r2, r2.stop_reason or "")
-                p2, e2, rep2 = self._validate(r2.text)
-                if not e2:
-                    parsed, raw, errors, repairs = p2, r2.text, [], repairs + rep2 + ["llm_repair"]
-                else:
-                    errors = e2
+            if parsed is None and r.stop_reason != "refusal" and not self.spec.two_step:
+                obj = self._object(raw) if r.stop_reason != "max_tokens" else None
+                if obj is None:
+                    r2 = await self._call(rec, user, self.spec.max_tokens)
+                    self.add_usage(usage, r2)
+                    self.log(rec["record_id"], "again", r2, r2.stop_reason or "")
+                    raw, errors, repairs = r2.text, ["truncated: max_tokens reached"] if r2.stop_reason == "max_tokens" else [], ["asked_again"]
+                    parsed, errors2, notes = self._validate(raw)
+                    repairs += notes
+                    obj = self._object(raw) if parsed is None else None
+                if obj is not None:
+                    parsed, notes = await self._repair_fields(rec, obj, usage)
+                    repairs += notes
+                    if parsed is not None:
+                        errors2 = []
+            errors += errors2
             if parsed is not None and split:
                 tr, en = [], []
                 for i, ch in enumerate(chunk_text(rec["text"])):
@@ -289,6 +296,34 @@ class Extractor:
         except Exception as e:  # noqa: BLE001
             errors.append(f"api_error: {type(e).__name__}: {e}")
         return self.finish(rec, split, parsed, errors, repairs, usage, raw, mode=mode, model_version=r.model)
+
+    @staticmethod
+    def _object(raw: str) -> dict | None:
+        try:
+            obj = lenient_clean(parse_json_text(raw))[0]
+        except Exception:  # noqa: BLE001
+            return None
+        return obj if isinstance(obj, dict) else None
+
+    async def _repair_fields(self, rec: dict, obj: dict, usage: dict) -> tuple[dict | None, list[str]]:
+        """Ask for the faulty fields only, then apply the deterministic rules to what is still wrong."""
+        done: list[str] = []
+        try:
+            ask = patch_request(obj, rec["text"])
+            if ask:
+                p = await with_retries(lambda: self.client.complete(PATCH_SYSTEM, ask, None, max_tokens=4000))
+                self.add_usage(usage, p)
+                self.log(rec["record_id"], "patch", p, p.stop_reason or "")
+                obj, done = apply_patch(obj, parse_json_text(p.text))
+        except Exception as e:  # noqa: BLE001 - a failed patch leaves the fields to the rules below
+            self.log(rec["record_id"], "patch", None, "error", str(e)[:300])
+        try:
+            parsed, notes = repair(obj)
+        except Exception as e:  # noqa: BLE001
+            return None, [f"repair failed: {type(e).__name__}: {e}"]
+        if parsed is not None:
+            parsed["record_ambiguity_flags"] += [f"curation (schema repair): {n}" for n in notes]
+        return parsed, ([f"field_patch: {', '.join(done)}"] if done else []) + (["deterministic_schema_repair"] if notes else [])
 
     def finish(self, rec, split, parsed, errors, repairs, usage, raw, mode="sync", model_version=None) -> dict:
         result = {"record_id": rec["record_id"], "text_sha256_16": rec["text_sha256_16"], "prompt_version": self.pversion,
@@ -331,11 +366,11 @@ async def run_all(spec: ModelSpec, records: list[dict], volumes: dict[str, dict]
             print(f"[{spec.name}] {done}/{len(records)} spent=${ex.spent:.2f}" + (" BUDGET STOP" if ex.budget_hit else ""), flush=True)
         return res
 
-    # warm the prompt cache with one uncached record before fanning out, so that concurrent
-    # first requests do not each pay the cache-write price
-    pending = [r for r in records if ex.cached(r) is None]
-    first = await one(pending[0]) if pending else None
-    rest = [r for r in records if not (pending and r is pending[0])]
+    # warm the prompt cache with one record (the shortest: all others wait for it) before fanning out, so that
+    # concurrent first requests do not each pay the full price of the system prompt
+    warm = min((r for r in records if ex.cached(r) is None), key=lambda r: r["n_chars"], default=None)
+    first = await one(warm) if warm else None
+    rest = [r for r in records if r is not warm]
     results = ([first] if first else []) + list(await asyncio.gather(*(one(r) for r in rest)))
     ex.manifest.close()
     return results

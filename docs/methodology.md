@@ -71,7 +71,9 @@ schema) is cached. The model returns a JSON object validated by Pydantic: comple
 Turkish and English translations, persons, places, dates, events with participants, amounts,
 assets and attributes. Records longer than 8,000 characters get the extraction in one call and
 the translations in sentence-aligned chunks. Invalid JSON gets one deterministic clean-up (unknown
-keys dropped and logged) and, if still invalid, one LLM repair round. All results and every API
+keys dropped and logged) and, if still invalid, one LLM repair round. For registers extracted after
+2026-12-26, decoding is constrained to the JSON schema and to Latin script; a faulty field is asked for on its own and then
+settled by fixed rules (`repair.py`), and only a cut-off answer is requested again in full. All results and every API
 attempt (tokens, time, request id) are cached on disk: reruns skip completed records.
 
 Model: the released data uses Tencent Hy4 Flash (`tencent/hy4-flash` through OpenRouter, pinned to

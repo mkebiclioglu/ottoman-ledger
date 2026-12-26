@@ -131,6 +131,7 @@ Yazılım, metni PDF’lerden yeniden kurar, kayıt sınırlarını konu diziniy
 | `dates.py` | hicrî tarih ifadelerinin çözümlenmesi ve hesabî takvimle çevrilmesi (yayına hazırlayanların verdiği tarih çiftleriyle sınanmıştır) |
 | `schema.py` | çıkarımın Pydantic şeması |
 | `extract.py`, `batch.py`, `llm.py` | eşzamansız ve toplu çalıştırma, önbellek, şema onarımı, kullanım kaydı, sağlayıcılar |
+| `repair.py` | hatalı alanları, çıkarımın tamamını yinelemeden tek tek düzeltme |
 | `validate.py` | her çıkarımın kaynağıyla kurala dayalı olarak karşılaştırılması |
 | `dedupe.py` | tüm derlemde birbirine çok benzeyen kayıtlar |
 | `crossmodel.py` | aynı kayıtlarda modeller arası uyum |

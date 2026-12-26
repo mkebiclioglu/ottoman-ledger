@@ -131,6 +131,7 @@ The first 36 registers used Tencent’s endpoint. The 30 registers added in earl
 | `dates.py` | Hijri expression parser + tabular calendar conversion (tested against editor pairs) |
 | `schema.py` | Pydantic schema of the extraction |
 | `extract.py`, `batch.py`, `llm.py` | async and batch runners, caching, schema repair, usage logging, providers |
+| `repair.py` | corrects single faulty fields without repeating the whole extraction |
 | `validate.py` | deterministic checks of every extraction against its source |
 | `dedupe.py` | corpus-wide near-duplicate records |
 | `crossmodel.py` | agreement between models on the same records |

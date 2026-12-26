@@ -11,24 +11,31 @@ comparison_models = []
 concurrency = 48
 budget_usd = 18          # safety limit for one run, based on logged usage
 
-# Tencent Hy4 Flash through OpenRouter. Up to v0.6 every record went to Tencent's own endpoint, but
-# that endpoint load-balances without prefix-cache affinity (about 4% of input tokens were cache reads),
-# so from v0.7 requests go to Pearl Research (same model snapshot, fp8) with DeepInfra as fallback: both cache the
-# shared system prompt on every call. The serving provider is logged per call and per record.
-# Key: OPENROUTER_API_KEY.
+# Tencent Hy4 Flash through OpenRouter. Up to v0.6 every record went to Tencent's own endpoint, which has no
+# prefix-cache affinity (about 4% of input tokens were cache reads); v0.7 went to Pearl Research. From 2026-12-26 the
+# default is Fireworks' spot tier, the lowest price for this model, with Pearl as fallback when spot has no capacity:
+# - both read the shared system prompt from cache on nearly every call, so output is almost the whole cost;
+# - `constrained` makes the endpoint follow the JSON schema in Latin script, so there are no faulty fields to repair;
+# - `cap_*` limits what a repeating answer can bill (99.9% of good answers are below 9 tokens per character);
+# - OpenRouter's Batch API has no Hy4 endpoint (checked 2026-12-26), so there is no batch price to use.
+# Compare endpoints again before a large run: https://openrouter.ai/api/v1/models/tencent/hy4-flash/endpoints
+# The serving provider is logged per call and per record. Key: OPENROUTER_API_KEY.
 [models."hy4-flash"]
 provider = "openai_compatible"
 model = "tencent/hy4-flash"
 base_url = "https://openrouter.ai/api/v1"
 api_key_env = "OPENROUTER_API_KEY"
-provider_order = ["Pearl Research", "DeepInfra"]
+provider_order = ["fireworks/spot", "pearl-research/fp8"]
 allow_fallbacks = false
 reasoning = false
-input_per_mtok = 0.05
-output_per_mtok = 0.20
-cache_read_per_mtok = 0.003
+input_per_mtok = 0.035    # OpenRouter reports the real price of each call; these are only a fallback
+output_per_mtok = 0.1405
+cache_read_per_mtok = 0.0015
+constrained = true
 use_json_schema = false
 max_tokens = 64000
+cap_base = 4000
+cap_per_char = 10
 
 # Token rates (USD per million) are used only for usage logging.
 [models."opus-5.5-medium"]
@@ -85,6 +92,7 @@ api_key_env = "POD_API_KEY"
 stream = true
 timeout_s = 1800
 constrained = true
+two_step = true
 extra_body = { temperature = 0.2, top_p = 0.95, chat_template_kwargs = { enable_thinking = false } }
 input_per_mtok = 0.0     # billed by GPU time, not by token
 output_per_mtok = 0.0

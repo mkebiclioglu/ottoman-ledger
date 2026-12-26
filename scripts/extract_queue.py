@@ -45,10 +45,10 @@ def main():
     done = {f.stem for f in ext.glob("*.json")}
     recs = load_records(p)
 
-    def estimate(group: str) -> float:  # Hy4 Flash, cached system prompt; records not yet extracted
+    def estimate(group: str) -> float:  # Hy4 Flash on the spot tier (100 records measured 2026-12-26); records not yet extracted
         ids = set(group.split(","))
         rs = [r for r in recs if r["volume_id"] in ids and r["record_id"] not in done]
-        return (0.0009 * len(rs) + 1.40 * sum(r["n_chars"] for r in rs) / 1e6) * 0.52
+        return 0.00025 * len(rs) + 0.34 * sum(r["n_chars"] for r in rs) / 1e6
 
     t0 = dt.datetime.now(dt.timezone.utc).isoformat()
     est_sum = 0.0
