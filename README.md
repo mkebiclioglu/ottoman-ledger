@@ -1,5 +1,7 @@
 # OttomanLedger
 
+English · [Türkçe](README.tr.md)
+
 [Download the Parquet dataset](https://huggingface.co/datasets/mkebiclioglu/ottoman-ledger) · [Data dictionary](docs/data_dictionary.md) · [DuckDB examples](docs/example_queries.sql) · [Methodology](docs/methodology.md)
 
 OttomanLedger turns published transcriptions of Istanbul’s Ottoman court registers (*İstanbul Kadı Sicilleri*) into a searchable dataset. Follow a sale, debt, testimony or court order back to the register, printed page and passage it came from. Each record includes a transcription and machine translations in modern Turkish and English.

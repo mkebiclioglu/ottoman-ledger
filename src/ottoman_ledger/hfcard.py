@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import duckdb
+
+from .hfcard_tr import CARD_TR
 
 CARD = """---
 license: other
@@ -36,6 +37,8 @@ configs:
 ---
 
 # OttomanLedger: Istanbul Kadı Sicilleri as structured data
+
+English · [Türkçe](README.tr.md)
 
 Event-level, machine-readable data from the published Latin-script transcriptions of Istanbul's
 Islamic court registers (*İstanbul Kadı Sicilleri*, 100 volumes, 16th-19th c.). Each row is one
@@ -133,7 +136,12 @@ code are released by the dataset author; Wikidata-derived coordinates are CC0.
 """
 
 
-def render(parquet: Path, metrics_file: Path | None, repo: str, status: str, release: str = "", evaluation: str | None = None) -> str:
+def tr_number(n: int) -> str:
+    return f"{n:,}".replace(",", ".")
+
+
+def render(parquet: Path, repo: str, release: str, evaluation: str, lang: str = "en") -> str:
+    """The card in English (README.md, with the Hub's metadata) or Turkish (README.tr.md)."""
     con = duckdb.connect()
     f = f"'{parquet}'"
     n_rows, n_rec = con.sql(f"select count(*), count(distinct source_record_id) from {f}").fetchall()[0]
@@ -141,21 +149,21 @@ def render(parquet: Path, metrics_file: Path | None, repo: str, status: str, rel
     by_cent = con.sql(f"select (volume_gregorian_start // 100) + 1 c, count(distinct source_record_id) from {f} group by 1 order by 1").fetchall()
     by_vol = con.sql(f"""select volume_id, any_value(court_name), any_value(volume_number), min(volume_hijri_start), max(volume_hijri_end),
                              min(volume_gregorian_start), max(volume_gregorian_end), count(distinct source_record_id)
-                         from {f} group by 1 order by 6""").fetchall()
-    cov = [f"- {n_rec:,} court records, {n_rows:,} rows (events), from {len(by_vol)} of the 100 published registers:", ""]
-    cov += ["| register | court | Hijri | CE | records |", "|---|---|---|---|---|"]
-    cov += [f"| {v} | {c} {num} | {hs}{'' if hs == he else '-' + str(he)} | {gs}{'' if gs == ge else '-' + str(ge)} | {n:,} |"
-            for v, c, num, hs, he, gs, ge, n in by_vol]
-    cov += [""]
-    cov += [
-           "- By century: " + ", ".join(f"{c}th: {n:,}" for c, n in by_cent) + ".",
-           "- By court: " + ", ".join(f"{c} {n:,}" for c, n in by_court) + "."]
-    ev = evaluation or "Human gold-set evaluation has not been carried out yet."
-    if evaluation is None and metrics_file and metrics_file.exists():
-        m = json.loads(metrics_file.read_text())
-        c = m["corpus"]
-        ev += (f" Automatic results from the pilot: record segmentation reconciles with the editors' indexes in "
-               f"{c['volumes_fully_reconciled']}/{c['volumes']} volumes exactly; see the repository's "
-               f"`reports/pilot_report.md` for validation and cross-model agreement.")
+                         from {f} group by 1 order by 6, 1""").fetchall()
+    tr = lang == "tr"
+    num = tr_number if tr else "{:,}".format
+    if tr:
+        cov = [f"- Yayımlanmış 100 sicilin {len(by_vol)} tanesinden {num(n_rec)} mahkeme kaydı, {num(n_rows)} satır (olay):", "",
+               "| sicil | mahkeme | hicrî | miladî | kayıt |"]
+    else:
+        cov = [f"- {num(n_rec)} court records, {num(n_rows)} rows (events), from {len(by_vol)} of the 100 published registers:", "",
+               "| register | court | Hijri | CE | records |"]
+    cov += ["|---|---|---|---|---|"]
+    cov += [f"| {v} | {c} {no} | {hs}{'' if hs == he else '-' + str(he)} | {gs}{'' if gs == ge else '-' + str(ge)} | {num(n)} |"
+            for v, c, no, hs, he, gs, ge, n in by_vol]
+    cov += ["",
+            ("- Yüzyıla göre: " if tr else "- By century: ") + ", ".join(f"{c}{'. yy' if tr else 'th'}: {num(n)}" for c, n in by_cent) + ".",
+            ("- Mahkemeye göre: " if tr else "- By court: ") + ", ".join(f"{c} {num(n)}" for c, n in by_court) + "."]
     size_cat = "n<1K" if n_rows < 1000 else "1K<n<10K" if n_rows < 10000 else "10K<n<100K" if n_rows < 100000 else "100K<n<1M"
-    return CARD.format(size_cat=size_cat, status=status, coverage="\n".join(cov), repo=repo, evaluation=ev, release=release)
+    return (CARD_TR if tr else CARD).format(size_cat=size_cat, status=f"{len(by_vol)} of 100 registers released", n_volumes=len(by_vol),
+                                            coverage="\n".join(cov), repo=repo, evaluation=evaluation, release=release)
