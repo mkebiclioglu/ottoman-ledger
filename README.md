@@ -6,7 +6,7 @@ English · [Türkçe](README.tr.md)
 
 OttomanLedger turns published transcriptions of Istanbul’s Ottoman court registers (*İstanbul Kadı Sicilleri*) into a searchable dataset. Follow a sale, debt, testimony or court order back to the register, printed page and passage it came from. Each record includes a transcription and machine translations in modern Turkish and English.
 
-**The current release covers 30,877 records from 67 registers, spanning 1513–1884.** The initial PDF parsing stage covers all 100 published registers and 54,592 records. The remaining registers are outside this release.
+**The current release covers 35,903 records from 75 registers, spanning 1513–1911.** The initial PDF parsing stage covers all 100 published registers and 54,592 records. The remaining registers are outside this release.
 
 > The translations and event classifications have not been verified by historians. Check the source passage and published edition before citing a record. See [known limitations](#known-limitations) and [source rights](NOTICE.md).
 
@@ -26,12 +26,12 @@ GROUP BY volume_id
 ORDER BY records DESC;
 ```
 
-In this release, `usk084` should have **1,379 records**. Summing the records column across the 67 registers should give 30,877. A plain row count can overstate the number of records.
+In this release, `usk084` should have **1,379 records**. Summing the records column across the 75 registers should give 35,903. A plain row count can overstate the number of records.
 
 For money, inspect the nested `amounts` field and filter by `amount_kind` before summing. A total and its individual items can appear together. The [example queries](docs/example_queries.sql) show how to work with nested data.
 
 <details>
-<summary>All 67 registers, courts, dates and record counts</summary>
+<summary>All 75 registers, courts, dates and record counts</summary>
 
 | register | court | years | records |
 |---|---|---|---|
@@ -61,9 +61,12 @@ For money, inspect the nested `amounts` field and filter by `amount_kind` before
 | glt037 | Galata | H. 1022-1024 / 1613-1615 | 207 |
 | has003 | Hasköy | H. 1023-1081 / 1615-1670 | 314 |
 | glt046 | Galata | H. 1024-1029 / 1615-1620 | 154 |
+| ist003 | İstanbul | H. 1027 / 1618 | 781 |
+| eyp019 | Eyüp | H. 1028-1030 / 1619-1620 | 629 |
 | rsm040 | Rumeli Sadâreti | H. 1033-1034 / 1623-1624 | 372 |
 | evm001 | Evkâf Muhasebesi | H. 1042-1044 / 1632-1635 | 282 |
 | rsm056 | Rumeli Sadâreti | H. 1042-1043 / 1633 | 318 |
+| eyp037 | Eyüp | H. 1047 / 1637-1638 | 604 |
 | glt065 | Galata | H. 1051-1053 / 1641-1644 | 312 |
 | eyp049 | Eyüp | H. 1054 / 1644 | 319 |
 | rsm080 | Rumeli Sadâreti | H. 1057-1059 / 1647-1649 | 292 |
@@ -76,8 +79,11 @@ For money, inspect the nested `amounts` field and filter by `amount_kind` before
 | has010 | Hasköy | H. 1085-1090 / 1674-1679 | 262 |
 | rsm127 | Rumeli Sadâreti | H. 1090-1091 / 1679-1680 | 381 |
 | ist020 | İstanbul | H. 1099-1100 / 1688-1689 | 390 |
+| bab054 | Bâb | H. 1102 / 1691 | 537 |
+| ksm019 | Kısmet-i Askeriyye | H. 1109-1110 / 1698-1699 | 860 |
 | krt001 | Kartal | H. 1128-1133 / 1716-1721 | 491 |
 | eyp138 | Eyüp | H. 1129-1131 / 1717-1718 | 212 |
+| glt259 | Galata | H. 1137-1138 / 1724-1725 | 456 |
 | ist024 | İstanbul | H. 1138-1151 / 1726-1738 | 307 |
 | ksm059 | Kısmet-i Askeriyye | H. 1143 / 1730-1731 | 431 |
 | bab151 | Bâb | H. 1143-1144 / 1731 | 461 |
@@ -86,6 +92,7 @@ For money, inspect the nested `amounts` field and filter by `amount_kind` before
 | usk403 | Üsküdar | H. 1154-1155 / 1740-1742 | 422 |
 | eyp182 | Eyüp | H. 1154-1161 / 1741-1748 | 1066 |
 | eyp175 | Eyüp | H. 1157-1159 / 1745-1746 | 338 |
+| rsm272 | Rumeli Sadâreti | H. 1171-1172 / 1758 | 632 |
 | ada001 | Adalar (Princes' Islands) | H. 1178-1184 / 1764-1771 | 182 |
 | ist033 | İstanbul | H. 1183-1185 / 1769-1770 | 266 |
 | ist044 | İstanbul | H. 1193-1194 / 1779-1780 | 257 |
@@ -101,6 +108,7 @@ For money, inspect the nested `amounts` field and filter by `amount_kind` before
 | bab397 | Bâb | H. 1255-1256 / 1839-1840 | 590 |
 | mah003 | Mahfel-i Şer‘iyyât | H. 1273-1274 / 1857 | 143 |
 | ist211 | İstanbul | H. 1278-1279 / 1862-1863 | 250 |
+| ist334 | İstanbul | H. 1280-1329 / 1863-1911 | 527 |
 | evk673 | Evkâf-ı Hümâyûn | H. 1300-1301 / 1883-1884 | 238 |
 
 </details>
@@ -116,9 +124,9 @@ For money, inspect the nested `amounts` field and filter by `amount_kind` before
 
 ## How the dataset is built
 
-The pipeline reconstructs text from PDFs, checks record boundaries against the subject index and parses Hijri dates. Tencent Hy4 Flash generates translations and structured events for 66 registers; Google Gemma 4 26B-A4B, run on a rented GPU, does so for `glt090`. The `extraction_model` column names the model behind each record. Pydantic and source checks flag schema, numeric and citation problems before export.
+The pipeline reconstructs text from PDFs, checks record boundaries against the subject index and parses Hijri dates. Tencent Hy4 Flash generates translations and structured events for 74 registers; Google Gemma 4 26B-A4B, run on a rented GPU, does so for `glt090`. The `extraction_model` column names the model behind each record. Pydantic and source checks flag schema, numeric and citation problems before export.
 
-The first 36 registers used Tencent’s endpoint. The 30 registers added in early December 2026 used Pearl Research with DeepInfra as fallback through OpenRouter. The pipeline logs the serving provider. A planned 520-record human review will help measure accuracy.
+The first 36 registers used Tencent’s endpoint. The 30 registers added in early December 2026 used Pearl Research with DeepInfra as fallback through OpenRouter. The eight registers added on 26 December 2026 used Fireworks through OpenRouter, with decoding constrained to the JSON schema and Latin script. The pipeline logs the serving provider. A planned 520-record human review will help measure accuracy.
 
 <details>
 <summary>Pipeline modules and responsibilities</summary>
@@ -164,6 +172,12 @@ ottoman-ledger extract --model hy4-flash --sample volume:ist147
 python scripts/repair_schema.py ist147
 python scripts/curate_auto.py ist147
 python scripts/curate_generic.py ist147
+python scripts/curate_persons.py ist147
+python scripts/curate_quotes.py ist147
+python scripts/curate_years.py ist147
+python scripts/curate_glosses.py ist147
+python scripts/curate_formulas.py ist147
+python scripts/redo_translations.py ist147
 ottoman-ledger geocode --model hy4-flash --sample volume:ist147
 ottoman-ledger build --model hy4-flash --sample volume:ist147 --out work/out/ist147.parquet
 ```
@@ -185,7 +199,7 @@ rights holders.
 - Transcription: the editors normalise spelling, unify variant spellings of non-Muslim names and
   mark doubtful readings; errors in the published transcription carry over.
 - Translation and extraction are machine-generated by compact models (Hy4 Flash; Gemma 4 26B-A4B for `glt090`). Automatic
-  checks locate problems but do not measure accuracy. Some 330 events quote a `supporting_passage`
+  checks locate problems but do not measure accuracy. Some 370 events quote a `supporting_passage`
   the checks cannot find verbatim in the source, and 12 records (unreadable pages, fragments, a few
   deeds the model failed on repeatedly) have no events.
 - Coordinates are modern centroids from automatic, unreviewed Wikidata matches; historical

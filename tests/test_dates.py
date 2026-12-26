@@ -213,3 +213,15 @@ def test_bracketed_gregorian_year_is_not_a_correction():
     assert D.parse_expression("Tahrîren fî gurre-i (…) min şuhûri sene 926 [1520]", (924, 927)).year == 926
     assert D.parse_expression("Fî 18 M sene [1]220 [1221].", (1221, 1222)).year == 1221
     assert D.parse_expression("sene hamse ve sitte yıllarının", (956, 963)).year == 955
+
+
+def test_thousand_left_out_in_late_registers():
+    late = (1280, 1329)
+    assert D.parse_expression("fî 24 Şevval sene 302", late).year == 1302
+    assert D.parse_expression("21 Ca sene 303", late).gregorian_start == "1886-02-25"
+    rumi = D.parse_expression("fî 31 Mart sene 302", late)
+    assert (rumi.calendar, rumi.gregorian_start) == ("rumi", "1886-04-12")
+    assert D.parse_expression("sene 925", (919, 927)).year == 925
+    assert D.parse_expression("fî 25 L sene 300", (1278, 1279)).year == 1300  # a later note beside the record
+    assert D.parse_expression("14 ve 20 ve 21 Teşrîn-i evvel sene 908", late).gregorian_start == "1908-10-21"
+    assert D.parse_expression("târîh-i İseviyye’nin sekiz yüz otuz yedi senesi Martı’nın yirminci günü", (1255, 1256)).gregorian_start == "1837-03-20"

@@ -30,7 +30,9 @@ def main():
         r["registration_date_deterministic"] = new
         r["all_date_expressions_deterministic"] = [x.to_dict() for x in D.find_dates(r["text"], vy)]
         out.append(json.dumps(r, ensure_ascii=False))
-    (C / "records.jsonl").write_text("\n".join(out) + "\n")
+    tmp = C / "records.jsonl.tmp"  # replaced in one step: other scripts may be reading the file
+    tmp.write_text("\n".join(out) + "\n", encoding="utf-8")
+    tmp.replace(C / "records.jsonl")
     print(f"records: {len(out)}, registration dates changed: {changed}")
 
 

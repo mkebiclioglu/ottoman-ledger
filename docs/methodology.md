@@ -62,7 +62,9 @@ The registration date (the "Tahrîren fî ... / Fî ... sene ..." formula) is se
 narrated events. The model quotes each date expression verbatim and classifies its type; the
 components are recomputed by the parser and any disagreement is flagged. A year is never taken
 from the volume range, except that an abbreviated year ("sene 78") is completed with the century
-inside the volume range and flagged `year_inferred_from_volume`.
+inside the volume range and flagged `year_inferred_from_volume`; likewise "sene 302" in a register of the late 13th or 14th
+century H. is read as 1302. The registration date is part of the corpus file: after a change in `dates.py`, run
+`scripts/refresh_corpus_dates.py` before building.
 
 ## 5. LLM translation and extraction (`extract.py`, `prompts/extract_v1.md`, `schema.py`)
 
@@ -71,13 +73,24 @@ schema) is cached. The model returns a JSON object validated by Pydantic: comple
 Turkish and English translations, persons, places, dates, events with participants, amounts,
 assets and attributes. Records longer than 8,000 characters get the extraction in one call and
 the translations in sentence-aligned chunks. Invalid JSON gets one deterministic clean-up (unknown
-keys dropped and logged) and, if still invalid, one LLM repair round. For registers extracted after
-2026-12-26, decoding is constrained to the JSON schema and to Latin script; a faulty field is asked for on its own and then
+keys dropped and logged) and, if still invalid, one LLM repair round. For registers extracted from
+2026-12-26 on, decoding is constrained to the JSON schema and to Latin script; a faulty field is asked for on its own and then
 settled by fixed rules (`repair.py`), and only a cut-off answer is requested again in full. All results and every API
 attempt (tokens, time, request id) are cached on disk: reruns skip completed records.
 
+A translation that repeats the Ottoman wording instead of translating it, carries over the header of the request, has English
+words in the Turkish text or is not complete is found by `translations.py` and asked for again on its own
+(`scripts/redo_translations.py`). The new text is accepted only if it passes the same checks and names no figure that is not in the
+record. On 2026-12-26 this replaced about one Turkish translation in ten in the registers released before that date; the
+records concerned say so in `record_ambiguity_flags`. Item lists, which are alike in both languages, are not counted as copies.
+
+Gender and status claims, quotes and years that the checks cannot find in the source are settled by fixed rules
+(`curate_persons.py`, `curate_quotes.py`, `curate_years.py`): the wording of the source is put in, or the claim is removed.
+What the rules cannot settle is decided by hand against the source (`curate_manual.py`).
+
 Model: the released data uses Tencent Hy4 Flash (`tencent/hy4-flash` through OpenRouter, pinned to
-Tencent's endpoint, reasoning off, JSON mode). Before choosing it, the same 102-record pilot was run
+Tencent's endpoint, reasoning off, JSON mode; later registers through other hosts of the same model, those of 2026-12-26 through
+Fireworks with constrained decoding). Before choosing it, the same 102-record pilot was run
 with Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5; on those records Hy4 Flash agreed with Opus 5.5 on
 document type for 87% of records and on persons, amount values and registration dates for 81-84%
 (agreement F1). Agreement is not accuracy.

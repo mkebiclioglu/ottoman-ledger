@@ -6,7 +6,7 @@
 
 OttomanLedger, yayımlanmış *İstanbul Kadı Sicilleri* transkripsiyonlarını aranabilir bir veri setine dönüştürür. Bir satışın, borcun, şahitliğin veya mahkeme emrinin hangi sicilde, hangi basılı sayfada ve hangi cümlede geçtiğini bulabilirsiniz. Her kayıtta transkripsiyonun yanı sıra günümüz Türkçesine ve İngilizceye makine çevirisi yer alır.
 
-**Bu sürüm, 1513–1884 yıllarına ait 67 sicilden 30.877 kayıt içerir.** PDF’lerin ayrıştırıldığı ilk aşama, yayımlanmış 100 sicilin tamamını ve 54.592 kaydı kapsar. Kalan siciller bu sürümde yer almaz.
+**Bu sürüm, 1513–1911 yıllarına ait 75 sicilden 35.903 kayıt içerir.** PDF’lerin ayrıştırıldığı ilk aşama, yayımlanmış 100 sicilin tamamını ve 54.592 kaydı kapsar. Kalan siciller bu sürümde yer almaz.
 
 > Çeviriler ve olay sınıflandırmaları tarihçiler tarafından doğrulanmamıştır. Bir kaydı kaynak göstermeden önce transkripsiyondaki ilgili bölümü ve basılı yayını kontrol edin. Ayrıca bkz. [bilinen sınırlılıklar](#bilinen-sınırlılıklar) ve [kaynak hakları](NOTICE.md).
 
@@ -26,12 +26,12 @@ GROUP BY volume_id
 ORDER BY records DESC;
 ```
 
-Bu sürümde `usk084` için **1.379 kayıt** görmelisiniz. 67 sicilin `records` sütunu toplandığında 30.877 çıkmalıdır. Yalnızca satırları saymak, kayıt sayısını olduğundan yüksek gösterir.
+Bu sürümde `usk084` için **1.379 kayıt** görmelisiniz. 75 sicilin `records` sütunu toplandığında 35.903 çıkmalıdır. Yalnızca satırları saymak, kayıt sayısını olduğundan yüksek gösterir.
 
 Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama yapmadan önce `amount_kind` değerine göre süzün. Bir toplam ile onu oluşturan kalemler yan yana bulunabilir. İç içe verilerle nasıl çalışılacağını [örnek sorgular](docs/example_queries.sql) gösterir.
 
 <details>
-<summary>67 sicilin tamamı: mahkeme, tarih ve kayıt sayısı</summary>
+<summary>75 sicilin tamamı: mahkeme, tarih ve kayıt sayısı</summary>
 
 | sicil | mahkeme | yıllar | kayıt |
 |---|---|---|---|
@@ -61,9 +61,12 @@ Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama y
 | glt037 | Galata | H. 1022-1024 / M. 1613-1615 | 207 |
 | has003 | Hasköy | H. 1023-1081 / M. 1615-1670 | 314 |
 | glt046 | Galata | H. 1024-1029 / M. 1615-1620 | 154 |
+| ist003 | İstanbul | H. 1027 / M. 1618 | 781 |
+| eyp019 | Eyüp | H. 1028-1030 / M. 1619-1620 | 629 |
 | rsm040 | Rumeli Sadâreti | H. 1033-1034 / M. 1623-1624 | 372 |
 | evm001 | Evkâf Muhasebesi | H. 1042-1044 / M. 1632-1635 | 282 |
 | rsm056 | Rumeli Sadâreti | H. 1042-1043 / M. 1633 | 318 |
+| eyp037 | Eyüp | H. 1047 / M. 1637-1638 | 604 |
 | glt065 | Galata | H. 1051-1053 / M. 1641-1644 | 312 |
 | eyp049 | Eyüp | H. 1054 / M. 1644 | 319 |
 | rsm080 | Rumeli Sadâreti | H. 1057-1059 / M. 1647-1649 | 292 |
@@ -76,8 +79,11 @@ Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama y
 | has010 | Hasköy | H. 1085-1090 / M. 1674-1679 | 262 |
 | rsm127 | Rumeli Sadâreti | H. 1090-1091 / M. 1679-1680 | 381 |
 | ist020 | İstanbul | H. 1099-1100 / M. 1688-1689 | 390 |
+| bab054 | Bâb | H. 1102 / M. 1691 | 537 |
+| ksm019 | Kısmet-i Askeriyye | H. 1109-1110 / M. 1698-1699 | 860 |
 | krt001 | Kartal | H. 1128-1133 / M. 1716-1721 | 491 |
 | eyp138 | Eyüp | H. 1129-1131 / M. 1717-1718 | 212 |
+| glt259 | Galata | H. 1137-1138 / M. 1724-1725 | 456 |
 | ist024 | İstanbul | H. 1138-1151 / M. 1726-1738 | 307 |
 | ksm059 | Kısmet-i Askeriyye | H. 1143 / M. 1730-1731 | 431 |
 | bab151 | Bâb | H. 1143-1144 / M. 1731 | 461 |
@@ -86,6 +92,7 @@ Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama y
 | usk403 | Üsküdar | H. 1154-1155 / M. 1740-1742 | 422 |
 | eyp182 | Eyüp | H. 1154-1161 / M. 1741-1748 | 1066 |
 | eyp175 | Eyüp | H. 1157-1159 / M. 1745-1746 | 338 |
+| rsm272 | Rumeli Sadâreti | H. 1171-1172 / M. 1758 | 632 |
 | ada001 | Adalar | H. 1178-1184 / M. 1764-1771 | 182 |
 | ist033 | İstanbul | H. 1183-1185 / M. 1769-1770 | 266 |
 | ist044 | İstanbul | H. 1193-1194 / M. 1779-1780 | 257 |
@@ -101,6 +108,7 @@ Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama y
 | bab397 | Bâb | H. 1255-1256 / M. 1839-1840 | 590 |
 | mah003 | Mahfel-i Şer‘iyyât | H. 1273-1274 / M. 1857 | 143 |
 | ist211 | İstanbul | H. 1278-1279 / M. 1862-1863 | 250 |
+| ist334 | İstanbul | H. 1280-1329 / M. 1863-1911 | 527 |
 | evk673 | Evkâf-ı Hümâyûn | H. 1300-1301 / M. 1883-1884 | 238 |
 
 </details>
@@ -116,9 +124,9 @@ Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama y
 
 ## Veri seti nasıl hazırlanıyor?
 
-Yazılım, metni PDF’lerden yeniden kurar, kayıt sınırlarını konu diziniyle karşılaştırır ve hicrî tarihleri çözümler. Çevirileri ve yapılandırılmış olayları 66 sicil için Tencent Hy4 Flash, `glt090` için kiralık bir GPU üzerinde çalıştırılan Google Gemma 4 26B-A4B üretir. Her kaydın hangi modelden geldiği `extraction_model` sütununda yazar. Dışa aktarmadan önce Pydantic doğrulaması ve kaynakla karşılaştırma; şema, sayı ve alıntı sorunlarını işaretler.
+Yazılım, metni PDF’lerden yeniden kurar, kayıt sınırlarını konu diziniyle karşılaştırır ve hicrî tarihleri çözümler. Çevirileri ve yapılandırılmış olayları 74 sicil için Tencent Hy4 Flash, `glt090` için kiralık bir GPU üzerinde çalıştırılan Google Gemma 4 26B-A4B üretir. Her kaydın hangi modelden geldiği `extraction_model` sütununda yazar. Dışa aktarmadan önce Pydantic doğrulaması ve kaynakla karşılaştırma; şema, sayı ve alıntı sorunlarını işaretler.
 
-İlk 36 sicilde Tencent’in kendi uç noktası kullanıldı. Aralık 2026 başında eklenen 30 sicil, OpenRouter aracılığıyla Pearl Research üzerinden, yedek olarak da DeepInfra ile işlendi. Hizmeti hangi sağlayıcının verdiği kaydedilir. Doğruluğu ölçmek için 520 kayıtlık bir insan değerlendirmesi planlanmaktadır.
+İlk 36 sicilde Tencent’in kendi uç noktası kullanıldı. Aralık 2026 başında eklenen 30 sicil, OpenRouter aracılığıyla Pearl Research üzerinden, yedek olarak da DeepInfra ile işlendi. 26 Aralık 2026’da eklenen sekiz sicil OpenRouter aracılığıyla Fireworks üzerinden, çıktı JSON şeması ve Latin harfleriyle sınırlandırılarak işlendi. Hizmeti hangi sağlayıcının verdiği kaydedilir. Doğruluğu ölçmek için 520 kayıtlık bir insan değerlendirmesi planlanmaktadır.
 
 <details>
 <summary>Modüller ve görevleri</summary>
@@ -164,6 +172,12 @@ ottoman-ledger extract --model hy4-flash --sample volume:ist147
 python scripts/repair_schema.py ist147
 python scripts/curate_auto.py ist147
 python scripts/curate_generic.py ist147
+python scripts/curate_persons.py ist147
+python scripts/curate_quotes.py ist147
+python scripts/curate_years.py ist147
+python scripts/curate_glosses.py ist147
+python scripts/curate_formulas.py ist147
+python scripts/redo_translations.py ist147
 ottoman-ledger geocode --model hy4-flash --sample volume:ist147
 ottoman-ledger build --model hy4-flash --sample volume:ist147 --out work/out/ist147.parquet
 ```
@@ -178,6 +192,6 @@ Kod MIT lisanslıdır. Transkripsiyonların hakları İSAM’a (2008-2012 dizisi
 
 - Örneklem: Yayımlanan siciller bir seçkidir (ilk dizide her mahkemeden kabaca on yılda bir sicil; ikinci dizide ağırlık suriçi mahkemelerindedir). Osmanlı İstanbul’unun, hele imparatorluğun tamamının rastgele bir örneklemi değildir.
 - Transkripsiyon: Yayına hazırlayanlar imlayı birörnekleştirmiş, gayrimüslim adlarının farklı yazılışlarını birleştirmiş ve şüpheli okumaları işaretlemiştir. Basılı transkripsiyondaki hatalar veri setine de geçer.
-- Çeviri ve çıkarım, küçük ölçekli modellerin ürünüdür (Hy4 Flash; `glt090` için Gemma 4 26B-A4B). Otomatik denetimler sorunların yerini gösterir, doğruluğu ölçmez. Yaklaşık 330 olayın `supporting_passage` alanındaki alıntı kaynakta birebir bulunamamıştır. 12 kayıtta ise hiç olay yoktur (okunamayan sayfalar, eksik parçalar ve modelin defalarca işleyemediği birkaç belge).
+- Çeviri ve çıkarım, küçük ölçekli modellerin ürünüdür (Hy4 Flash; `glt090` için Gemma 4 26B-A4B). Otomatik denetimler sorunların yerini gösterir, doğruluğu ölçmez. Yaklaşık 370 olayın `supporting_passage` alanındaki alıntı kaynakta birebir bulunamamıştır. 12 kayıtta ise hiç olay yoktur (okunamayan sayfalar, eksik parçalar ve modelin defalarca işleyemediği birkaç belge).
 - Koordinatlar, insan denetiminden geçmemiş otomatik Wikidata eşleştirmelerinden gelen bugünkü merkez noktalarıdır; mahallelerin tarihî sınırları farklıdır.
 - Tarihler hesabî takvimle çevrilir; ayların gerçek başlangıcı iki güne kadar farklı olabilir.

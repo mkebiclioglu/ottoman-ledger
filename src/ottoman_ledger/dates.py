@@ -439,7 +439,9 @@ def _parse_solar(hd: "HijriDate", f: str) -> bool:
 def _parse_christian_era(hd: "HijriDate", f: str) -> bool:
     """'mîlâd-ı İseviyye'nin bin sekiz yüz otuz beş senesi Martı'nın yedinci günü': a year of the Christian era
     (in records about European merchants and consuls), taken as Gregorian. Not a Hijri year."""
-    if not re.search(r"\bmilad|iseviyye|\bisevi\b", f):
+    # 'bin sekiz yüz seksen sekiz senesi Kânûn-ı sânîsinin yirminci günü': no Hijri year is that high
+    high = re.search(r"\bbin (?:yedi|sekiz|dokuz) yuz\b.*\bsenesi", f) and any(re.search(r"\b" + pat, f) for _, pat in SOLAR_MONTHS)
+    if not high and not re.search(r"\bmilad|iseviyye|\bisevi\b", f):
         return False
     toks = f.split()
     year = None
@@ -453,6 +455,8 @@ def _parse_christian_era(hd: "HijriDate", f: str) -> bool:
                 while j > 0 and _clean_num_token(toks[j - 1], TR_NUM) in TR_NUM:
                     j -= 1
                 v, _ = turkish_number(toks[j:i])
+                if v and 500 <= v < 950:  # 'târîh-i İseviyye’nin sekiz yüz otuz yedi senesi': the thousand left out
+                    v += 1000
                 if v and 1400 <= v <= 1950:
                     year = v
                     break
@@ -488,6 +492,29 @@ def _parse_christian_era(hd: "HijriDate", f: str) -> bool:
 # Hand readings for slips the rules cannot settle: (volume start, folded expression) -> (year, note).
 # Checked against the register: a year after the register ends is not possible for a registration date.
 HAND_YEARS = {
+    (966, "li sene seba ve sittin ve seba mie"):
+        (967, "'seb‘a mi’e' (767) in a 966-68 register; read as tis‘a mi’e, 967"),
+    (1171, "1069 senesi zilkadesinin dokuzuncu gunu"):
+        (1169, "1069 is a century before this register of 1171-72; read as 1169"),
+    (1154, "fi sene 300"): (None, "a yearly rent in an account, not a date"),
+    (1154, "fi sene 420"): (None, "a yearly rent in an account, not a date"),
+    (1154, "sene 500 sinin 1000"): (None, "a yearly payment in an account, not a date"),
+    (966, "cera zalike ve hurrire fi gurreti recebil murecceb li sene seba ve sittin ve seba mie"):
+        (967, "'seb‘a mi’e' (767) in a 966-68 register; read as tis‘a mi’e, 967"),
+    (1027, "fil yevmis salis min sabanil muazzam sene sitte seba ve isrin ve velf"):
+        (1027, "'sitte seb‘a' (six, corrected to seven) 've ışrîn ve velf [elf]' = 1027"),
+    (1171, "bin yetmis bir senesi cemaziyelahiresinin onuncu gunu"):
+        (1171, "'işbu bin yetmiş bir senesi': 'yüz' left out; the year of the register"),
+    (1171, "bin yetmis bir senesi cemaziyelahiresinde"):
+        (1171, "'yüz' left out ('bin yetmiş bir' in the register of 1171-72)"),
+    (1171, "bin altmis bes senesi muharreminde"):
+        (1165, "'yüz' left out: a loan between the parties to a case of 1171"),
+    (1171, "bin yuz altmsi iki senesi muharremi evahirine"):
+        (1162, "'altmşı' is a misprint of 'altmışı'"),
+    (1047, "fil yevmit tasi vel isrin min sehri recebil ferd sene seba ve erbaa ve elf"):
+        (1047, "'erba‘a' (four) for 'erba‘în' (forty) in the register of 1047"),
+    (1109, "bin yuz seksen senesi sabanil muazzami gurresinde"):
+        (1108, "'seksen' (80) for 'sekiz' (8): the account runs nineteen months, from Şa‘bân to the end of Safer 1110"),
     (1073, "fi 13 sevval sene 10 73"):
         (1073, "the editors' 'sene [10] 73'"),
     (1073, "hurrire fil yevmis sadis aser min zilkadetis serife selase ve sebin ve elf"):
@@ -604,6 +631,20 @@ def _editor_corrections(expr: str) -> str:
     return re.sub(r"(\S+)\s+\[([^\]\s\d]+)\]", word, expr)
 
 
+def _add_thousand(expr: str, volume_years: tuple[int, int] | None) -> tuple[str, int]:
+    """'fî 24 Şevval sene 302' in a register of the 13th or 14th century H. is 1302: the century is written, the thousand is not.
+    A year from 300 up may lie after the register: 'ihrâc şüd fî 25 L sene 300' is a later note beside a record of 1279.
+    'Teşrîn-i evvel sene 908' (month of the solar year) is 1908."""
+    if not volume_years or volume_years[0] < 1200:
+        return expr, 0
+    expr0 = expr
+    if volume_years[0] >= 1270:
+        expr = re.sub(r"(?i)((?:evvel|s[aâ]n[iî]|[sş]ubat|mart|nisan|may[ıi]s|haziran|temmuz|a[gğ]ustos|eyl[uû]l)\w*\s+sene\s+)(9[0-4]\d)\b", r"\g<1>1\2", expr)
+    new = re.sub(r"(?i)(\bsene(?:si|ti)?\s+|\s(?:ra|ca|za|m|s|r|c|b|ş|n|l|z)\.?\s+)([23]\d\d)\b(?![.,]\d)",
+                 lambda m: f"{m[1]}1{m[2]}" if int(m[2]) >= 300 or 1000 + int(m[2]) <= volume_years[1] + 2 else m[0], expr)
+    return new, int(new != expr0)
+
+
 def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> HijriDate:
     """Parse one date expression (the verbatim passage) into Hijri components."""
     hd = HijriDate(expression=expr, span=None)
@@ -612,6 +653,10 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
         hd.notes.append("text struck out in the register (<< >>) ignored")
     if re.sub(r"\s*<<[^<>]*>>\s*", " ", expr) != fixed:
         hd.notes.append("editor's bracketed correction of the year used")
+    fixed, thousand = _add_thousand(fixed, volume_years)
+    if thousand:
+        hd.year_inferred_from_volume = True
+        hd.notes.append("thousand left out in the text ('sene 302' = 1302)")
     f = fold(fixed)
     f = re.sub(r"\bbade(?:l)? elf\b", "ve elf", f)  # 'semân ba‘de elf' = eight after the thousand = 1008
     f = re.sub(r"\b(tisa|seba|sitte|hamse|erbaa|selase|semane|isna)mie\b", r"\1 mie", f)  # 'tis‘ami’e' = tis‘a mi’e

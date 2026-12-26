@@ -12,8 +12,10 @@ historical extent of a mahalle or village can differ. Every match is marked unre
 
 from __future__ import annotations
 
+import functools
 import json
 import re
+import ssl
 import time
 import unicodedata
 import urllib.error
@@ -119,7 +121,8 @@ GENERIC_NAMES = {"kasaba", "yali", "baglar", "pasa", "hamam", "hammam", "carsi",
                  "ciftlik", "turbe"}
 # Names reviewed by hand whose only search results are wrong (homonyms in other countries or modern
 # quarters); left unmatched rather than guessed
-REVIEWED_NO_MATCH = {"kervansaray", "yeldegirmeni",  # a caravanserai / a windmill, not named places
+REVIEWED_NO_MATCH = {"baya", "molova", "kostere",  # Baja (Hungary), Molivos (Lesbos), a nahiye of Kayseri; search returns places in Epirus, the Urals, Gümüşhane
+                     "kervansaray", "yeldegirmeni",  # a caravanserai / a windmill, not named places
                      "akcahisar",  # Akçahisar = Krujë (Albania); search returns Anadolu Hisarı
                      "seban", "karcik",  # uncertain; search returns a village in Papua / in Kütahya
                      "fenar",  # kazâ-i Fenâr (Fanari in Thessaly); search returns a village in the Peloponnese
@@ -147,19 +150,29 @@ REVIEWED_NO_MATCH = {"kervansaray", "yeldegirmeni",  # a caravanserai / a windmi
                      "bahriye", "pasak", "gultepe", "akbaba", "karaagac", "baglarbasi", "yunus", "alibey", "cavus"}
 
 
+def _tls() -> ssl.SSLContext:
+    """Certificates from certifi when it is installed: python.org builds on macOS come without a usable store."""
+    try:
+        import certifi
+    except ImportError:
+        return ssl.create_default_context()
+    return ssl.create_default_context(cafile=certifi.where())
+
+
 def _get(url: str, attempts: int = 5) -> dict:
     for i in range(attempts):
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=30, context=_tls()) as r:
                 return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
             if e.code in (429, 503) and i < attempts - 1:
-                time.sleep(5 * (i + 1))
+                time.sleep(max(int(e.headers.get("Retry-After") or 0) + 1, 5 * (i + 1)))
                 continue
             raise
 
 
+@functools.lru_cache(maxsize=None)  # the same name comes up under several courts and place types
 def wikidata_candidates(name: str) -> list[dict]:
     q = urllib.parse.urlencode({"action": "wbsearchentities", "search": name, "language": "tr", "uselang": "tr",
                                 "type": "item", "limit": 15, "format": "json"})
@@ -236,7 +249,7 @@ class Gazetteer:
         """Istanbul places are matched offline against data/wikidata_istanbul.json (one bulk SPARQL
         export); only names not found there and of regional/city type use the rate-limited search API."""
         local = IstanbulIndex.load()
-        stats = {"local_matched": 0, "queried": 0, "matched": 0}
+        stats = {"local_matched": 0, "queried": 0, "matched": 0, "lookup_errors": 0}
         seen_keys = set()
         seats: dict[str, tuple | None] = {}
         for pl in places:
@@ -321,12 +334,14 @@ class Gazetteer:
                     # a same-named neighbourhood or village elsewhere in the empire is not evidence
                     self.data[k] = {"name": name, "qid": None, "rule": "local_type_not_in_istanbul_index"}
                     continue
+            before = wikidata_candidates.cache_info().misses
             try:
                 cands = wikidata_candidates(alias or name)
             except Exception as ex:  # noqa: BLE001  (not cached as final: retried on the next run)
                 self.data[k] = {"name": name, "qid": None, "rule": f"lookup_error: {ex}"[:120]}
+                stats["lookup_errors"] += 1
                 continue
-            stats["queried"] += 1
+            stats["queried"] = wikidata_candidates.cache_info().misses
             if alias:
                 c, rule = choose(alias, "city", cands)
                 rule = "curated_alias:" + rule
@@ -338,9 +353,10 @@ class Gazetteer:
                                 "lon": round(c["lon"], 5), "description": c["description"][:120], "rule": rule}
             else:
                 self.data[k] = {"name": name, "qid": None, "rule": rule, "n_candidates": len(cands)}
-            if stats["queried"] % 10 == 0:
+            if stats["queried"] % 10 == 0 and wikidata_candidates.cache_info().misses > before:
                 self.save()  # incremental: a crash keeps everything looked up so far
-            time.sleep(sleep)
+            if wikidata_candidates.cache_info().misses > before:
+                time.sleep(sleep)
         self.save()
         return stats
 
