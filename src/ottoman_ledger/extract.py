@@ -120,6 +120,10 @@ def chunk_text(text: str, size: int = CHUNK_CHARS) -> list[str]:
     return parts
 
 
+# The Latin-script grammar cannot allow the straight double quote, so a model about to open a quotation with one could only
+# end the text there (10 of 860 records in ksm019). Not part of the prompt version: older records stay valid.
+QUOTES_NOTE = "\n\nIn every text field, write quotation marks as \u201c \u201d (curly), never as the straight double quote."
+
 EVENTS_REQUEST = (
     "Now write `events`: exactly {n} events, one for each act below, in this order and with these ids. Give each its own "
     "status, participants (person ids from your answer), place_ids, date_ids, amounts and assets. `evidence` is one "
@@ -228,7 +232,8 @@ class Extractor:
         return await self.post_process(rec, vol, r, mode="sync")
 
     def message(self, rec: dict, vol: dict, split: bool) -> str:
-        return user_message(rec, vol, split) + (f"\n\n{self.spec.reminder.strip()}" if self.spec.reminder else "")
+        note = QUOTES_NOTE if self.spec.constrained and not self.spec.two_step else ""
+        return user_message(rec, vol, split) + note + (f"\n\n{self.spec.reminder.strip()}" if self.spec.reminder else "")
 
     @staticmethod
     def new_usage() -> dict:
@@ -328,7 +333,7 @@ class Extractor:
     def finish(self, rec, split, parsed, errors, repairs, usage, raw, mode="sync", model_version=None) -> dict:
         result = {"record_id": rec["record_id"], "text_sha256_16": rec["text_sha256_16"], "prompt_version": self.pversion,
                   "model_name": self.spec.name, "model": model_version or self.spec.model, "effort": self.spec.effort,
-                  "split_mode": split, "call_mode": mode,
+                  "split_mode": split, "call_mode": mode, "constrained": self.spec.constrained,
                   "status": "ok" if parsed is not None and not errors else "failed",
                   "errors": errors, "schema_repairs": repairs, "usage": usage, "raw_output": raw if parsed is None else None,
                   "extraction": parsed, "finished_at": dt.datetime.now(dt.timezone.utc).isoformat()}

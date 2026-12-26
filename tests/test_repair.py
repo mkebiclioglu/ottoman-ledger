@@ -71,3 +71,10 @@ def test_cut_answer_is_asked_again_with_the_full_limit(tmp_path):
     assert res["status"] == "ok" and calls == [4400, 64000]
     res, calls = extract(tmp_path / "b", ('{"docu', "max_tokens"), ('{"docu', "max_tokens"))
     assert res["status"] == "failed" and len(calls) == 2
+
+
+def test_constrained_models_are_told_to_use_curly_quotes(tmp_path):
+    for constrained in (True, False):
+        ex = Extractor(ModelSpec("fake", "anthropic", "m", 0, 0, constrained=constrained), tmp_path)
+        assert ("(curly)" in ex.message(REC, VOL, False)) is constrained
+        assert ex.pversion == Extractor(ModelSpec("fake", "anthropic", "m", 0, 0), tmp_path).pversion
