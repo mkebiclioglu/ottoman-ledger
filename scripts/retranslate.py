@@ -10,6 +10,7 @@ Usage: python scripts/retranslate.py <record_id> ...   Skips records already re-
 """
 import asyncio
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -21,7 +22,7 @@ from ottoman_ledger.cli import load_config, model_spec  # noqa: E402
 from ottoman_ledger.extract import TRANSLATE_SYSTEM, Extractor, chunk_text  # noqa: E402
 from ottoman_ledger.llm import parse_json_text  # noqa: E402
 
-D = ROOT / "work" / "extractions" / "hy4-flash"
+D = ROOT / "work" / "extractions" / os.environ.get("LEDGER_MODEL", "hy4-flash")
 CHUNK = 2500
 FOREIGN = re.compile(r"[Ѐ-ӿ؀-ۿ฀-๿぀-ヿ㐀-鿿가-힯]")
 
@@ -68,7 +69,7 @@ async def main(ids):
         r = json.loads(line)
         if r["record_id"] in ids:
             recs[r["record_id"]] = r
-    ex = Extractor(model_spec(load_config(), "hy4-flash"), ROOT / "work" / "extractions", 1)
+    ex = Extractor(model_spec(load_config(), D.name), ROOT / "work" / "extractions", 1)
     for rid in sorted(recs):
         await retranslate(ex, recs[rid])
 

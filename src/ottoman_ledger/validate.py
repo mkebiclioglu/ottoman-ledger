@@ -205,6 +205,7 @@ def turkish_word_amounts(text: str) -> set[float]:
 # though the number words do not parse to the value (a scribe's omitted 'yüz', a sum of two figures, a
 # range, a share in a table). The validator reports them as 'amount_value_hand_checked' (info), not as errors.
 HAND_CHECKED_AMOUNTS: dict[tuple[str, str, int, float], str] = {
+    ('glt090-00119', 'e3', 0, 980.0): "'dokuz seksen' with the scribe's 'yüz' left out: a year's rent on a shop sold for 6,000",
     ('ist154-00220', 'e2', 0, 7000.0): "'yedi sekiz bin' = 7,000 to 8,000, a range; the lower end",
     ('ist154-00220', 'e3', 0, 700.0): "'yedi sekiz yüz' = 700 to 800, a range; the lower end",
     ('ist154-00220', 'e5', 0, 4000.0): "'lâ-ekal dört-beş bin' = at least 4,000 to 5,000; the lower end",

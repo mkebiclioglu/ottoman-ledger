@@ -252,3 +252,45 @@ def api_json_schema() -> dict:
         return node
 
     return clean(RecordExtraction.model_json_schema())
+
+
+# Letters, combining marks, punctuation and currency signs of Latin-script text. No raw quote, backslash or control
+# character: grammar engines paste the pattern into a JSON string as is.
+LATIN_TEXT = "^[ !#-\\[\\]-~\u00a0-\u024f\u02b0-\u036f\u1e00-\u1eff\u2000-\u2027\u202f-\u205e\u20a0-\u20bf\u2212\u2217]*$"
+
+
+def latin_only(schema: dict) -> dict:
+    """The same schema with every free string limited to Latin script, for servers that constrain decoding to the
+    schema (vLLM): the model can then produce neither invalid JSON nor stray CJK, Cyrillic or Arabic words."""
+
+    def walk(node):
+        if isinstance(node, list):
+            return [walk(x) for x in node]
+        if isinstance(node, dict):
+            node = {k: walk(v) for k, v in node.items()}
+            if node.get("type") == "string" and "enum" not in node and "const" not in node:
+                node["pattern"] = LATIN_TEXT
+        return node
+
+    return walk(schema)
+
+
+MAX_ACTS = 14
+
+
+def facts_schema(schema: dict) -> dict:
+    """First of two calls for small models: everything except `events`, ending with `acts_in_order`, a list of every
+    act and statement of the record. (In a single call such models list the acts correctly, then stop after one event.)"""
+    props = {k: v for k, v in schema["properties"].items() if k != "events"}
+    props["acts_in_order"] = {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": MAX_ACTS}
+    return {**schema, "properties": props, "required": [k for k in schema["required"] if k != "events"] + ["acts_in_order"]}
+
+
+def events_schema(schema: dict, n: int) -> dict:
+    """Second call: exactly n events, one per listed act."""
+    return {"$defs": schema["$defs"], "type": "object", "additionalProperties": False, "required": ["events"],
+            "properties": {"events": {"type": "array", "items": {"$ref": "#/$defs/Event"}, "minItems": n, "maxItems": n}}}
+
+
+TRANSLATION_SCHEMA = {"type": "object", "properties": {"tr": {"type": "string"}, "en": {"type": "string"}},
+                      "required": ["tr", "en"], "additionalProperties": False}

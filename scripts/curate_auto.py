@@ -9,6 +9,7 @@ record_ambiguity_flags as 'curation (automatic): ...'.
 Usage: python scripts/curate_auto.py ist147 glt007 ...   (volume ids). Idempotent.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -19,7 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from ottoman_ledger.validate import (DISTRIBUTIVE, TR_TENS, TR_UNITS, _num_tokens, _runs, fold, supported,
                                      turkish_word_amounts)  # noqa: E402
 
-D = ROOT / "work" / "extractions" / "hy4-flash"
+D = ROOT / "work" / "extractions" / os.environ.get("LEDGER_MODEL", "hy4-flash")
 CUR = re.compile(r"^(guruş|gurus|kuruş|kurus|akç|akça|forint|filori|flori|altın|altun|riyal|riyâl|esedi|zolota|dinar|dînâr|kese|kîse|sultani|şerifi|eşrefi)")
 # sub-units, fractions (sülüs = third, rub' = quarter, ...), counted coins ("34 aded 200 akçelik"),
 # possessive number words that give a rate ('yüz yirmisi bir guruş' = 120 akçe to the guruş),

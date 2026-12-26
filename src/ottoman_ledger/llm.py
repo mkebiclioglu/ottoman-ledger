@@ -38,6 +38,17 @@ class ModelSpec:
     provider_order: list[str] | None = None
     allow_fallbacks: bool = True
     reasoning: bool | None = None
+    # Self-hosted endpoints: read the URL from an environment variable (it changes with every server),
+    # stream the answer (proxies drop a silent connection long before a slow answer is complete), and
+    # allow a long total time per call.
+    base_url_env: str | None = None
+    stream: bool = False
+    timeout_s: float | None = None
+    extra_body: dict | None = None  # sent with every request as is, e.g. chat_template_kwargs
+    # The server constrains decoding to the schema (Latin script only), so an invalid answer is a truncated one
+    # and asking the model to repair it is pointless.
+    constrained: bool = False
+    reminder: str | None = None  # appended to every record's message; part of the logged prompt version
 
 
 @dataclass
@@ -78,16 +89,18 @@ class Client:
         elif spec.provider == "openai_compatible":
             from openai import AsyncOpenAI  # optional dependency
 
-            self._o = AsyncOpenAI(base_url=spec.base_url, api_key=os.environ.get(spec.api_key_env or "OPENAI_API_KEY"))
+            base_url = os.environ[spec.base_url_env] if spec.base_url_env else spec.base_url
+            self._o = AsyncOpenAI(base_url=base_url, api_key=os.environ.get(spec.api_key_env or "OPENAI_API_KEY"),
+                                  **({"timeout": spec.timeout_s} if spec.timeout_s else {}))
         else:
             raise ValueError(f"unknown provider {spec.provider}")
 
-    async def complete(self, system: str, user: str, json_schema: dict | None) -> CallResult:
+    async def complete(self, system: str, user: str, json_schema: dict | None, history: list[dict] | None = None) -> CallResult:
         t0 = time.time()
         if self.spec.provider == "anthropic":
             r = await self._anthropic(system, user, json_schema)
         else:
-            r = await self._openai(system, user, json_schema)
+            r = await self._openai(system, user, json_schema, history)
         r.seconds = time.time() - t0
         r.cost_usd = cost_of(self.spec, r)
         return r
@@ -128,16 +141,20 @@ class Client:
             request_id=getattr(msg, "_request_id", None),
         )
 
-    async def _openai(self, system: str, user: str, json_schema: dict | None) -> CallResult:
-        extra: dict = {"usage": {"include": True}}
+    async def _openai(self, system: str, user: str, json_schema: dict | None, history: list[dict] | None = None) -> CallResult:
+        extra: dict = {"usage": {"include": True}, **(self.spec.extra_body or {})}
         if self.spec.provider_order:
             extra["provider"] = {"order": self.spec.provider_order, "allow_fallbacks": self.spec.allow_fallbacks}
         if self.spec.reasoning is not None:
             extra["reasoning"] = {"enabled": bool(self.spec.reasoning)}
         kwargs: dict = dict(model=self.spec.model, max_tokens=self.spec.max_tokens, extra_body=extra,
-                            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+                            messages=[{"role": "system", "content": system}, *(history or []), {"role": "user", "content": user}])
         kwargs["response_format"] = {"type": "json_object"}  # every prompt in this pipeline asks for JSON
+        if self.spec.constrained and json_schema is not None:
+            kwargs["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": json_schema}}
         try:
+            if self.spec.stream:
+                return await self._openai_stream(kwargs)
             resp = await self._o.chat.completions.create(**kwargs)
         except Exception as e:  # noqa: BLE001 - provider specific; status 4xx other than 408/429 are not retried
             code = getattr(e, "status_code", None)
@@ -157,6 +174,29 @@ class Client:
                        request_id=getattr(resp, "id", None))
         r.extra = {"provider_cost": getattr(u, "cost", None), "provider": getattr(resp, "provider", None),
                    "reasoning_tokens": (getattr(ctd, "reasoning_tokens", 0) or 0) if ctd else 0}
+        return r
+
+
+    async def _openai_stream(self, kwargs: dict) -> CallResult:
+        """The same call, read as a stream. Server timings (llama.cpp sends them) are kept for throughput reports."""
+        parts, finish, usage, model, rid, timings = [], None, None, self.spec.model, None, None
+        stream = await self._o.chat.completions.create(**kwargs, stream=True, stream_options={"include_usage": True})
+        async for chunk in stream:
+            usage = chunk.usage or usage
+            rid, model = rid or chunk.id, chunk.model or model
+            timings = (chunk.model_extra or {}).get("timings") or timings
+            for ch in chunk.choices:
+                if ch.delta and ch.delta.content:
+                    parts.append(ch.delta.content)
+                finish = ch.finish_reason or finish
+        if finish is None or usage is None:
+            raise TransientError("stream ended before the answer was complete")
+        ptd = getattr(usage, "prompt_tokens_details", None)
+        cached = (getattr(ptd, "cached_tokens", 0) or 0) if ptd else int((timings or {}).get("cache_n") or 0)
+        r = CallResult(text="".join(parts), model=model, input_tokens=(usage.prompt_tokens or 0) - cached,
+                       output_tokens=usage.completion_tokens or 0, cache_read_tokens=cached,
+                       stop_reason={"length": "max_tokens", "stop": "end_turn"}.get(finish, finish), request_id=rid)
+        r.extra = {"provider_cost": None, "provider": None, "reasoning_tokens": 0, "timings": timings}
         return r
 
 

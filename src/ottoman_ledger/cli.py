@@ -81,7 +81,7 @@ def main(argv=None):
     g.add_argument("--model", required=True)
     g.add_argument("--sample", default="pilot")
     b = sub.add_parser("build")
-    b.add_argument("--model", required=True)
+    b.add_argument("--model", required=True, help="comma-separated: each record comes from the first model that has it")
     b.add_argument("--sample", default="pilot")
     b.add_argument("--out")
     c = sub.add_parser("compare")
@@ -143,8 +143,8 @@ def main(argv=None):
         recs = select(p, load_records(p), args.sample)
         places = []
         for r in recs:
-            f = p["ext"] / args.model / f"{r['record_id']}.json"
-            if f.exists():
+            f = next((f for m in args.model.split(",") if (f := p["ext"] / m / f"{r['record_id']}.json").exists()), None)
+            if f:
                 x = json.loads(f.read_text())
                 if x.get("extraction"):
                     places += [dict(pl, _court=r["volume_id"][:3]) for pl in x["extraction"]["places"]]
@@ -153,7 +153,8 @@ def main(argv=None):
         from .build import build_parquet
 
         out = Path(args.out) if args.out else p["out"] / f"ottoman_ledger_{args.sample}_{args.model}.parquet"
-        info = build_parquet(select(p, load_records(p), args.sample), load_volumes(p), p["ext"] / args.model, out, cfg, args.model)
+        info = build_parquet(select(p, load_records(p), args.sample), load_volumes(p),
+                             [p["ext"] / m for m in args.model.split(",")], out, cfg)
         print(json.dumps(info, indent=1))
     elif args.cmd == "compare":
         from .crossmodel import compare

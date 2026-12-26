@@ -80,6 +80,16 @@ with Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5; on those records Hy4 Flash agree
 document type for 87% of records and on persons, amount values and registration dates for 81-84%
 (agreement F1). Agreement is not accuracy.
 
+Register `glt090` was extracted with Google Gemma 4 26B-A4B (`google/gemma-4-26B-A4B-it`, full precision, vLLM on a rented
+GPU; `scripts/gpu_pod.py`). Decoding was constrained to the JSON schema and to Latin script. In a single request this model
+stopped after one event, so each record took two: first everything except the events, with a list of the acts in
+order, then exactly one event per listed act. Its habitual errors (misread years repeated in the
+translations, clipped date quotes, attesting witnesses entered as parties, status words used as event types) were
+corrected from the source by `scripts/curate_gemma.py`, and individual records by `scripts/gemma_hand_fixes.py`. Three records
+the model could not finish were read and structured directly from the transcription by Claude Opus 5.6
+(`scripts/hand_records.py`), which also rewrote the translations of seven others (`data/hand_records/translations.json`).
+`extraction_model` tells these records apart. The model comparison above does not cover Gemma.
+
 Key rules in the prompt: verbatim evidence for everything; no inferred gender / religion /
 occupation / relationship / identification; a strict epistemic status vocabulary (allegation,
 testimony, judicial finding, court order, imperial order, ...); one event per act and each amount

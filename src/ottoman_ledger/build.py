@@ -337,19 +337,19 @@ def _flat_date(row: dict, d: dict | None):
     })
 
 
-def build_parquet(records: list[dict], volumes: dict[str, dict], ext_dir: Path, out: Path, cfg: dict, model_name: str) -> dict:
+def build_parquet(records: list[dict], volumes: dict[str, dict], ext_dirs: list[Path], out: Path, cfg: dict) -> dict:
     gaz = Gazetteer.load()
     dups: dict[str, list[str]] = {}
-    dfile = ext_dir.parent.parent / "corpus" / "duplicates.json"
+    dfile = ext_dirs[0].parent.parent / "corpus" / "duplicates.json"
     if dfile.exists():
         for pr in json.loads(dfile.read_text()):
             dups.setdefault(pr["a"], []).append(pr["b"])
             dups.setdefault(pr["b"], []).append(pr["a"])
     rows = []
     for rec in records:
-        f = ext_dir / f"{rec['record_id']}.json"
-        res = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
-        rows.extend(build_rows(rec, volumes[rec["volume_id"]], res, gaz, model_name, dups))
+        f = next((f for d in ext_dirs if (f := d / f"{rec['record_id']}.json").exists()), None)
+        res = json.loads(f.read_text(encoding="utf-8")) if f else None
+        rows.extend(build_rows(rec, volumes[rec["volume_id"]], res, gaz, f.parent.name if f else ext_dirs[0].name, dups))
     cols = {name: [r.get(name) for r in rows] for name in SCHEMA.names}
     table = pa.table(cols, schema=SCHEMA)
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -61,7 +61,8 @@ def quality_summary(parquet: Path) -> str:
               f"as a place, and enum/schema fixes ({cur[2]} records, `curation (structural)` / `curation (schema repair)`)."]
     lines += ["", "On 79 records of a pilot sample drawn from all 100 registers, Hy4 Flash agreed with Claude Opus 5.5 on document "
               "type for 87% of records and on persons, amount values and registration dates for 81-84% (agreement F1). "
-              "Agreement is not accuracy."]
+              "Agreement is not accuracy. Register glt090 was extracted with a different model, Gemma 4 26B-A4B (three of its records by Claude Opus 5.6), "
+              "which that comparison does not cover; see `extraction_model`."]
     return "\n".join(lines)
 
 
@@ -70,7 +71,7 @@ def main():
     ap.add_argument("--parquet", required=True)
     ap.add_argument("--repo", required=True)
     ap.add_argument("--public", action="store_true")
-    ap.add_argument("--status", default="66 of 100 registers released")
+    ap.add_argument("--status", default="67 of 100 registers released")
     ap.add_argument("--release-notes", default="")
     a = ap.parse_args()
     from huggingface_hub import HfApi

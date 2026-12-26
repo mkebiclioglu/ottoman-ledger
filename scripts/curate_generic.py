@@ -11,6 +11,7 @@ Each change is logged in record_ambiguity_flags as 'curation (structural): ...'.
 Usage: python scripts/curate_generic.py <volume_id> ...
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -20,7 +21,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from ottoman_ledger.validate import CURRENCY_MAP, fold, supported  # noqa: E402
 
-D = ROOT / "work" / "extractions" / "hy4-flash"
+D = ROOT / "work" / "extractions" / os.environ.get("LEDGER_MODEL", "hy4-flash")
 
 
 def clean(x: dict, rec: dict, court_name: str) -> list[str]:

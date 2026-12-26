@@ -75,6 +75,35 @@ cache_write_per_mtok = 0.20
 max_tokens = 64000
 use_json_schema = false  # schema too large for constrained decoding; schema is in the prompt + Pydantic validation
 
+# Gemma 4 26B-A4B (bf16) on a rented A100 behind vLLM. Decoding is constrained to the extraction schema and to
+# Latin script. The endpoint changes with every pod, so its URL and key come from the environment.
+[models."gemma-4-26b-a4b"]
+provider = "openai_compatible"
+model = "gemma-4-26b-a4b"
+base_url_env = "POD_BASE_URL"
+api_key_env = "POD_API_KEY"
+stream = true
+timeout_s = 1800
+constrained = true
+extra_body = { temperature = 0.2, top_p = 0.95, chat_template_kwargs = { enable_thinking = false } }
+input_per_mtok = 0.0     # billed by GPU time, not by token
+output_per_mtok = 0.0
+use_json_schema = false
+max_tokens = 16000
+reminder = """
+---
+Before you answer, reread the record and check these points:
+- This time leave out `events`; they are asked for in a second step. Instead end with `acts_in_order`: a list of short \
+English strings naming every distinct act or statement in the text from beginning to end - the background a party narrates \
+(an earlier sale, loan, death, appointment), the proof of an agent's authority, each claim, each answer or denial, the demand \
+for evidence and its success or failure, each testimony, each oath or refusal, each acknowledgement, payment, release or \
+waiver, the finding, the order. Appearing in court and the closing registration formula are not acts of their own. A simple \
+deed has 1-4 acts, a lawsuit 4-9. A price list or an estate inventory is one act.
+- EVIDENCE: one continuous passage copied exactly from the transcription. Never join pieces with "..." and never paraphrase.
+- STATUS: list muslim, zimmi, convert, slave etc. only if a word in the text says so, and copy that word into status_evidence. Names, patronymics and titles are not evidence. The same holds for gender: cite the word in gender_evidence.
+- PERSONS: include everyone who acts or is mentioned in the text (neighbours, former owners, agents, relatives, officials), except those who appear only in the final witness list.
+"""
+
 # Example of a self-hosted / third-party OpenAI-compatible endpoint (untested in the pilot).
 [models."local-vllm"]
 provider = "openai_compatible"

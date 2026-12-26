@@ -488,6 +488,18 @@ def _parse_christian_era(hd: "HijriDate", f: str) -> bool:
 # Hand readings for slips the rules cannot settle: (volume start, folded expression) -> (year, note).
 # Checked against the register: a year after the register ends is not possible for a registration date.
 HAND_YEARS = {
+    (1073, "fi 13 sevval sene 10 73"):
+        (1073, "the editors' 'sene [10] 73'"),
+    (1073, "hurrire fil yevmis sadis aser min zilkadetis serife selase ve sebin ve elf"):
+        (1073, "'sene' left out before the year"),
+    (1073, "bin elli dokuz tarihi senesi sevvalilmukerreminin on besinci gununde"):
+        (1059, "'bin elli dokuz târihi senesi'"),
+    (1073, "bin yetmis iki senelerinde"):
+        (1072, "'bin yetmiş iki senelerinde', about that year"),
+    (1073, "bin yetmis tarihi senesinde"):
+        (1070, "'bin yetmiş târihi senesinde'"),
+    (1073, "4 saban min tarihil mezbur"):
+        (1073, "'of the said date': the year of the records before it"),
     (1138, 'fil yevmis sadis min muharremil haram li sene seba ve selasin ve elf'):
         (1137, "'mi’e' omitted from the year (1037 is a century before this 1138-1151 register); read as 1137"),
     (985, 'fi evasiti ramazanil mubarek sene hamse ve semanin ve elf'):

@@ -174,6 +174,16 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "abdullahagacamiiserifi|building|glt": {
+  "name": "Abdullah Ağa Câmi’-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "abdullahagacamii|building|glt": {
+  "name": "Abdullah Ağa Câmi’-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "abdullahaganinmenzilionunde|building|mah": {
   "name": "Abdullah Ağa’nın menzili önünde",
   "qid": null,
@@ -1115,6 +1125,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "aftun|village|glt": {
+  "name": "Aftun",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "afyonkarahisari|town|ist": {
   "n_candidates": 0,
   "name": "Afyon Karahisârı",
@@ -1544,6 +1559,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "agraf|nahiye|glt": {
+  "name": "Ağraf",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "agrasnamkasaba|town|usk": {
   "n_candidates": 0,
   "name": "Ağras nâm kasaba",
@@ -1873,6 +1893,11 @@
   "rule": "generic_type_not_searched"
  },
  "ahirkapi|landmark|eyp": {
+  "name": "Ahırkapı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "ahirkapi|landmark|glt": {
   "name": "Ahırkapı",
   "qid": null,
   "rule": "generic_type_not_searched"
@@ -2502,6 +2527,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "akcasehir|kaza|glt": {
+  "name": "Akçaşehir",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "akcasehir|kaza|usk": {
   "n_candidates": 6,
   "name": "Akçaşehir",
@@ -2917,6 +2947,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "akkoy|kaza|glt": {
+  "name": "Akköy",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "akkubbe|nahiye|rsm": {
   "n_candidates": 0,
   "name": "Akkubbe",
@@ -2927,6 +2962,11 @@
   "name": "Akmescid",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "akmescid|town|glt": {
+  "name": "Akmescid",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "aknahiye|nahiye|usk": {
   "n_candidates": 0,
@@ -3919,6 +3959,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "alapli|village|glt": {
+  "name": "Alaplı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "alasehirden|other": {
   "name": "Alaşehir’den",
   "qid": null,
@@ -4562,6 +4607,16 @@
   "qid": "Q109962093",
   "rule": "istanbul_index_unique"
  },
+ "aliviro|village|glt": {
+  "name": "Aliviro",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "ali|other": {
+  "name": "Ali",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "almus|village|ana": {
   "name": "Almus",
   "qid": null,
@@ -4735,6 +4790,11 @@
  },
  "altincivecubukcudukkanlaribeynleri|other": {
   "name": "altıncı ve çubukçu dükkânları beynleri",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "altinoluk|other": {
+  "name": "Altınoluk",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -5508,6 +5568,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "anadoluvilayeti|province": {
+  "name": "Anadolu vilâyet-i",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "anadoluyakasi|region": {
   "n_candidates": 1,
   "name": "Anadolu yakası",
@@ -5581,6 +5646,11 @@
  },
  "anarse|village|eyp": {
   "name": "Anarşe",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "anasra|village|glt": {
+  "name": "Anasra",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -6292,6 +6362,16 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "arabcamiiserifi|building|glt": {
+  "name": "Arab câmi’-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "arabcamii|building|glt": {
+  "name": "Arab câmi’i",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "arabcamii|mahalle|ahi": {
   "name": "Arab Câmi’i",
   "qid": null,
@@ -6663,6 +6743,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "arakli|village|glt": {
+  "name": "Araklı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "aralik|other": {
   "name": "Aralık",
   "qid": null,
@@ -7007,6 +7092,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "arnavudkoyu|village|glt": {
+  "name": "Arnavudköyü",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "arnavudkoyu|village|ist": {
   "name": "Arnavudköyü",
   "qid": null,
@@ -7018,6 +7108,11 @@
   "rule": "generic_type_not_searched"
  },
  "arnavudkoy|village|bsk": {
+  "name": "Arnavudköy",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "arnavudkoy|village|glt": {
   "name": "Arnavudköy",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -7093,6 +7188,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "arnavutkoyu|village|glt": {
+  "name": "Arnavutköyü",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "arnavut|village|eyp": {
   "description": "mahalle",
   "label_tr": "Arnavutköy",
@@ -7151,6 +7251,11 @@
   "name": "Arpacı Mescidi",
   "qid": "Q122706605",
   "rule": "istanbul_index_unique"
+ },
+ "arpaemini|mahalle|glt": {
+  "name": "Arpa Emîni",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "arpaemini|mahalle|rsm": {
   "name": "Arpa Emîni",
@@ -8711,6 +8816,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "avcilar|village|glt": {
+  "name": "Avcılar",
+  "qid": null,
+  "rule": "only_far_from_court"
+ },
  "avci|village|eyp": {
   "name": "Avcı",
   "qid": null,
@@ -8777,6 +8887,11 @@
   "rule": "unique_match_outside_istanbul"
  },
  "avniefendi|mahalle|evk": {
+  "name": "Avni Efendi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "avniefendi|mahalle|glt": {
   "name": "Avni Efendi",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -9519,6 +9634,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ayasofyaikebirvakfi|landmark|glt": {
+  "name": "Ayasofya-i kebîr vakfı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "ayasofyaikebirvakfi|other": {
   "name": "Ayasofya-i kebîr Vakfı",
   "qid": null,
@@ -10244,6 +10364,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ayazmaoglusefinesinde|other": {
+  "name": "Ayazma oğlu sefînesinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "ayazmaustundebeylikarazidentasliknammahal|other": {
   "name": "Ayazma üstünde beylik arâziden Taşlık nâm mahal",
   "qid": null,
@@ -10948,6 +11073,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "azapkapisi|landmark|glt": {
+  "name": "Azapkapısı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "azaplarhamami|building|rsm": {
   "description": "hammam",
   "label_tr": "Azebler Hamamı",
@@ -11000,8 +11130,18 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "azebkapisidahilindevakietmekcidukkanindasakin|other": {
+  "name": "Azebkapısı dâhilinde vâki’ etmekçi dükkânında sâkin",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "azebkapisidahilinde|other": {
   "name": "Azebkapısı dâhilinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "azebkapisiharicindevakibozahane|building|glt": {
+  "name": "Azebkapısı hâricinde vâki’ bozahâne",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -12687,6 +12827,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "bahcesaray|town|glt": {
+  "name": "Bahçesaray",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "bahcesinamhassabahce|other": {
   "name": "Bahçesi nâm hâssa bahçe",
   "qid": null,
@@ -13502,6 +13647,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "balatkapisiharicindevakiledelahali|other": {
+  "name": "Balatkapısı hâricinde vâki’ lede’l-ahâlî",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "balatkapisiharicinde|landmark|ist": {
   "name": "Balatkapısı hâricinde",
   "qid": null,
@@ -13778,6 +13928,11 @@
   "qid": "Q134615636",
   "rule": "istanbul_index_unique"
  },
+ "balcik|kaza|glt": {
+  "name": "Balçık",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "balcik|town|blt": {
   "n_candidates": 12,
   "name": "Balçık",
@@ -13976,6 +14131,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "baliklava|town|glt": {
+  "name": "Balıklava",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "balikliayazma|landmark|eyp": {
   "name": "Balıklı Ayazma",
   "qid": null,
@@ -14161,6 +14321,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "balikpazari|other": {
+  "name": "Balıkpazarı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "balikpazarsukunda|market|ist": {
   "name": "Balıkpazar sûkunda",
   "qid": null,
@@ -14233,6 +14398,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "balkapanikurbunda|other": {
+  "name": "Balkapanı kurbunda",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "balkapaninda|market|ist": {
   "name": "Bal Kapanında",
   "qid": null,
@@ -14295,6 +14465,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "baltacielhacaliodalari|building|glt": {
+  "name": "Baltacı el-Hâc Ali odaları",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "baltacihafizmehmedefendibagcesi|landmark|ist": {
   "name": "Baltacı Hâfız Mehmed Efendi Bağçesi",
   "qid": null,
@@ -14314,6 +14489,15 @@
   "name": "Balta Limanı’nda",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "baltalimani|other": {
+  "description": "mahalle",
+  "label_tr": "Baltalimanı",
+  "lat": 41.09444,
+  "lon": 29.04833,
+  "name": "Baltalimanı",
+  "qid": "Q4852587",
+  "rule": "istanbul_index_unique"
  },
  "baltaoglulimani|other": {
   "name": "Baltaoğlu Limanı",
@@ -14444,6 +14628,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "bandirma|town|glt": {
+  "name": "Bandırma",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "bandirma|town|ist": {
   "n_candidates": 12,
   "name": "Bandırma",
@@ -14557,6 +14746,11 @@
   "name": "Bartın?",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "bartin|town|glt": {
+  "name": "Bartın",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "bartin|town|usk": {
   "n_candidates": 8,
@@ -14846,6 +15040,11 @@
   "rule": "generic_type_not_searched"
  },
  "basmakcisuca|mahalle|bsk": {
+  "name": "Başmakçı Şücâ’",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "basmakcisuca|mahalle|glt": {
   "name": "Başmakçı Şücâ’",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -15654,6 +15853,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "bektasli|village|glt": {
+  "name": "Bektaşlı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "bektasli|village|usk": {
   "name": "Bektaşlı",
   "qid": null,
@@ -15890,6 +16094,11 @@
  },
  "belek|village|usk": {
   "name": "Belek",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "belenkaraagac|village|glt": {
+  "name": "Belen Karaağaç",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -16223,6 +16432,11 @@
   "name": "Benefşe",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "benefse|town|glt": {
+  "name": "Benefşe",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "benefse|village|eyp": {
   "name": "Benefşe",
@@ -16841,6 +17055,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "besiktaskasabasimahallatindansinanpasa|town|glt": {
+  "name": "Beşiktaş kasabası mahallâtından Sinan Paşa",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "besiktaskasabasina|town|dpm": {
   "n_candidates": 0,
   "name": "Beşiktaş kasabasına",
@@ -17024,6 +17243,15 @@
   "rule": "historic_town:istanbul_index_unique"
  },
  "besiktas|nahiye|bsk": {
+  "description": "city, town, district of Turkey",
+  "label_tr": "Beşiktaş",
+  "lat": 41.07528,
+  "lon": 29.0275,
+  "name": "Beşiktaş",
+  "qid": "Q459495",
+  "rule": "historic_town:istanbul_index_unique"
+ },
+ "besiktas|nahiye|glt": {
   "description": "city, town, district of Turkey",
   "label_tr": "Beşiktaş",
   "lat": 41.07528,
@@ -17966,6 +18194,11 @@
   "name": "Beyşehri",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "beysehri|kaza|glt": {
+  "name": "Beyşehri",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "beysehri|kaza|usk": {
   "n_candidates": 0,
@@ -19688,6 +19921,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "bolaman|kaza|glt": {
+  "name": "Bolaman",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "bolayirkurbundederyayuzunde|other": {
   "name": "Bolayır kurbünde derya yüzünde",
   "qid": null,
@@ -20402,6 +20640,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "bozacisokagi|other": {
+  "name": "Bozacı sokağı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "bozahane|building|ahi": {
   "name": "bozahâne",
   "qid": null,
@@ -20763,6 +21006,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "bulaman|kaza|glt": {
+  "name": "Bulaman",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "bulbulderesibostani|other": {
   "name": "Bülbülderesi Bostanı",
   "qid": null,
@@ -20912,6 +21160,15 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "bulgurlu|mahalle|ahi": {
+  "description": "mahalle",
+  "label_tr": "Bulgurlu",
+  "lat": 41.01672,
+  "lon": 29.07685,
+  "name": "Bulgurlu",
+  "qid": "Q6085494",
+  "rule": "istanbul_index_unique"
+ },
+ "bulgurlu|mahalle|glt": {
   "description": "mahalle",
   "label_tr": "Bulgurlu",
   "lat": 41.01672,
@@ -21121,6 +21378,15 @@
   "qid": "Q6043285",
   "rule": "curated_alias:pinned"
  },
+ "burgaz|village|glt": {
+  "description": "Burgazada (pinned by hand)",
+  "label_tr": "Burgazada",
+  "lat": 40.88028,
+  "lon": 29.06855,
+  "name": "Burgaz",
+  "qid": "Q6043285",
+  "rule": "curated_alias:pinned"
+ },
  "burgoskaryesinde|village|eyp": {
   "name": "Burgos karyesinde",
   "qid": null,
@@ -21182,6 +21448,11 @@
   "rule": "no_exact_settlement_match"
  },
  "burgos|village|eyp": {
+  "name": "Burgos",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "burgos|village|glt": {
   "name": "Burgos",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -21904,6 +22175,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "buyukkoy|village|glt": {
+  "name": "Büyükköy",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "buyukkoy|village|usk": {
   "name": "Büyük köy",
   "qid": null,
@@ -21936,6 +22212,11 @@
  },
  "buyuklanka|mahalle|ist": {
   "name": "Büyüklanka",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "buyukmaltepe|village|glt": {
+  "name": "Büyük Maltepe",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -21981,6 +22262,11 @@
   "name": "büyük yol",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "buyuk|village|glt": {
+  "name": "Büyük",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "buyutunda|building|ist": {
   "name": "büyûtunda",
@@ -22260,6 +22546,16 @@
   "qid": "Q5055608",
   "rule": "istanbul_index_unique"
  },
+ "cagalzadebahcesi|building|glt": {
+  "name": "Cağalzâde bahçesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "cagalzadeparesi|other": {
+  "name": "Cağalzâde Pâresi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "cagalzadesarayikurbunda|landmark|ist": {
   "name": "Cağalzâde sarayı kurbunda",
   "qid": null,
@@ -22407,6 +22703,11 @@
  },
  "cakiraga|mahalle|rsm": {
   "name": "Çakır Ağa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "cakirbaba|mahalle|glt": {
+  "name": "Çakır Baba",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -24966,6 +25267,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "cebealikapisi|landmark|glt": {
+  "name": "Cebealikapısı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "cebealikapisi|landmark|ist": {
   "name": "Cebealikapısı",
   "qid": null,
@@ -26845,6 +27151,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "cezireilimni|other": {
+  "name": "Cezîre-i Limni",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "cezireimalta|other": {
   "name": "cezîre-i Malta",
   "qid": null,
@@ -26889,6 +27200,11 @@
   "name": "Cezîre-i Midilli",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "cezireimidilli|province": {
+  "name": "cezîre-i Midilli",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "cezireimidilli|region": {
   "n_candidates": 0,
@@ -26939,6 +27255,21 @@
   "name": "Cezîre-i Mora",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "cezireiparos|other": {
+  "name": "Cezîre-i Paros",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "cezireipatnoz|other": {
+  "name": "Cezîre-i Patnoz",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "cezireisakiz|other": {
+  "name": "cezîre-i Sakız",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "cezireisurhvetevabii|other": {
   "name": "cezîre-i Surh ve tevâbi’i",
@@ -27147,6 +27478,11 @@
   "name": "Cidde",
   "qid": "Q374365",
   "rule": "unique_match_outside_istanbul"
+ },
+ "cide|kaza|glt": {
+  "name": "Cide",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "cide|village|usk": {
   "name": "Cide",
@@ -27591,6 +27927,11 @@
   "name": "Çingene",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "cingene|town|glt": {
+  "name": "Çingene",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "cingiraklidegirmen|building|ist": {
   "name": "Çıngıraklı değirmen",
@@ -28495,6 +28836,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "corum|kaza|glt": {
+  "name": "Çorum",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "corum|kaza|usk": {
   "n_candidates": 11,
   "name": "Çorum",
@@ -28807,6 +29153,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "cukurcami|mahalle|glt": {
+  "name": "Çukur Câmi’",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "cukurcayir|landmark|rsm": {
   "name": "Çukur çayır",
   "qid": null,
@@ -28872,6 +29223,15 @@
   "name": "Çukurçeşme",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "cukurcuma|mahalle|glt": {
+  "description": "quarter",
+  "label_tr": "Çukurcuma",
+  "lat": 41.03163,
+  "lon": 28.98055,
+  "name": "Çukurcuma",
+  "qid": "Q6079589",
+  "rule": "istanbul_index_unique"
  },
  "cukurhamamicivarindavakihane|building|ist": {
   "name": "Çukur Hamamı civârında vâkı’ hâne",
@@ -28953,6 +29313,11 @@
  },
  "cukurmahalle|mahalle|ist": {
   "name": "Çukur mahalle",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "cukurmescid|mahalle|glt": {
+  "name": "Çukurmescid",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -29686,6 +30051,11 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "darica|village|bab": {
+  "name": "Darıca",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "darica|village|glt": {
   "name": "Darıca",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -31107,6 +31477,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "daye|village|glt": {
+  "name": "Daye",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "dazkiri|kaza|ana": {
   "description": "district in Afyonkarahisar Province, Turkey Afyonkarahisar ilçesi",
   "label_tr": "Dazkırı",
@@ -31818,6 +32193,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "delvinekazasinatabikamatise|village|glt": {
+  "name": "Delvine kazâsına tâbi’ Kamatişe",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "delvinekazasina|kaza|ana": {
   "n_candidates": 0,
   "name": "Delvine kazâsına",
@@ -31864,6 +32244,11 @@
   "name": "Delvine",
   "qid": "Q372872",
   "rule": "unique_match_outside_istanbul"
+ },
+ "delvine|kaza|glt": {
+  "name": "Delvine",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "delvine|sancak": {
   "description": "town in Vlorë County, southern Albania Arnavutluk'ta kent",
@@ -35272,6 +35657,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "divrigi|kaza|glt": {
+  "name": "Divriği",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "divrigi|kaza|ist": {
   "n_candidates": 12,
   "name": "Divriği",
@@ -36386,6 +36776,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "dudlu|village|glt": {
+  "name": "Dudlu",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "dudulliikucuktabiimmezbur|village|usk": {
   "name": "Dudullı-i küçük tâbi’-i m. [mezbûr]",
   "qid": null,
@@ -36802,6 +37197,11 @@
   "name": "Dumanderesi nâm nehir",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "durak|village|glt": {
+  "name": "Durak",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "duraliler|village|tph": {
   "name": "Duraliler",
@@ -37596,6 +37996,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ebieyyubelensari|region": {
+  "name": "Ebî Eyyûb el-Ensârî",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "ebieyyubelensari|town|eyp": {
   "n_candidates": 0,
   "name": "Ebî Eyyûb el-Ensârî",
@@ -37625,6 +38030,11 @@
   "name": "Ebî Eyyûb Ensârî -radıye anhü Rabbühü’l-Bârî-",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "ebieyyubensari|landmark|glt": {
+  "name": "Ebî Eyyûb Ensârî",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "ebieyyubensari|town|has": {
   "n_candidates": 0,
@@ -38001,6 +38411,11 @@
   "name": "Ebulfeth ve’l-megāzî Sultân Mehmed Han Gāzi medârisinden biri",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "ebulhayr|kaza|glt": {
+  "name": "Ebülhayr",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "ebulvefa|mahalle|ist": {
   "name": "Ebulvefa",
@@ -38810,6 +39225,11 @@
   "qid": "Q43387",
   "rule": "curated_alias:pinned"
  },
+ "edremidiskelesi|landmark|glt": {
+  "name": "Edremid iskelesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "edremidkasabasinda|town|blt": {
   "n_candidates": 0,
   "name": "Edremid kasabasında",
@@ -38827,6 +39247,11 @@
   "name": "Edremid",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "edremid|kaza|glt": {
+  "name": "Edremid",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "edremid|kaza|ist": {
   "n_candidates": 0,
@@ -39791,6 +40216,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "elhacaga|mahalle|glt": {
+  "name": "el-Hâc Ağa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "elhacahmedbodrumunda|other": {
   "name": "el-Hâc Ahmed bodrumunda",
   "qid": null,
@@ -39827,6 +40257,11 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "elhacali|mahalle|eyp": {
+  "name": "el-Hâc Ali",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "elhacali|mahalle|glt": {
   "name": "el-Hâc Ali",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -40106,6 +40541,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "elhachuseyin|mahalle|glt": {
+  "name": "el-Hâc Hüseyin",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "elhachuseyin|mahalle|ist": {
   "name": "el-Hâc Hüseyin",
   "qid": null,
@@ -40315,6 +40755,11 @@
   "name": "el-Hâc Mehmed oğlu havlusu",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "elhacmehmed|mahalle|glt": {
+  "name": "el-Hâc Mehmed",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "elhacmehmed|mahalle|has": {
   "name": "el-Hâc Mehmed",
@@ -41339,6 +41784,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "emirserif|mahalle|glt": {
+  "name": "Emir Şerif",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "emirsinan|mahalle|rsm": {
   "name": "Emir Sinan",
   "qid": null,
@@ -41650,6 +42100,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "eregli|kaza|glt": {
+  "name": "Ereğli",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "eregli|kaza|mah": {
   "n_candidates": 11,
   "name": "Ereğli",
@@ -41721,6 +42176,11 @@
   "name": "Ereğli",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "eregli|town|glt": {
+  "name": "Ereğli",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "eregli|town|ist": {
   "n_candidates": 11,
@@ -42680,6 +43140,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "eskine|village|glt": {
+  "name": "Eşkine",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "eskinisancimahallesinden|mahalle|rsm": {
   "name": "Eski Nişancı mahallesinden",
   "qid": null,
@@ -43582,6 +44047,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "eyaletitrabzon|province": {
+  "name": "Eyâlet-i Trabzon",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "eyaletivan|province": {
   "n_candidates": 0,
   "name": "eyâlet-i Van",
@@ -44300,6 +44770,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "ezine|kaza|glt": {
+  "name": "Ezine",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "ezine|town|rsm": {
   "n_candidates": 9,
   "name": "Ezine",
@@ -44314,6 +44789,11 @@
  },
  "ezirinsinamidigermelikserif|village|evk": {
   "name": "Ezirinsi nâm-ı diğer Melikşerîf",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "ezmeragda|mahalle|glt": {
+  "name": "Ezmerağda",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -44404,6 +44884,11 @@
  },
  "farankasta|village|eyp": {
   "name": "Farankasta",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "farfara|mahalle|glt": {
+  "name": "Farfara",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -44626,6 +45111,11 @@
   "name": "Fena[r]",
   "qid": null,
   "rule": "reviewed_no_reliable_match"
+ },
+ "fenayidede|mahalle|glt": {
+  "name": "Fenâyî Dede",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "fenayidede|mahalle|ist": {
   "name": "Fenâyî Dede",
@@ -45352,6 +45842,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "filyoz|kaza|glt": {
+  "name": "Filyoz",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "filyoz|other": {
   "name": "Filyoz",
   "qid": null,
@@ -45954,8 +46449,18 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "frenkkilisesiarsasi|landmark|glt": {
+  "name": "Frenk kilisesi arsası",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "frenkkilisesikurbunda|landmark|eyp": {
   "name": "Frenk kilisesi kurbunda",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "frenkkilisesi|building|glt": {
+  "name": "Frenk kilisesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -46022,6 +46527,11 @@
   "name": "gāib-i mezbûr taşçı kârhânesi",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "galataalacamescid|mahalle|glt": {
+  "name": "Galata Alaca Mescid",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "galataamalindenkasabaikasimpasadakertehoryedemeklemarufmahalle|mahalle|eyp": {
   "name": "Galata a’mâlinden kasaba-i Kasımpaşa’da Kertehorye demekle ma’rûf mahalle",
@@ -46256,6 +46766,36 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "galatadahilindecamiikebir|mahalle|glt": {
+  "name": "Galata dâhilinde Câmi’-i Kebîr",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "galatadahilindeemekyemez|mahalle|glt": {
+  "name": "Galata dâhilinde Emekyemez",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "galatadahilindeokcumusamahallindevakisalihahatunbtabdullahnamhatununsakinoldugumulkmenzil|mahalle|glt": {
+  "name": "Galata dâhilinde Okçumusa mahallinde vâki’ Sâliha Hâtun bt. Abdullah nâm hâtunun sâkin olduğu mülk menzil",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "galatadahilindesultanbayezid|mahalle|glt": {
+  "name": "Galata dâhilinde Sultan Bayezid",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "galatadahilindevakielhacama|mahalle|glt": {
+  "name": "Galata dâhilinde vâki’ el-Hâc A’mâ",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "galatadahilindeyolcuzade|mahalle|glt": {
+  "name": "Galata dâhilinde Yolcuzâde",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "galatadahilinde|city": {
   "n_candidates": 0,
   "name": "Galata dâhilinde",
@@ -46384,6 +46924,11 @@
   "name": "Galata’da Odunkapı kurbünde",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "galatadasahkulu|mahalle|glt": {
+  "name": "Galata’da Şahkulu",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "galatadasahnisultani|other": {
   "name": "Galata’da sahn-ı sultânî",
@@ -46756,6 +47301,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "galataharicindesantamarika|mahalle|glt": {
+  "name": "Galata hâricinde Santa Marika",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "galataharicindesarilutfu|mahalle|glt": {
   "name": "Galata hâricinde Sarı Lütfü",
   "qid": null,
@@ -46793,6 +47343,11 @@
  },
  "galataharicindevakicihangir|mahalle|glt": {
   "name": "Galata hâricinde vâki’ Cihangir",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "galataharicindevakielhacmemi|mahalle|glt": {
+  "name": "Galata hâricinde vâki’ el-Hâc Memi",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -46884,6 +47439,16 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "galatahisniebvabindanazebkapisiharicinde|other": {
+  "name": "Galata hısnı ebvâbından Azebkapısı hâricinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "galatahisniebvabindanazebkapisikurbunda|town|glt": {
+  "name": "Galata hısnı ebvâbından Azebkapısı kurbunda",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "galatahisniebvabindanbalikpazarikapisiharicinde|other": {
   "name": "Galata hısnı ebvâbından Balıkpazarı Kapısı hâricinde",
   "qid": null,
@@ -46915,10 +47480,20 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "galatahisniebvabindankulekapisi|landmark|glt": {
+  "name": "Galata hısnı ebvâbından Kulekapısı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "galatahisniebvabindankurkcukapisikurbunde|other": {
   "name": "Galata hısnı ebvâbından Kürkçükapısı kurbünde",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "galatahisniebvabindanyagkapanikapisiharicindevakidukkanda|town|glt": {
+  "name": "Galata hısnı ebvâbından Yağkapanıkapısı hâricinde vâki’ dükkânda",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "galatahisniebvanindanbalikpazarikapisi|landmark|glt": {
   "name": "Galata hısnı ebvânından Balıkpazarı Kapısı",
@@ -47097,6 +47672,16 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "galatamahallatindanalacamescid|mahalle|glt": {
+  "name": "Galata mahallâtından Alaca Mescid",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "galatamahallatindancamiikebir|mahalle|glt": {
+  "name": "Galata mahallâtından Câmi’-i Kebîr",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "galatamahallatindanelhacama|mahalle|glt": {
   "name": "Galata mahallâtından el-Hâc A’mâ",
   "qid": null,
@@ -47114,6 +47699,11 @@
  },
  "galatamahallatindankaramustafapasa|mahalle|bab": {
   "name": "Galata mahallâtından Kara Mustafa Paşa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "galatamahallatindankatibmustafa|mahalle|glt": {
+  "name": "Galata mahallâtından Kâtib Mustafa",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -47157,6 +47747,11 @@
   "name": "Galata mahallâtından",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "galatamahallatindan|town|glt": {
+  "name": "Galata mahallâtından",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "galatamahallatindasahsuvar|mahalle|blt": {
   "name": "Galata mahallâtında Şahsuvâr",
@@ -47295,6 +47890,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "galatamuzafatindan|town|glt": {
+  "name": "Galata müzâfâtından",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "galatamuzafati|other": {
   "name": "Galata müzâfâtı",
   "qid": null,
@@ -47385,6 +47985,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "galatasaray|town|glt": {
+  "name": "Galatasaray",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "galatasicillatina|other": {
   "name": "Galata sicillâtına",
   "qid": null,
@@ -47422,6 +48027,11 @@
   "name": "Galata tevâbi’inden kasaba-i Tophâne",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "galatatevabiindenkasimpasamahallatindankadimahmud|mahalle|glt": {
+  "name": "Galata tevâbi’inden Kasımpaşa mahallâtından Kadı Mahmud",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "galatatevabiindenkasimpasa|mahalle|glt": {
   "name": "Galata tevâbi’inden Kasımpaşa",
@@ -47906,6 +48516,15 @@
   "qid": "Q501817",
   "rule": "historic_town:istanbul_index_unique"
  },
+ "galata|mahalle|glt": {
+  "description": "quarter",
+  "label_tr": "Galata",
+  "lat": 41.02278,
+  "lon": 28.97361,
+  "name": "Galata",
+  "qid": "Q501817",
+  "rule": "historic_town:istanbul_index_unique"
+ },
  "galata|mahalle|ist": {
   "description": "quarter",
   "label_tr": "Galata",
@@ -47923,6 +48542,15 @@
   "name": "Galata",
   "qid": "Q501817",
   "rule": "istanbul_index_unique"
+ },
+ "galata|province": {
+  "description": "quarter",
+  "label_tr": "Galata",
+  "lat": 41.02278,
+  "lon": 28.97361,
+  "name": "Galata",
+  "qid": "Q501817",
+  "rule": "historic_town:istanbul_index_unique"
  },
  "galata|region": {
   "description": "quarter",
@@ -48376,6 +49004,11 @@
  },
  "gedikpasakolu|other": {
   "name": "Gedikpaşa kolu",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "gedikpasakurbunda|other": {
+  "name": "Gedikpaşa kurbunda",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -48899,6 +49532,11 @@
   "name": "Gekvize",
   "qid": "Q206116",
   "rule": "curated_alias:unique_or_dominant_match"
+ },
+ "gelcoz|village|glt": {
+  "name": "Gelcoz",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "geldiklan|nahiye|ana": {
   "n_candidates": 0,
@@ -49612,11 +50250,21 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "ginolu|kaza|glt": {
+  "name": "Ginolu",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "girdikannahiyesinde|nahiye|bab": {
   "n_candidates": 0,
   "name": "Girdikân nâhiyesinde",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "giresuniskelesi|landmark|glt": {
+  "name": "Giresun iskelesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "giresunkazasinda|town|ana": {
   "n_candidates": 0,
@@ -49629,11 +50277,26 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "giresunnamkasaba|town|glt": {
+  "name": "Giresun nâm kasaba",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "giresun|kaza|ahi": {
   "n_candidates": 11,
   "name": "Giresun",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "giresun|kaza|glt": {
+  "name": "Giresun",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
+ "giresun|town|glt": {
+  "name": "Giresun",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "giresun|town|ist": {
   "n_candidates": 11,
@@ -49734,6 +50397,11 @@
   "name": "Göçeri nâm karyeden",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "goci|kaza|glt": {
+  "name": "Göçi",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "gocukazasina|kaza|glt": {
   "n_candidates": 0,
@@ -50075,6 +50743,11 @@
   "name": "Gönye",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "gonye|town|glt": {
+  "name": "Gönye",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "gorakaryesinde|village|dpm": {
   "name": "Gora karyesinde",
@@ -50929,6 +51602,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "gumus|village|glt": {
+  "name": "Gümüş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "guncudivani|other": {
   "name": "Güncü Dîvânı",
   "qid": null,
@@ -50999,6 +51677,11 @@
   "name": "günün …?",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "gunyuzu|kaza|glt": {
+  "name": "Günyüzü",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "gunyuzu|kaza|rsm": {
   "n_candidates": 8,
@@ -51476,6 +52159,11 @@
   "name": "Hâce Paşa",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "haceriesved|landmark|glt": {
+  "name": "Hacer-i esved",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "haceturgud|mahalle|rsm": {
   "name": "Hâce Turgud",
@@ -52230,6 +52918,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "hadikaisultani|landmark|glt": {
+  "name": "Hadîka-i sultânî",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "hadikaisultani|other": {
   "name": "hadîka-i sultânî",
   "qid": null,
@@ -52356,6 +53049,11 @@
  },
  "hafizpasamimarsinan|mahalle|dpm": {
   "name": "Hafız Paşa Mi’mâr Sinan",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "hafizpasa|mahalle|glt": {
+  "name": "Hâfız Paşa",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -53503,6 +54201,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "hani|other": {
+  "name": "Hani",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "hankah|building|rsm": {
   "name": "hânkāh",
   "qid": null,
@@ -54596,6 +55299,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "hasanisik|village|glt": {
+  "name": "Hasan Işık",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "hasankeyf|village|ana": {
   "name": "Hasankeyf",
   "qid": null,
@@ -54928,6 +55636,11 @@
  },
  "hasiriskelesindevakimirituzanbari|building|krt": {
   "name": "Hasır iskelesinde vâki’ mîrî tuz anbarı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "hasiriskelesinde|landmark|glt": {
+  "name": "Hasır iskelesinde",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -56082,6 +56795,11 @@
  },
  "hatuniye|mahalle|blt": {
   "name": "hatuniye",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "hatuniye|mahalle|glt": {
+  "name": "Hâtuniye",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -57947,6 +58665,11 @@
   "name": "Haydar Ağa suyu",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "haydaraga|mahalle|glt": {
+  "name": "Haydar Ağa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "haydarcavusfirini|building|has": {
   "name": "Haydar Çavuş Fırını",
@@ -61126,6 +61849,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "hirsova|kaza|glt": {
+  "name": "Hırsova",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "hirsova|other": {
   "name": "Hırsova",
   "qid": null,
@@ -61587,6 +62315,11 @@
  },
  "hizirilyaskenisesinden|building|ahi": {
   "name": "Hızırilyas kenîsesinden",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "hizirilyaskilisesi|building|glt": {
+  "name": "Hızır İlyas kilisesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -62539,6 +63272,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "hora|village|glt": {
+  "name": "Hora",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "horhorcesmesi|landmark|ist": {
   "description": "fountain",
   "label_tr": "Horhor Çeşmesi (Kırma Tulumba Sokağı)",
@@ -62661,6 +63399,11 @@
   "name": "Hoşalay kazâsına",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "hosalay|kaza|glt": {
+  "name": "Hoşalay",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "hosalay|kaza|usk": {
   "n_candidates": 0,
@@ -63259,6 +64002,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ibadullah|mahalle|glt": {
+  "name": "İbadullah",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "ibic|village|ahi": {
   "name": "İbiç",
   "qid": null,
@@ -63675,6 +64423,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ibrahim|other": {
+  "name": "İbrahim",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "ibrailde|town|ist": {
   "n_candidates": 0,
   "name": "İbrail’de",
@@ -63757,6 +64510,11 @@
   "name": "İçika",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "icmeler|village|glt": {
+  "name": "İçmeler",
+  "qid": null,
+  "rule": "only_far_from_court"
  },
  "idriskoskudemeklemarufemesire|landmark|eyp": {
   "name": "İdris Köşkü demekle ma’rûfe mesîre",
@@ -65125,6 +65883,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "isadivani|mahalle|glt": {
+  "name": "İsa Divanı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "isakapisi|other": {
   "name": "İsakapısı",
   "qid": null,
@@ -65360,6 +66123,11 @@
  },
  "iskalya|mahalle|rsm": {
   "name": "İskalya",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "iskamya|village|glt": {
+  "name": "İskamya",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -66638,6 +67406,15 @@
   "qid": "Q178385",
   "rule": "unique_match_outside_istanbul"
  },
+ "ismailagacamii|building|glt": {
+  "description": "mosque, historic building",
+  "label_tr": "İsmailağa Camii",
+  "lat": 41.02679,
+  "lon": 28.94786,
+  "name": "İsmail Ağa câmi’i",
+  "qid": "Q31192524",
+  "rule": "istanbul_index_unique"
+ },
  "ismailagacamii|mahalle|rsm": {
   "name": "İsmail Ağa câmii",
   "qid": null,
@@ -66906,6 +67683,11 @@
  },
  "istadivyanitarlasina|landmark|eyp": {
   "name": "İstadi v. Yani tarlasına",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "istamahya|other": {
+  "name": "İstamahya",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -70840,6 +71622,15 @@
   "qid": "Q406",
   "rule": "curated_alias:pinned"
  },
+ "istanbul|mahalle|glt": {
+  "description": "megacity, port city, big city",
+  "label_tr": "İstanbul",
+  "lat": 41.01,
+  "lon": 28.96028,
+  "name": "İstanbul",
+  "qid": "Q406",
+  "rule": "curated_alias:istanbul_index_unique"
+ },
  "istanbul|mahalle|usk": {
   "description": "megacity, port city, big city",
   "label_tr": "İstanbul",
@@ -70893,6 +71684,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "istankoy|town|glt": {
+  "name": "İstanköy",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "istanos|town|ana": {
   "n_candidates": 2,
   "name": "İstanos",
@@ -70932,6 +71728,11 @@
   "name": "İstarova",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "istarova|kaza|glt": {
+  "name": "İstarova",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "istarova|village|eyp": {
   "name": "Istarova",
@@ -71605,6 +72406,11 @@
   "qid": "Q129649",
   "rule": "curated_alias:unique_or_dominant_match"
  },
+ "izmid|town|glt": {
+  "name": "İzmid",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "izmircanibinde|region": {
   "n_candidates": 0,
   "name": "İzmir cânibinde",
@@ -71787,6 +72593,11 @@
   "name": "İzmir",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "izmitmahallatindanruslar|mahalle|glt": {
+  "name": "İzmit mahallâtından Ruslar",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "izmit|town|has": {
   "n_candidates": 10,
@@ -72399,7 +73210,17 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kabasakalsinanagacamii|building|glt": {
+  "name": "Kabasakal Sinan Ağa câmi’i",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kabasakalsinanaga|mahalle|bab": {
+  "name": "Kabasakal Sinan Ağa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "kabasakalsinanaga|mahalle|glt": {
   "name": "Kabasakal Sinan Ağa",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -73541,6 +74362,15 @@
   "qid": "Q284489",
   "rule": "istanbul_index_unique"
  },
+ "kagithane|town|glt": {
+  "description": "town, district of Turkey, municipality of Turkey",
+  "label_tr": "Kağıthane",
+  "lat": 41.08611,
+  "lon": 28.98056,
+  "name": "Kağıthâne",
+  "qid": "Q284489",
+  "rule": "istanbul_index_unique"
+ },
  "kagithane|village|eyp": {
   "description": "town, district of Turkey, municipality of Turkey",
   "label_tr": "Kağıthane",
@@ -73710,6 +74540,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kalafatyeri|landmark|glt": {
+  "name": "Kalafatyeri",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kalafatyeri|mahalle|ist": {
   "name": "Kalafatyeri",
   "qid": null,
@@ -73750,6 +74585,11 @@
   "name": "Kal’a-i Boğazkesen",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kalaibogazkesen|town|glt": {
+  "name": "kal’a-i Boğazkesen",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "kalaiegreden|other": {
   "name": "kal’a-i Eğre’den",
@@ -75590,6 +76430,11 @@
   "qid": "Q3780284",
   "rule": "unique_match_outside_istanbul"
  },
+ "kapidagi|nahiye|glt": {
+  "name": "Kapıdağı",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "kapidagi|nahiye|has": {
   "description": "tombolo in Balıkesir Province, northwestern Turkey",
   "label_tr": "Kapıdağ Yarımadası",
@@ -75931,6 +76776,11 @@
   "name": "Kara Âmid",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "karabagi|village|glt": {
+  "name": "Karabağı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "karabagtabirolunuryaylak|other": {
   "name": "Karabağ ta’bîr olunur yaylak",
@@ -76726,6 +77576,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "karahisarisarki|province": {
+  "name": "Karahisâr-ı Şarkī",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "karahisarisarki|sancak": {
   "description": "district and town in Giresun, Turkey Türkiye'de bir ilçe",
   "label_tr": "Şebinkarahisar",
@@ -77000,6 +77855,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "karakoyiskelesinde|landmark|glt": {
+  "name": "Karaköy iskelesinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "karakoyiskelesisokagi|other": {
   "name": "Karaköy iskelesi sokağı",
   "qid": null,
@@ -77029,6 +77889,16 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "karakoykapisikurbundasultanbayezid|mahalle|glt": {
+  "name": "Karaköykapısı kurbunda Sultan Bayezid",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "karakoykapisikurbunda|other": {
+  "name": "Karaköykapısı kurbunda",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "karakoykapisinda|landmark|ist": {
   "name": "Karaköy Kapısı’nda",
   "qid": null,
@@ -77036,6 +77906,11 @@
  },
  "karakoykapisinda|other": {
   "name": "Karaköykapısı’nda",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "karakoykapisisukundavakifirinda|building|glt": {
+  "name": "Karaköykapısı sûkunda vâki’ fırında",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -77071,6 +77946,11 @@
  },
  "karakoykarsisinda|landmark|glt": {
   "name": "Karaköy karşısında",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "karakoykurbunda|other": {
+  "name": "Karaköy kurbunda",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -77599,6 +78479,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "karamustafapasacamiiserifi|building|glt": {
+  "name": "Kara Mustafa Paşa câmi’-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "karamustafapasamahallesinde|mahalle|ksm": {
   "name": "Kara Mustafa Paşa mahâllesinde",
   "qid": null,
@@ -77613,6 +78498,11 @@
   "name": "Kara Mustafa Paşa Vakfı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "karamustafapasa|mahalle|glt": {
+  "name": "Kara Mustafa Paşa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "karamustafapasa|other": {
   "name": "Karamustafapaşa",
@@ -77854,6 +78744,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "karayanibahcesi|landmark|glt": {
+  "name": "Kara Yani bahçesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "karayanikurasi|village|mpm": {
   "name": "Karayani kurâsı",
   "qid": null,
@@ -77868,6 +78763,11 @@
   "name": "karaya",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "karayuk|village|glt": {
+  "name": "Karayük",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "karayunusyolu|other": {
   "name": "Karayunus yolu",
@@ -78746,6 +79646,11 @@
   "qid": null,
   "rule": "only_far_from_court"
  },
+ "kartal|village|glt": {
+  "name": "Kartal",
+  "qid": null,
+  "rule": "only_far_from_court"
+ },
  "kartal|village|krt": {
   "description": "town, district of Turkey, municipality of Turkey",
   "label_tr": "Kartal",
@@ -79469,6 +80374,11 @@
   "name": "Kasâb Anaştaş v. İstefan’ın kasâb dükkânı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kasabata|town|glt": {
+  "name": "kasabâta",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "kasabatiahyolu|town|glt": {
   "n_candidates": 0,
@@ -81116,6 +82026,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kavarna|village|glt": {
+  "name": "Kavarna",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kavascilarmahallesinde|mahalle|ahi": {
   "name": "Kavascılar Mahallesi’nde",
   "qid": null,
@@ -81677,6 +82592,11 @@
   "name": "Kazancıbaşı odalarında",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kazancibasi|mahalle|glt": {
+  "name": "Kazancıbaşı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "kazancilarda|other": {
   "name": "Kazancılar’da",
@@ -82967,6 +83887,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kemahkalasi|town|glt": {
+  "name": "Kemah kal’ası",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "kemahli|other": {
   "name": "Kemahlı",
   "qid": null,
@@ -83493,6 +84418,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kepenekci|mahalle|glt": {
+  "name": "Kepenekçi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kepenkcimahallesinden|mahalle|rsm": {
   "name": "Kepenkci mahallesinden",
   "qid": null,
@@ -83854,6 +84784,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kesmekoy|village|glt": {
+  "name": "Kesmeköy",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kesme|village|ist": {
   "name": "Kesme",
   "qid": null,
@@ -83976,6 +84911,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kes|village|glt": {
+  "name": "Keş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "ketancilerbasi|other": {
   "name": "Ketâncilerbaşı",
   "qid": null,
@@ -83995,6 +84935,11 @@
   "name": "Ketehorya nâm mahal",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "ketehorya|mahalle|glt": {
+  "name": "Ketehorya",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "ketehorya|other": {
   "name": "Ketehorya",
@@ -84120,6 +85065,11 @@
  },
  "keydiseydiomer|mahalle|blt": {
   "name": "Keydi [Seydî] Ömer",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "keyfcukuru|village|glt": {
+  "name": "Keyfçukuru",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -84616,6 +85566,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "kilis|town|glt": {
+  "name": "Kilis",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "kilis|town|rsm": {
   "n_candidates": 5,
   "name": "Kilis",
@@ -84626,6 +85581,11 @@
   "name": "Kili",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kili|town|glt": {
+  "name": "Kili",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "kili|town|ist": {
   "n_candidates": 6,
@@ -85104,6 +86064,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "kirim|province": {
+  "name": "Kırım",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "kirim|region": {
   "description": "Eastern European peninsula, in the Black Sea and Sea of Azov, disputed between Ukraine (de jure) and Russia (de facto) K",
   "label_tr": "Kırım",
@@ -85160,6 +86125,11 @@
   "name": "Kırka",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "kirka|village|glt": {
+  "name": "Kırka",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "kirkcesmeden|other": {
   "name": "Kırkçeşme’den",
@@ -85446,6 +86416,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kisacik|village|glt": {
+  "name": "Kısacık",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kisiklida|village|usk": {
   "name": "Kısıklı’da",
   "qid": null,
@@ -85684,6 +86659,11 @@
   "name": "Kızılada",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kizilada|town|glt": {
+  "name": "Kızılada",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "kizilada|village|has": {
   "name": "Kızılada",
@@ -86351,6 +87331,11 @@
   "name": "Kocakır karyesinde",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "kocamanlinamkasaba|town|glt": {
+  "name": "Kocamanlı nâm kasaba",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "kocamansuyu|waterway|eyp": {
   "name": "Kocaman suyu",
@@ -88722,6 +89707,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kresova|village|glt": {
+  "name": "Kreşova",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kubackalemi|other": {
   "name": "Kubaç kalemi?",
   "qid": null,
@@ -89343,6 +90333,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kucuklu|village|glt": {
+  "name": "Küçüklü",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kucukmaltepe|village|krt": {
   "name": "Küçük Maltepe",
   "qid": null,
@@ -89781,6 +90776,11 @@
   "qid": null,
   "rule": "reviewed_no_reliable_match"
  },
+ "kuhistan|nahiye|glt": {
+  "name": "Kuhistan",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
+ },
  "kuhistan|nahiye|rsm": {
   "name": "Kûhistân",
   "qid": null,
@@ -89871,6 +90871,11 @@
   "name": "Kulaksız Ahmed Kapudan",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "kulaksizahmedsukunda|market|glt": {
+  "name": "Kulaksız Ahmed sûkunda",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "kulaksizahmed|mahalle|glt": {
   "name": "Kulaksız Ahmed",
@@ -90959,6 +91964,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "kure|village|glt": {
+  "name": "Küre",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kurfali|village|ahi": {
   "name": "Kurfalı",
   "qid": null,
@@ -91642,6 +92652,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "kusadasi|town|glt": {
+  "name": "Kuşadası",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "kusadasi|town|usk": {
   "n_candidates": 11,
   "name": "Kuşadası",
@@ -91943,6 +92958,11 @@
   "name": "Kuyi? şehri",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "kuyrukdogen|village|glt": {
+  "name": "Kuyrukdöğen",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "kuyubasi|mahalle|ist": {
   "name": "Kuyubaşı",
@@ -92390,6 +93410,11 @@
   "name": "Lamyova? nâm karyede",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "langabostani|other": {
+  "name": "Langa Bostanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "langacesmesi|landmark|ist": {
   "name": "Langa Çeşmesi",
@@ -97575,6 +98600,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "mahiyeiistanbul|city": {
+  "name": "mahiye-i İstanbul",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "mahi|other": {
   "name": "Mâhi",
   "qid": null,
@@ -98139,6 +99169,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "mahmudcavus|mahalle|glt": {
+  "name": "Mahmud Çavuş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "mahmudcelebibmehmedvakfi|building|blt": {
   "name": "Mahmud Çelebi b. Mehmed Vakfı",
   "qid": null,
@@ -98569,6 +99604,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "mahmudpasa|mahalle|glt": {
+  "name": "Mahmud Paşa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "mahmudpasa|mahalle|ist": {
   "name": "Mahmud Paşa",
   "qid": null,
@@ -98638,22 +99678,82 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "mahrusaiebieyyubelensari|city": {
+  "name": "Mahrûsa-i Ebî Eyyûb el-Ensârî",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "mahrusaiedirne|city": {
   "n_candidates": 0,
   "name": "mahrûsa-i Edirne",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "mahrusaigalatabereketzade|mahalle|glt": {
+  "name": "Mahrûsa-i Galata Bereketzâde",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "mahrusaigalatadaalacamescid|mahalle|glt": {
+  "name": "Mahrûsa-i Galata’da Alaca Mescid",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "mahrusaigalataharicindemueyyedzade|mahalle|glt": {
+  "name": "Mahrûsa-i Galata hâricinde Müeyyedzâde",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "mahrusaigalataharicindevakimerhumseyyidabdulkadirefendimedresesi|building|rsm": {
   "name": "mahrûsa-i Galata hâricinde vâki’ merhûm Seyyid Abdülkādir Efendi Medresesi",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "mahrusaigalataharicindevakiyagkapani|other": {
+  "name": "Mahrûsa-i Galata hâricinde vâki’ Yağkapanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "mahrusaigalataistanbulhisniebvabindanayakapisi|town|glt": {
+  "name": "Mahrûsa-i Galata İstanbul hısnı ebvâbından Ayakapısı",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
+ "mahrusaigalatamahallatindancamiikebir|mahalle|glt": {
+  "name": "Mahrûsa-i Galata mahallâtından Câmi’-i Kebîr",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "mahrusaigalatamuzafatindankasabaiistinyedemahmudcavus|town|glt": {
+  "name": "mahrûsa-i Galata müzâfâtından kasaba-i İstinye’de Mahmud Çavuş",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
+ "mahrusaigalatayatabikasabaikasimpasadavakisirkeci|mahalle|glt": {
+  "name": "Mahrûsa-i Galata’ya tâbi’ kasaba-i Kasımpaşa’da vâki’ Sirkeci",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "mahrusaigalatayatabikasabaikasimpasamahallatindanelhacahmed|mahalle|glt": {
+  "name": "Mahrûsa-i Galata’ya tâbi’ kasaba-i Kasımpaşa mahallâtından el-Hâc Ahmed",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "mahrusaigalata|city": {
   "n_candidates": 0,
   "name": "Mahrûsa-i Galata",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "mahrusaigalata|kaza|glt": {
+  "name": "mahrûsa-i Galata",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
+ "mahrusaigalata|town|glt": {
+  "name": "Mahrûsa-i Galata",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "mahrusaigalata|town|rsm": {
   "n_candidates": 0,
@@ -98666,6 +99766,31 @@
   "name": "mahrûsa-i Haleb",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "mahrusaiistanbuldaaltimermerkurbundaseyyidomer|mahalle|glt": {
+  "name": "Mahrûsa-i İstanbul’da Altımermer kurbunda Seyyid Ömer",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "mahrusaiistanbuldazeytun|mahalle|glt": {
+  "name": "mahrûsa-i İstanbul’da Zeytun",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "mahrusaiistanbulhisniebvabindanfenerkapisidahilinde|mahalle|glt": {
+  "name": "mahrûsa-i İstanbul hısnı ebvâbından Fenerkapısı dâhilinde ( )",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "mahrusaiistanbulhisniebvabindanfenerkapisidahilinde|town|glt": {
+  "name": "mahrûsa-i İstanbul hısnı ebvâbından Fenerkapısı dâhilinde",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
+ "mahrusaiistanbulhisniharicinde|city": {
+  "name": "Mahrûsa-i İstanbul hısnı hâricinde",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "mahrusaiistanbul|city": {
   "n_candidates": 0,
@@ -98703,11 +99828,21 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "mahrusaiuskudarmahallatindan|mahalle|glt": {
+  "name": "Mahrûsa-i Üsküdar mahallâtından ( )",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "mahrusaiuskudar|city": {
   "n_candidates": 0,
   "name": "mahrûsa-i Üsküdar",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "mahrusaiuskudar|town|glt": {
+  "name": "Mahrûsa-i Üsküdar",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "mahruseibursa|town|usk": {
   "n_candidates": 0,
@@ -98969,6 +100104,11 @@
   "name": "makarr-ı nisvân olup Salih Paşa hâtunu sâkin olduğu mahal",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "makaryali|mahalle|glt": {
+  "name": "Makaryalı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "makberburnudiyebilinenyer|landmark|glt": {
   "name": "Makber burnu diye bilinen yer",
@@ -99559,6 +100699,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "manahor|village|glt": {
+  "name": "Manahor",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "manasterakinamkaryeden|village|eyp": {
   "name": "Manasteraki nâm karyeden",
   "qid": null,
@@ -100059,6 +101204,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "maras|city": {
+  "name": "Maraş",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "maras|kaza|ana": {
   "description": "city in Turkey Kahramanmaraş ilinin merkezi olan şehir",
   "label_tr": "Kahramanmaraş",
@@ -100219,6 +101369,11 @@
   "name": "Marmara",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "marmara|nahiye|glt": {
+  "name": "Marmara",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "marmara|nahiye|rsm": {
   "n_candidates": 10,
@@ -101930,6 +103085,11 @@
   "qid": "Q5806",
   "rule": "unique_match_outside_istanbul"
  },
+ "mekkeimukerreme|other": {
+  "name": "Mekke-i mükerreme",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "mekkeimukerreme|town|ist": {
   "description": "Saudi Arabian city and capital of the Makkah province Suudi Arabistan'da kent",
   "label_tr": "Mekke",
@@ -103136,6 +104296,11 @@
  },
  "mercankurbunde|other": {
   "name": "Mercan kurbünde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "mercanodalari|building|glt": {
+  "name": "Mercan odaları",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -110374,6 +111539,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "midye|town|glt": {
+  "name": "Midye",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "migalkaramalkara|other": {
   "name": "Mıgalkara/Malkara",
   "qid": null,
@@ -110527,6 +111697,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "mihalic|town|glt": {
+  "name": "Mihaliç",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "mihalic|town|ist": {
   "n_candidates": 6,
   "name": "Mihaliç",
@@ -110574,6 +111749,11 @@
  },
  "mihalkoc|mahalle|blt": {
   "name": "Mihalkoç",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "mihanya|village|glt": {
+  "name": "Mihanya",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -111140,6 +112320,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "mirali|nahiye|glt": {
+  "name": "Mîrali",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "mirali|nahiye|rsm": {
   "n_candidates": 8,
   "name": "Mirali",
@@ -111147,6 +112332,11 @@
   "rule": "ambiguous"
  },
  "miran|mahalle|blt": {
+  "name": "Miran",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "miran|village|glt": {
   "name": "Miran",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -111740,6 +112930,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "mizistre|kaza|glt": {
+  "name": "Mizistre",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "mizistre|kaza|usk": {
   "n_candidates": 1,
   "name": "Mizistre",
@@ -112048,6 +113243,15 @@
   "qid": "Q6068533",
   "rule": "istanbul_index_unique"
  },
+ "mollagurani|mahalle|glt": {
+  "description": "mahalle",
+  "label_tr": "Molla Gürani",
+  "lat": 41.01296,
+  "lon": 28.94184,
+  "name": "Molla Gürânî",
+  "qid": "Q6068533",
+  "rule": "istanbul_index_unique"
+ },
  "mollagurani|mahalle|has": {
   "description": "mahalle",
   "label_tr": "Molla Gürani",
@@ -112280,10 +113484,20 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "molova|kaza|glt": {
+  "name": "Molova",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "molova|other": {
   "name": "Molova",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "molova|town|glt": {
+  "name": "Molova",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "molu|village|mpm": {
   "name": "Molu",
@@ -114427,6 +115641,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "naksa|town|glt": {
+  "name": "Nakşa",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "nalbanddukkani|building|ist": {
   "name": "nalband dükkânı",
   "qid": null,
@@ -116565,6 +117784,16 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ofnamkasaba|town|glt": {
+  "name": "Of nâm kasaba",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
+ "of|kaza|glt": {
+  "name": "Of",
+  "qid": null,
+  "rule": "too_short"
+ },
  "of|kaza|rsm": {
   "name": "Of",
   "qid": null,
@@ -117055,6 +118284,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "onikidivan|kaza|glt": {
+  "name": "Onikidîvân",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "onikidivan|kaza|usk": {
   "n_candidates": 0,
   "name": "Onikidîvân",
@@ -117390,6 +118624,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ortadivan|nahiye|glt": {
+  "name": "Ortadivan",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "ortahisar|other": {
   "name": "Ortahisar",
   "qid": null,
@@ -117443,6 +118682,11 @@
  },
  "ortakoydemeklemarufekarye|village|bsk": {
   "name": "Ortaköy demekle ma’rûfe karye",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "ortakoydemeklemarufkarye|village|glt": {
+  "name": "Ortaköy demekle ma’rûf karye",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -118280,6 +119524,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "papakizinamnasraniyemulkmenzilinde|building|glt": {
+  "name": "Papakızı nâm nasrâniye mülk menzilinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "papakostabagi|other": {
   "name": "Papa Kosta bağı",
   "qid": null,
@@ -118491,6 +119740,11 @@
  },
  "papaz|village|eyp": {
   "name": "Papaz",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "papola|village|glt": {
+  "name": "Papola",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -118818,6 +120072,11 @@
  },
  "pastirmacihaninda|building|mpm": {
   "name": "Pastırmacı Hanı’nda",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "patnozadasi|other": {
+  "name": "Patnoz adası",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -119274,6 +120533,11 @@
   "qid": "Q857056",
   "rule": "istanbul_index_unique"
  },
+ "pendik|village|glt": {
+  "name": "Pendik",
+  "qid": null,
+  "rule": "only_far_from_court"
+ },
  "pendik|village|krt": {
   "description": "town, district of Turkey, municipality of Turkey",
   "label_tr": "Pendik",
@@ -119287,6 +120551,11 @@
   "name": "Pendik",
   "qid": null,
   "rule": "only_far_from_court"
+ },
+ "pengan|village|glt": {
+  "name": "Pengan",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "penkin|village|usk": {
   "name": "Penkin?",
@@ -119416,6 +120685,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "persembe|kaza|glt": {
+  "name": "Perşembe",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "persiyenamkaryeden|village|eyp": {
   "name": "Persiye nâm karyeden",
   "qid": null,
@@ -119471,6 +120745,11 @@
   "name": "Pervizağa",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "pervizaga|mahalle|glt": {
+  "name": "Perviz Ağa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "pervizaga|mahalle|rsm": {
   "name": "Perviz Ağa",
@@ -120047,6 +121326,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "pirkac|other": {
+  "name": "Pirkaç",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "pirkinikkaryesinde|village|ana": {
   "name": "Pirkinik karyesinde",
   "qid": null,
@@ -120136,6 +121420,16 @@
   "name": "Piyâle Paşa çayırı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "piyalepasaevkafi|other": {
+  "name": "Piyâle Paşa evkāfı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "piyalepasayikebir|mahalle|glt": {
+  "name": "Piyâle Paşa-yı kebîr",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "piyalepasayisagir|mahalle|evk": {
   "name": "Piyale Paşa-yı sagīr",
@@ -120563,6 +121857,11 @@
   "qid": "Q797036",
   "rule": "unique_match_outside_istanbul"
  },
+ "preskova|other": {
+  "name": "Preşkova",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "prestova|village|eyp": {
   "name": "Preştova",
   "qid": null,
@@ -120896,6 +122195,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "raziyehatun|mahalle|glt": {
+  "name": "Râziye Hâtun",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "raziyeninevindekirayaverdigievinicinde|building|usk": {
   "name": "Râziye’nin evinde kirâya verdiği evin içinde",
   "qid": null,
@@ -120914,6 +122218,11 @@
   "name": "Refahiye",
   "qid": "Q1023298",
   "rule": "unique_match_outside_istanbul"
+ },
+ "reisismailefendimektebi|building|glt": {
+  "name": "Reis İsmail Efendi Mektebi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "reiskoyu|village|rsm": {
   "name": "Reisköyü",
@@ -121014,6 +122323,11 @@
   "name": "Reşid’den",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "residnamkasaba|town|glt": {
+  "name": "Reşid nâm kasaba",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "residnammevzi|other": {
   "name": "Reşid nâm mevzi’",
@@ -121590,6 +122904,15 @@
   "qid": "Q6073442",
   "rule": "historic_town:istanbul_index_unique"
  },
+ "rumelihisari|town|glt": {
+  "description": "mahalle",
+  "label_tr": "Rumelihisarı",
+  "lat": 41.08843,
+  "lon": 29.04946,
+  "name": "Rumelihisarı",
+  "qid": "Q6073442",
+  "rule": "historic_town:istanbul_index_unique"
+ },
  "rumelihisari|village|ist": {
   "description": "mahalle",
   "label_tr": "Rumelihisarı",
@@ -122015,6 +123338,11 @@
   "name": "Rusî",
   "qid": null,
   "rule": "reviewed_no_reliable_match"
+ },
+ "ruslar|mahalle|glt": {
+  "name": "Ruslar",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "rustempasacamiikarsisinda|landmark|ist": {
   "name": "Rüstem Paşa câmi’i karşısında",
@@ -122561,6 +123889,11 @@
  },
  "sahhafmuhyiddin|mahalle|rsm": {
   "name": "Sahhâf Muhyiddin",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "sahhafmuslihiddin|mahalle|glt": {
+  "name": "Sahhâf Muslihiddin",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -123135,6 +124468,11 @@
   "qid": null,
   "rule": "curated_alias:no_exact_settlement_match"
  },
+ "sakiz|town|glt": {
+  "name": "Sakız",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "sakiz|town|krt": {
   "n_candidates": 4,
   "name": "Sakız",
@@ -123358,6 +124696,11 @@
  },
  "salihpasa|mahalle|ahi": {
   "name": "Salih Paşa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "salihpasa|mahalle|glt": {
+  "name": "Sâlih Paşa",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -123842,6 +125185,16 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "samatyakurbundavakizeytun|mahalle|glt": {
+  "name": "Samatya kurbunda vâki’ Zeytun",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "samatyakurbunda|other": {
+  "name": "Samatya kurbunda",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "samatyakurbundemirahor|mahalle|mpm": {
   "name": "Samatya kurbünde Mirâhor",
   "qid": null,
@@ -124081,6 +125434,11 @@
   "name": "Samsun",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "samsun|kaza|glt": {
+  "name": "Samsun",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "samsun|other": {
   "name": "Samsun",
@@ -124367,6 +125725,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "santamarika|mahalle|glt": {
+  "name": "Santa Marika",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "santamarka|mahalle|glt": {
   "name": "Santa Marka",
   "qid": null,
@@ -124418,6 +125781,11 @@
   "name": "Sapanca",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "sapanca|town|glt": {
+  "name": "Sapanca",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "sapanca|town|usk": {
   "n_candidates": 9,
@@ -124793,6 +126161,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sarayiatikisultani|building|glt": {
+  "name": "Saray-ı atîk-i sultânî",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sarayiatikisultani|building|ist": {
   "name": "Sarây-ı atik-i sultânî",
   "qid": null,
@@ -124908,12 +126281,22 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sarayicedidisultani|building|glt": {
+  "name": "Saray-ı cedîd-i sultânî",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sarayicedidisultani|building|ist": {
   "name": "Saray-ı cedîd-i sultânî",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
  "sarayicedidisultani|building|rsm": {
+  "name": "Saray-ı cedîd-i sultânî",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sarayicedidisultani|other": {
   "name": "Saray-ı cedîd-i sultânî",
   "qid": null,
   "rule": "generic_type_not_searched"
@@ -125072,6 +126455,11 @@
  },
  "sarayisultani|building|glt": {
   "name": "Saray-ı Sultânî",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sarayisultani|other": {
+  "name": "Saray-ı sultânî",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -125456,6 +126844,11 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "sarimusa|mahalle|blt": {
+  "name": "Sarı Musa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "sarimusa|mahalle|glt": {
   "name": "Sarı Musa",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -126101,6 +127494,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sazye|village|glt": {
+  "name": "Sazye",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "saz|kaza|usk": {
   "n_candidates": 6,
   "name": "Saz",
@@ -126233,6 +127631,11 @@
  },
  "secme|village|rsm": {
   "name": "Seçme",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "secre|village|glt": {
+  "name": "Seçre",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -126448,10 +127851,25 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "sehabeddin|village|glt": {
+  "name": "Şehabeddin",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "sehbur|village|bab": {
   "name": "Şehbur",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "sehidler|other": {
+  "name": "Şehîdler",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sehidmehmedpasacamii|building|glt": {
+  "name": "Şehîd Mehmed Paşa câmi’i",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "sehirden|city": {
   "n_candidates": 0,
@@ -126650,6 +128068,11 @@
   "name": "Şehremini",
   "qid": "Q6086735",
   "rule": "istanbul_index_unique"
+ },
+ "sehreni|nahiye|glt": {
+  "name": "Şehreni?",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "sehre|city": {
   "n_candidates": 11,
@@ -126949,6 +128372,11 @@
  },
  "sehzadesultanmehmedhancamiiserifi|building|rsm": {
   "name": "Şehzâde Sultân Mehmed Han Câmi’-i Şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sehzadesultanmehmedhanvakfi|other": {
+  "name": "Şehzâde Sultan Mehmed Hân Vakfı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -128234,6 +129662,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "sestoroz|village|glt": {
+  "name": "Şeştoroz",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "setavisokaginda|other": {
   "name": "Setavi? sokağında",
   "qid": null,
@@ -128405,6 +129838,11 @@
  },
  "seyfidedezaviyesi|building|ana": {
   "name": "Seyfi Dede Zâviyesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "seyfiyehanicivari|other": {
+  "name": "Seyfiye Hânı civârı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -128909,6 +130347,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "seyhvefa|mahalle|glt": {
+  "name": "Şeyh Vefâ",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "seyhvefa|mahalle|rsm": {
   "name": "Şeyh Vefa",
   "qid": null,
@@ -129152,6 +130595,11 @@
   "name": "sicn-i sultânî",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "sidrekapsi|town|glt": {
+  "name": "Sidrekapsi",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "sigacik|sancak": {
   "description": "mahalle (administrative quarter) in Seferihisar, İzmir, western Turkey İzmir'in Seferihisar ilçesine bağlı bir mahalle",
@@ -129413,6 +130861,15 @@
   "rule": "istanbul_index_unique"
  },
  "sile|kaza|usk": {
+  "description": "town, municipality of Turkey",
+  "label_tr": "Şile",
+  "lat": 41.17639,
+  "lon": 29.61278,
+  "name": "Şile",
+  "qid": "Q241631",
+  "rule": "istanbul_index_unique"
+ },
+ "sile|nahiye|glt": {
   "description": "town, municipality of Turkey",
   "label_tr": "Şile",
   "lat": 41.17639,
@@ -129869,6 +131326,15 @@
   "rule": "istanbul_index_unique"
  },
  "silivri|nahiye|eyp": {
+  "description": "town, municipality of Turkey",
+  "label_tr": "Silivri",
+  "lat": 41.07389,
+  "lon": 28.24639,
+  "name": "Silivri",
+  "qid": "Q732028",
+  "rule": "istanbul_index_unique"
+ },
+ "silivri|nahiye|glt": {
   "description": "town, municipality of Turkey",
   "label_tr": "Silivri",
   "lat": 41.07389,
@@ -130390,6 +131856,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "sinason|village|glt": {
+  "name": "Sinason",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "sincan|village|blt": {
   "name": "Sincan",
   "qid": null,
@@ -130414,6 +131885,11 @@
   "name": "Sindelhöyük",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "sindirgi|kaza|glt": {
+  "name": "Sındırgı",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "sineklinammahal|mahalle|ist": {
   "n_candidates": 0,
@@ -130802,6 +132278,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "sirkecimuslihiddin|mahalle|glt": {
+  "name": "Sirkeci Muslihiddin",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "sirkeci|mahalle|glt": {
   "description": "quarter",
   "label_tr": "Sirkeci",
@@ -131062,6 +132543,11 @@
   "name": "Sisorta",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "sis|kaza|glt": {
+  "name": "Sis",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "sis|other": {
   "name": "Sis",
@@ -131629,6 +133115,11 @@
   "qid": "Q6104757",
   "rule": "istanbul_index_unique"
  },
+ "sogucek|village|glt": {
+  "name": "Söğücek",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "sogudcukdemeklemaruf|other": {
   "name": "Söğüdcük demekle ma’rûf",
   "qid": null,
@@ -131887,6 +133378,11 @@
  },
  "solaman|village|eyp": {
   "name": "Solaman",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "solyo|village|glt": {
+  "name": "Solyo",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -132771,6 +134267,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "suleymanaga|mahalle|glt": {
+  "name": "Süleyman Ağa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "suleymanaga|mahalle|has": {
   "name": "Süleyman Ağa",
   "qid": null,
@@ -133210,6 +134711,11 @@
  },
  "sultanahmedhancamii|building|mpm": {
   "name": "Sultan Ahmed Han Câmi’-i",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sultanahmedhanevkafi|other": {
+  "name": "Sultan Ahmed Hân evkāfı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -135110,11 +136616,21 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "surmene|kaza|glt": {
+  "name": "Sürmene",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "surmene|kaza|mpm": {
   "n_candidates": 6,
   "name": "Sürmene",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "surmene|village|glt": {
+  "name": "Sürmene",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "surpkarabetmanastiri|building|ada": {
   "name": "Surp Karabet Manastırı",
@@ -135206,6 +136722,11 @@
   "name": "Susal? Seydi Zâviyesi",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "susuzca|village|glt": {
+  "name": "Susuzca",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "susuz|village|usk": {
   "name": "Susuz",
@@ -135596,6 +137117,15 @@
   "rule": "generic_type_not_searched"
  },
  "tahtakale|mahalle|ahi": {
+  "description": "neighborhood, mahalle",
+  "label_tr": "Tahtakale",
+  "lat": 41.0154,
+  "lon": 28.9676,
+  "name": "Tahtakale",
+  "qid": "Q6083776",
+  "rule": "istanbul_index_unique"
+ },
+ "tahtakale|mahalle|glt": {
   "description": "neighborhood, mahalle",
   "label_tr": "Tahtakale",
   "lat": 41.0154,
@@ -136158,6 +137688,11 @@
   "name": "Tarakçı",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "tarakliborlu|kaza|glt": {
+  "name": "Taraklı Borlu",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "tarakliyenicesikurbundatuzlakoyunde|village|usk": {
   "name": "Taraklı Yenicesi kurbunda Tuzla köyünde",
@@ -136812,6 +138347,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "taskopru|nahiye|glt": {
+  "name": "Taşköprü",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "taskopru|nahiye|krt": {
   "n_candidates": 15,
   "name": "Taşköprü",
@@ -136936,6 +138476,11 @@
   "name": "Taşmescid",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "tasozu|kaza|glt": {
+  "name": "Taşözü",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "tasradanasitaneialiyyeyegelenharirveibrisimi|region": {
   "n_candidates": 0,
@@ -138326,6 +139871,11 @@
  },
  "tercumanyunus|mahalle|evk": {
   "name": "Tercümanyunus",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "tercumanyunus|mahalle|glt": {
+  "name": "Tercüman Yunus",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -139740,6 +141290,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "tokna|village|glt": {
+  "name": "Tokna",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "tolcakalasinda|building|bab": {
   "name": "Tolça kal’asında",
   "qid": null,
@@ -140241,6 +141796,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "tophanemahallatindan|nahiye|glt": {
+  "name": "Tophâne mahallâtından",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "tophanemahallatindan|other": {
   "name": "Tophane mahallâtından",
   "qid": null,
@@ -140266,6 +141826,11 @@
   "name": "Tophâne mahallâtı",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "tophanemahkemei|other": {
+  "name": "Tophâne Mahkeme-i",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "tophanemahkemesi|building|bab": {
   "name": "Tophâne Mahkemesi",
@@ -142348,6 +143913,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ugurlu|village|glt": {
+  "name": "Uğurlu",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "ukudar|other": {
   "name": "Üküdar",
   "qid": null,
@@ -142659,6 +144229,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "unkapanikapisi|landmark|glt": {
+  "name": "Unkapanıkapısı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "unkapanikapisi|landmark|ist": {
   "name": "Unkapanı Kapısı",
   "qid": null,
@@ -142671,6 +144246,11 @@
  },
  "unkapanikurbundakapansacagialtindabayatyeri|other": {
   "name": "Unkapanı kurbunda Kapan saçağı altında bayat yeri",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "unkapanikurbunda|other": {
+  "name": "Unkapanı kurbunda",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -142812,6 +144392,11 @@
   "qid": "Q334985",
   "rule": "unique_match_outside_istanbul"
  },
+ "unye|town|glt": {
+  "name": "Ünye",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "uregin|village|eyp": {
   "name": "Üregin",
   "qid": null,
@@ -142906,6 +144491,11 @@
   "name": "Ürgüp",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "urgup|kaza|glt": {
+  "name": "Ürgüp",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "urgup|kaza|usk": {
   "n_candidates": 12,
@@ -145283,6 +146873,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "uskumru|village|glt": {
+  "name": "Uskumru",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "uskupkazasina|kaza|ist": {
   "n_candidates": 0,
   "name": "Üsküp kazasına",
@@ -146573,6 +148168,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "vartanes|village|glt": {
+  "name": "Vartanes",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "vartanik|village|ana": {
   "name": "Vartanik",
   "qid": null,
@@ -147229,6 +148829,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "vilayetianadoludaezinekazasinatabigumus|village|glt": {
+  "name": "vilâyet-i Anadolu’da Ezine kazâsına tâbi’ Gümüş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "vilayetianadoludagedegarakadisi|kaza|eyp": {
   "n_candidates": 0,
   "name": "vilâyet-i Anadolu’da Gedegara kadısı",
@@ -147789,6 +149394,11 @@
   "name": "Vilâyet-i Karaman",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "vilayetikirim|province": {
+  "name": "Vilâyet-i Kırım",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "vilayetikocaili|sancak": {
   "n_candidates": 0,
@@ -148989,6 +150599,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "vize|kaza|glt": {
+  "name": "Vize",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "vize|kaza|has": {
   "n_candidates": 6,
   "name": "Vize",
@@ -149293,8 +150908,28 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "yagkapaniiskelesi|landmark|glt": {
+  "name": "Yağkapanı iskelesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "yagkapanikapisiharicinde|other": {
+  "name": "Yağkapanıkapısı hâricinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "yagkapanikapisinda|landmark|glt": {
   "name": "Yağkapanı kapısında",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "yagkapanikapisi|landmark|glt": {
+  "name": "Yağkapanıkapısı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "yagkapanikurbundavakidukkan|other": {
+  "name": "Yağkapanı kurbunda vâki’ dükkân",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -149672,6 +151307,11 @@
   "name": "Yakub Ağa",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "yakubbeyderbendi|kaza|glt": {
+  "name": "Yakubbey Derbendi",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "yakubbeyderbendi|kaza|rsm": {
   "n_candidates": 0,
@@ -150439,6 +152079,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "yatmis|village|glt": {
+  "name": "Yatmış",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "yavakarye|village|usk": {
   "name": "Yavakarye",
   "qid": null,
@@ -150492,6 +152137,11 @@
  },
  "yaveciftligimezraasi|other": {
   "name": "Yave çiftliği mezrâ’ası",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "yavedudiskelesi|landmark|glt": {
+  "name": "Yâ Vedûd iskelesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -150720,6 +152370,11 @@
  },
  "yazicimescidi|mahalle|glt": {
   "name": "Yazıcı Mescidi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "yazicizade|mahalle|glt": {
+  "name": "Yazıcızâde",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -152333,6 +153988,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "yenikoydemeklemarufkarye|village|glt": {
+  "name": "Yeniköy demekle ma’rûf karye",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "yenikoyde|other": {
   "name": "Yeniköy’de",
   "qid": null,
@@ -152841,6 +154501,11 @@
   "rule": "reviewed_no_reliable_match"
  },
  "yenisehir|kaza|eyp": {
+  "name": "Yenişehir",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
+ },
+ "yenisehir|kaza|glt": {
   "name": "Yenişehir",
   "qid": null,
   "rule": "reviewed_no_reliable_match"
@@ -154080,6 +155745,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "zagraiatik|town|glt": {
+  "name": "Zağra-i Atîk",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "zagraiatik|town|rsm": {
   "description": "municipality in Stara Zagora oblast, Bulgaria Bulgaristan'ın Eski Zağra iline bağlı ilçe",
   "label_tr": "Eski Zağra ili",
@@ -154088,6 +155758,11 @@
   "name": "Zağra-i Atîk",
   "qid": "Q534046",
   "rule": "unique_match_outside_istanbul"
+ },
+ "zagraiatik|village|glt": {
+  "name": "Zağra-i Atîk",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "zagraicedidkazasina|kaza|rsm": {
   "n_candidates": 0,
@@ -154164,6 +155839,11 @@
   "name": "zâhir-i Özbekiye",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "zahra|village|glt": {
+  "name": "Zahra",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "zaimmehmedagamenzili|building|eyp": {
   "name": "Zaim Mehmed Ağa menzili",
@@ -154481,6 +156161,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "zerice|village|glt": {
+  "name": "Zeriçe",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "zevvakhani|building|glt": {
   "name": "Zevvâk hanı",
   "qid": null,
@@ -154663,6 +156348,15 @@
   "qid": "Q8069961",
   "rule": "istanbul_index_unique"
  },
+ "zeyrek|mahalle|glt": {
+  "description": "neighborhood, mahalle",
+  "label_tr": "Zeyrek",
+  "lat": 41.0197,
+  "lon": 28.9572,
+  "name": "Zeyrek",
+  "qid": "Q8069961",
+  "rule": "istanbul_index_unique"
+ },
  "zeyrek|mahalle|ist": {
   "description": "neighborhood, mahalle",
   "label_tr": "Zeyrek",
@@ -154717,6 +156411,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "zeytinli|village|glt": {
+  "name": "Zeytinli",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "zeytin|mahalle|rsm": {
   "name": "Zeytin",
   "qid": null,
@@ -154743,6 +156442,11 @@
   "name": "Zeytun",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "zeytun|mahalle|glt": {
+  "name": "Zeytun",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "zeytun|mahalle|rsm": {
   "name": "Zeytun",
@@ -155198,6 +156902,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "zirzine|kaza|glt": {
+  "name": "Zirzine",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
+ },
  "zistovicanibine|town|ist": {
   "n_candidates": 0,
   "name": "Ziştovi cânibine",
@@ -155223,6 +156932,11 @@
   "name": "Ziştovi",
   "qid": "Q600639",
   "rule": "unique_match_outside_istanbul"
+ },
+ "zistovi|town|glt": {
+  "name": "Ziştovi",
+  "qid": null,
+  "rule": "lookup_error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer cert"
  },
  "ziverogludemeklemarufnammahal|mahalle|ist": {
   "name": "Ziveroğlu demekle ma’rûf nâm mahâl",

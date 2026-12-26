@@ -13,6 +13,7 @@ Run after curate_auto.py / curate_generic.py, then geocode and build.
 """
 import functools
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -20,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from ottoman_ledger.validate import fold, supported  # noqa: E402
 
-D = Path(__file__).resolve().parents[1] / "work" / "extractions" / "hy4-flash"
+D = Path(__file__).resolve().parents[1] / "work" / "extractions" / os.environ.get("LEDGER_MODEL", "hy4-flash")
 @functools.cache
 def SOURCES() -> dict:
     """record id -> transcription text, from the corpus."""

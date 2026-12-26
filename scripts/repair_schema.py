@@ -12,12 +12,14 @@ missing evidence (no API calls). Each change is logged as 'curation (schema repa
 - non-numeric amount ref ('')    -> null; invalid payment status -> 'not_stated'
 - non-numeric Hijri day/month/year ('') -> null
 - missing event confidence        -> mean of the record's other events
+- event confidence above 1 (percent or 0-10 scale) -> 0-1
 - invalid asset type              -> 'other'
 - invalid payment frequency / ownership status -> 'unknown'; invalid amount kind -> 'other'
 
 Usage: python scripts/repair_schema.py <volume_id> ...   Idempotent (only touches failed records).
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -30,7 +32,7 @@ from ottoman_ledger.extract import lenient_clean  # noqa: E402
 from ottoman_ledger.llm import parse_json_text  # noqa: E402
 from ottoman_ledger.schema import RecordExtraction  # noqa: E402
 
-D = ROOT / "work" / "extractions" / "hy4-flash"
+D = ROOT / "work" / "extractions" / os.environ.get("LEDGER_MODEL", "hy4-flash")
 STATUS_MAP = {"official_report": "inspection_report", "report": "inspection_report", "documentary": "reported_past_event",
               "order": "court_order", "claim": "allegation", "agreement": "settlement"}
 
@@ -91,6 +93,10 @@ def repair(obj: dict) -> tuple[dict | None, list[str]]:
                 others = [ev.get("model_confidence") for ev in obj.get("events", []) if isinstance(ev, dict) and isinstance(ev.get("model_confidence"), (int, float))]
                 holder[last] = round(sum(others) / len(others), 2) if others else 0.5
                 notes.append(f"{where} missing -> {holder[last]} (mean of the record's other events)")
+            elif last == "model_confidence" and er["type"] == "less_than_equal" and 1 < holder[last] <= 100:
+                new = holder[last] / (100 if holder[last] > 10 else 10) if holder[last] >= 2 else 1.0
+                notes.append(f"{where} {holder[last]} -> {new} (written on another scale)")
+                holder[last] = new
             elif last == "gender_explicit" and er["type"] == "literal_error":
                 notes.append(f"{where} '{holder[last]}' (not in schema) -> null")
                 holder[last] = None
