@@ -70,6 +70,7 @@ def main(argv=None):
     e.add_argument("--sample", default="pilot")
     e.add_argument("--limit", type=int)
     e.add_argument("--concurrency", type=int)
+    e.add_argument("--budget", type=float, help="stop starting new records at this spend in USD (default: budget_usd in the config)")
     bs = sub.add_parser("batch-submit")
     bs.add_argument("--model", required=True)
     bs.add_argument("--sample", default="pilot")
@@ -120,7 +121,7 @@ def main(argv=None):
             recs = recs[: args.limit]
         spec = model_spec(cfg, args.model)
         res = asyncio.run(run_all(spec, recs, load_volumes(p), p["ext"], args.concurrency or cfg["extraction"]["concurrency"],
-                                  budget_usd=cfg["extraction"].get("budget_usd")))
+                                  budget_usd=args.budget if args.budget is not None else cfg["extraction"].get("budget_usd")))
         ok = sum(1 for x in res if x["status"] == "ok")
         cost = sum(x["usage"]["cost_usd"] for x in res if x.get("usage"))
         skipped = sum(1 for x in res if x["status"] == "skipped_budget")
