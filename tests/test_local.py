@@ -1,0 +1,87 @@
+"""Rule-read facts and the assembly of a small model's compact answer (no model is called)."""
+
+from ottoman_ledger.local import assemble, body, faults, load_glossary, markers, modern, passage, quote_in, words_for
+from ottoman_ledger.rules import names, sums, witnesses
+from ottoman_ledger.schema import RecordExtraction
+
+TEXT = ("Mahmiye-i İstanbul’da sâkin müteveffâ Osman Ağa b. Ali’nin zevcesi Hadice bt. Mehmed nâm hatun meclis-i şer‘de Yani v. Yorgi nâm "
+        "zimmî mahzarında zevcim Osman’a dört bin beş yüz guruş deyni vardır deyü da‘vâ eyledi. Fî 3 Muharrem sene 1180. "
+        "Şuhûdu’l-hâl: Mehmed Ağa b. Ahmed, İsmail Çelebi b. Ali, ve gayruhum.")
+REC = {"record_id": "x-1", "text": TEXT, "heading": "", "n_chars": len(TEXT)}
+VOL = {"hijri_start": 1179, "hijri_end": 1180}
+
+
+def test_witnesses():
+    assert witnesses(TEXT) == ["Mehmed Ağa b. Ahmed", "İsmail Çelebi b. Ali"]
+    assert witnesses("Fî 3 Muharrem sene 1180.") == []
+
+
+def test_sums():
+    assert [(s["value"], s["currency_normalized"]) for s in sums(TEXT)] == [(4500.0, "kurus")]
+    assert sums("bir akçe ve bir habbe hakkım yokdur") == []
+    assert [s["value"] for s in sums("beher şehr dörder guruşa")] == [4.0]
+    assert [s["value"] for s in sums("25 kıyye, fî 16 meblağ 400")] == [400.0]
+
+
+def test_markers_stand_beside_the_name():
+    assert markers(TEXT, "Osman Ağa b. Ali")[0] == ["deceased"]
+    assert markers(TEXT, "Yani v. Yorgi")[0] == ["zimmi"]
+    assert markers(TEXT, "Hadice bt. Mehmed")[0] == []
+
+
+def test_quote_is_cut_to_what_the_source_has():
+    assert quote_in(TEXT, "dört bin beş yüz guruş deyni vardır") == "dört bin beş yüz guruş deyni vardır"
+    assert quote_in(TEXT, "zevcim Osman’a dört bin beş yüz guruş deyni olduğunu söyleyip ayrıldı ve gitti").startswith("zevcim Osman’a dört bin")
+    assert quote_in(TEXT, "bu sözler kaynakta hiç geçmiyor") == ""
+
+
+def test_names():
+    assert names(TEXT) == ["Osman Ağa b. Ali", "Hadice bt. Mehmed", "Yani v. Yorgi"]
+    assert names("Mehmed Ağa mahallesinde sâkin Molla Hasan b. Ahmed ve Ahmed Efendi nâm kimesneler") == ["Molla Hasan b. Ahmed", "Ahmed Efendi"]
+
+
+def test_passage_from_first_and_last_words():
+    assert passage(TEXT, "zevcim Osman’a dört", "deyni vardır deyü") == "zevcim Osman’a dört bin beş yüz guruş deyni vardır deyü"
+    assert passage(TEXT, "zevcim Osmana dort", "bu yok ki").startswith("zevcim Osman’a dört bin")  # end not found: to the end of the clause
+    assert passage(TEXT, "hiç yok böyle", "bu yok ki") == ""
+
+
+def test_body_leaves_out_what_rules_read():
+    long = "Yani v. Yorgi nâm zimmî ikrâr eyledi. " * 8 + "Fî 3 Muharrem sene 1180. Şuhûdu’l-hâl: Mehmed Ağa b. Ahmed."
+    assert body(long).endswith("ikrâr eyledi.")
+
+
+def test_glossary_words_of_the_record():
+    w = words_for("mezbûr İbrahim Bey bundan akdem fevt olup", load_glossary())
+    assert "akdem = before" in w and "fevt = die" in w and "mezbur = the said" in w
+    assert "release from" not in w and "sale" not in w  # İbrahim, Bey
+
+
+def test_modern_turkish():
+    assert modern("mezbûr Ali geldi. mezbûre Hadice nâm kimesne") == "Adı geçen Ali geldi. Adı geçen Hadice adlı kişi"
+
+
+def test_faults_name_what_is_missing():
+    good = "The woman Hadice bt. Mehmed, wife of the late Osman Ağa b. Ali of Istanbul, claimed in court before the zimmî Yani v. Yorgi that he owed 4,500 guruş to her husband."
+    f = faults(REC, good.replace("Yani v. Yorgi", "a man").replace("4,500", "4,000"), good)
+    assert "en" not in f
+    assert any("Yani v. Yorgi" in x for x in f["tr"]) and any("4500" in x for x in f["tr"])
+
+
+def test_assemble():
+    ev = {"type": "Debt claim", "status": "allegation", "category": "finance_credit_debt", "en": "Hadice claims a debt.", "tr": "Hadice alacak iddia eder.",
+          "from": "zevcim Osman’a dört", "to": "guruş deyni vardır", "who": [{"p": 1, "role": "claimant"}, {"p": 2, "role": "defendant"}, {"p": 4, "role": "official"}],
+          "sums": [{"n": 0, "kind": "debt"}, {"n": 7, "kind": "debt"}]}
+    x = assemble({"en": "Hadice sued Yani.", "tr": "Hadice, mezbûr Yani'den davacı oldu.", "doc": "i‘lâm", "summary": "A debt claim.",
+                  "more": ["Osman", "Ferhad Paşa"], "places": [{"name": "İstanbul", "type": "city"}, {"name": "Bursa", "type": "city"}], "events": [ev]}, REC, VOL)
+    RecordExtraction.model_validate(x)
+    assert [p["name_original"] for p in x["persons"]] == ["Osman Ağa b. Ali", "Hadice bt. Mehmed", "Yani v. Yorgi", "Osman"]  # no Ferhad Paşa in the text
+    assert x["persons"][0]["religion_or_status_explicit"] == ["deceased"] and x["persons"][1]["gender_explicit"] == "female"
+    assert [p["name_original"] for p in x["places"]] == ["İstanbul"]
+    e = x["events"][0]
+    assert e["evidence"] == "zevcim Osman’a dört bin beş yüz guruş deyni vardır"
+    assert [(a["value"], a["amount_kind"]) for a in e["amounts"]] == [(4500.0, "debt")]
+    assert [p["role"] for p in e["participants"]] == ["claimant", "defendant"]
+    assert x["dates"][0]["hijri_day"] == 3 and x["dates"][0]["date_type"] == "registration"
+    assert "adı geçen Yani" in x["translation_tr"] and "Tarih: 3 Muharrem 1180." in x["translation_tr"]
+    assert x["translation_en"].endswith("Instrumental witnesses: Mehmed Ağa b. Ahmed, İsmail Çelebi b. Ali.")

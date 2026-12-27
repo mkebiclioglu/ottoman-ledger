@@ -139,6 +139,7 @@ Yazılım, metni PDF’lerden yeniden kurar, kayıt sınırlarını konu diziniy
 | `dates.py` | hicrî tarih ifadelerinin çözümlenmesi ve hesabî takvimle çevrilmesi (yayına hazırlayanların verdiği tarih çiftleriyle sınanmıştır) |
 | `schema.py` | çıkarımın Pydantic şeması |
 | `extract.py`, `batch.py`, `llm.py` | eşzamansız ve toplu çalıştırma, önbellek, şema onarımı, kullanım kaydı, sağlayıcılar |
+| `local.py`, `rules.py` | yerel küçük modelle çıkarım (Ollama): kuralla okunan bilgiler, örnekler, bir kez geri gönderen denetimler |
 | `repair.py` | hatalı alanları, çıkarımın tamamını yinelemeden tek tek düzeltme |
 | `validate.py` | her çıkarımın kaynağıyla kurala dayalı olarak karşılaştırılması |
 | `dedupe.py` | tüm derlemde birbirine çok benzeyen kayıtlar |
@@ -183,6 +184,17 @@ ottoman-ledger build --model hy4-flash --sample volume:ist147 --out work/out/ist
 ```
 
 Çıktıyı denetlemek için yukarıdaki sorguyu `work/out/ist147.parquet` ile çalıştırın. Birden fazla sicil için her aşamada aynı virgülle ayrılmış seçimi kullanın; örneğin `--sample volume:usk001,usk002`. Yayımlanan sürümde elle yapılmış düzeltmeler ve bazı kayıtların yeniden çevirileri de bulunduğundan, modelden alacağınız yeni çıktı farklı olabilir. Bkz. [terim sözlüğü](data/terminology.yaml) ve [yöntem](docs/methodology.md).
+
+### API anahtarı olmadan: kendi bilgisayarınızda küçük bir model
+
+Bir sicil, ekran kartı olmayan bir dizüstü bilgisayarda [Ollama](https://ollama.com/) ile de işlenebilir. Tarihleri, şahitleri, tutarları ve adların çoğunu kurallar okur; model, yayımlanmış benzer bir kaydı örnek alarak çeviriyi yapar ve olayları sıralar. Denetimler, kusurlu çevirileri bir kez geri gönderir. 16 GB bellekli 2018 model bir dizüstünde kayıt başına yaklaşık beş dakika sürer. İşlemi durdurup sonra sürdürebilirsiniz. `--append-to` sicili yayımlanmış dosyaya ekler; öteki sicillerin çıkarım dosyaları gerekmez. Windows’ta önce `PYTHONUTF8=1` ayarlayın. Ayrıntılar için bkz. [yöntem](docs/methodology.md).
+
+```bash
+ollama pull gemma4:e4b
+ottoman-ledger extract-local --sample volume:ist025 --released ottoman_ledger.parquet
+ottoman-ledger geocode --model gemma4-e4b-local --sample volume:ist025
+ottoman-ledger build --model gemma4-e4b-local --sample volume:ist025 --append-to ottoman_ledger.parquet --out work/out/ottoman_ledger.parquet
+```
 
 ## Lisans ve kaynak gösterme
 

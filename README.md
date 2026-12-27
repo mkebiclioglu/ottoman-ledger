@@ -139,6 +139,7 @@ The first 36 registers used Tencent’s endpoint. The 30 registers added in earl
 | `dates.py` | Hijri expression parser + tabular calendar conversion (tested against editor pairs) |
 | `schema.py` | Pydantic schema of the extraction |
 | `extract.py`, `batch.py`, `llm.py` | async and batch runners, caching, schema repair, usage logging, providers |
+| `local.py`, `rules.py` | extraction with a small local model (Ollama): facts read by rule, examples, checks with one retry |
 | `repair.py` | corrects single faulty fields without repeating the whole extraction |
 | `validate.py` | deterministic checks of every extraction against its source |
 | `dedupe.py` | corpus-wide near-duplicate records |
@@ -183,6 +184,17 @@ ottoman-ledger build --model hy4-flash --sample volume:ist147 --out work/out/ist
 ```
 
 Run the query above with `work/out/ist147.parquet` to check the output. For multiple registers, pass the same comma-separated selection to each stage, such as `--sample volume:usk001,usk002`. The published release also includes manual corrections and targeted retranslations, so fresh model output may differ. See the [terminology dictionary](data/terminology.yaml) and [methodology](docs/methodology.md).
+
+### Without an API key: a small model on your own computer
+
+A register can also be extracted with [Ollama](https://ollama.com/) on a laptop without a GPU. Rules read the dates, witnesses, sums and most names; the model translates and orders the acts, with a similar released record as an example. Checks send faulty translations back once. Expect about five minutes a record on a 2018 laptop with 16 GB of memory. You can stop the run and start it again. `--append-to` adds the register to the released file, so the other extractions are not needed. On Windows, set `PYTHONUTF8=1` first. See the [methodology](docs/methodology.md).
+
+```bash
+ollama pull gemma4:e4b
+ottoman-ledger extract-local --sample volume:ist025 --released ottoman_ledger.parquet
+ottoman-ledger geocode --model gemma4-e4b-local --sample volume:ist025
+ottoman-ledger build --model gemma4-e4b-local --sample volume:ist025 --append-to ottoman_ledger.parquet --out work/out/ottoman_ledger.parquet
+```
 
 ## Licensing and attribution
 

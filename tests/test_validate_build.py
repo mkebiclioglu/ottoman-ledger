@@ -168,3 +168,25 @@ def test_country_names_normalized():
     assert n(" TR") == n("Turkey") == n("Türkiye") == "Türkiye"
     assert n("Yunanistan") == "Greece" and n("Suudi Arabistan") == "Saudi Arabia"
     assert n("Türkiye/Yunanistan/Bulgaristan") is None and n("null") is None and n("Türkiye?") is None
+
+
+def test_append_to_released_file(tmp_path):
+    """New registers are added to a released file; one that is already in it is replaced, not doubled."""
+    import datetime as dt
+
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    import pytest
+
+    from ottoman_ledger.build import SCHEMA, append_to
+
+    def table(*rows):
+        rows = [dict(zip(("volume_id", "event_id", "extraction_timestamp"), (v, e, dt.datetime(2026, 12, 27, tzinfo=dt.timezone.utc)))) for v, e in rows]
+        return pa.table({n: [r.get(n) for r in rows] for n in SCHEMA.names}, schema=SCHEMA)
+
+    pq.write_table(table(("a001", "a1"), ("b001", "old")), tmp_path / "base.parquet")
+    out = append_to(pq.read_table(tmp_path / "base.parquet"), table(("b001", "b1"), ("b001", "b2")))
+    assert out.schema.equals(SCHEMA)
+    assert out["event_id"].to_pylist() == ["a1", "b1", "b2"]
+    with pytest.raises(ValueError):
+        append_to(table(("a001", "a1")).drop_columns(["event_id"]), table(("b001", "b1")))

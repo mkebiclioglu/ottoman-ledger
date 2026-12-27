@@ -1,0 +1,129 @@
+"""Facts of a record that need no language model: the attesting witnesses and the sums of money.
+
+Small local models misread number words and mix the attesting witnesses with the parties, so for them these are read by rule
+and given to the model as fixed facts (see local.py)."""
+
+from __future__ import annotations
+
+import re
+from functools import cache
+from pathlib import Path
+
+from .validate import CURRENCY_MAP, DISTRIBUTIVE, NUM_MORPH, _num_tokens, _runs, digits_in, turkish_word_amounts
+
+WITNESSES = re.compile(r"[ŞS][uü]h[ûu]d[üuûi][‘’']?l[- ]?\s?h[âa]l[^:\n]{0,12}:?\s*", re.I)
+STOP = re.compile(r"^(?:ve\s+)?(?:gayruhum|gayruhüm|gayrihim|gayruhu|gayrihüm|ve\s*g[aâ]yr\w*|ve\s+sâir\w*|ve\s+sâ’ir\w*)\b.*$", re.I)
+COIN = (r"(?:(?:sağ|râyic|cedîd|esedî|riyâlî|riyâl|sîm|hâlis|sikke-i|zer-i|fındık|zincirli|mahbûb|tuğralı|İstanbul[îi]?|Mısır[îi]?|kebîr|tâm)\s+)*"
+        r"(?:akç\w*|akça\w*|gur[uû]ş\w*|kuruş\w*|pâre\w*|para(?:ya|yı|dan|nın|lık|dır)?\b|altın\w*|altun\w*|filori\w*|flori\w*|kîse\w*|kese\w*|sultânî\w*|riyâl\w*|esedî\w*)")
+NUMBER = r"(?:(?:" + "|".join(sorted([*NUM_MORPH, *DISTRIBUTIVE], key=len, reverse=True)) + r")(?:[eiıuüşsrna]{0,4})?|buçuk|\d[\d.,]*)"
+SUM = re.compile(rf"\b{NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*\s+{COIN}(?:\s+{NUMBER}(?:\s+{NUMBER})*\s+(?:pâre\w*|para\w*))?", re.I)
+TABLE = re.compile(r"\bmebla[ğg]\s*:?\s*(\d[\d.,]*)")  # price lists: '25 kıyye, fî 16 meblağ 400' (akçe, guruş or para: not said there)
+IDIOM = re.compile(r"^bir\s+akçe(?:\s+ve\s+bir\s+habbe)?$", re.I)
+
+
+def witnesses(text: str) -> list[str]:
+    """The names after 'Şuhûdü’l-hâl', in order."""
+    m = None
+    for m in WITNESSES.finditer(text):
+        pass
+    if not m:
+        return []
+    out = []
+    for name in re.split(r"\s*[,;]\s*", text[m.end():].strip(" .\n")):
+        name = STOP.sub("", re.sub(r"\s+", " ", name)).strip(" .")
+        if name and len(name) < 90:
+            out.append(name)
+    return out
+
+
+def currency(text: str) -> str:
+    found = [n for rx, n in CURRENCY_MAP if re.search(rx, text.lower())]
+    if not found:
+        return "other"
+    return "kurus" if set(found[:2]) == {"kurus", "para"} else found[0]
+
+
+def sums(text: str) -> list[dict]:
+    """Every sum of money in the running text, with the value its own words give. A sum whose words are not one clear
+    number is left out here and stays for the model or a reader."""
+    out = []
+    body = WITNESSES.split(text)[0]
+    for m in SUM.finditer(body):
+        t = m.group(0).strip()
+        if IDIOM.match(t):
+            continue
+        runs = _runs(_num_tokens(t))
+        vals = turkish_word_amounts(t) or digits_in(t)
+        if len(runs) == 1 and len(vals) >= 1 and "buçuk" not in t:
+            v = max(vals)
+        elif not runs and len(vals) == 1:
+            v = next(iter(vals))
+        elif vals:
+            v = max(vals)  # 'on guruş yirmi pâre' = 10.5; 'on buçuk' = 10.5
+        else:
+            continue
+        unit = re.search(COIN, t, re.I)
+        out.append({"value": float(v), "value_text": t, "currency_original": unit.group(0) if unit else None,
+                    "currency_normalized": currency(t), "start": m.start()})
+    for m in TABLE.finditer(body):
+        v = digits_in(m.group(1))
+        if v and not any(o["start"] <= m.start(1) < o["start"] + len(o["value_text"]) for o in out):
+            out.append({"value": max(v), "value_text": m.group(0), "currency_original": None, "currency_normalized": "none", "start": m.start()})
+    return sorted(out, key=lambda o: o["start"])
+
+
+# --------------------------------------------------------------------------- names of persons
+_CAP = r"(?:[ae][lşnrstzd]{1,2}-)?[A-ZÇĞİÖŞÜÂÎÛĪŪĀ‘][\w‘]*[a-zçğıöşüâîûāīū]"  # the ending after ’ is left off
+_TITLE = r"(?:Ağa|Efendi|Çelebi|Beşe|Bey|Paşa|Usta|H[âa]tun|Hanım|Molla|Hâfız|Derviş|Reis|Çavuş|Kadın|Halîfe|Kalfa|Bölükbaşı|Odabaşı|Kethudâ|Kethüdâ|Bostancı|Şeyh|Dede|Baba)"
+_LINK = r"(?:b\.|bt\.|v\.|bin|bint|ibn|veled-i)"
+_GAP = r"(?:\(\s*…?\s*\)|\[\s*…?\s*\])"
+LINKED = re.compile(rf"(?<![\w’‘-])(?:{_CAP}\s+){{1,4}}(?:{_LINK}\s+(?:{_CAP}|{_GAP})(?:\s+{_CAP})*\s*)+")
+TITLED = re.compile(rf"(?<![\w’‘-])(?:{_CAP}\s+){{0,3}}{_CAP}\s+{_TITLE}\b(?:\s+{_TITLE}\b)?")
+HONOURED = re.compile(rf"(?<![\w’‘-])(?:es-Seyyid|el-H[âa]c|eş-Şeyh|Seyyid|Hacı|Molla|Derviş|Hâfız|Usta)\s+{_CAP}(?:\s+{_CAP})*")
+CALLED = re.compile(rf"(?<![\w’‘-])((?:{_CAP}\s+){{0,2}}{_CAP})(?:[’'][a-zçğıöşü]+)?\s+(?:nâm|nâmân)\s+(?:kimesne|zimmî|hat[ûu]n|yahûdî|nasrân|zimmiye|mer’e|mu‘tak|câriye|acem|erm|müslim)")
+NOT_PERSON = re.compile(r"mahalle|kary|kaz[âa]|c[âa]mi|vakf|mescid|\bhan[ıi]?\b|sûk|çarşı|kapı|iskele|medrese|hamam|bâğçe|bahçe|sokak|kal‘a", re.I)
+
+
+@cache
+def given_names() -> frozenset[str]:
+    lines = (Path(__file__).resolve().parents[2] / "data" / "given_names.txt").read_text(encoding="utf-8").splitlines()
+    return frozenset(x for x in lines if x and x[0] != "#")
+
+
+MONTH_BEFORE = re.compile(r"(?:\d|\bmin|gurre\w*|selh\w*|evâ\w+|m[âa]h-ı|şehr-i|senesi)(?:[-’\s]\w{0,2})?[\s-]*$", re.I)
+BARE = re.compile(r"(?<![\w’‘-])[A-ZÇĞİÖŞÜÂÎÛ][\w‘]{2,}(?![\w‘]|-)")
+
+
+def names(text: str) -> list[str]:
+    """Persons named in the running text, in order: 'X b. Y', a name with a title, 'X nâm kimesne', or a single word that is a
+    common given name in the released registers. Other single names (they cannot be told from places) are left to the model."""
+    src = WITNESSES.split(text)[0]
+    hits, places = [], []
+    for rx in (LINKED, TITLED, HONOURED, CALLED):
+        for m in rx.finditer(src):
+            g = 1 if rx is CALLED else 0
+            a, b = m.span(g)
+            if any(a < d and c < b for c, d, _ in hits):
+                continue
+            if rx is not LINKED and NOT_PERSON.match(src[b:b + 22].lstrip("’'aeıinuüsy ")):
+                places.append((a, b))  # 'Mehmed Ağa mahallesi', 'Kasım Paşa Câmii'
+                continue
+            hits.append((a, b, src[a:b].strip()))
+    for m in re.finditer(rf"(?<![\w’‘-])({_CAP})\s+({_CAP})(?![\w‘-])", src):  # an epithet or a trade before the name: 'Uzun Mehmed', 'Balcı Musa'
+        a, b = m.span()
+        if (m[2] in given_names() and not re.search(r"[.:;]\s*$|^$", src[:a]) and not re.fullmatch(_LINK + "|" + _TITLE, m[1])
+                and not any(a < d and c < b for c, d in [*places, *((c, d) for c, d, _ in hits)])
+                and not NOT_PERSON.match(src[b:b + 22].lstrip("’'aeıinuüsy "))):
+            hits.append((a, b, m[0]))
+    words = {w for _, _, n in hits for w in re.split(r"[\s-]+", n)}
+    for m in BARE.finditer(src):  # 'mezbûr Mehmed' after 'Mehmed b. Ali' is the same man: not listed again
+        a, b, w = m.start(), m.end(), m.group(0)
+        if (w in given_names() and w not in words and not any(a < d and c < b for c, d in [*places, *((c, d) for c, d, _ in hits)])
+                and not NOT_PERSON.match(src[b:b + 22].lstrip("’'aeıinuüsy "))
+                and not (w in ("Receb", "Ramazan") and MONTH_BEFORE.search(src[max(0, a - 22):a]))):
+            hits.append((a, b, w))
+            words.add(w)
+    found = list(dict.fromkeys(n for _, _, n in sorted(hits)))
+    # 'Hüseyin Usta' beside 'Hüseyin Usta b. Mehmed' is the short form of the same name
+    found = [n for n in found if not re.search(r"C[âa]mi|Vakf|Mescid|Medrese|Mahalle|Zâviye|Han[ıi]\b|Kapısı", n)]
+    return [n for n in found if not any(re.match(re.escape(n) + rf"\s+{_LINK}\s", o) for o in found)]

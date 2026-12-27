@@ -3,6 +3,7 @@
   ottoman-ledger corpus                 # PDFs -> work/corpus (deterministic)
   ottoman-ledger sample                 # pilot + annotation samples
   ottoman-ledger extract --model NAME [--sample pilot|annotation|all] [--limit N]
+  ottoman-ledger extract-local --sample volume:ist025 --released ottoman_ledger.parquet   # Ollama, no API key
   ottoman-ledger build --model NAME [--sample pilot] [--out FILE]
   ottoman-ledger compare --models A,B,C [--sample pilot]
   ottoman-ledger report [--sample pilot]
@@ -24,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_config() -> dict:
-    return tomllib.loads((ROOT / "config" / "pipeline.toml").read_text())
+    return tomllib.loads((ROOT / "config" / "pipeline.toml").read_text(encoding="utf-8"))
 
 
 def model_spec(cfg: dict, name: str) -> ModelSpec:
@@ -71,6 +72,12 @@ def main(argv=None):
     e.add_argument("--limit", type=int)
     e.add_argument("--concurrency", type=int)
     e.add_argument("--budget", type=float, help="stop starting new records at this spend in USD (default: budget_usd in the config)")
+    lo = sub.add_parser("extract-local", help="small model on this computer through Ollama; no API key")
+    lo.add_argument("--model", default="gemma4-e4b-local")
+    lo.add_argument("--sample", required=True)
+    lo.add_argument("--released", required=True, help="the released Parquet file, for worked examples")
+    lo.add_argument("--hours", type=float, help="stop after this many hours; run again to go on")
+    lo.add_argument("--limit", type=int)
     bs = sub.add_parser("batch-submit")
     bs.add_argument("--model", required=True)
     bs.add_argument("--sample", default="pilot")
@@ -85,6 +92,7 @@ def main(argv=None):
     b.add_argument("--model", required=True, help="comma-separated: each record comes from the first model that has it")
     b.add_argument("--sample", default="pilot")
     b.add_argument("--out")
+    b.add_argument("--append-to", metavar="PARQUET", help="add the selected registers to this released file")
     c = sub.add_parser("compare")
     c.add_argument("--models", required=True)
     c.add_argument("--sample", default="pilot")
@@ -126,6 +134,13 @@ def main(argv=None):
         cost = sum(x["usage"]["cost_usd"] for x in res if x.get("usage"))
         skipped = sum(1 for x in res if x["status"] == "skipped_budget")
         print(f"{spec.name}: ok={ok}/{len(res)} skipped_budget={skipped} cost_this_set=${cost:.2f}")
+    elif args.cmd == "extract-local":
+        from .local import LocalExtractor, Memory, run_queue
+
+        m = cfg["local_models"][args.model]
+        recs = select(p, load_records(p), args.sample)[: args.limit]
+        ex = LocalExtractor(args.model, m["model"], Memory(Path(args.released), m["examples"]), p["ext"], m["num_ctx"])
+        print(json.dumps(run_queue(ex, recs, load_volumes(p), args.hours)))
     elif args.cmd == "batch-submit":
         from .batch import submit
 
@@ -155,7 +170,8 @@ def main(argv=None):
 
         out = Path(args.out) if args.out else p["out"] / f"ottoman_ledger_{args.sample}_{args.model}.parquet"
         info = build_parquet(select(p, load_records(p), args.sample), load_volumes(p),
-                             [p["ext"] / m for m in args.model.split(",")], out, cfg)
+                             [p["ext"] / m for m in args.model.split(",")], out, cfg,
+                             Path(args.append_to) if args.append_to else None)
         print(json.dumps(info, indent=1))
     elif args.cmd == "compare":
         from .crossmodel import compare

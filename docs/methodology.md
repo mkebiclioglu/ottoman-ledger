@@ -64,7 +64,7 @@ components are recomputed by the parser and any disagreement is flagged. A year 
 from the volume range, except that an abbreviated year ("sene 78") is completed with the century
 inside the volume range and flagged `year_inferred_from_volume`; likewise "sene 302" in a register of the late 13th or 14th
 century H. is read as 1302. The registration date is part of the corpus file: after a change in `dates.py`, run
-`scripts/refresh_corpus_dates.py` before building.
+`scripts/refresh_corpus_dates.py` before building; `scripts/refresh_released_dates.py` does the same for a released Parquet file.
 
 ## 5. LLM translation and extraction (`extract.py`, `prompts/extract_v1.md`, `schema.py`)
 
@@ -104,6 +104,33 @@ corrected from the source by `scripts/curate_gemma.py`, and individual records b
 the model could not finish were read and structured directly from the transcription by Claude Opus 5.6
 (`scripts/hand_records.py`), which also rewrote the translations of seven others (`data/hand_records/translations.json`).
 `extraction_model` tells these records apart. The model comparison above does not cover Gemma.
+
+### Registers extracted on a local computer (`local.py`, `rules.py`)
+
+From 27 December 2026 registers can also be extracted without a paid API, by a small open model on a laptop without a GPU (Ollama,
+`gemma4:e4b`, 4-bit; Intel i5-8250U, 16 GB). A model of this size cannot do the task of section 5 in one request, so the program
+around it does as much as it can:
+
+* **Read by rule, not by the model**: Hijri dates; attesting witnesses; sums of money with value and currency; most persons ('X b. Y',
+  a name with a title, 'X nâm kimesne', or a common given name of the released registers, `data/given_names.txt`); gender, religion and
+  legal status (only from words that stand in the name or directly beside it). The model gets persons and sums as numbered lists and
+  answers with the numbers. Compared with the released extraction of ist020 and ist033, the rules find 93% of the persons; with
+  ist020, ist033 and ist044 (913 records), 95-99% of the witnesses at 97-99% precision and 76-88% of the amounts at 95-97% precision. That
+  extraction is itself made by a model: many of the "missed" amounts are shares, animals or cubits rather than money.
+* **A worked example in every request**: the most similar released record of the same period (weighted overlap of word stems and word
+  pairs), with its translations and events in the compact form asked for.
+* **A glossary cut to the record**: `data/local_glossary.txt` explains about 450 words and set phrases of these registers; a request
+  carries only those the record contains, at most 30.
+* **A compact answer**: two translations, a summary, places, and up to eight acts. An act names the first and the last three words of
+  the passage that states it; the program copies the passage from the source.
+* **Checks that talk back** (`faults`): if a translation leaves out a person or a sum, has a figure that is not in the record, copies the
+  Ottoman wording or is too short, the model is told exactly that and asked once more. The new text is kept only if fewer faults remain.
+* **Assembly** (`assemble`): names and places that are not in the source are left out and noted; a sum the model gave to no act goes
+  to the nearest one before it with `amount_kind = other`; the closing date and the names of the witnesses are added to both translations
+  by rule. Records above 3,000 characters are translated in pieces.
+
+These registers have less detail than the others: no `assets`, `relations`, payer or payee, and `model_confidence` is a constant
+0.5. `extraction_model` is `gemma4-e4b-local`. The glossary was written by Claude Opus 5.6 and has not been reviewed by a historian.
 
 Key rules in the prompt: verbatim evidence for everything; no inferred gender / religion /
 occupation / relationship / identification; a strict epistemic status vocabulary (allegation,

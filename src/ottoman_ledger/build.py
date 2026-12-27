@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 
 import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from . import dates as D
@@ -337,7 +338,18 @@ def _flat_date(row: dict, d: dict | None):
     })
 
 
-def build_parquet(records: list[dict], volumes: dict[str, dict], ext_dirs: list[Path], out: Path, cfg: dict) -> dict:
+def append_to(base: pa.Table, new: pa.Table) -> pa.Table:
+    """`base` with the registers of `new` added after it. A register that is already in `base` is replaced, so the step can be
+    repeated. For machines that hold the released file but not the cached extractions behind it."""
+    if base.schema.names != new.schema.names:
+        raise ValueError("the released file has other columns; rebuild it from the extractions")
+    base = base.cast(new.schema)  # Parquet has no timestamps in seconds: they come back as milliseconds
+    vols = pa.array(sorted(set(new["volume_id"].to_pylist())))
+    return pa.concat_tables([base.filter(pc.invert(pc.is_in(base["volume_id"], value_set=vols))), new])
+
+
+def build_parquet(records: list[dict], volumes: dict[str, dict], ext_dirs: list[Path], out: Path, cfg: dict,
+                  base: Path | None = None) -> dict:
     gaz = Gazetteer.load()
     dups: dict[str, list[str]] = {}
     dfile = ext_dirs[0].parent.parent / "corpus" / "duplicates.json"
@@ -352,6 +364,8 @@ def build_parquet(records: list[dict], volumes: dict[str, dict], ext_dirs: list[
         rows.extend(build_rows(rec, volumes[rec["volume_id"]], res, gaz, f.parent.name if f else ext_dirs[0].name, dups))
     cols = {name: [r.get(name) for r in rows] for name in SCHEMA.names}
     table = pa.table(cols, schema=SCHEMA)
+    if base:
+        table = append_to(pq.read_table(base), table)
     out.parent.mkdir(parents=True, exist_ok=True)
     pq.write_table(table, out, compression="zstd", row_group_size=20000)
     return {"rows": table.num_rows, "records": len(records), "out": str(out), "bytes": out.stat().st_size}

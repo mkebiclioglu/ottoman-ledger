@@ -122,3 +122,13 @@ input_per_mtok = 0.0
 output_per_mtok = 0.0
 use_json_schema = false
 max_tokens = 32000
+
+# Small models on the user's own computer through Ollama (src/ottoman_ledger/local.py, `ottoman-ledger extract-local`).
+# Compared on 2026-12-27 on a laptop without GPU (i5-8250U, 16 GB): lfm3:1.7b and lfm2.5:8b copied the Ottoman text as the
+# Turkish translation and invented the English one; translategemma:4b was usable in English only; gemma4:e4b was the best and,
+# with 7.6 tokens/s, the fastest of the usable ones. `examples`: released registers of the same period to take precedents from.
+[local_models."gemma4-e4b-local"]
+model = "gemma4:e4b"
+num_ctx = 8192
+examples = ["ist020", "ist024", "ist033", "ist044", "ist056", "ist138", "bab151", "ksm059", "eyp163", "eyp175", "eyp182",
+            "usk396", "usk403", "rsm272", "ada001", "glt259", "dpm001"]
