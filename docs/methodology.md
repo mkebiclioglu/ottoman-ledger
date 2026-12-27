@@ -117,9 +117,12 @@ around it does as much as it can:
   answers with the numbers. Compared with the released extraction of ist020 and ist033, the rules find 93% of the persons; with
   ist020, ist033 and ist044 (913 records), 95-99% of the witnesses at 97-99% precision and 76-88% of the amounts at 95-97% precision. That
   extraction is itself made by a model: many of the "missed" amounts are shares, animals or cubits rather than money.
-* **A worked example in every request**: the most similar released record of the same period (weighted overlap of word stems and word
-  pairs), with its translations and events in the compact form asked for.
-* **A glossary cut to the record**: `data/local_glossary.txt` explains about 450 words and set phrases of these registers; a request
+* **A worked example in every request** (`data/local_examples.jsonl`): 14 records of ist025 were worked out by hand in the compact form asked
+  for. They were chosen by the program as the ones most similar to the rest of the register. Each request carries the most similar one, by
+  weighted overlap of word stems and word pairs; a released record of the same period is used instead only if it is much closer (1.8 times).
+  The hand-made examples serve 613 of the 643 records. In a first trial with released examples alone, all checks passed and the translations
+  were still wrong in places.
+* **A glossary cut to the record**: `data/local_glossary.txt` explains about 500 words and set phrases of these registers; a request
   carries only those the record contains, at most 30.
 * **A compact answer**: two translations, a summary, places, and up to eight acts. An act names the first and the last three words of
   the passage that states it; the program copies the passage from the source.
@@ -130,7 +133,7 @@ around it does as much as it can:
   by rule. Records above 3,000 characters are translated in pieces.
 
 These registers have less detail than the others: no `assets`, `relations`, payer or payee, and `model_confidence` is a constant
-0.5. `extraction_model` is `gemma4-e4b-local`. The glossary was written by Claude Opus 5.6 and has not been reviewed by a historian.
+0.5. `extraction_model` is `gemma4-e4b-local`. The glossary and the 14 examples were written by Claude Opus 5.6 and have not been reviewed by a historian.
 
 Key rules in the prompt: verbatim evidence for everything; no inferred gender / religion /
 occupation / relationship / identification; a strict epistemic status vocabulary (allegation,

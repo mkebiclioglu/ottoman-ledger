@@ -6,8 +6,8 @@ Here the work is divided:
 
 * rules read what rules can read: dates (dates.py), attesting witnesses and sums of money (rules.py), the words that state
   gender, religion and legal status;
-* the most similar record of the released dataset goes into the prompt as a worked example (Memory) - court records are
-  formulaic, so there is nearly always a close precedent;
+* a similar record goes into the prompt as a worked example (Memory): one of the hand-made ones in data/local_examples.jsonl or, when
+  none is close enough, one of the released dataset - court records are formulaic, so there is nearly always a precedent;
 * the model writes only a compact answer: two translations, a summary, who takes part, and the acts, each with the words
   of the source that state it. Sums are referred to by number, never written;
 * `assemble` turns the answer into the ordinary extraction format. What cannot be found in the source is left out and noted.
@@ -35,14 +35,14 @@ from .schema import Category, EventStatus, RecordExtraction
 from .translations import copied_share, problems, strange_figures
 from .validate import digits_in, fold, supported, word_numbers
 
-LOCAL_VERSION = "local-2"
+LOCAL_VERSION = "local-3"
 DOCS = ["hüccet", "i‘lâm", "ferman_or_hüküm", "buyruldu", "tereke_inventory", "narh_price_list", "vakfiye", "arzuhal_petition",
         "tezkire", "temessük", "register_note", "list_or_account", "appointment_berat", "fetva", "incomplete", "other"]
 KINDS = ["price", "total", "debt", "loan_principal", "interest_or_profit", "rent", "wage", "fee", "tax", "fine", "dower", "maintenance",
          "settlement", "share", "expense", "unit_price", "remainder", "other"]
 PLACE_TYPES = ["mahalle", "village", "town", "kaza", "city", "building", "market", "landmark", "region", "other"]
 
-SYSTEM = """You translate Ottoman court records of Istanbul (Latin transcription) and list what happens in them. Work only from the text of the record; never add a fact. WORDS explains hard words of the record: use these meanings.
+SYSTEM = """You translate Ottoman court records of Istanbul (Latin transcription) and list what happens in them. Work only from the text of the record; never add a fact. HEADING is the modern editors' title: it tells you what the record is about and who does what. WORDS explains hard words of the record: use these meanings.
 Answer with JSON:
 - en: the whole record in plain English, sentence by sentence, nothing left out. Break long sentences up. Keep every name and sum.
 - tr: the same in today's Turkish, in your own words; do not copy Ottoman phrases.
@@ -68,6 +68,7 @@ SCHEMA = _obj(
 TRANSLATIONS = _obj(en=_S, tr=_S)
 FACTS = _obj(**{k: v for k, v in SCHEMA["properties"].items() if k not in ("en", "tr")})
 
+EXAMPLES = Path(__file__).resolve().parents[2] / "data" / "local_examples.jsonl"
 GLOSSARY = Path(__file__).resolve().parents[2] / "data" / "local_glossary.txt"
 MAX_WORDS = 30
 
@@ -138,7 +139,9 @@ def _tokens(s: str) -> set:
 class Memory:
     """Released records with clean translations, searched by weighted overlap of word stems and word pairs."""
 
-    def __init__(self, parquet: Path, volumes: list[str], max_chars: int = 1200):
+    PREFER = 1.8  # a hand-made example wins unless a released record is this many times more similar
+
+    def __init__(self, parquet: Path, volumes: list[str], max_chars: int = 1200, records: list[dict] = ()):
         import duckdb
 
         names = ",".join(f"'{v}'" for v in volumes)
@@ -151,6 +154,11 @@ class Memory:
             group by 1 having not bool_or(validation_status = 'auto_checks_failed') order by 1""").fetchall()
         self.rows = [r for r in rows if r[2] and r[3] and not problems(r[1], r[2], "en") and not problems(r[1], r[3], "tr") and len(r[6]) <= 5
                      and all(len(e["en"] or "") <= 230 for e in r[6])]  # the model writes acts as long as the example's
+        texts = {r["record_id"]: r for r in records}
+        made = [json.loads(x) for x in EXAMPLES.read_text(encoding="utf-8").splitlines()] if records else []
+        self.made = {m["record_id"] for m in made}  # the source text is not in the file: it comes from the corpus
+        self.rows += [(m["record_id"], texts[m["record_id"]]["text"], "", "", "", "", m["answer"], texts[m["record_id"]]["heading"])
+                      for m in made if m["record_id"] in texts]
         self.tokens = [_tokens(r[1]) for r in self.rows]
         df = collections.Counter(x for t in self.tokens for x in t)
         self.idf = {k: math.log(len(self.rows) / v) for k, v in df.items()}
@@ -159,13 +167,15 @@ class Memory:
     def nearest(self, text: str, skip: str = "") -> tuple[float, tuple]:
         q = _tokens(text)
         wq = sum(self.idf.get(x, 0) for x in q)
-        best = max((2 * sum(self.idf[x] for x in q & t) / (wq + w + 1), i) for i, (t, w) in enumerate(zip(self.tokens, self.weight))
-                   if self.rows[i][0] != skip)
+        best = max((2 * sum(self.idf[x] for x in q & t) / (wq + w + 1) * (self.PREFER if self.rows[i][0] in self.made else 1), i)
+                   for i, (t, w) in enumerate(zip(self.tokens, self.weight)) if self.rows[i][0] != skip)
         return round(best[0], 3), self.rows[best[1]]
 
 
 def example_answer(row: tuple) -> dict:
-    """The released extraction of a record in the compact form the model is asked for."""
+    """The released extraction of a record in the compact form the model is asked for; a hand-made example has it already."""
+    if isinstance(row[6], dict):
+        return row[6]
     _, text, en, tr, doc, summary, events, _ = row
     listed, known = sums(text), names(text)
     people, more, places, out = list(known), [], {}, []
@@ -382,9 +392,10 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
     wit = witnesses(text)
     tr, en = modern(ans["tr"].strip()), ans["en"].strip()
     den, dtr = date_line(text, vy)
-    if den and str(D.registration_date(text, vy).year) not in en:
+    cut = reg and reg.expression not in body(text)  # the model did not see the date: it cannot have written it
+    if den and (cut or str(reg.year) not in en):
         en += f"\nDate: {den}."
-    if dtr and str(D.registration_date(text, vy).year) not in tr:
+    if dtr and (cut or str(reg.year) not in tr):
         tr += f"\nTarih: {dtr}."
     if wit:  # the names are the same in every language: added by rule
         tr += "\nDuruşmada hazır bulunan şahitler: " + ", ".join(wit) + "."
@@ -403,6 +414,9 @@ def faults(rec: dict, tr: str, en: str) -> dict[str, list[str]]:
     known = {s["value"] for s in listed} | {d.year for d in D.find_dates(rec["text"]) if d.year}
     own = {n: [fold(w)[:5] for w in re.split(r"[\s-]+", TITLES.sub("", re.split(r"\s(?:b|bt|v)\.", n)[0])) if len(fold(w)) > 2 and w[0].isupper()]
            for n in names(text)}  # any word of the person's own name will do: 'Berberler Şeyhi Yakub' may become 'the sheikh Yakub'
+    if re.search(r"\bsenesi|\w (?:Muharrem|Safer|Reb[îi]|Cum[âa]d|Cem[âa]z|Receb|Şa‘b[âa]n|Ramaz[âa]n|Şevv[âa]l|Zilka|Zilhicce)\w*[ıiuü]?[’'n ]", text):
+        # 'yetmiş yedi senesi', 'yetmiş dokuz Şa‘bânı' = 1177, 1179
+        known |= {v + c for v in word_numbers(text, "tr") if 1 <= v < 100 for c in (1000, 1100, 1200)}
     out = {}
     for lang, t in (("en", en), ("tr", tr)):
         f, ft = [], fold(t)
@@ -428,6 +442,7 @@ def faults(rec: dict, tr: str, en: str) -> dict[str, list[str]]:
 
 
 # --------------------------------------------------------------------------- runner
+TURKISH = re.compile(r"\b(?:ve|için|bir|ile|olup|olarak|etti|edildi|istedi|bildirildi|ekmekçi)\b")
 LONG = 3000  # characters; above this the translations are made in pieces
 PIECE = 1500
 
@@ -468,12 +483,18 @@ class LocalExtractor:
                 ans = self.ask([*head, ask], SCHEMA, 900 + int(1.4 * n), usage)
                 notes = faults(rec, ans["tr"], ans["en"])
                 if notes:
-                    ans = self.again([*head, ask], ans, notes, rec, n, usage)
+                    try:
+                        ans = self.again([*head, ask], ans, notes, rec, n, usage)
+                    except ValueError as e:  # the second answer is unusable: the first one stays, its faults are noted
+                        notes["retry"] = [str(e)[:200]]
             else:
                 ans = self.ask([head[0], {**ask, "content": ask["content"] + "\nLeave out en and tr this time."}], FACTS, 2500, usage)
                 got = [self.piece(c, usage) for c in chunk_text(text, PIECE)]
                 ans |= {k: "\n".join(g[k] for g in got) for k in ("en", "tr")}
-            notes = faults(rec, ans["tr"], ans["en"])
+            notes = faults(rec, ans["tr"], ans["en"]) | {k: v for k, v in notes.items() if k == "retry"}
+            if TURKISH.search(ans["summary"]):
+                ans["summary"] = self.ask([{"role": "user", "content": "Translate into one plain English sentence of at most 25 words. Keep the names.\n"
+                                            + ans["summary"]}], _obj(summary=_S), 150, usage)["summary"]
             x = assemble(ans, rec, vol)
         except Exception as e:  # noqa: BLE001 - logged with the record; the run goes on
             errors.append(f"{type(e).__name__}: {e}"[:400])
@@ -493,7 +514,7 @@ class LocalExtractor:
         why = "; ".join(f"{k}: {', '.join(v)}" for k, v in notes.items())
         new = self.ask([*asked, {"role": "assistant", "content": json.dumps(ans, ensure_ascii=False)},
                         {"role": "user", "content": f"Not right yet - {why}. Write {' and '.join(notes)} again, complete and corrected."}],
-                       want, 300 + int(0.7 * n * len(notes)), usage)
+                       want, 500 + int(0.9 * n * len(notes)), usage)
         for k in notes:
             left = faults(rec, new[k] if k == "tr" else ans["tr"], new[k] if k == "en" else ans["en"]).get(k, [])
             if len(left) < len(notes[k]):
@@ -516,9 +537,11 @@ def keep_awake(on: bool) -> None:
 
 
 def run_queue(ex: LocalExtractor, records: list[dict], volumes: dict[str, dict], hours: float | None = None) -> dict:
-    """One record after another (a second request would only slow the first), shortest first, so that a stop loses little.
+    """One record after another (a second request would only slow the first). The hand-made examples are left out. Records with the same worked example follow each other,
+    shortest first: Ollama then reads the instructions and the example only once.
     Stops by itself after `hours` or after five failures in a row; records already done are skipped."""
-    todo = sorted((r for r in records if not ex.done(r)), key=lambda r: r["n_chars"])
+    group = {r["record_id"]: ex.memory.nearest(body(r["text"]), r["record_id"])[1][0] for r in records}
+    todo = sorted((r for r in records if r["record_id"] not in ex.memory.made and not ex.done(r)), key=lambda r: (group[r["record_id"]], r["n_chars"]))
     total, t0, bad = sum(r["n_chars"] for r in todo), time.time(), 0
     seen = ok = 0
     keep_awake(True)

@@ -138,8 +138,9 @@ def main(argv=None):
         from .local import LocalExtractor, Memory, run_queue
 
         m = cfg["local_models"][args.model]
-        recs = select(p, load_records(p), args.sample)[: args.limit]
-        ex = LocalExtractor(args.model, m["model"], Memory(Path(args.released), m["examples"]), p["ext"], m["num_ctx"])
+        everything = load_records(p)
+        recs = select(p, everything, args.sample)[: args.limit]
+        ex = LocalExtractor(args.model, m["model"], Memory(Path(args.released), m["examples"], records=everything), p["ext"], m["num_ctx"])
         print(json.dumps(run_queue(ex, recs, load_volumes(p), args.hours)))
     elif args.cmd == "batch-submit":
         from .batch import submit

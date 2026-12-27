@@ -327,6 +327,7 @@ FRACTION_WORDS = re.compile(r"buçu|bucu|rub|sülüs|sulus|nısf|nisf|sümün|su
 
 def digits_in(text: str) -> set[float]:
     out = set()
+    text = re.sub(r"\[(\d+)\](?=\d)|(?<=\d)\[(\d+)\]", r"\1\2", text)  # 'sene [11]79' is one figure
     for m in re.finditer(r"\d[\d.,]*", text):
         s = m.group(0).rstrip(".,")
         cands = {s.replace(",", "").replace(".", ""), s.replace(",", ".") if s.count(",") == 1 and len(s.split(",")[1]) <= 2 else ""}

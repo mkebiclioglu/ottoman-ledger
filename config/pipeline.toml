@@ -129,6 +129,6 @@ max_tokens = 32000
 # with 7.6 tokens/s, the fastest of the usable ones. `examples`: released registers of the same period to take precedents from.
 [local_models."gemma4-e4b-local"]
 model = "gemma4:e4b"
-num_ctx = 8192
+num_ctx = 10240
 examples = ["ist020", "ist024", "ist033", "ist044", "ist056", "ist138", "bab151", "ksm059", "eyp163", "eyp175", "eyp182",
             "usk396", "usk403", "rsm272", "ada001", "glt259", "dpm001"]

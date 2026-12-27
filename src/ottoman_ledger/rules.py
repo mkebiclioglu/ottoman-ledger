@@ -81,7 +81,9 @@ LINKED = re.compile(rf"(?<![\w’‘-])(?:{_CAP}\s+){{1,4}}(?:{_LINK}\s+(?:{_CAP
 TITLED = re.compile(rf"(?<![\w’‘-])(?:{_CAP}\s+){{0,3}}{_CAP}\s+{_TITLE}\b(?:\s+{_TITLE}\b)?")
 HONOURED = re.compile(rf"(?<![\w’‘-])(?:es-Seyyid|el-H[âa]c|eş-Şeyh|Seyyid|Hacı|Molla|Derviş|Hâfız|Usta)\s+{_CAP}(?:\s+{_CAP})*")
 CALLED = re.compile(rf"(?<![\w’‘-])((?:{_CAP}\s+){{0,2}}{_CAP})(?:[’'][a-zçğıöşü]+)?\s+(?:nâm|nâmân)\s+(?:kimesne|zimmî|hat[ûu]n|yahûdî|nasrân|zimmiye|mer’e|mu‘tak|câriye|acem|erm|müslim)")
-NOT_PERSON = re.compile(r"mahalle|kary|kaz[âa]|c[âa]mi|vakf|mescid|\bhan[ıi]?\b|sûk|çarşı|kapı|iskele|medrese|hamam|bâğçe|bahçe|sokak|kal‘a", re.I)
+NOT_PERSON = re.compile(r"(?:[A-ZÇĞİÖŞÜ][\w‘]+\s+)?(?i:mah[âa]lle|kary|kaz[âa]|c[âa]mi|vakf|mescid|\bhan[ıi]?\b|sûk|çarşı|kapı|iskele|medrese|hamam|bâğçe|bahçe|sokak|kal‘a)")
+# a word that begins the next phrase, or a town: not part of the name before it
+AFTER_NAME = re.compile(r"\s+(?:Meclis|Mahmiye|Mahrûse|Medîne|Mahkeme|Arzuh[âa]l|Âsitâne|İstanbul|İslambol|Erzurum|Galata|Eyüb|Üsküdar)\b.*$")
 
 
 @cache
@@ -108,7 +110,7 @@ def names(text: str) -> list[str]:
             if rx is not LINKED and NOT_PERSON.match(src[b:b + 22].lstrip("’'aeıinuüsy ")):
                 places.append((a, b))  # 'Mehmed Ağa mahallesi', 'Kasım Paşa Câmii'
                 continue
-            hits.append((a, b, src[a:b].strip()))
+            hits.append((a, b, AFTER_NAME.sub("", src[a:b].strip())))
     for m in re.finditer(rf"(?<![\w’‘-])({_CAP})\s+({_CAP})(?![\w‘-])", src):  # an epithet or a trade before the name: 'Uzun Mehmed', 'Balcı Musa'
         a, b = m.span()
         if (m[2] in given_names() and not re.search(r"[.:;]\s*$|^$", src[:a]) and not re.fullmatch(_LINK + "|" + _TITLE, m[1])

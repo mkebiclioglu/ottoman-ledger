@@ -469,3 +469,74 @@ hazine | treasury | hazine
 rusum | dues, taxes | vergiler
 gumruk | customs | gümrük
 avariz | extraordinary taxes | avarız vergisi
+derkenar olundugu vech uzere | as stated in the marginal note | kenar notunda yazıldığı gibi
+derkenarda mezkur | named in the marginal note | kenar notunda adı geçen
+arzuhalde mezkur | named in the petition | dilekçede adı geçen
+sahib i arzuhal | the petitioner | dilekçe sahibi
+sahibe i arzuhal | the petitioner (a woman) | dilekçe sahibi kadın
+ashab i arzuhal | the petitioners | dilekçe sahipleri
+arzuhal eden | the petitioner | dilekçe sahibi
+hasmi | his opponent in the case | davadaki karşı tarafı
+tarih i ilama gelince | up to the date of this report | bu bildirim tarihine kadar
+tedib olundugu | that he has been punished (by imprisonment) | (hapisle) cezalandırıldığı
+afv u itlak | pardon and release | affedilip serbest bırakılma
+talebe i ulum | students (of a medrese) | medrese öğrencileri
+cervis | tallow, animal fat | iç yağı
+yag kapani | the Oil and Fat Scales (wholesale market) | Yağ Kapanı (toptan yağ pazarı)
+kapan | public scales, wholesale market | kapan (toptan pazar)
+sudur | issuing (of a decree) | çıkma
+suduruna mevkuf | possible only if a decree is issued | ancak ferman çıkarsa yapılabilir
+malum i devletleri buyruldukda | when this is known to Your Excellency | bu durum devletlilerinin bilgisine sunulduğunda
+muntakil | inherited, passed on | miras yoluyla geçen
+bedel i makbuz | the sum received in settlement | alınan anlaşma bedeli
+ahadu huma aharin zimmetini ibra | each released the other from all claims | birbirlerini ibra ettiler
+ahaduhuma aharin zimmetini ibra | each released the other from all claims | birbirlerini ibra ettiler
+mufassalan | in detail | ayrıntılı olarak
+huccet olundugu | that a court deed was drawn up | hüccet düzenlendiği
+vekaleten | as agent | vekâleten
+kendi tarafindan asaleten | on his own behalf | kendi adına
+mazbutul esami | whose names are on record | adları kayıtlı
+vukufu olan | those who know the matter | durumu bilenler
+bade l yevm | from now on | bundan sonra
+bi kazaillahi teala | by God's decree | Allah'ın takdiriyle
+kurek | (hard labour at) the oars of the galleys | kürek (cezası)
+ledes sual | when questioned | sorulunca
+ledel | upon | üzerine
+vesatet | mediation | aracılık
+muddea | claim | iddia
+muteallik | concerning | ilgili
+beynleri | between them | araları
+canibinden | on behalf of | tarafından
+sual | question | soru
+kapi kethudasi | the kapı kethüdâsı (an officer, here the bailiff) | kapı kethüdası (görevli memur)
+kat i munazaa | end of the dispute | anlaşmazlığın sona ermesi
+emniyetimiz meslub | we no longer trust him | ona güvenimiz kalmadı
+hasb | in accordance with | gereğince
+adet i mustemirre | constant habit | sürekli alışkanlık
+bir an evvel | as soon as possible | bir an önce
+muslimin | Muslims | Müslümanlar
+esbak | former, one before the last | eski
+hala mutasarrifi | its present holder | şimdiki kullanım hakkı sahibi
+iktidari olma | not having the means | gücü yetmeme
+ala halihi | as it is | olduğu gibi
+tahtinda | beneath it | altında
+matar | rain | yağmur
+puside | covered | kaplı
+masun | protected | korunmuş
+riza dade | consenting | razı
+kibel i serif | by the court | mahkeme tarafından
+irsal | send | gönderme
+gelip inha | came and reported it | gelip bildirdi
+civarinda | in the neighbourhood of | çevresinde
+mutazarrir | suffering harm | zarar gören
+musaade | permission | izin
+habsolun | be imprisoned | hapsedilme
+taraf i dailerinden | by me, your humble servant (the judge) | tarafımdan
+fiil i sabikinda israr | persists in his former conduct | önceki davranışını sürdürme
+sebili tahliye | set free | serbest bırakılma
+mumeyyiz | having reached the age of reason | ayırt etme çağındaki
+ehl i vukuf | experts, those who know the matter | bilirkişiler
+ber minval i muharrer | as written above | yukarıda yazıldığı gibi
+cihet i | on account of | dolayısıyla
+nefsine kefil | surety for his person | şahsına kefil
+rub | a quarter | çeyrek
