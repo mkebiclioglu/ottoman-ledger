@@ -29,20 +29,20 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 from . import dates as D
-from .rules import WITNESSES, names, sums, witnesses
+from .rules import WITNESSES, names, speakers, sums, witnesses
 from .extract import chunk_text
 from .schema import Category, EventStatus, RecordExtraction
 from .translations import copied_share, problems, strange_figures
 from .validate import digits_in, fold, no_pages, supported, word_numbers
 
-LOCAL_VERSION = "local-3"
+LOCAL_VERSION = "local-4"
 DOCS = ["hüccet", "i‘lâm", "ferman_or_hüküm", "buyruldu", "tereke_inventory", "narh_price_list", "vakfiye", "arzuhal_petition",
         "tezkire", "temessük", "register_note", "list_or_account", "appointment_berat", "fetva", "incomplete", "other"]
 KINDS = ["price", "total", "debt", "loan_principal", "interest_or_profit", "rent", "wage", "fee", "tax", "fine", "dower", "maintenance",
          "settlement", "share", "expense", "unit_price", "remainder", "other"]
 PLACE_TYPES = ["mahalle", "village", "town", "kaza", "city", "building", "market", "landmark", "region", "other"]
 
-SYSTEM = """You translate Ottoman court records of Istanbul (Latin transcription) and list what happens in them. Work only from the text of the record; never add a fact. HEADING is the modern editors' title: it tells you what the record is about and who does what. WORDS explains hard words of the record: use these meanings.
+SYSTEM = """You translate Ottoman court records of Istanbul (Latin transcription) and list what happens in them. Work only from the text of the record; never add a fact. HEADING is the modern editors' title: it tells you what the record is about and who does what. WORDS explains hard words of the record: use these meanings. SPEAKERS, if given, says who speaks and for whom: keep to it.
 Answer with JSON:
 - en: the whole record in plain English, sentence by sentence, nothing left out. Break long sentences up. Keep every name and sum.
 - tr: the same in today's Turkish, in your own words; do not copy Ottoman phrases.
@@ -70,7 +70,7 @@ FACTS = _obj(**{k: v for k, v in SCHEMA["properties"].items() if k not in ("en",
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "data" / "local_examples.jsonl"
 GLOSSARY = Path(__file__).resolve().parents[2] / "data" / "local_glossary.txt"
-MAX_WORDS = 30
+MAX_WORDS = 70
 
 
 def plain(s: str) -> str:
@@ -81,6 +81,8 @@ def plain(s: str) -> str:
 
 def load_glossary() -> list[tuple[str, str, str]]:
     rows = [[c.strip() for c in line.split("|")] for line in GLOSSARY.read_text(encoding="utf-8").splitlines() if line and line[0] != "#"]
+    # 'ati z zikr' is written 'âti’z-zikr', which plain() makes 'atiz zikr'
+    rows = [[re.sub(r"(?<=\w) ([lztrsnd])(?= )", r"\1", r[0]), r[1], r[2]] for r in rows]
     rows = [r for r in rows if plain(r[2]).strip() != r[0]]  # still used today: the model knows it
     return sorted(((" " + k.rstrip("=") + (" " if k.endswith("=") else ""), en, tr) for k, en, tr in rows), key=lambda r: -len(r[0]))
 
@@ -208,7 +210,9 @@ def request_text(text: str, heading: str, glossary: list) -> str:
     listed, b = sums(text), body(text)
     s = "\n".join(f"{i}: {x['value_text']} = {x['value']:g}" for i, x in enumerate(listed)) or "none"
     p = "\n".join(f"{i}: {n}" for i, n in enumerate(names(text))) or "none"
-    return f"HEADING: {heading}\nRECORD: {b}\nWORDS: {words_for(b, glossary)}\nPEOPLE:\n{p}\nSUMS:\n{s}"
+    w = speakers(text)
+    w = f"SPEAKERS: {w}\n" if w else ""
+    return f"HEADING: {heading}\nRECORD: {b}\nWORDS: {words_for(b, glossary)}\nPEOPLE:\n{p}\n{w}SUMS:\n{s}"
 
 
 # --------------------------------------------------------------------------- model
@@ -416,6 +420,24 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
         "record_ambiguity_flags": flags}).model_dump(mode="json")
 
 
+DATE_END = re.compile(r"\s*(?:(?:Written |Dated? |Tarih:? |Yazıldı )?(?:[Oo]n |[Ii]n )?the [^.]{3,60}\b(?:in the )?year\b[^.]{2,60}|[^.]{3,70}\b(?:yılında|yılı|senesi|senesinde))\.?\s*$")
+
+
+def without_date(rec: dict, ans: dict) -> None:
+    """A closing date in the translations of a record whose date was held back is copied from the worked example: taken out."""
+    reg = D.registration_date(rec["text"])
+    if reg and reg.expression not in body(rec["text"]):
+        for k in ("en", "tr"):
+            cut = re.split(r"(?<=[.!?”\"])\s+(?=[^.!?]+[.!?]?\s*$)", ans[k].strip())
+            if len(cut) == 2 and len(cut[1]) < 110 and DATE_END.fullmatch(" " + cut[1]):
+                ans[k] = cut[0]
+
+
+# words for religion that a translation may only have if the record has one of these
+FAITH = [("zimmî", r"\bzimm[iî]", r"zimm(?!et)|mers[ûu]m|mesf[ûu]r|nasr[âa]n|\bv\.|yah[ûu]d|kefere"), ("Jew", r"\bJew|\bYahudi", r"yah[ûu]d|m[ûu]sev"),
+         ("Armenian", r"\bArmenian|\bErmeni", r"ermen"), ("sister-in-law", r"sister-in-law|\bbaldız|\bgörümce", r"bald[ıi]z|g[öo]r[üu]mce|zevce\S* k[ıi]z kar[ıi]nda")]
+
+
 def faults(rec: dict, tr: str, en: str) -> dict[str, list[str]]:
     """What can be found wrong with the translations without a reader, in words the model can act on."""
     text = body(rec["text"])
@@ -442,6 +464,11 @@ def faults(rec: dict, tr: str, en: str) -> dict[str, list[str]]:
         for p in problems(text, t, lang):
             f.append({"short": "it is much shorter than the record", "copy": "it copies the Ottoman wording", "header": "it repeats the heading",
                       "English": "it has English words in it"}[p])
+        for word, there, source in FAITH:
+            if re.search(there, t, re.I) and not re.search(source, rec["text"] + rec.get("heading", ""), re.I):
+                f.append(f"the record does not say '{word}'")
+        if lang == "tr" and len(en) > 600 and len(t) < SHORT_TR * len(en):
+            f.append("it leaves out part of the record")
         sent = [x for x in re.split(r"(?<=[.;])\s+", t) if len(x) > 40]
         if len(sent) - len(set(sent)) > 0:
             f.append("it repeats a sentence")
@@ -451,6 +478,7 @@ def faults(rec: dict, tr: str, en: str) -> dict[str, list[str]]:
 
 
 # --------------------------------------------------------------------------- runner
+SHORT_TR = 0.72  # Turkish is about nine tenths as long as English
 TURKISH = re.compile(r"\b(?:ve|için|bir|ile|olup|olarak|etti|edildi|istedi|bildirildi|ekmekçi)\b")
 LONG = 3000  # characters; above this the translations are made in pieces
 PIECE = 1500
@@ -490,16 +518,18 @@ class LocalExtractor:
         try:
             if n <= LONG:
                 ans = self.ask([*head, ask], SCHEMA, 900 + int(1.4 * n), usage)
+                without_date(rec, ans)
                 notes = faults(rec, ans["tr"], ans["en"])
                 if notes:
-                    try:
-                        ans = self.again([*head, ask], ans, notes, rec, n, usage)
+                    try:  # a long record is sent again without the example: all of it would not fit in the model's window
+                        ans = self.again([*head, ask] if n < 1800 else [head[0], ask], ans, notes, rec, n, usage)
                     except ValueError as e:  # the second answer is unusable: the first one stays, its faults are noted
                         notes["retry"] = [str(e)[:200]]
             else:
                 ans = self.ask([head[0], {**ask, "content": ask["content"] + "\nLeave out en and tr this time."}], FACTS, 2500, usage)
                 got = [self.piece(c, usage) for c in chunk_text(text, PIECE)]
                 ans |= {k: "\n".join(g[k] for g in got) for k in ("en", "tr")}
+            without_date(rec, ans)
             notes = faults(rec, ans["tr"], ans["en"]) | {k: v for k, v in notes.items() if k == "retry"}
             if TURKISH.search(ans["summary"]):
                 ans["summary"] = self.ask([{"role": "user", "content": "Translate into one plain English sentence of at most 25 words. Keep the names.\n"

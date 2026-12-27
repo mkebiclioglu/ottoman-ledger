@@ -122,15 +122,18 @@ around it does as much as it can:
   weighted overlap of word stems and word pairs; a released record of the same period is used instead only if it is much closer (1.8 times).
   The hand-made examples serve 613 of the 643 records. In a first trial with released examples alone, all checks passed and the translations
   were still wrong in places.
-* **A glossary cut to the record**: `data/local_glossary.txt` explains about 500 words and set phrases of these registers; a request
-  carries only those the record contains, at most 30.
+* **A glossary cut to the record**: `data/local_glossary.txt` explains about 700 words and set phrases of these registers; a request
+  carries only those the record contains, at most 70.
+* **Who speaks for whom** (`speakers`): where a deed uses the fixed formulas ('A tarafından vekîl olduğu B ve C şehâdetleriyle sâbit olan
+  D', 'E mahzarında'), the request states that D speaks as agent of A before E, and that B and C only testified to the agency. The rule is
+  silent where the formula is absent or unclear; it reads about 70 of the 643 records of ist025.
 * **A compact answer**: two translations, a summary, places, and up to eight acts. An act names the first and the last three words of
   the passage that states it; the program copies the passage from the source.
 * **Checks that talk back** (`faults`): if a translation leaves out a person or a sum, has a figure that is not in the record, copies the
-  Ottoman wording or is too short, the model is told exactly that and asked once more. The new text is kept only if fewer faults remain.
+  Ottoman wording, is too short, or gives someone a religion the record does not mention, the model is told exactly that and asked once more. The new text is kept only if fewer faults remain.
 * **Assembly** (`assemble`): names and places that are not in the source are left out and noted; a sum the model gave to no act goes
   to the nearest one before it with `amount_kind = other`; the closing date and the names of the witnesses are added to both translations
-  by rule. Records above 3,000 characters are translated in pieces.
+  by rule, and a date the model copied from the worked example is taken out. Records above 3,000 characters are translated in pieces.
 
 These registers have less detail than the others: no `assets`, `relations`, payer or payee, and `model_confidence` is a constant
 0.5. `extraction_model` is `gemma4-e4b-local`. The glossary and the 14 examples were written by Claude Opus 5.6 and have not been reviewed by a historian.

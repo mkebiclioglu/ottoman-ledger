@@ -115,6 +115,7 @@ zevce | wife | eş
 zevc | husband | koca
 sulbi | own (child) | öz (evlat)
 kebir | adult; large | yetişkin; büyük
+sagir oda | small room | küçük oda
 sagir | minor child | küçük çocuk
 nisvan | women | kadınlar
 muteveffa | deceased | ölen
@@ -290,7 +291,7 @@ ibraz | produce, show | gösterme
 fetva | legal opinion | fetva
 mucib | required by | gereği
 vaz i yed | take possession | el koyma
-vazi u l yed | in possession | elinde bulunduran
+vaziul yed | in possession | elinde bulunduran
 yedinde | in his hands | elinde
 zabt | seize, hold | el koyma
 gasb | seize unlawfully | gasp
@@ -540,3 +541,182 @@ ber minval i muharrer | as written above | yukarıda yazıldığı gibi
 cihet i | on account of | dolayısıyla
 nefsine kefil | surety for his person | şahsına kefil
 rub | a quarter | çeyrek
+# added after reading the first twelve records of the full run
+kiz karindas | sister | kız kardeş
+er karindas | brother | erkek kardeş
+li ebin kiz karindas | half-sister by the same father | baba bir kız kardeş
+li ebeveyn kiz karindas | full sister | ana baba bir kız kardeş
+li ebeveyn er karindas | full brother | ana baba bir erkek kardeş
+li ebeveyn karindas | full brother(s) | ana baba bir kardeş
+li ebin | by the same father | baba bir
+li ummin | by the same mother | ana bir
+cedd | grandfather | dede
+ebeveyn | parents | ana baba
+valide | mother | anne
+kerime | daughter | kız evlat
+menkuha | wedded wife | nikâhlı eş
+halile= | wife | eş
+zevc i muhali | former husband (divorced by hul‘) | hul‘ yoluyla ayrıldığı eski kocası
+muhalaa | divorce by hul‘ (at the wife's request, against payment) | hul‘ yoluyla boşanma
+firas | marriage (born of his marriage bed) | evlilik
+hacr ve terbiye | care and upbringing | bakım ve terbiye
+bil hidane | by right of custody | bakım hakkıyla
+kadr i kifaye | a sufficient amount | yetecek miktar
+farz ve takdir | fix, assess | belirlemek
+kulle yevm | every day | her gün
+istidane | borrow | borç almak
+vakt i zafer | when it becomes possible to collect it | tahsil imkânı bulunduğunda
+rucu | claim back from | geri istemek
+baisul kitab | for whom this deed was written | bu belgenin sahibi
+baisetul kitab | for whom this deed was written (a woman) | bu belgenin sahibi
+baisul vesika | for whom this deed was written | bu belgenin sahibi
+baisetul vesika | for whom this deed was written (a woman) | bu belgenin sahibi
+hamilur rakim | holder of this deed | bu belgenin sahibi
+hamilul kitab | holder of this deed | bu belgenin sahibi
+mahmiye i istanbul | the city of Istanbul | İstanbul şehri
+mahmiye | the city | şehir
+mahruse | the city | şehir
+asitane | Istanbul, the capital | başkent İstanbul
+hatirde | (polite word for the court: leave out) | (çevirmeyin)
+serif i enver | (polite word for the court: leave out) | (çevirmeyin)
+fahrul akran | (polite title: leave out) | (çevirmeyin)
+zide kadruhu | (polite formula: leave out) | (çevirmeyin)
+inayetlu | gracious (title: leave out) | (çevirmeyin)
+akza kuzat | (title of the kadi: leave out) | (çevirmeyin)
+sadr i azam | the Grand Vizier | sadrazam
+sadr i asaf | the Grand Vizier | sadrazam
+divan i hazret i sadr | the council of the Grand Vizier | sadrazam divanı
+arz odasi | audience hall (of the Grand Vizier) | arz odası
+daihane | the judge's own residence | kadının konağı
+makud | held (a session) | toplanan
+akdolunan | held (a session) | toplanan
+kuzat | judges | kadılar
+hulefa | clerks | kâtipler
+naib i menab | deputy | vekil
+ikrar | acknowledge, declare | ikrar etmek
+takrir i kelam | declare | beyanda bulunmak
+muddei | claimant | davacı
+gibbet tasdikis seri | after lawful confirmation | hukuki onaydan sonra
+ma vakaa | what took place | olan biten
+ketb | write down | yazmak
+ruyet | hear and settle (a case) | (davaya) bakmak
+mesmu | heard; admissible | dinlenir, geçerli
+ikame | bring forward (proof) | (kanıt) göstermek
+tahlif | make someone swear | yemin ettirmek
+ishad | call to witness | tanık tutmak
+tefahhus | investigate | araştırmak
+tefhim | explain to | anlatmak
+arifan | who know (her) personally | kendisini tanıyan
+seran | under the law | hukuken
+muverrah | dated | tarihli
+mukayyed | registered | kayıtlı
+munderic | contained in | içinde yazılı
+mazmun | content | içerik
+hitaben | addressed to | (birine) yazılmış
+varid | arrived | gelen
+mursel | sent | gönderilen
+isdar | issue | çıkarmak
+buyruldu | order of the Grand Vizier | sadrazam emri
+ihsan buyrul | be granted | verilmek
+berat i alisan | berat (imperial patent of appointment) | berat
+ruus i humayun | imperial order of appointment | padişahın atama emri
+kasr i yed | give up, resign | vazgeçmek, çekilmek
+husn i riza | own free will | kendi isteği
+bila tayin | without a fixed allowance | ödeneksiz
+muhasebe | accounts office | muhasebe dairesi
+bas muhasebe | the chief accounts office | başmuhasebe dairesi
+tarafgir | supporters | yandaşlar
+firka | group, side | grup
+tarafeyn | both sides | iki taraf
+ihtiyar ve kabul | choose and accept | seçip kabul etmek
+ihtiyar et | choose | seçmek
+ihtiyar eyle | choose | seçmek
+ihtiyarlari | their elders (of the guild) | ihtiyarları, ileri gelenleri
+onu on bir | ten for eleven (ten per cent profit) | ona on bir (yüzde on kâr)
+vatan i asli | native place | memleket
+maskat i re | birthplace | doğum yeri
+izac | drive out | uzaklaştırmak
+ihrac | remove, expel | çıkarmak
+kapamaci | seller of ready-made clothes | hazır giysi satıcısı
+pestemalci | maker of bath wraps | peştamalcı
+ceyrekci | butcher who sells meat by the quarter | çeyrekçi (kasap)
+torbaci | torbacı (keep the word) | torbacı
+bezzaz | cloth merchant | kumaşçı
+haffaf | shoemaker | ayakkabıcı
+silahsor | guardsman | silahşor
+multezim | tax farmer | mültezim
+harc i huddam | fees of the court servants | hizmetli harcı
+kavabil | midwives | ebeler
+gobegini | his navel cord | göbek bağını
+mikras | scissors | makas
+amden | on purpose | kasten
+munkati | cease, stop | kesilmek
+dem u diyet | blood money for the death | kan bedeli
+mutad | custom, usual | âdet
+muslihun | mediators | arabulucular
+tavassut | mediate | araya girmek
+amme i dava | all claims | bütün davalar
+kaffe i mutalebat | all demands | bütün talepler
+ibra i amm | general release | genel ibra
+rafiul hisam | that ends the dispute | anlaşmazlığı bitiren
+katiun niza | that ends the dispute | anlaşmazlığı bitiren
+zimem i nas | debts owed by people | kişilerdeki alacaklar
+tashih i mesele | the estate divided into shares | miras paylarının hesabı
+bey i batt i sahih | valid and final sale | geçerli ve kesin satış
+surut i mufside | conditions that would spoil the contract | sözleşmeyi bozan şartlar
+uhud i mubtila | terms that would void the contract | sözleşmeyi geçersiz kılan kayıtlar
+icab ve kabul | offer and acceptance | öneri ve kabul
+mulk i mustera | bought property | satın alınmış mülk
+musteramiz | what we bought | satın aldığımız
+mustemil | containing | içeren
+mustemilat | everything belonging to it | eklentileri
+dahiliye | inner part of the house (family quarters) | evin iç bölümü (harem)
+hariciye | outer part of the house (men's quarters) | evin dış bölümü (selamlık)
+ulya | upper floor | üst kat
+vusta | middle floor | orta kat
+sufla | lower floor | alt kat
+magsel | wash-room | gusülhane
+havlu | courtyard | avlu
+nerduban | stairs, ladder | merdiven
+musakkafat | roofed properties | çatılı mülkler
+derun | inside | iç
+bala= | above | üst
+mukabelesinde | in return for | karşılığında
+medyun | debtor | borçlu
+dayin | creditor | alacaklı
+karz | loan | borç
+muksitan | in instalments | taksitle
+mukassatan | in instalments | taksitle
+tecil | postpone | ertelemek
+muecceline | at a set date | vadeli
+mumatale | keep putting off payment | ödemeyi oyalamak
+istirdad | take back | geri almak
+istihkak | entitlement | hak ediş
+ceman | in all | toplam
+maada | apart from | başka
+badehu | after that | sonra
+babinda | concerning | hakkında
+misillu | like, such as | gibi
+makule | kind of | türlü
+bila | without | -sız
+kulliyen | entirely | tamamen
+tasaddi | attempt | kalkışmak
+ihdas | newly build or introduce | yeni yapmak
+zuhur | appear | ortaya çıkmak
+iktiza | be necessary | gerekmek
+muktezi | necessary | gerekli
+ihtimam | take care | özen göstermek
+mubaseret | begin, carry out | girişmek
+takvim | valuation | değer biçme
+keyfiyet | the state of the matter | işin durumu
+ihtilal | disorder | bozulma
+siyanet | protect | korumak
+mazarrat | harm | zarar
+merhameten | out of mercy | acıyarak
+telef | perish, be destroyed | yok olmak
+mutecaviz | more than | aşkın
+ol ecilden | for that reason | bu nedenle
+mesruta | lodging assigned by the waqf | vakıf lojmanı (meşruta)
+tefviz | make over, transfer | devretmek
+keyl | bushel (grain measure) | kile
+kantar | kantar (about 56 kg) | kantar

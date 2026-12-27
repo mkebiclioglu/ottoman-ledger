@@ -92,3 +92,40 @@ def test_page_number_inside_a_sum():
     s = sums(text)
     assert [(x["value"], x["value_text"]) for x in s] == [(195.0, "yüz doksan [120] beş guruşu")]
     assert "[120]" not in body(text) and "[11]80" in body(text)
+
+
+def test_agent_and_principal_are_read_by_rule():
+    from ottoman_ledger.rules import names, speakers
+
+    t = ("Âişe Hatun bt. Mustafa tarafından husûs-ı âti’l-beyanda vekîl olduğu Hâfız Numan Efendi b. Mehmed ve Ali b. Mehmed şehâdetleriyle "
+         "sâbit olan es-Seyyid Rasih b. Mustafa meclis-i şer‘-i şerîfde Süleyman Ağa b. Hasan mahzarında ikrâr edip")
+    n = names(t)
+    s = speakers(t)
+    assert s.startswith(f"{n.index('es-Seyyid Rasih b. Mustafa')} speaks as agent of {n.index('Âişe Hatun bt. Mustafa')}")
+    assert s.endswith(f"in the presence of {n.index('Süleyman Ağa b. Hasan')}")
+    assert speakers("Ekmekçi esnafına tenbih olundu") == ""
+
+
+def test_weekday_is_not_a_name_and_ve_separates_witnesses():
+    from ottoman_ledger.rules import names, witnesses
+
+    assert names("Hanife bt. Ahmed Çarşamba günü meclise gelip") == ["Hanife bt. Ahmed"]
+    assert witnesses("ketb olundu. Şuhûdü’l-hâl: Es-Seyyid Ali b. Ahmed ve Molla Mehmed ve gayruhum.") == ["Es-Seyyid Ali b. Ahmed", "Molla Mehmed"]
+
+
+def test_copied_date_is_taken_out_and_invented_faith_is_a_fault():
+    from ottoman_ledger import local as L
+
+    rec = {"record_id": "x", "heading": "", "text": "Mehmed b. Ali meclis-i şer‘de Hasan b. Veli mahzarında ikrâr edip otuz üç guruş aldım dedikde "
+           "mâ-vaka‘a bi’t-taleb ketb olundu ve taraflar râzı olup da‘vâdan ferâgat eylediler ve her biri diğerinin zimmetini ibrâ eyledi. Fî 17 Şa‘bân sene 1179."}
+    ans = {"en": "It was written down upon request. On the twelfth day of Safer in the year one thousand.", "tr": "Yazıldı. Hayırlı Safer ayının on ikinci günü, bin yılında."}
+    L.without_date(rec, ans)
+    assert ans == {"en": "It was written down upon request.", "tr": "Yazıldı."}
+    assert any("zimmî" in f for f in L.faults(rec, "Mehmed ve Hasan otuz üç guruş", "Mehmed, a zimmî, and Hasan, thirty-three guruş")["en"])
+
+
+def test_glossary_finds_joined_articles():
+    from ottoman_ledger import local as L
+
+    w = L.words_for("husûs-ı âti’z-zikrde ma‘lûmü’l-hudûd menzil", L.load_glossary())
+    assert "mentioned below" in w and "boundaries are known" in w

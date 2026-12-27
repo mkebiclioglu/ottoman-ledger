@@ -28,8 +28,8 @@ def witnesses(text: str) -> list[str]:
         pass
     if not m:
         return []
-    out = []
-    for name in re.split(r"\s*[,;]\s*", text[m.end():].strip(" .\n")):
+    out, rest = [], re.sub(r"\s+ve\s+(?:gayr|s[âa]’?ir)\w*[^,;]*$", "", text[m.end():].strip(" .\n"))
+    for name in re.split(r"\s*[,;]\s*|\s+ve\s+(?=[A-ZÇĞİÖŞÜÂÎ]|e[sşl]-)", rest):
         name = STOP.sub("", re.sub(r"\s+", " ", name)).strip(" .")
         if name and len(name) < 90:
             out.append(name)
@@ -83,7 +83,8 @@ HONOURED = re.compile(rf"(?<![\w’‘-])(?:es-Seyyid|el-H[âa]c|eş-Şeyh|Seyyi
 CALLED = re.compile(rf"(?<![\w’‘-])((?:{_CAP}\s+){{0,2}}{_CAP})(?:[’'][a-zçğıöşü]+)?\s+(?:nâm|nâmân)\s+(?:kimesne|zimmî|hat[ûu]n|yahûdî|nasrân|zimmiye|mer’e|mu‘tak|câriye|acem|erm|müslim)")
 NOT_PERSON = re.compile(r"(?:[A-ZÇĞİÖŞÜ][\w‘]+\s+)?(?i:mah[âa]lle|kary|kaz[âa]|c[âa]mi|vakf|mescid|\bhan[ıi]?\b|sûk|çarşı|kapı|iskele|medrese|hamam|bâğçe|bahçe|sokak|kal‘a)")
 # a word that begins the next phrase, or a town: not part of the name before it
-AFTER_NAME = re.compile(r"\s+(?:Meclis|Mahmiye|Mahrûse|Medîne|Mahkeme|Arzuh[âa]l|Âsitâne|İstanbul|İslambol|Erzurum|Galata|Eyüb|Üsküdar)\b.*$")
+AFTER_NAME = re.compile(r"\s+(?:Meclis|Mahmiye|Mahrûse|Medîne|Mahkeme|Arzuh[âa]l|Âsitâne|İstanbul|İslambol|Erzurum|Galata|Eyüb|Üsküdar)\b.*$"
+                        r"|\s+(?:Pazar|Pazartesi|Salı|Çarşamba|Perşembe|Cuma|Cumartesi)$")
 
 
 @cache
@@ -113,10 +114,13 @@ def names(text: str) -> list[str]:
             hits.append((a, b, AFTER_NAME.sub("", src[a:b].strip())))
     for m in re.finditer(rf"(?<![\w’‘-])({_CAP})\s+({_CAP})(?![\w‘-])", src):  # an epithet or a trade before the name: 'Uzun Mehmed', 'Balcı Musa'
         a, b = m.span()
+        more = re.match(rf"\s+({_CAP})(?![\w‘-])", src[b:])  # 'Yorgancı Mehmed Said'
+        if more and more[1] in given_names():
+            b += more.end()
         if (m[2] in given_names() and not re.search(r"[.:;]\s*$|^$", src[:a]) and not re.fullmatch(_LINK + "|" + _TITLE, m[1])
                 and not any(a < d and c < b for c, d in [*places, *((c, d) for c, d, _ in hits)])
                 and not NOT_PERSON.match(src[b:b + 22].lstrip("’'aeıinuüsy "))):
-            hits.append((a, b, m[0]))
+            hits.append((a, b, src[a:b]))
     words = {w for _, _, n in hits for w in re.split(r"[\s-]+", n)}
     for m in BARE.finditer(src):  # 'mezbûr Mehmed' after 'Mehmed b. Ali' is the same man: not listed again
         a, b, w = m.start(), m.end(), m.group(0)
@@ -129,3 +133,40 @@ def names(text: str) -> list[str]:
     # 'Hüseyin Usta' beside 'Hüseyin Usta b. Mehmed' is the short form of the same name
     found = [n for n in found if not re.search(r"C[âa]mi|Vakf|Mescid|Medrese|Mahalle|Zâviye|Han[ıi]\b|Kapısı", n)]
     return [n for n in found if not any(re.match(re.escape(n) + rf"\s+{_LINK}\s", o) for o in found)]
+
+
+AGENT = re.compile(r"(?:taraf[ıi]ndan|taraflar[ıi]ndan)(?:(?!taraf).){0,90}?\bvek[îi]l(?:i|-i\s\S+)?\s+(?:olduğu|olan|olup)", re.S)
+PROVEN = re.compile(r"\bs[âa]bit(?:\s+(?:olan|olup))?\s+")
+FACING = re.compile(r"\s+(?:mahzar[ıi]nda|muv[âa]cehesinde|mahzarlar[ıi]nda|muv[âa]cehelerinde)\b")
+SPEAKS = re.compile(r"\b(?:ikr[âa]r|takr[îi]r|da[‘’']?v[âa]|bast-ı)\b")
+
+
+def speakers(text: str) -> str:
+    """Who speaks in a deed, for whom and before whom, by the fixed formulas; '' when they are not there or not clear.
+    People are given by their numbers in names()."""
+    src, listed = WITNESSES.split(text)[0], names(text)
+    at = sorted((m.start(), m.end(), i) for i, n in enumerate(listed) for m in re.finditer(re.escape(n), src))
+    before = lambda pos, far: next((i for a, b, i in reversed(at) if b <= pos and pos - b <= far), None)  # noqa: E731
+    after = lambda pos, far: next((i for a, b, i in at if a >= pos and a - pos <= far), None)  # noqa: E731
+    out, speaker, m = [], None, AGENT.search(src)
+    if m:
+        principal, end = before(m.start(), 25), m.end()
+        p = PROVEN.search(src, end, end + 260)
+        speaker = after(p.end(), 60) if p else after(end, 40)
+        if principal is None or speaker is None or principal == speaker:
+            return ""
+        out.append(f"{speaker} speaks as agent of {principal}")
+        seen = [i for a, b, i in at if p and end <= a < p.start() and i not in (principal, speaker)]
+        if seen and re.search(r"[şs]eh[âa]det", src[end:p.start()]):
+            out.append(" and ".join(map(str, dict.fromkeys(seen))) + " only testified that the agency is valid")
+    f = FACING.search(src)
+    if f and SPEAKS.search(src[f.end():f.end() + 300]):
+        other = before(f.start(), 12)
+        if speaker is None:
+            c = src.rfind("meclis-i şer", 0, f.start())
+            speaker = before(c, 60) if c > 0 else None
+            if speaker is not None and other is not None and speaker != other:
+                out.append(f"{speaker} speaks (alone or with those named just before)")
+        if out and other is not None and other != speaker:
+            out.append(f"in the presence of {other}")
+    return "; ".join(out)
