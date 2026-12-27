@@ -225,3 +225,14 @@ def test_thousand_left_out_in_late_registers():
     assert D.parse_expression("fî 25 L sene 300", (1278, 1279)).year == 1300  # a later note beside the record
     assert D.parse_expression("14 ve 20 ve 21 Teşrîn-i evvel sene 908", late).gregorian_start == "1908-10-21"
     assert D.parse_expression("târîh-i İseviyye’nin sekiz yüz otuz yedi senesi Martı’nın yirminci günü", (1255, 1256)).gregorian_start == "1837-03-20"
+
+
+def test_bracketed_century_and_min():
+    """'sene [11]79' (digits supplied by the editors) and 'Fî 3 min-Zilhicce' (ist025)."""
+    from ottoman_ledger.dates import registration_date
+
+    pad = "huzûr-ı âlîlerine i‘lâm olundu. " * 3
+    for text, ymd in (("Fî 20 B sene [11]79.", (1179, 7, 20)), ("Fî 22 min-Receb sene [11]79.", (1179, 7, 22)), ("Fî 27 min-Ş sene [11]79.", (1179, 8, 27)),
+                      ("Fî 3 min-Zilhicce sene 1179.", (1179, 12, 3)), ("Fî-gurreti M sene [11]80.", (1180, 1, 1)), ("Fî 10 min-M sene [1]180.", (1180, 1, 10))):
+        d = registration_date(pad + text, (1179, 1180))
+        assert d and (d.year, d.month, d.day) == ymd, text

@@ -653,6 +653,8 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
         hd.notes.append("text struck out in the register (<< >>) ignored")
     if re.sub(r"\s*<<[^<>]*>>\s*", " ", expr) != fixed:
         hd.notes.append("editor's bracketed correction of the year used")
+    fixed = re.sub(r"\[(\d{1,3})\](?=\d)", r"\1", fixed)  # 'sene [11]79', '[1]178': digits the editors supply
+    fixed = re.sub(r"\b(\d{1,2}|gurre\w*|selh\w*)[\s-]+min[\s-]+(?=\w)", r"\1 ", fixed)  # 'Fî 3 min-Zilhicce', '27 min-Ş'
     fixed, thousand = _add_thousand(fixed, volume_years)
     if thousand:
         hd.year_inferred_from_volume = True
@@ -847,13 +849,13 @@ def _ordinal_day(toks: list[str]) -> int | None:
 
 # Candidate date passages in a record: a month name or 'sene' with a number near it.
 ABBR_CANDIDATE_RE = re.compile(
-    r"(?:F[iî][\s-]*)?(?:\[?\d{1,2}\]?|gurre\w*|selh\w*|evâ\w+)\s+(?:Ra|Ca|Za|M|S|R|C|B|Ş|N|L|Z)\.?\s+(?:sene\s+)?\[?\d\]?\d{2,3}\b"
+    r"(?:F[iî][\s-]*)?(?:\[?\d{1,2}\]?|gurre\w*|selh\w*|evâ\w+)[\s-]+(?:min[\s-]+)?(?:Ra|Ca|Za|M|S|R|C|B|Ş|N|L|Z)\.?\s+(?:sene\s+)?(?:\[\d{1,3}\]\d{1,3}|\[?\d\]?\d{2,3})\b"
 )
 CANDIDATE_RE = re.compile(
     r"(?:(?:tahr[iî]ren|hurrire|f[iî](?:’l)?|fi’l-yevm|fî-)[^.\n]{0,80}?)?"
     r"(?:\b\d{1,2}\s+)?"
     r"(?:Muharrem|Safer|Rebî|Rebi|Cemâzi|Cemazi|Cumâde|Cumade|Receb|Şa‘bân|Şaban|Şa‘ban|Ramazân|Ramazan|Şevvâl|Şevval|Zi’l-ka|Zilka|Zi’l-hicce|Zilhicce|Âhiri’l-Cumâdeyn|evâhir|evâil|evâsıt)"
-    r"[^.\n]{0,140}?(?:sene(?:te|ti|si)?|li-sene)\s+(?:\[?\d\]?\d{2,3}|[^.\n]{3,80}?(?:elf|elfeyn|mi’e|mi’ete|mie|bin)\b|\d{2,4})",
+    r"[^.\n]{0,140}?(?:sene(?:te|ti|si)?|li-sene)\s+(?:\[\d{1,3}\]\d{1,3}|\[?\d\]?\d{2,3}|[^.\n]{3,80}?(?:elf|elfeyn|mi’e|mi’ete|mie|bin)\b|\d{2,4})",
     re.I,
 )
 
