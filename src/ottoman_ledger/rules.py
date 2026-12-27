@@ -9,7 +9,7 @@ import re
 from functools import cache
 from pathlib import Path
 
-from .validate import CURRENCY_MAP, DISTRIBUTIVE, NUM_MORPH, _num_tokens, _runs, digits_in, turkish_word_amounts
+from .validate import CURRENCY_MAP, DISTRIBUTIVE, NUM_MORPH, _num_tokens, _runs, digits_in, no_pages, turkish_word_amounts
 
 WITNESSES = re.compile(r"[ŞS][uü]h[ûu]d[üuûi][‘’']?l[- ]?\s?h[âa]l[^:\n]{0,12}:?\s*", re.I)
 STOP = re.compile(r"^(?:ve\s+)?(?:gayruhum|gayruhüm|gayrihim|gayruhu|gayrihüm|ve\s*g[aâ]yr\w*|ve\s+sâir\w*|ve\s+sâ’ir\w*)\b.*$", re.I)
@@ -47,7 +47,7 @@ def sums(text: str) -> list[dict]:
     """Every sum of money in the running text, with the value its own words give. A sum whose words are not one clear
     number is left out here and stays for the model or a reader."""
     out = []
-    body = WITNESSES.split(text)[0]
+    body = no_pages(WITNESSES.split(text)[0])
     for m in SUM.finditer(body):
         t = m.group(0).strip()
         if IDIOM.match(t):
@@ -63,7 +63,7 @@ def sums(text: str) -> list[dict]:
         else:
             continue
         unit = re.search(COIN, t, re.I)
-        out.append({"value": float(v), "value_text": t, "currency_original": unit.group(0) if unit else None,
+        out.append({"value": float(v), "value_text": text[m.start():m.end()].strip(), "currency_original": unit.group(0) if unit else None,
                     "currency_normalized": currency(t), "start": m.start()})
     for m in TABLE.finditer(body):
         v = digits_in(m.group(1))

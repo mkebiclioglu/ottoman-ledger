@@ -85,3 +85,10 @@ def test_assemble():
     assert x["dates"][0]["hijri_day"] == 3 and x["dates"][0]["date_type"] == "registration"
     assert "adı geçen Yani" in x["translation_tr"] and "Tarih: 3 Muharrem 1180." in x["translation_tr"]
     assert x["translation_en"].endswith("Instrumental witnesses: Mehmed Ağa b. Ahmed, İsmail Çelebi b. Ali.")
+
+
+def test_page_number_inside_a_sum():
+    text = "deyn-i bâkī yüz doksan [120] beş guruşu müeccelen edâya, Fî 3 M sene [11]80"
+    s = sums(text)
+    assert [(x["value"], x["value_text"]) for x in s] == [(195.0, "yüz doksan [120] beş guruşu")]
+    assert "[120]" not in body(text) and "[11]80" in body(text)

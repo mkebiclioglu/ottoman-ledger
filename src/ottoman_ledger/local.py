@@ -33,7 +33,7 @@ from .rules import WITNESSES, names, sums, witnesses
 from .extract import chunk_text
 from .schema import Category, EventStatus, RecordExtraction
 from .translations import copied_share, problems, strange_figures
-from .validate import digits_in, fold, supported, word_numbers
+from .validate import digits_in, fold, no_pages, supported, word_numbers
 
 LOCAL_VERSION = "local-3"
 DOCS = ["hüccet", "i‘lâm", "ferman_or_hüküm", "buyruldu", "tereke_inventory", "narh_price_list", "vakfiye", "arzuhal_petition",
@@ -109,7 +109,7 @@ def body(text: str) -> str:
     i = t.rfind(d.expression) if d else -1
     if i > 200 and len(t) - i - len(d.expression) < 12:
         t = re.sub(r"\s*(?:[Tt]ahrîren|[Hh]urrire|[Cc]erâ zâlike ve hurrire)?\s*(?:fî|Fî)?\s*$", "", t[:i])
-    return t
+    return re.sub(r"\s{2,}", " ", no_pages(t)).strip()
 
 
 MONTHS = ["Muharrem", "Safer", "Rebîülevvel", "Rebîülâhir", "Cemâziyelevvel", "Cemâziyelâhir", "Receb", "Şa‘bân", "Ramazân", "Şevvâl", "Zilka‘de", "Zilhicce"]

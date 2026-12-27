@@ -325,6 +325,11 @@ FRACTION_WORDS = re.compile(r"buçu|bucu|rub|sülüs|sulus|nısf|nisf|sümün|su
                             r"(guruş|gurus|kuruş|kurus)\w*\s+.*\b(akçe|akce|para|pâre|pare)")
 
 
+def no_pages(text: str) -> str:
+    """The text with the page numbers of the register ('yüz doksan [120] beş guruş') blanked out; every other character keeps its place."""
+    return re.sub(r"(?<!\d)\[\d{1,3}\](?!\d)", lambda m: " " * len(m.group(0)), text)
+
+
 def digits_in(text: str) -> set[float]:
     out = set()
     text = re.sub(r"\[(\d+)\](?=\d)|(?<=\d)\[(\d+)\]", r"\1\2", text)  # 'sene [11]79' is one figure
@@ -603,7 +608,7 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
         ratio = len(t) / max(1, len(rec["text"]))
         if ratio < 0.6 or ratio > 2.5:
             issues.append(_issue("warning", "translation_length_ratio", lang, f"{ratio:.2f}"))
-        src_nums = {n for n in digits_in(rec["text"]) if n >= 10}
+        src_nums = {n for n in digits_in(no_pages(rec["text"])) if n >= 10}
         tr_nums = digits_in(t) | word_numbers(t, "en" if lang.endswith("en") else "tr")
         missing = [n for n in src_nums if n not in tr_nums]
         if src_nums and len(missing) / len(src_nums) > 0.2:
