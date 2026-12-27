@@ -135,11 +135,13 @@ def main(argv=None):
         skipped = sum(1 for x in res if x["status"] == "skipped_budget")
         print(f"{spec.name}: ok={ok}/{len(res)} skipped_budget={skipped} cost_this_set=${cost:.2f}")
     elif args.cmd == "extract-local":
-        from .local import LocalExtractor, Memory, run_queue
+        from .local import EXAMPLES, LocalExtractor, Memory, run_queue
 
         m = cfg["local_models"][args.model]
         everything = load_records(p)
         recs = select(p, everything, args.sample)[: args.limit]
+        made = EXAMPLES.read_text(encoding="utf-8")
+        everything = [r for r in everything if f'"{r["record_id"]}"' in made]  # the run lasts days: keep only what it needs in memory
         ex = LocalExtractor(args.model, m["model"], Memory(Path(args.released), m["examples"], records=everything), p["ext"], m["num_ctx"])
         print(json.dumps(run_queue(ex, recs, load_volumes(p), args.hours)))
     elif args.cmd == "batch-submit":

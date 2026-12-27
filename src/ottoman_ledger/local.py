@@ -231,6 +231,15 @@ def chat(model: str, messages: list[dict], schema: dict | None, num_predict: int
             "in_s": last.get("prompt_eval_duration", 0) / 1e9, "out_s": last.get("eval_duration", 0) / 1e9}
 
 
+def unload(model: str, host: str = "http://localhost:11434") -> None:
+    """Takes the model out of memory, and with it Ollama's store of old prompts (100-200 MB each, up to 8 GB)."""
+    try:
+        req = urllib.request.Request(host + "/api/generate", json.dumps({"model": model, "keep_alive": 0}).encode(), {"Content-Type": "application/json"})
+        urllib.request.urlopen(req, timeout=120).read()
+    except OSError:  # the next request will tell if Ollama is really gone
+        pass
+
+
 # --------------------------------------------------------------------------- answer -> extraction
 FEMALE = re.compile(r"\bbt\.|\bbint\b|\b(?:h[âa]t[ûu]n|kadın|hanım)\b", re.I)
 MALE = re.compile(r"\bb\.|\bbin\b|\bv\.|\bveled\b|\b(?:ağa|efendi|çelebi|beşe|bey|reis|çavuş|paşa|usta)\b", re.I)
@@ -556,6 +565,8 @@ def run_queue(ex: LocalExtractor, records: list[dict], volumes: dict[str, dict],
             left = (time.time() - t0) / seen * (total - seen) / 3600
             print(f"{i}/{len(todo)} {rec['record_id']} {res['status']} {res['usage']['seconds']:.0f}s left~{left:.1f}h "
                   f"{'; '.join(res['errors'] + [f'{k}: {v}' for k, v in res['faults'].items()])}", flush=True)
+            if i % 10 == 0:
+                unload(ex.model)
             if bad == 5:
                 print("STOP: five failures in a row", flush=True)
                 break
