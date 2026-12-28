@@ -15,6 +15,8 @@ import datetime as dt
 import json
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
+from functools import cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -30,6 +32,7 @@ BATCH = 22000  # characters of source in one batch
 STATUS, CATEGORY = {s.value for s in EventStatus}, {c.value for c in Category}
 
 
+@cache
 def corpus(volume: str) -> dict[str, dict]:
     out = {}
     with open(paths(load_config())["corpus"] / "records.jsonl", encoding="utf-8") as f:
@@ -123,6 +126,8 @@ def take(volume: str, batch: str) -> None:
         try:
             a = read_answer(given[i])
             lost = [f"{e['from']} ... {e['to']}" for e in a["events"] if not passage(r["text"], e["from"], e["to"])]
+            long = [f"{e['from']} ... {e['to']}" for e in a["events"]
+                    if len(passage(r["text"], e["from"], e["to"], 10**6)) > max(700, len(passage(r["text"], e["from"], e["to"])))]
             n = len(names(r["text"])) + len(a["more"])
             far = [str(w["p"]) for e in a["events"] for w in e["who"] if not 0 <= w["p"] < n]
             x = assemble(a, r, vol)
@@ -138,13 +143,20 @@ def take(volume: str, batch: str) -> None:
                "finished_at": dt.datetime.now(dt.timezone.utc).isoformat()}
         (out / f"{i}.json").write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
         stored += 1
-        say = [f"{k}: {', '.join(v)}" for k, v in f.items()] + [f"passage not found: {q}" for q in lost] + [f"no person number {q}" for q in far]
+        say = [f"{k}: {', '.join(v)}" for k, v in f.items()] + [f"passage not found: {q}" for q in lost] + [f"passage over 700 characters, was cut: {q}" for q in long] + [f"no person number {q}" for q in far]
         say += [x_ for x_ in x["record_ambiguity_flags"] if "left out a person" in x_]
         if status_from(issues) == "auto_checks_failed":
             say += [f"{k['code']}: {k['detail'][:120]}" for k in issues if k["level"] == "error"]
         if say:
             print(i, "stored, look at:", "; ".join(say)[:600])
     print(f"{volume} {batch}: {stored} of {len(asked)} stored")
+
+
+def retake(volume: str) -> None:
+    """Every answered batch again, after a change of the rules."""
+    names_ = [f.name.split(".")[0] for f in sorted((Path("work/label") / volume).glob("b*.out.txt"))]
+    with ProcessPoolExecutor(4) as pool:
+        list(pool.map(take, [volume] * len(names_), names_))
 
 
 def status() -> None:
@@ -155,4 +167,4 @@ def status() -> None:
 
 
 if __name__ == "__main__":
-    {"make": make, "take": take, "status": status}[sys.argv[1]](*sys.argv[2:])
+    {"make": make, "take": take, "retake": retake, "status": status}[sys.argv[1]](*sys.argv[2:])

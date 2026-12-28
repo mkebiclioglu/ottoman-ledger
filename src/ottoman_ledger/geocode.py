@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 GAZ_FILE = ROOT / "data" / "gazetteer.json"
-UA = "OttomanLedger/0.1 (historical research dataset; contact via GitHub repository)"
+UA = "gazetteer-lookup/0.1 (small research script)"  # generic on purpose: Wikidata need not know the project
 ISTANBUL_BBOX = (40.75, 27.95, 41.65, 29.95)  # lat_min, lon_min, lat_max, lon_max (incl. Princes' Islands, Kartal, Gebze edge)
 LOCAL_TYPES = {"mahalle", "village", "town", "kaza", "nahiye", "landmark", "building", "market", "waterway"}
 SETTLEMENT_HINTS = re.compile(

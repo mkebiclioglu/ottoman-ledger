@@ -129,3 +129,27 @@ def test_glossary_finds_joined_articles():
 
     w = L.words_for("husûs-ı âti’z-zikrde ma‘lûmü’l-hudûd menzil", L.load_glossary())
     assert "mentioned below" in w and "boundaries are known" in w
+
+
+def test_how_registers_write_sums():
+    def values(t):
+        return [s["value"] for s in sums(t)]
+    assert values("beşyüz guruş") == [500.0]
+    assert values("172,5 guruş") == [172.5]
+    assert values("2382,5 guruş") == [2382.5]
+    assert values("altı guruş on para") == [6.25]
+    assert values("beher bini dört guruşa") == [4.0]
+
+
+def test_namesakes_and_months():
+    assert "Müezzin Molla Ahmed" in names("mahalle-i mezbûrede sâkin Müezzin Molla Ahmed nâm kimesne")
+    assert names("mâh-ı Ramazan’da vâki‘ oldu") == []
+    assert names("sâkin Bedros v. [161] Bogos nâm zimmî") == ["Bedros v. Bogos"]
+
+
+def test_the_word_sirfi_does_not_open_a_date():
+    """'hakk-ı sırfı olmuşdur ... Fî 27 Şevvâl': the closing sentence stays in the body, only the date is taken off."""
+    t = ("Mahmiye-i İstanbul’da sâkin Mustafa b. Ali nâm kimesne meclis-i şer‘de takrîr-i kelâm edip "
+         "Gedik-i mezkûrda alâkam kalmayıp müşteri-i mezbûr Hasan Ağa’nın mülk-i müşterâsı ve hakk-ı sırfı olmuşdur dedikde "
+         "ketb olundu Fî 27 Şevvâl sene 1246 Şuhûdü’l-hâl: Kethüdâ Ali Ağa.")
+    assert body(t).endswith("ketb olundu")

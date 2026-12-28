@@ -289,11 +289,12 @@ def markers(text: str, name: str) -> tuple[list[str], str | None]:
 
 
 def plain_name(name: str) -> str:
+    name = re.sub(r"^diğer\s+", "", name)  # 'the other Mehmed': stays in name_original only
     n = re.sub(r"\bb\.", "bin", re.sub(r"\bbt\.", "bint", re.sub(r"\bv\.", "veled", name)))
     return re.sub(r"[‘’]", "", n.translate(str.maketrans("âîûāīūÂÎÛ", "aiuaiuAİU")))
 
 
-def passage(text: str, first: str, last: str, longest: int = 420) -> str:
+def passage(text: str, first: str, last: str, longest: int = 700) -> str:
     """The stretch of the source from the words `first` to the words `last` (spelling differences of a letter or two allowed)."""
     src = [(m.start(), m.end(), fold(m.group(0))) for m in re.finditer(r"\S+", text)]
 
@@ -335,7 +336,7 @@ def modern(tr: str) -> str:
 def assemble(ans: dict, rec: dict, vol: dict) -> dict:
     text = rec["text"]
     vy = (vol["hijri_start"], vol["hijri_end"]) if vol.get("hijri_start") else None
-    flags, sf = [], fold(text + " " + rec.get("heading", ""))
+    flags, sf = [], fold(text + " " + rec.get("heading", "")) + " " + fold(no_pages(text))
 
     persons, pid = [], {}
     for i, name in enumerate([*names(text), *ans["more"]]):
@@ -352,7 +353,7 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
         sex = "female" if FEMALE.search(name) else "male" if MALE.search(name) else None
         m = re.search(r"\b(?:b|bt|v)\.\s*(.+)$", name)
         titles = list(dict.fromkeys(TITLES.findall(name)))
-        given = [w for w in re.split(r"\s+", re.split(r"\s(?:b|bt|v)\.", name)[0]) if w not in titles]
+        given = [w for w in re.split(r"\s+", re.split(r"\s(?:b|bt|v)\.", name)[0]) if w not in titles and w != "diğer"]
         persons.append({"person_id": k, "name_original": name, "name_normalized": plain_name(name), "given_name": " ".join(given) or None,
                         "patronym": m.group(1) if m else None, "titles": titles, "gender_explicit": sex, "gender_evidence": name if sex else None,
                         "religion_or_status_explicit": status, "status_evidence": words, "evidence": around(text, name) or name})
@@ -455,7 +456,12 @@ def faults(rec: dict, tr: str, en: str) -> dict[str, list[str]]:
         if lost:
             f.append("it leaves out " + ", ".join(lost[:6]))
         have = digits_in(t) | word_numbers(t, lang)
-        gone = [s for s in listed if s["value"] >= 2 and s["value"] not in have and s["currency_normalized"] != "none"]
+        if re.search(r"half|½|buçuk", t):  # 'twenty-nine and a half', '29½'
+            have |= {v + 0.5 for v in have | {float(x) for x in re.findall(r"(\d+)½", t)}}
+        # 'altı guruş on para' = 6.25 may be written 'six guruş and ten para'
+        parts = lambda v: {int(v), int(v) + 0.5} & have and {round(x * 40, 3) for x in (v - int(v), v - int(v) - 0.5)} & have  # noqa: E731
+        gone = [s for s in listed if s["value"] >= 2 and s["value"] not in have and s["currency_normalized"] != "none"
+                and not (s["value"] % 0.5 and parts(s["value"]))]
         if gone:
             f.append("it lacks or changes the sum " + ", ".join(f"{s['value']:g} ({s['value_text']})" for s in gone[:5]))
         odd = strange_figures(rec["text"], t, known)

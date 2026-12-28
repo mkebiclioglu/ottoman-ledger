@@ -6,7 +6,7 @@ English · [Türkçe](README.tr.md)
 
 OttomanLedger turns published transcriptions of Istanbul’s Ottoman court registers (*İstanbul Kadı Sicilleri*) into a searchable dataset. Follow a sale, debt, testimony or court order back to the register, printed page and passage it came from. Each record includes a transcription and machine translations in modern Turkish and English.
 
-**The current release covers 35,903 records from 75 registers, spanning 1513–1911.** The initial PDF parsing stage covers all 100 published registers and 54,592 records. The remaining registers are outside this release.
+**The current release covers 36,546 records from 76 registers, spanning 1513–1911.** The initial PDF parsing stage covers all 100 published registers and 54,592 records. The remaining registers are outside this release.
 
 > The translations and event classifications have not been verified by historians. Check the source passage and published edition before citing a record. See [known limitations](#known-limitations) and [source rights](NOTICE.md).
 
@@ -26,12 +26,12 @@ GROUP BY volume_id
 ORDER BY records DESC;
 ```
 
-In this release, `usk084` should have **1,379 records**. Summing the records column across the 75 registers should give 35,903. A plain row count can overstate the number of records.
+In this release, `usk084` should have **1,379 records**. Summing the records column across the 76 registers should give 36,546. A plain row count can overstate the number of records.
 
 For money, inspect the nested `amounts` field and filter by `amount_kind` before summing. A total and its individual items can appear together. The [example queries](docs/example_queries.sql) show how to work with nested data.
 
 <details>
-<summary>All 75 registers, courts, dates and record counts</summary>
+<summary>All 76 registers, courts, dates and record counts</summary>
 
 | register | court | years | records |
 |---|---|---|---|
@@ -94,6 +94,7 @@ For money, inspect the nested `amounts` field and filter by `amount_kind` before
 | eyp175 | Eyüp | H. 1157-1159 / 1745-1746 | 338 |
 | rsm272 | Rumeli Sadâreti | H. 1171-1172 / 1758 | 632 |
 | ada001 | Adalar (Princes' Islands) | H. 1178-1184 / 1764-1771 | 182 |
+| ist025 | İstanbul | H. 1179-1180 / 1765-1767 | 643 |
 | ist033 | İstanbul | H. 1183-1185 / 1769-1770 | 266 |
 | ist044 | İstanbul | H. 1193-1194 / 1779-1780 | 257 |
 | dpm001 | Davud Paşa | H. 1196-1197 / 1782-1783 | 788 |
@@ -124,9 +125,9 @@ For money, inspect the nested `amounts` field and filter by `amount_kind` before
 
 ## How the dataset is built
 
-The pipeline reconstructs text from PDFs, checks record boundaries against the subject index and parses Hijri dates. Tencent Hy4 Flash generates translations and structured events for 74 registers; Google Gemma 4 26B-A4B, run on a rented GPU, does so for `glt090`. The `extraction_model` column names the model behind each record. Pydantic and source checks flag schema, numeric and citation problems before export.
+The pipeline reconstructs text from PDFs, checks record boundaries against the subject index and parses Hijri dates. Tencent Hy4 Flash generates translations and structured events for 74 registers; Google Gemma 4 26B-A4B, run on a rented GPU, does so for `glt090`; Claude Opus 5.6 does so for `ist025`, with names, sums, dates and witnesses read by rule. The `extraction_model` column names the model behind each record. Pydantic and source checks flag schema, numeric and citation problems before export.
 
-The first 36 registers used Tencent’s endpoint. The 30 registers added in early December 2026 used Pearl Research with DeepInfra as fallback through OpenRouter. The eight registers added on 26 December 2026 used Fireworks through OpenRouter, with decoding constrained to the JSON schema and Latin script. The pipeline logs the serving provider. A planned 520-record human review will help measure accuracy.
+The first 36 registers used Tencent’s endpoint. The 30 registers added in early December 2026 used Pearl Research with DeepInfra as fallback through OpenRouter. The eight registers added on 26 December 2026 used Fireworks through OpenRouter, with decoding constrained to the JSON schema and Latin script. `ist025`, added on 27 December 2026, was labelled in batches by Claude Code agents. The pipeline logs the serving provider. A planned 520-record human review will help measure accuracy.
 
 <details>
 <summary>Pipeline modules and responsibilities</summary>
@@ -139,7 +140,7 @@ The first 36 registers used Tencent’s endpoint. The 30 registers added in earl
 | `dates.py` | Hijri expression parser + tabular calendar conversion (tested against editor pairs) |
 | `schema.py` | Pydantic schema of the extraction |
 | `extract.py`, `batch.py`, `llm.py` | async and batch runners, caching, schema repair, usage logging, providers |
-| `local.py`, `rules.py` | extraction with a small local model (Ollama): facts read by rule, examples, checks with one retry |
+| `local.py`, `rules.py` | facts read by rule, checks and assembly; used for batch labelling (`scripts/label.py`) and for extraction with a small local model (Ollama) |
 | `repair.py` | corrects single faulty fields without repeating the whole extraction |
 | `validate.py` | deterministic checks of every extraction against its source |
 | `dedupe.py` | corpus-wide near-duplicate records |
@@ -187,13 +188,13 @@ Run the query above with `work/out/ist147.parquet` to check the output. For mult
 
 ### Without an API key: a small model on your own computer
 
-A register can also be extracted with [Ollama](https://ollama.com/) on a laptop without a GPU. Rules read the dates, witnesses, sums and most names; the model translates and orders the acts, with a similar released record as an example. Checks send faulty translations back once. Expect about five minutes a record on a 2018 laptop with 16 GB of memory. You can stop the run and start it again. `--append-to` adds the register to the released file, so the other extractions are not needed. On Windows, set `PYTHONUTF8=1` first. See the [methodology](docs/methodology.md).
+A register can also be extracted with [Ollama](https://ollama.com/) on a laptop without a GPU. Rules read the dates, witnesses, sums and most names; the model translates and orders the acts, with a similar released record as an example. Checks send faulty translations back once. Expect about five minutes a record on a 2018 laptop with 16 GB of memory. You can stop the run and start it again. `--append-to` adds the register to the released file, so the other extractions are not needed. In our trial the checks missed serious errors in long deeds, so read the output against the source; no released register was made this way. On Windows, set `PYTHONUTF8=1` first. See the [methodology](docs/methodology.md).
 
 ```bash
 ollama pull gemma4:e4b
-ottoman-ledger extract-local --sample volume:ist025 --released ottoman_ledger.parquet
-ottoman-ledger geocode --model gemma4-e4b-local --sample volume:ist025
-ottoman-ledger build --model gemma4-e4b-local --sample volume:ist025 --append-to ottoman_ledger.parquet --out work/out/ottoman_ledger.parquet
+ottoman-ledger extract-local --sample volume:ist012 --released ottoman_ledger.parquet
+ottoman-ledger geocode --model gemma4-e4b-local --sample volume:ist012
+ottoman-ledger build --model gemma4-e4b-local --sample volume:ist012 --append-to ottoman_ledger.parquet --out work/out/ottoman_ledger.parquet
 ```
 
 ## Licensing and attribution
@@ -210,10 +211,12 @@ rights holders.
   sample of Ottoman Istanbul, still less of the empire.
 - Transcription: the editors normalise spelling, unify variant spellings of non-Muslim names and
   mark doubtful readings; errors in the published transcription carry over.
-- Translation and extraction are machine-generated by compact models (Hy4 Flash; Gemma 4 26B-A4B for `glt090`). Automatic
+- Translation and extraction are machine-generated (Hy4 Flash; Gemma 4 26B-A4B for `glt090`; Claude Opus 5.6 for `ist025`). Automatic
   checks locate problems but do not measure accuracy. Some 370 events quote a `supporting_passage`
   the checks cannot find verbatim in the source, and 12 records (unreadable pages, fragments, a few
   deeds the model failed on repeatedly) have no events.
+- `ist025` has less detail than the other registers: no `assets`, family relations, payer or payee.
+  Persons its rules did not recognise can be missing from `participants`; look for them in the translations.
 - Coordinates are modern centroids from automatic, unreviewed Wikidata matches; historical
   neighbourhood extents differ.
 - Dates convert by the tabular calendar; real month starts could differ by up to two days.

@@ -72,7 +72,7 @@ def summary_en(n, st, top, warn, cur) -> str:
     lines += ["", "On 79 records of a pilot sample drawn from all 100 registers, Hy4 Flash agreed with Claude Opus 5.5 on document "
               "type for 87% of records and on persons, amount values and registration dates for 81-84% (agreement F1). "
               "Agreement is not accuracy. Register glt090 was extracted with a different model, Gemma 4 26B-A4B (three of its records by Claude Opus 5.6), "
-              "which that comparison does not cover; see `extraction_model`."]
+              "and register ist025 by Claude Opus 5.6 with names, sums, dates and witnesses read by rule. That comparison covers neither; see `extraction_model`."]
     return "\n".join(lines)
 
 
@@ -102,7 +102,8 @@ def summary_tr(n, st, top, warn, cur) -> str:
               f"`curation (structural)` / `curation (schema repair)`)."]
     lines += ["", "100 sicilin tamamından seçilen pilot örneklemin 79 kaydında Hy4 Flash ile Claude Opus 5.5, belge türünde kayıtların %87’sinde; kişilerde, "
               "tutarlarda ve tescil tarihlerinde ise %81-84 oranında uyuşmuştur (uyum F1). Uyum, doğruluk demek değildir. glt090 sicili farklı bir "
-              "modelle, Gemma 4 26B-A4B ile işlenmiştir (üç kaydı Claude Opus 5.6 ile); bu karşılaştırma onu kapsamaz, bkz. `extraction_model`."]
+              "modelle, Gemma 4 26B-A4B ile işlenmiştir (üç kaydı Claude Opus 5.6 ile). ist025 sicilini Claude Opus 5.6 işlemiştir; adları, tutarları, tarihleri ve "
+              "şahitleri kurallar okur. Bu karşılaştırma iki sicili de kapsamaz, bkz. `extraction_model`."]
     return "\n".join(lines)
 
 
@@ -120,7 +121,7 @@ def main():
     cards = {"README.md": render(parquet, a.repo, a.release_notes, en), "README.tr.md": render(parquet, a.repo, a.release_notes_tr, tr, "tr")}
     if a.dry_run:
         for name, text in cards.items():
-            (Path(a.dry_run) / name).write_text(text, encoding="utf-8")
+            (Path(a.dry_run) / name).write_text(text, encoding="utf-8", newline="\n")
         return
     from huggingface_hub import HfApi
 
@@ -130,7 +131,7 @@ def main():
         d = Path(d)
         shutil.copy(a.parquet, d / "ottoman_ledger.parquet")
         for name, text in cards.items():
-            (d / name).write_text(text, encoding="utf-8")
+            (d / name).write_text(text, encoding="utf-8", newline="\n")
         for f in ("docs/data_dictionary.md", "docs/example_queries.sql", "docs/methodology.md", "NOTICE.md"):
             if (ROOT / f).exists():
                 shutil.copy(ROOT / f, d / Path(f).name)

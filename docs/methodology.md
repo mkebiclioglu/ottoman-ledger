@@ -105,9 +105,23 @@ the model could not finish were read and structured directly from the transcript
 (`scripts/hand_records.py`), which also rewrote the translations of seven others (`data/hand_records/translations.json`).
 `extraction_model` tells these records apart. The model comparison above does not cover Gemma.
 
-### Registers extracted on a local computer (`local.py`, `rules.py`)
+### Registers labelled in batches by Claude (`scripts/label.py`, `docs/labelling_guide.md`)
 
-From 27 December 2026 registers can also be extracted without a paid API, by a small open model on a laptop without a GPU (Ollama,
+ist025, added on 27 December 2026, was read by Claude Opus 5.6 in Claude Code sessions, without the API. `label.py make` writes
+batches of about 22,000 characters of source text, each record with its numbered persons and sums, its witnesses, its date and the glossary entries it needs.
+An agent reads the batch and writes, for every record, both translations, a summary, the places and the acts; an act refers to persons
+and sums by number and names the first and last words of its passage. `label.py take` applies the rules, checks and assembly of the
+next section and stores the record. Fourteen of the 643 records were worked out by hand earlier in the same form.
+
+What to know before using these registers: `extraction_model` is `claude-opus-5-6` and `call_mode` is `batch`. There are no `assets`,
+`relations`, payer or payee. `participants` lists the persons the rules recognise and those the reader added, so co-owners, wives
+and children named only in passing can be missing. `model_confidence` is a constant 0.95. Where the source contradicts itself (a total that does
+not add up, two names for one person), the translations keep its wording and say so in square brackets. The work was
+done by a model and spot-checked by a model; no historian has reviewed it.
+
+### Extraction on a local computer (`local.py`, `rules.py`)
+
+A register can also be extracted without a paid API, by a small open model on a laptop without a GPU (Ollama,
 `gemma4:e4b`, 4-bit; Intel i5-8250U, 16 GB). A model of this size cannot do the task of section 5 in one request, so the program
 around it does as much as it can:
 
@@ -135,8 +149,9 @@ around it does as much as it can:
   to the nearest one before it with `amount_kind = other`; the closing date and the names of the witnesses are added to both translations
   by rule, and a date the model copied from the worked example is taken out. Records above 3,000 characters are translated in pieces.
 
-These registers have less detail than the others: no `assets`, `relations`, payer or payee, and `model_confidence` is a constant
-0.5. `extraction_model` is `gemma4-e4b-local`. The glossary and the 14 examples were written by Claude Opus 5.6 and have not been reviewed by a historian.
+No released register was made this way. A trial on ist025 was ended on 27 December 2026: in the first records read against the source, long deeds had
+serious errors that the checks did not catch. The output has the same gaps as the batch labels, and
+`model_confidence` is a constant 0.5. `extraction_model` is `gemma4-e4b-local`. The glossary and the 14 examples were written by Claude Opus 5.6 and have not been reviewed by a historian.
 
 Key rules in the prompt: verbatim evidence for everything; no inferred gender / religion /
 occupation / relationship / identification; a strict epistemic status vocabulary (allegation,

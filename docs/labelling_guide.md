@@ -44,7 +44,7 @@ inside a field other than as separator.
     agriculture_livestock, demographics_migration, health_medicine, prices_wages_currency, military, public_order_security, guilds_crafts,
     religious_conversion, other.
   * sentences: at most about 20 words each.
-  * first and last three words: copied exactly from RECORD; together they mark the passage that states the act, at most about 400 characters long.
+  * first and last three words: copied exactly from RECORD; together they mark the passage that states the act, at most about 600 characters long.
   * who: number:role (seller, buyer, claimant, defendant, agent, principal, creditor, debtor, deceased, heir, guardian, witness_to_facts, official ...).
   * sums: number:kind, each sum in one act only. Kinds: price, total, debt, loan_principal, interest_or_profit, rent, wage, fee, tax, fine, dower,
     maintenance, settlement, share, expense, unit_price, remainder, other.
@@ -56,6 +56,18 @@ An allegation stays an allegation. If a passage cannot be understood, translate 
 `PYTHONUTF8=1 .venv/Scripts/python scripts/label.py take <volume> <batch>` checks the file and stores the answers. NOT STORED must be corrected.
 "stored, look at" is a hint that can be wrong ('leaves out Ali' when Ali stands there in another spelling; an odd sum read by rule): check it against
 the record, correct what is really wrong, run `take` again.
+
+## Rules for a batch reader
+
+* One batch at a time: read `work/label/<volume>/<batch>.txt` in full, write every answer to `<batch>.out.txt` (in two or three parts joined afterwards if
+  it gets long), run `take`, correct, go on.
+* Accuracy before speed: who sold, owed, claimed or was agent for whom must be right.
+* Change no other file, commit nothing, use no network, start no agents.
+* The rule-read lists are not perfect: names can be missing, merged or cut, a place or a trade can stand among the persons, and two men of one name may share
+  a number. Use `more` for missing persons and do not use wrong entries. A sum that is no sum: do not use its number.
+* HEADING and SPEAKERS can be wrong too (a witness named as the seller, the wrong principal): the record decides.
+* Figures that do not add up in the source stay as they are; say so in the translation in square brackets if it matters to the sense.
+* Final report, under 120 words: batches stored, record ids you are unsure of and why, new systematic faults.
 
 ## Example
 

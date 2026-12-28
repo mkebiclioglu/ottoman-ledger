@@ -78,9 +78,11 @@ sütunları, yayına hazırlayanların yaptığı gibi, 15 Ekim 1582’den önce
   yerler (`(…)`) vardır. Tıpkıbasımlar dahil değildir.
 - **Çeviri**: Kalıplaşmış Osmanlı hukuk dilinin makine çevirisidir. Bugün karşılığı olmayan terimler açıklamasıyla
   korunur. Arapça kayıtlar yalnızca yayına hazırlayanların Türkçe metni üzerinden bilinir.
-- **Çıkarım**: Modelin atladığı ve yanlış sınıflandırdığı yerler vardır; bkz. `validation_issues`. Yaklaşık 330 olayın
+- **Çıkarım**: Modelin atladığı ve yanlış sınıflandırdığı yerler vardır; bkz. `validation_issues`. Yaklaşık 370 olayın
   `supporting_passage` alanındaki alıntı kaynakta birebir bulunamamıştır. 12 kayıtta hiç olay yoktur (okunamayan sayfalar,
   eksik parçalar ve modelin defalarca işleyemediği birkaç belge).
+- **`ist025` sicilinde daha az ayrıntı**: `assets`, ilişkiler, ödeyen ve alacaklı bilgisi yoktur; kuralların tanıyamadığı
+  kişiler `participants` alanında eksik olabilir.
 - **Coğrafya**: Koordinatlar, insan denetiminden geçmemiş otomatik Wikidata eşleştirmelerinden gelen bugünkü merkez noktalarıdır.
 - **İddia ve olgu**: Bir olayı gerçekleşmiş saymadan önce `event_status` alanına göre süzün.
 
