@@ -403,7 +403,7 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
         unused = all(w["p"] != i for e in ans["events"] for w in e["who"])
         if unused and re.fullmatch(r"(?:Faz[îi]letl[üu]|Sa‘âdetl[üu]|İzzetl[üu])(?:\s+(?:Efendi|Ağa|Paşa))?", name):
             continue  # a form of address
-        if unused and NO_PARTY.fullmatch(name):
+        if unused and (NO_PARTY.fullmatch(name) or name == "Nazar" and "Nazar olun" in text):  # 'it was considered'
             continue
         if unused and "|" in text and GOODS.fullmatch(name) and not re.search(rf"nâm\s+{name}", text):
             continue
@@ -524,7 +524,7 @@ def faults(rec: dict, tr: str, en: str) -> dict[str, list[str]]:
     known = {s["value"] for s in listed} | {d.year for d in D.find_dates(rec["text"]) if d.year}
     known |= {int(v) for v in known}
     own = {n: [fold(w)[:5] for w in re.split(r"[\s-]+", TITLES.sub("", re.split(r"\s(?:b|bt|v)\.", n)[0])) if len(fold(w)) > 2 and w[0].isupper()]
-           for n in names(text) if not NO_PARTY.fullmatch(n)}  # any word of the person's own name will do: 'Berberler Şeyhi Yakub' may become 'the sheikh Yakub'
+           for n in names(text) if not NO_PARTY.fullmatch(n) and not (n == "Nazar" and "Nazar olun" in text)}  # any word of the person's own name will do: 'Berberler Şeyhi Yakub' may become 'the sheikh Yakub'
     if re.search(r"\bsenesi|\w (?:Muharrem|Safer|Reb[îi]|Cum[âa]d|Cem[âa]z|Receb|Şa‘b[âa]n|Ramaz[âa]n|Şevv[âa]l|Zilka|Zilhicce)\w*[ıiuü]?[’'n ]", text):
         # 'yetmiş yedi senesi', 'yetmiş dokuz Şa‘bânı' = 1177, 1179
         known |= {v + c for v in word_numbers(text, "tr") if 1 <= v < 100 for c in (1000, 1100, 1200)}
