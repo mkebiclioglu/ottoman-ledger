@@ -72,6 +72,7 @@ def sums(text: str) -> list[dict]:
     skipped = {i for m in re.finditer(r"\[(-?)[^\W\d][\w\s‘’]{0,18}\]", body) for i in (m.start(), m.end() - 1, *([m.end(1) - 1] * len(m[1])))}
     at = [i for i in range(len(body)) if i not in skipped] + [len(body)]
     flat = "".join(body[i] for i in at[:-1]).replace("ik iyüz", "iki yüz")  # a slip of rsm161, same length
+    flat = re.sub(r"\bBeşe\b", "B_şe", flat)  # the title: 'Ali Beşe yüz guruş' is 100, not 500
     quarters = {"bir": 0.25, "üç": 0.75}
     for m in WHOLE.finditer(flat):
         whole = value(m[1])
