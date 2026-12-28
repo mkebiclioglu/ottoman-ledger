@@ -142211,13 +142211,13 @@
   "rule": "reviewed_by_hand"
  },
  "maltepe|village|glt": {
-  "description": "mahalle",
+  "description": "Maltepe (the village in the kaza of Üsküdar, as the record says)",
   "label_tr": "Maltepe",
-  "lat": 41.02778,
-  "lon": 28.90969,
+  "lat": 40.92472,
+  "lon": 29.13083,
   "name": "Maltepe",
-  "qid": "Q6080113",
-  "rule": "istanbul_index_unique"
+  "qid": "Q739547",
+  "rule": "reviewed_by_hand"
  },
  "maltepe|village|krt": {
   "description": "town, district of Turkey, municipality of Turkey",
