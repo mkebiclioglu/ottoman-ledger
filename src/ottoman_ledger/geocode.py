@@ -7,7 +7,7 @@ settlement-like item by exact (folded) label/alias, with these tie-breaks:
 * larger units (city, sancak, province, region, country) accept a candidate only if it is unique or
   clearly dominant (>= 5x the sitelinks of the runner-up).
 Everything else stays unlocated. Modern coordinates are a centroid of the *modern* entity; the
-historical extent of a mahalle or village can differ. Every match is marked unreviewed.
+historical extent of a mahalle or village can differ. Every match is marked unreviewed, except the few set by hand (`reviewed_by_hand`).
 """
 
 from __future__ import annotations
@@ -250,7 +250,7 @@ class Gazetteer:
             return None
         return {"lat": e["lat"], "lon": e["lon"], "modern_name": e["label_tr"], "country": None,
                 "precision": PRECISION.get(place["place_type"], "approximate"),
-                "source": f"wikidata:{e['qid']} ({e['rule']}; automatic, unreviewed)"}
+                "source": f"wikidata:{e['qid']} (" + (f"{e['rule']})" if e["rule"] == "reviewed_by_hand" else f"{e['rule']}; automatic, unreviewed)")}
 
     def populate(self, places: list[dict], sleep: float = 2.0) -> dict:
         """Istanbul places are matched offline against data/wikidata_istanbul.json (one bulk SPARQL

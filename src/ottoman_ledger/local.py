@@ -299,7 +299,7 @@ GOODS = re.compile(r"Zümrüd|Elmas|Gül|Gülistan|Bostan|Sîm \w+|Hâfız Mecm\
 
 def passage(text: str, first: str, last: str, longest: int = 700) -> str:
     """The stretch of the source from the words `first` to the words `last` (spelling differences of a letter or two allowed)."""
-    src = [(m.start(), m.end(), w) for m in re.finditer(r"\S+", text) if (w := fold(m.group(0)))]  # not the bars of a table
+    src = [(m.start(), m.end(), w) for m in re.finditer(r"\S+", no_pages(text)) if (w := fold(m.group(0)))]  # not the bars of a table, not page marks
 
     def places_of(words: str) -> list[tuple[float, int, int]]:
         w = [x for x in (fold(t) for t in words.split()) if x][:6]
@@ -353,7 +353,11 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
         if not fold(name) or not supported(name, sf):
             flags.append(f"curation (structural): left out a person not in the source: '{name[:60]}'")
             continue
+        if re.search(re.escape(name) + r"\s+(?:ve\s+(?:Hind\w*|Avrupa)\s+)*tücc[âa]r", text):  # 'v. Yorgi Acem ve Hindistan ve Avrupa tüccârından'
+            name = re.sub(r"(?<=\S)\s+(?:Acem|Avrupa|Hind\w*)$", "", name)
         unused = all(w["p"] != i for e in ans["events"] for w in e["who"])
+        if unused and re.fullmatch(r"(?:Faz[îi]letl[üu]|Sa‘âdetl[üu]|İzzetl[üu])(?:\s+(?:Efendi|Ağa|Paşa))?", name):
+            continue  # a form of address
         if unused and "|" in text and GOODS.fullmatch(name) and not re.search(rf"nâm\s+{name}", text):
             continue
         if unused and any(re.search(rf"\. E\w+-\w+ {re.escape(name)}$", q["name_original"]) for q in persons):

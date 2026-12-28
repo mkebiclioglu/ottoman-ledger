@@ -260,3 +260,16 @@ def test_words_between_the_number_and_the_coin():
     assert read("yedi tamâm ve üç rub‘ esedî guruşa") == [(7.75, "kurus")]
     assert read("yirmi altı kıt‘a esedî tamâm ve bir rub‘ esedî guruşunu") == [(26.25, "kurus")]
     assert read("elli üç esedî ve üç rub‘ guruş") == [(53.75, "kurus")]
+
+
+def test_a_page_mark_does_not_cut_a_passage():
+    text = "mezbûr Ali yüz guruşu bana [12b] edâ ve teslîm eyledi deyü takrîr etmeğin ketb olundu"
+    assert passage(text, "yüz guruşu bana edâ", "bana edâ ve teslîm eyledi") == "yüz guruşu bana [12b] edâ ve teslîm eyledi"
+
+
+def test_trade_and_address_are_not_part_of_a_name():
+    t = "Fazîletlü İstanbul Kādısı Efendi mersûm Kostantın Guloko v. Yorgi Acem ve Hindistan ve Avrupa tüccârından olmak üzere"
+    ev = {"type": "grant", "status": "registration", "category": "inheritance_wealth", "en": "x", "tr": "y", "from": "mersûm Kostantın", "to": "olmak üzere",
+          "who": [], "sums": []}
+    x = assemble({"en": "a", "tr": "b", "doc": "ferman_or_hüküm", "summary": "s", "more": ["Fazîletlü"], "places": [], "events": [ev]}, {**REC, "text": t}, VOL)
+    assert [p["name_original"] for p in x["persons"]] == ["Kostantın Guloko v. Yorgi"]
