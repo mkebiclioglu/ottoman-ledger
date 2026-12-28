@@ -324,3 +324,9 @@ def test_medina_and_the_jurists_are_no_parties():
     t = "Medîne-i Münevvere fukarâsına vakf edip İmâm Muhammed b. el-Hasan eş-Şeybânî ve İmâm Züfer kavilleri üzere udûl-i Müslimînden Hasan Bey b. Mehmed nâm kimesne ikrâr edip"
     ans = {"en": "a", "tr": "b", "doc": "other", "summary": "s", "more": [], "places": [], "events": []}
     assert [p["name_original"] for p in assemble(ans, {**REC, "text": t}, VOL)["persons"]] == ["Hasan Bey b. Mehmed"]
+
+
+def test_coins_described_before_they_are_named():
+    from ottoman_ledger.rules import sums
+    t = "dokuz yüz kıt‘a kâmilü’l-vezn ve’l-a‘yâr aynî esedî guruşa ve kırk bin çil akçeyi ve seksen bin atîk akçe"
+    assert [s["value"] for s in sums(t)] == [900.0, 40000.0, 80000.0]
