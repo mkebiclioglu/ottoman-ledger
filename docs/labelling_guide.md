@@ -31,6 +31,8 @@ inside a field other than as separator.
   A gap in the source (`...`, `( )`, `?`) stays a gap: say [illegible] / [okunamadı]; never fill it. An ellipsis `…` in running text is text the editors left out: write […].
 * **doc**: hüccet, i‘lâm, ferman_or_hüküm, buyruldu, tereke_inventory, narh_price_list, vakfiye, arzuhal_petition, tezkire, temessük, register_note (also an ilmühaber),
   list_or_account, appointment_berat, fetva, incomplete, other.
+  A grant or appointment that the court itself makes and hands over as a deed (a post at a foundation, a dwelling, a plot) is hüccet; appointment_berat is the sultan's diploma,
+  or a judge's letter (mürâsele) that appoints a clerk.
 * **more**: only real persons of the record (parties, neighbours, the deceased, officials) that PEOPLE lacks, also a second person of exactly the same name as a listed one (use both numbers). They get the next numbers. Never a guess.
   If PEOPLE has a wrong entry, simply do not use its number.
 * **places** types: mahalle, village, town, kaza, city, building, market, landmark, region, other.
