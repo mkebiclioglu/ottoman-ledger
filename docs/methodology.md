@@ -108,15 +108,18 @@ the model could not finish were read and structured directly from the transcript
 
 ### Registers labelled in batches by Claude (`scripts/label.py`, `docs/labelling_guide.md`)
 
-The registers added since 27 December 2026 (ist025, bab197, ist156, ist137, bab011, ist078) were read by Claude Opus 5.6 in Claude Code sessions, except 28 records of ist078, which the
-same model read through the Message Batches API (`scripts/label_api.py`, `extraction_effort` `low`). `label.py make` writes
+The registers added since 27 December 2026 were read in two ways. ist025, bab197, ist156, ist137, bab011, ist078, 33 records of ist148 and 343 of bab150 were read by Claude Opus 5.6 in Claude Code
+sessions (28 records of ist078 by the same model through the API); ist148, bab092, bab172, glt114, ist094, rsm161, ist172, bab150 were read by Claude Sonnet 5.6 through the Message Batches API
+(`scripts/label_api.py`, `extraction_effort` `low`), with the same instructions, answer format, rules and checks. Sonnet was chosen after both models had read the same 28 records
+of ist078: all answers of both could be stored, the translations of two difficult records read against the source were equally accurate, and Sonnet cost less
+than half as much. Its passages are longer and were cut at 700 characters more often. Claude Haiku 5.5 was tried too and not used: it shortened the records. `label.py make` writes
 batches of about 22,000 characters of source text, each record with its numbered persons and sums, its witnesses, its date and the glossary entries it needs.
-An agent reads the batch and writes, for every record, both translations, a summary, the places and the acts; an act refers to persons
+An agent (or, in requests of about 11,000 characters, the API) reads the batch and writes, for every record, both translations, a summary, the places and the acts; an act refers to persons
 and sums by number and names the first and last words of its passage. `label.py take` applies the rules, checks and assembly of the
 next section and stores the record. Words struck out in the register (`<< >>`)
 are not read; letters supplied by the editors are (`4892 [guru]ş`). Fourteen of the 643 records of ist025 were worked out by hand earlier in the same form.
 
-What to know before using these registers: `extraction_model` is `claude-opus-5-6` and `call_mode` is `batch`. There are no `assets`,
+What to know before using these registers: `extraction_model` is `claude-opus-5-6` or `claude-sonnet-5-6` and `call_mode` is `batch`. There are no `assets`,
 `relations`, payer or payee. `participants` lists the persons the rules recognise and those the reader added, so co-owners, wives
 and children named only in passing can be missing. `model_confidence` is a constant 0.95. Where the source contradicts itself (a total that does
 not add up, two names for one person), the translations keep its wording and say so in square brackets. The work was

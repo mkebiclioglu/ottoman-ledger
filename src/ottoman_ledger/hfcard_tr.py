@@ -81,7 +81,7 @@ sütunları, yayına hazırlayanların yaptığı gibi, 15 Ekim 1582’den önce
 - **Çıkarım**: Modelin atladığı ve yanlış sınıflandırdığı yerler vardır; bkz. `validation_issues`. Yaklaşık 370 olayın
   `supporting_passage` alanındaki alıntı kaynakta birebir bulunamamıştır. 12 kayıtta hiç olay yoktur (okunamayan sayfalar,
   eksik parçalar ve modelin defalarca işleyemediği birkaç belge).
-- **`extraction_model` değeri `claude-opus-5-6` olan sicillerde daha az ayrıntı**: `assets`, ilişkiler, ödeyen ve alacaklı bilgisi yoktur; kuralların tanıyamadığı
+- **`extraction_model` değeri `claude-opus-5-6` veya `claude-sonnet-5-6` olan sicillerde daha az ayrıntı**: `assets`, ilişkiler, ödeyen ve alacaklı bilgisi yoktur; kuralların tanıyamadığı
   kişiler `participants` alanında eksik olabilir.
 - **Coğrafya**: Koordinatlar, insan denetiminden geçmemiş otomatik Wikidata eşleştirmelerinden gelen bugünkü merkez noktalarıdır.
 - **İddia ve olgu**: Bir olayı gerçekleşmiş saymadan önce `event_status` alanına göre süzün.

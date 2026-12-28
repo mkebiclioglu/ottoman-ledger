@@ -336,6 +336,20 @@ def modern(tr: str) -> str:
     return re.sub(r"(^|[.!?]\s+)adı geçen", r"\1Adı geçen", tr)
 
 
+# second names that the name rules cut off: 'Mevlânâ Mehmed Râgıb', 'Mustafa Âsım'
+SECOND = re.compile(r"(?:Mehmed|Ahmed|Mustafa|İbrahim|Osman|Hüseyin|Hasan|Abdullah|Ali|Süleyman|İsmail|Halil|Ömer|Yusuf)\s+(?:Ârif|Arif|Edhem|Nuri|Sad[ıi]k|Sâd[ıi]k|İzzet|Tahir|Tâhir"
+                    r"|Şakir|Şâkir|R[ıi]z[âa]|Necib|Reşid|Es‘?ad|R[aâ]şid|Şükrü|Nazif|Hüsnü|Hamdi|Salim|Sâlim|Haşim|Hilmi|Kâmil|Hulusi|Tevfik|Tahsin|Hurşid|Rifat|Rıfat|Fikri|Akif|Âkif|Kâşif|Hakkı"
+                    r"|Faik|Fâik|Bahâî|Muht[aâ]r|Kadri|Hid[aâ]yetullah|Rüşdü|Halim|R[aâ]if|Besim|Şeyhî|Azmi|[ÂA]s[ıi]m|Vehbi|Sârım|Şevki|Zühdü|Fehim|Fehmi|Edib|Hasib|R[aâ]g[ıi]b|Seyd[âa]|Seyyidâ"
+                    r"|Rûşenî|Sıdkı|Zeki|Nesib|Neşet|Âtıf|Lütfi|Hafîd|Refik|Refîk|Kânî|Kemâlî|Mâhir)(?![\w‘])")
+
+
+def whole_name(text: str, name: str) -> str:
+    """'Mehmed' -> 'Mehmed Râgıb', if the record never has the name without the second one."""
+    ends = [SECOND.match(text, m.end() - len(name.split()[-1])) for m in re.finditer(rf"(?<![\w‘]){re.escape(name)}(?![\w‘])", text)]
+    longer = {re.sub(r"\s+", " ", m.group(0)) for m in ends if m}
+    return " ".join([*name.split()[:-1], longer.pop()]) if len(longer) == 1 and all(ends) else name
+
+
 NOT_A_NAME = re.compile(r"^(?:Ma‘rûz|İmâmı|Mezbûr|Hâlâ)\s+(?=\S)")  # opening of a report, "its imam", "the said", "now"
 
 
@@ -355,6 +369,7 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
             continue
         if re.search(re.escape(name) + r"\s+(?:ve\s+(?:Hind\w*|Avrupa)\s+)*tücc[âa]r", text):  # 'v. Yorgi Acem ve Hindistan ve Avrupa tüccârından'
             name = re.sub(r"(?<=\S)\s+(?:Acem|Avrupa|Hind\w*)$", "", name)
+        name = whole_name(text, name) if name.split() else name
         unused = all(w["p"] != i for e in ans["events"] for w in e["who"])
         if unused and re.fullmatch(r"(?:Faz[îi]letl[üu]|Sa‘âdetl[üu]|İzzetl[üu])(?:\s+(?:Efendi|Ağa|Paşa))?", name):
             continue  # a form of address

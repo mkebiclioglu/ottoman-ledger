@@ -6,7 +6,7 @@
 
 OttomanLedger, yayımlanmış *İstanbul Kadı Sicilleri* transkripsiyonlarını aranabilir bir veri setine dönüştürür. Bir satışın, borcun, şahitliğin veya mahkeme emrinin hangi sicilde, hangi basılı sayfada ve hangi cümlede geçtiğini bulabilirsiniz. Her kayıtta transkripsiyonun yanı sıra günümüz Türkçesine ve İngilizceye makine çevirisi yer alır.
 
-**Bu sürüm, 1513–1911 yıllarına ait 81 sicilden 39.539 kayıt içerir.** PDF’lerin ayrıştırıldığı ilk aşama, yayımlanmış 100 sicilin tamamını ve 54.592 kaydı kapsar. Kalan siciller bu sürümde yer almaz.
+**Bu sürüm, 1513–1911 yıllarına ait 89 sicilden 44.635 kayıt içerir.** PDF’lerin ayrıştırıldığı ilk aşama, yayımlanmış 100 sicilin tamamını ve 54.592 kaydı kapsar. Kalan siciller bu sürümde yer almaz.
 
 > Çeviriler ve olay sınıflandırmaları tarihçiler tarafından doğrulanmamıştır. Bir kaydı kaynak göstermeden önce transkripsiyondaki ilgili bölümü ve basılı yayını kontrol edin. Ayrıca bkz. [bilinen sınırlılıklar](#bilinen-sınırlılıklar) ve [kaynak hakları](NOTICE.md).
 
@@ -26,7 +26,7 @@ GROUP BY volume_id
 ORDER BY records DESC;
 ```
 
-Bu sürümde `usk084` için **1.379 kayıt** görmelisiniz. 81 sicilin `records` sütunu toplandığında 39.539 çıkmalıdır. Yalnızca satırları saymak, kayıt sayısını olduğundan yüksek gösterir.
+Bu sürümde `usk084` için **1.379 kayıt** görmelisiniz. 89 sicilin `records` sütunu toplandığında 44.635 çıkmalıdır. Yalnızca satırları saymak, kayıt sayısını olduğundan yüksek gösterir.
 
 Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama yapmadan önce `amount_kind` değerine göre süzün. Bir toplam ile onu oluşturan kalemler yan yana bulunabilir. İç içe verilerle nasıl çalışılacağını [örnek sorgular](docs/example_queries.sql) gösterir.
 
@@ -77,19 +77,24 @@ Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama y
 | glt090 | Galata | H. 1073-1074 / M. 1663 | 546 |
 | eyp082 | Eyüp | H. 1081 / M. 1670-1671 | 233 |
 | bab011 | Bâb | H. 1081 / M. 1670-1671 | 625 |
+| glt114 | Galata | H. 1083-1085 / M. 1672-1674 | 673 |
 | has010 | Hasköy | H. 1085-1090 / M. 1674-1679 | 262 |
 | rsm127 | Rumeli Sadâreti | H. 1090-1091 / M. 1679-1680 | 381 |
 | ist020 | İstanbul | H. 1099-1100 / M. 1688-1689 | 390 |
 | bab054 | Bâb | H. 1102 / M. 1691 | 537 |
 | ksm019 | Kısmet-i Askeriyye | H. 1109-1110 / M. 1698-1699 | 860 |
+| rsm161 | Rumeli Sadâreti | H. 1115-1116 / M. 1704 | 575 |
+| bab092 | Bâb | H. 1120-1121 / M. 1709 | 644 |
 | krt001 | Kartal | H. 1128-1133 / M. 1716-1721 | 491 |
 | eyp138 | Eyüp | H. 1129-1131 / M. 1717-1718 | 212 |
 | glt259 | Galata | H. 1137-1138 / M. 1724-1725 | 456 |
 | ist024 | İstanbul | H. 1138-1151 / M. 1726-1738 | 307 |
 | ksm059 | Kısmet-i Askeriyye | H. 1143 / M. 1730-1731 | 431 |
 | bab151 | Bâb | H. 1143-1144 / M. 1731 | 461 |
+| bab150 | Bâb | H. 1143-1144 / M. 1730-1732 | 829 |
 | eyp163 | Eyüp | H. 1147-1149 / M. 1734-1736 | 242 |
 | usk396 | Üsküdar | H. 1150-1151 / M. 1737-1738 | 291 |
+| bab172 | Bâb | H. 1152-1153 / M. 1740 | 823 |
 | usk403 | Üsküdar | H. 1154-1155 / M. 1740-1742 | 422 |
 | eyp182 | Eyüp | H. 1154-1161 / M. 1741-1748 | 1066 |
 | eyp175 | Eyüp | H. 1157-1159 / M. 1745-1746 | 338 |
@@ -103,15 +108,18 @@ Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama y
 | ist056 | İstanbul | H. 1201-1203 / M. 1786-1787 | 295 |
 | ist078 | İstanbul | H. 1216-1217 / M. 1801-1803 | 653 |
 | glt580 | Galata | H. 1221-1222 / M. 1806-1808 | 718 |
+| ist094 | İstanbul | H. 1222-1223 / M. 1807-1809 | 588 |
 | ist137 | İstanbul | H. 1236-1238 / M. 1821-1822 | 471 |
 | ist138 | İstanbul | H. 1237-1238 / M. 1821-1822 | 385 |
 | ist154 | İstanbul | H. 1237-1246 / M. 1822-1831 | 270 |
 | mpm001 | Mahmud Paşa | H. 1240-1242 / M. 1825-1827 | 571 |
 | ist147 | İstanbul | H. 1241-1242 / M. 1826 | 141 |
+| ist148 | İstanbul | H. 1241-1242 / M. 1826-1827 | 479 |
 | ist156 | İstanbul | H. 1246-1247 / M. 1831-1832 | 474 |
 | ana001 | Anadolu Sadâreti | H. 1247-1250 / M. 1831-1834 | 185 |
 | ana002 | Anadolu Sadâreti | H. 1251-1257 / M. 1835-1841 | 253 |
 | bab397 | Bâb | H. 1255-1256 / M. 1839-1840 | 590 |
+| ist172 | İstanbul | H. 1257-1258 / M. 1841-1842 | 485 |
 | mah003 | Mahfel-i Şer‘iyyât | H. 1273-1274 / M. 1857 | 143 |
 | ist211 | İstanbul | H. 1278-1279 / M. 1862-1863 | 250 |
 | ist334 | İstanbul | H. 1280-1329 / M. 1863-1911 | 527 |
@@ -130,7 +138,7 @@ Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama y
 
 ## Veri seti nasıl hazırlanıyor?
 
-Yazılım, metni PDF’lerden yeniden kurar, kayıt sınırlarını konu diziniyle karşılaştırır ve hicrî tarihleri çözümler. Çevirileri ve yapılandırılmış olayları 74 sicil için Tencent Hy4 Flash, `glt090` için kiralık bir GPU üzerinde çalıştırılan Google Gemma 4 26B-A4B, `ist025`, `bab197`, `ist156`, `ist137`, `bab011` ve `ist078` için Claude Opus 5.6 üretir; bu 6 sicilde adlar, tutarlar, tarihler ve şahitler kuralla okunur. Her kaydın hangi modelden geldiği `extraction_model` sütununda yazar. Dışa aktarmadan önce Pydantic doğrulaması ve kaynakla karşılaştırma; şema, sayı ve alıntı sorunlarını işaretler.
+Yazılım, metni PDF’lerden yeniden kurar, kayıt sınırlarını konu diziniyle karşılaştırır ve hicrî tarihleri çözümler. Çevirileri ve yapılandırılmış olayları 74 sicil için Tencent Hy4 Flash, `glt090` için kiralık bir GPU üzerinde çalıştırılan Google Gemma 4 26B-A4B, `ist025`, `bab197`, `ist156`, `ist137`, `bab011` ve `ist078` için Claude Opus 5.6, `ist148`, `bab092`, `bab172`, `glt114`, `ist094`, `rsm161`, `ist172` ve `bab150` için Claude Sonnet 5.6 üretir; Claude ile etiketlenen bu 14 sicilde adlar, tutarlar, tarihler ve şahitler kuralla okunur. Her kaydın hangi modelden geldiği `extraction_model` sütununda yazar. Dışa aktarmadan önce Pydantic doğrulaması ve kaynakla karşılaştırma; şema, sayı ve alıntı sorunlarını işaretler.
 
 İlk 36 sicilde Tencent’in kendi uç noktası kullanıldı. Aralık 2026 başında eklenen 30 sicil, OpenRouter aracılığıyla Pearl Research üzerinden, yedek olarak da DeepInfra ile işlendi. 26 Aralık 2026’da eklenen sekiz sicil OpenRouter aracılığıyla Fireworks üzerinden, çıktı JSON şeması ve Latin harfleriyle sınırlandırılarak işlendi. 27 Aralık 2026’dan beri eklenen siciller, Claude Code ajanları tarafından kümeler hâlinde etiketlendi. Hizmeti hangi sağlayıcının verdiği kaydedilir. Doğruluğu ölçmek için 520 kayıtlık bir insan değerlendirmesi planlanmaktadır.
 
@@ -210,7 +218,7 @@ Kod MIT lisanslıdır. Transkripsiyonların hakları İSAM’a (2008-2012 dizisi
 
 - Örneklem: Yayımlanan siciller bir seçkidir (ilk dizide her mahkemeden kabaca on yılda bir sicil; ikinci dizide ağırlık suriçi mahkemelerindedir). Osmanlı İstanbul’unun, hele imparatorluğun tamamının rastgele bir örneklemi değildir.
 - Transkripsiyon: Yayına hazırlayanlar imlayı birörnekleştirmiş, gayrimüslim adlarının farklı yazılışlarını birleştirmiş ve şüpheli okumaları işaretlemiştir. Basılı transkripsiyondaki hatalar veri setine de geçer.
-- Çeviri ve çıkarım makine ürünüdür (Hy4 Flash; `glt090` için Gemma 4 26B-A4B; `ist025`, `bab197`, `ist156`, `ist137`, `bab011` ve `ist078` için Claude Opus 5.6). Otomatik denetimler sorunların yerini gösterir, doğruluğu ölçmez. Yaklaşık 370 olayın `supporting_passage` alanındaki alıntı kaynakta birebir bulunamamıştır. 12 kayıtta ise hiç olay yoktur (okunamayan sayfalar, eksik parçalar ve modelin defalarca işleyemediği birkaç belge).
-- Claude Opus 5.6 ile etiketlenen siciller (bkz. `extraction_model`) ötekilerden daha az ayrıntı içerir: `assets`, akrabalık ilişkileri, ödeyen ve alacaklı bilgisi yoktur. Kuralların tanıyamadığı kişiler `participants` alanında eksik olabilir; bu kişileri çevirilerde arayın.
+- Çeviri ve çıkarım makine ürünüdür (Hy4 Flash; `glt090` için Gemma 4 26B-A4B; `ist025`, `bab197`, `ist156`, `ist137`, `bab011` ve `ist078` için Claude Opus 5.6; `ist148`, `bab092`, `bab172`, `glt114`, `ist094`, `rsm161`, `ist172` ve `bab150` için Claude Sonnet 5.6). Otomatik denetimler sorunların yerini gösterir, doğruluğu ölçmez. Yaklaşık 370 olayın `supporting_passage` alanındaki alıntı kaynakta birebir bulunamamıştır. 12 kayıtta ise hiç olay yoktur (okunamayan sayfalar, eksik parçalar ve modelin defalarca işleyemediği birkaç belge).
+- Claude Opus 5.6 ve Claude Sonnet 5.6 ile etiketlenen siciller (bkz. `extraction_model`) ötekilerden daha az ayrıntı içerir: `assets`, akrabalık ilişkileri, ödeyen ve alacaklı bilgisi yoktur. Kuralların tanıyamadığı kişiler `participants` alanında eksik olabilir; bu kişileri çevirilerde arayın.
 - Koordinatlar, insan denetiminden geçmemiş otomatik Wikidata eşleştirmelerinden gelen bugünkü merkez noktalarıdır; mahallelerin tarihî sınırları farklıdır.
 - Tarihler hesabî takvimle çevrilir; ayların gerçek başlangıcı iki güne kadar farklı olabilir.

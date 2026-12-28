@@ -97,7 +97,7 @@ Generated from `ottoman_ledger.build.SCHEMA`. One row = one atomic event; rows o
 | `ambiguity_flags` | list<item: string> | Model-reported doubts about this event. |
 | `record_ambiguity_flags` | list<item: string> | Model-reported doubts about the record. |
 | `missing_information` | list<item: string> | Information the model reports as absent (date torn, price not stated, ...). |
-| `model_confidence` | float | The model's self-reported confidence; a constant 0.95 in registers labelled in batches (`extraction_model` `claude-opus-5-6`). NOT a measure of accuracy. |
+| `model_confidence` | float | The model's self-reported confidence; a constant 0.95 in registers labelled in batches (`extraction_model` `claude-opus-5-6` or `claude-sonnet-5-6`). NOT a measure of accuracy. |
 | `human_review_status` | string | not_reviewed | reviewed (gold annotation exists). |
 
 ## Nested struct fields

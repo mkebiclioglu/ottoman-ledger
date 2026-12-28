@@ -273,3 +273,11 @@ def test_trade_and_address_are_not_part_of_a_name():
           "who": [], "sums": []}
     x = assemble({"en": "a", "tr": "b", "doc": "ferman_or_hüküm", "summary": "s", "more": ["Fazîletlü"], "places": [], "events": [ev]}, {**REC, "text": t}, VOL)
     assert [p["name_original"] for p in x["persons"]] == ["Kostantın Guloko v. Yorgi"]
+
+
+def test_a_second_name_is_not_cut_off():
+    from ottoman_ledger.local import whole_name
+
+    t = "Mevlânâ Mehmed Râgıb zîde ilmühû ve Mustafa Nuri Efendi ve mezbûr Mustafa ile Ali Beşe"
+    assert whole_name(t, "Mevlânâ Mehmed") == "Mevlânâ Mehmed Râgıb"
+    assert whole_name(t, "Mustafa") == "Mustafa" and whole_name(t, "Ali") == "Ali"  # 'mezbûr Mustafa' stands alone: it may be another man
