@@ -328,8 +328,8 @@ def test_medina_and_the_jurists_are_no_parties():
 
 def test_coins_described_before_they_are_named():
     from ottoman_ledger.rules import sums
-    t = "dokuz yüz kıt‘a kâmilü’l-vezn ve’l-a‘yâr aynî esedî guruşa ve kırk bin çil akçeyi ve seksen bin atîk akçe"
-    assert [s["value"] for s in sums(t)] == [900.0, 40000.0, 80000.0]
+    t = "dokuz yüz kıt‘a kâmilü’l-vezn ve’l-a‘yâr aynî esedî guruşa ve kırk bin çil akçeyi ve seksen bin atîk akçe ve üç bin beş yüz tâmmü’l-vezn riyâlî guruşa"
+    assert [s["value"] for s in sums(t)] == [900.0, 40000.0, 80000.0, 3500.0]
 
 
 def test_only_one_end_of_a_passage_is_found():

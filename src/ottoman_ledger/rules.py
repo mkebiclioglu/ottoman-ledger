@@ -27,7 +27,7 @@ WHOLE = re.compile(rf"\b(?!alt[ıu]n(?:[ıiu]|lar\w*)?\b)({NUMBER}(?:\s+(?:ve\s+
 # 'iki yüz Macar altını', 'on üç yaldız altını'
 NAMED_GOLD = re.compile(rf"\b(?!alt[ıu]n(?:[ıiu]|lar\w*)?\b)({NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*)\s+(?:(?:aded|kıt[‘’]?a)\s+)?(?:(?:Macar|yaldız|yaldızlı|fındık|Freng?[îi]|Frenk|Efrenc[îi]|Venedik|tuğralı|İstanbul[îi]?|Mısır[îi]?|cedîd|atîk|sikke|zincirli)\s+){{1,3}}alt[ıu]n(?!c)\w*", re.I)
 # the coin is described before it is named: 'iki yüz kırk bin fıddî ve râyicü’l-vakt akçeyi', 'üç bin ceyyid akçe'
-_QUALITY = (r"(?:\w+[üi][’'‘]l-\w+|ve[’'‘]l-[\w‘’]+|[âa]yn[îi]|esed[îi]|çil|ve|aded|kıt[‘’]?a|fıddî|ceyyid|cedîd|atîk|nakid|râyic|sahîh|hâlis|tâmm?|kâmil|hurde|Osmânî)")
+_QUALITY = (r"(?:\w+[üi][’'‘]l-\w+|ve[’'‘]l-[\w‘’]+|[âa]yn[îi]|esed[îi]|riy[âa]l[îi]?|şer[îi]f[îi]|çil|ve|aded|kıt[‘’]?a|fıddî|ceyyid|cedîd|atîk|nakid|râyic|sahîh|hâlis|tâmm?|kâmil|hurde|Osmânî)")
 DESCRIBED = re.compile(rf"\b(?!alt[ıu]n(?:[ıiu]|lar\w*)?\b)({NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*)\s+(?:{_QUALITY}\s+){{1,7}}"
                        r"(?P<coin>akç\w*|gur[uû]ş\w*|sikke-i\s+hasene\w*|para(?:ya|yı|dan|nın)?\b|alt[ıu]n(?!c)\w*)", re.I)
 PARASI = re.compile(rf"\b({NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*)\s+paras[ıi]\w*", re.I)  # 'otuz beş parasını bana edâ edip'
