@@ -336,3 +336,9 @@ def test_only_one_end_of_a_passage_is_found():
     t = "Ahmed Çelebi meclis-i şer‘de ikrâr edip menzilimi yüz guruşa bey‘ eyledim dedikde"
     assert passage(t, "Ahmed Çelebi meclis-i", "eyledim dedikde", whole=True) == t
     assert passage(t, "Ahmed Çelebi meclis-i", "tasdîk etdikde") and not passage(t, "Ahmed Çelebi meclis-i", "tasdîk etdikde", whole=True)
+
+
+def test_number_words_written_as_one():
+    from ottoman_ledger.rules import sums
+    t = "yetmişbirbin akçeye ve dört yüzyirmi guruşa ve kırküçbuçuk kuruş ve iki bin beşyüz guruş ve bir akçe ziyâde"
+    assert sorted(s["value"] for s in sums(t)) == [43.5, 420.0, 2500.0, 71000.0]

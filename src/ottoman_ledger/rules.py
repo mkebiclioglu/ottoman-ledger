@@ -31,6 +31,9 @@ _QUALITY = (r"(?:\w+[üi][’'‘]l-\w+|ve[’'‘]l-[\w‘’]+|[âa]yn[îi]|es
 DESCRIBED = re.compile(rf"\b(?!alt[ıu]n(?:[ıiu]|lar\w*)?\b)({NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*)\s+(?:{_QUALITY}\s+){{1,7}}"
                        r"(?P<coin>akç\w*|gur[uû]ş\w*|sikke-i\s+hasene\w*|para(?:ya|yı|dan|nın)?\b|alt[ıu]n(?!c)\w*)", re.I)
 PARASI = re.compile(rf"\b({NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*)\s+paras[ıi]\w*", re.I)  # 'otuz beş parasını bana edâ edip'
+# number words written as one: 'yetmişbirbin akçeye', 'dört yüzyirmi guruşa', 'kırküçbuçuk kuruş'
+_JOINED = r"(?:yirmi|otuz|k[ıi]rk|elli|altm[ıi]ş|yetmiş|seksen|doksan|yüz|bin|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|buçuk)"
+JOINED = re.compile(rf"\b({_JOINED}+(?:\s+{_JOINED}+)*)\s+(?:{_QUALITY}\s+)?(?P<coin>{COIN})", re.I)
 TABLE = re.compile(r"\bmebla[ğg]\s*:?\s*(\d[\d.,]*)")  # price lists: '25 kıyye, fî 16 meblağ 400' (akçe, guruş or para: not said there)
 IDIOM = re.compile(r"^bir\s+(?:akçe(?:\s+ve\s+bir\s+habbe)?|alt[ıu]n)$", re.I)  # 'bir altın sâ‘at' is a gold watch
 
@@ -126,8 +129,10 @@ def sums(text: str) -> list[dict]:
             out.append({"value": max(v), "value_text": m.group(0), "currency_original": None, "currency_normalized": "none", "start": m.start()})
     out.sort(key=lambda o: o["start"])
     # after the others, so that the numbers given to the sums before this rule stay the same
-    for m in [*NAMED_GOLD.finditer(flat), *PARASI.finditer(flat), *DESCRIBED.finditer(flat)]:
-        a, b, v = at[m.start()], at[m.end() - 1] + 1, value(m[1])
+    for m in [*NAMED_GOLD.finditer(flat), *PARASI.finditer(flat), *DESCRIBED.finditer(flat), *JOINED.finditer(flat)]:
+        a, b, v = at[m.start()], at[m.end() - 1] + 1, value(" ".join(re.findall(_JOINED, m[1], re.I)) if m.re is JOINED else m[1])
+        if m.re is JOINED and len(re.findall(_JOINED, m[1], re.I)) == len(m[1].split()):
+            continue  # no joined word: the rule for all sums has seen it
         if v is not None and not any(o["start"] < b and a < o["start"] + len(o["value_text"]) for o in out):
             coin = m.groupdict().get("coin") or re.search(r"(?:alt[ıu]n|para)\w*$", m[0], re.I).group(0)
             out.append({"value": float(v), "value_text": text[a:b], "currency_original": coin,
