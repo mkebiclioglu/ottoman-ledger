@@ -152,6 +152,7 @@ def store(r: dict, vol: dict, block: str, out: Path, model: str = MODEL, extra: 
         lost = [f"{e['from']} ... {e['to']}" for e in a["events"] if not passage(r["text"], e["from"], e["to"])]
         long = [f"{e['from']} ... {e['to']}" for e in a["events"]
                 if len(passage(r["text"], e["from"], e["to"], 10**6)) > max(700, len(passage(r["text"], e["from"], e["to"])))]
+        half = [f"{e['from']} ... {e['to']}" for e in a["events"] if f"{e['from']} ... {e['to']}" not in lost and not passage(r["text"], e["from"], e["to"], 10**6, whole=True)]
         n = len(names(r["text"])) + len(a["more"])
         far = [str(w["p"]) for e in a["events"] for w in e["who"] if not 0 <= w["p"] < n]
         x = assemble(a, r, vol)
@@ -167,6 +168,7 @@ def store(r: dict, vol: dict, block: str, out: Path, model: str = MODEL, extra: 
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{i}.json").write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
     say = [f"{k}: {', '.join(v)}" for k, v in f.items()] + [f"passage not found: {q}" for q in lost]
+    say += [f"only one end of the passage is in the record (or the last words stand before the first): {q}" for q in half]
     say += [f"passage over 700 characters, was cut: {q}" for q in long] + [f"no person number {q}" for q in far]
     say += [x_ for x_ in x["record_ambiguity_flags"] if "left out a person" in x_]
     if status_from(issues) == "auto_checks_failed":

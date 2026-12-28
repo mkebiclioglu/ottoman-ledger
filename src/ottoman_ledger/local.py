@@ -297,8 +297,10 @@ def plain_name(name: str) -> str:
 GOODS = re.compile(r"Zümrüd|Elmas|Gül|Gülistan|Bostan|Sîm \w+|Hâfız Mecm\S+|Nişan|Yakut|Mercan")  # in a list of goods: stones and books, not people
 
 
-def passage(text: str, first: str, last: str, longest: int = 700) -> str:
-    """The stretch of the source from the words `first` to the words `last` (spelling differences of a letter or two allowed)."""
+def passage(text: str, first: str, last: str, longest: int = 700, whole: bool = False) -> str:
+    """The stretch of the source from the words `first` to the words `last` (spelling differences of a letter or two allowed).
+
+    With `whole`, nothing if only one of the two is found."""
     src = [(m.start(), m.end(), w) for m in re.finditer(r"\S+", no_pages(text)) if (w := fold(m.group(0)))]  # not the bars of a table, not page marks
 
     def places_of(words: str) -> list[tuple[float, int, int]]:
@@ -315,6 +317,8 @@ def passage(text: str, first: str, last: str, longest: int = 700) -> str:
                 if z[2] >= a[2] and src[z[2]][1] - src[a[1]][0] <= longest), default=None)
     if best:
         return text[best[2]:best[3]].strip(" .,;:")
+    if whole:
+        return ""
     if starts:  # the end was not found: up to the end of the clause, at most 25 words
         i = max(starts)[1]
         return text[src[i][0]:src[min(i + 24, len(src) - 1)][1]].strip(" .,;:")

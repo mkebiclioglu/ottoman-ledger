@@ -330,3 +330,9 @@ def test_coins_described_before_they_are_named():
     from ottoman_ledger.rules import sums
     t = "dokuz yüz kıt‘a kâmilü’l-vezn ve’l-a‘yâr aynî esedî guruşa ve kırk bin çil akçeyi ve seksen bin atîk akçe"
     assert [s["value"] for s in sums(t)] == [900.0, 40000.0, 80000.0]
+
+
+def test_only_one_end_of_a_passage_is_found():
+    t = "Ahmed Çelebi meclis-i şer‘de ikrâr edip menzilimi yüz guruşa bey‘ eyledim dedikde"
+    assert passage(t, "Ahmed Çelebi meclis-i", "eyledim dedikde", whole=True) == t
+    assert passage(t, "Ahmed Çelebi meclis-i", "tasdîk etdikde") and not passage(t, "Ahmed Çelebi meclis-i", "tasdîk etdikde", whole=True)
