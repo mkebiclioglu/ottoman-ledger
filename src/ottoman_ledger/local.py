@@ -373,7 +373,7 @@ GOLD_THING = re.compile(r"\s+(?:düğme|yüzü[kğ]|h[âa]tem|s[âa]‘at|bilezi
 NO_PARTY = re.compile(r"Münevvere|Muhammed(?:ini?)?\s+(?:el-)?Mustafa"
                       r"|(?:(?:Rabbânî|Sâlis|İmâm)\s+)*(?:Muhammed|Mehmed)\s+b\.\s+(?:[Ee]l-)?Hasan\s+[Ee][lşs]-[ŞS]eyb[âa]n[îi]\w*"
                       r"|(?:İmâm\s+)?Eb[ûuî]\s*(?:Han[îi]fe|Y[ûu]suf)\b.*|İmâm\s+Züfer|Züfer")
-NOT_A_NAME = re.compile(r"^(?:Ma‘rûz|İmâmı|Mezbûr|Hâlâ)\s+(?=\S)")  # opening of a report, "its imam", "the said", "now"
+NOT_A_NAME = re.compile(r"^(?:Ma‘rûz|İmâmı|Mezbûr|Hâlâ|Müslimînden|\w+l[ae]rd[ae]n|Tevliyeyi)\s+(?=\S)")  # opening of a report, "its imam", "the said", "now"
 
 
 def assemble(ans: dict, rec: dict, vol: dict) -> dict:

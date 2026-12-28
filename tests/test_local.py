@@ -321,6 +321,6 @@ def test_two_persons_of_one_name():
 
 
 def test_medina_and_the_jurists_are_no_parties():
-    t = "Medîne-i Münevvere fukarâsına vakf edip İmâm Muhammed b. el-Hasan eş-Şeybânî ve İmâm Züfer kavilleri üzere Hasan Bey b. Mehmed nâm kimesne ikrâr edip"
+    t = "Medîne-i Münevvere fukarâsına vakf edip İmâm Muhammed b. el-Hasan eş-Şeybânî ve İmâm Züfer kavilleri üzere udûl-i Müslimînden Hasan Bey b. Mehmed nâm kimesne ikrâr edip"
     ans = {"en": "a", "tr": "b", "doc": "other", "summary": "s", "more": [], "places": [], "events": []}
     assert [p["name_original"] for p in assemble(ans, {**REC, "text": t}, VOL)["persons"]] == ["Hasan Bey b. Mehmed"]
