@@ -197,6 +197,8 @@ def test_thousands_and_a_half_in_digits():
     assert sums("masrûfu on [-beş] bin dört yüz altmış akçeye bâliğ")[0]["value"] == 15460
     assert sums("Osman [-iki yüz] otuz guruş kıymetli")[0]["value_text"] == "[-iki yüz] otuz guruş"
     assert sums("yüz yirmi dokuz kıt‘a esedî guruşa ve bir sülüs guruşa tarafeynden")[0]["value"] == 129.33
+    assert sums("üç rub‘dan altı guruş ile üç rub‘a bana îcâr")[-1]["value"] == 6.75
+    assert sums("on bir guruşa bir rub‘u bana îcâr")[0]["value"] == 11
     assert sums("yüz kırk guruşun bir sülüsü bana âid")[0]["value"] == 140
     assert sums("ki cem‘an iki yüz bin iki yüz guruş")[0]["value"] == 200200
 

@@ -19,9 +19,9 @@ COIN = (r"(?:(?:aded|kıt[‘’]?a|nak[iı]?d(?:-i)?|fıddî|Osmânî|râyic\w*
 _W = "|".join(sorted([*NUM_MORPH, *DISTRIBUTIVE], key=len, reverse=True))
 NUMBER = rf"(?:(?:{_W})(?:yüz|bin)?" + r"(?:[eiıuüşsrna]{0,4})?|buçuk|\d[\d.,]*)"
 SUM = re.compile(rf"\b(?!alt[ıu]n\b){NUMBER}(?:\s+(?:ve\s+|ker+e\s+(?=yüz\s+bin))?{NUMBER})*\s+{COIN}(?:(?<=[şŞ])\s+{NUMBER}(?:\s+{NUMBER})*\s+(?:pâre\w*|para\w*))?", re.I)
-QUARTER = re.compile(r"(?:(?<=[şŞ])|(?<=esedî)|(?<=riyâlî))\s+(?:ve\s+)?(bir|üç)\s+rub[‘’']?\w*(?:\s+(?:esedî\s+)?gur[uû]ş\w*)?", re.I)  # 'üç yüz on dört guruş ve bir rub‘' = 314.25
+QUARTER = re.compile(r"(?:(?:(?<=[şŞ])|(?<=esedî)|(?<=riyâlî))\s+(?:(?:ve|ile)\s+)?|(?<=ş[ua])\s+(?:ve|ile)\s+)(bir|üç)\s+rub[‘’']?\w*(?:\s+(?:esedî\s+)?gur[uû]ş\w*)?", re.I)  # 'üç yüz on dört guruş ve bir rub‘' = 314.25
 # 'yüz yirmi dokuz guruşa ve bir sülüs guruşa' = 129.33; not 'guruşdan bir sülüs', a third of the sum
-THIRD = re.compile(r"(?:(?<=[şŞ])|(?<=ş[ua])|(?<=şla)|(?<=esedî))\s+(?:ve\s+)?(bir)\s+s[üu]l[üu]s(?!\w*[âa]n)\w*(?:\s+(?:esedî\s+)?gur[uû]ş\w*)?(?!\s+(?:his|m[âa]l))", re.I)
+THIRD = re.compile(r"(?:(?<=[şŞ])|(?<=ş[ua])|(?<=şla)|(?<=esedî))\s+(?:(?:ve|ile)\s+)?(bir)\s+s[üu]l[üu]s(?!\w*[âa]n)\w*\b(?:\s+(?:esedî\s+)?gur[uû]ş\w*)?(?!\s+(?:his|m[âa]l))", re.I)
 FRACTION = re.compile(rf"\b(?:((?:{NUMBER}\s+)+?)(?:ve\s+)?)?(bir|üç)\s+rub[‘’']?\w*\s+{COIN}", re.I)  # 'üç rub‘ guruş', 'beş ve bir rub‘ guruş'
 WHOLE = re.compile(rf"\b(?!alt[ıu]n\b)({NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*)\s+(?:{COIN}\s+)?tam[âa]m\w*\s+(?:ve\s+)?(bir|üç)\s+rub[‘’']?\w*\s+{COIN}", re.I)  # 'yedi tamâm ve üç rub‘ esedî guruş' = 7.75
 TABLE = re.compile(r"\bmebla[ğg]\s*:?\s*(\d[\d.,]*)")  # price lists: '25 kıyye, fî 16 meblağ 400' (akçe, guruş or para: not said there)
