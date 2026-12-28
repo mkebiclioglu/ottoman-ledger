@@ -281,3 +281,10 @@ def test_a_second_name_is_not_cut_off():
     t = "Mevlânâ Mehmed Râgıb zîde ilmühû ve Mustafa Nuri Efendi ve mezbûr Mustafa ile Ali Beşe"
     assert whole_name(t, "Mevlânâ Mehmed") == "Mevlânâ Mehmed Râgıb"
     assert whole_name(t, "Mustafa") == "Mustafa" and whole_name(t, "Ali") == "Ali"  # 'mezbûr Mustafa' stands alone: it may be another man
+
+
+def test_a_father_named_like_a_district():
+    t = "Hâlâ Mehmed b. Eyüb meclis-i şer‘de Ali b. Hasan’a yüz guruş verdim dedi"
+    ev = {"type": "payment", "status": "registration", "category": "inheritance_wealth", "en": "x", "tr": "y", "from": "yüz guruş", "to": "verdim dedi", "who": [], "sums": []}
+    x = assemble({"en": "a", "tr": "b", "doc": "hüccet", "summary": "s", "more": [], "places": [], "events": [ev]}, {**REC, "text": t}, VOL)
+    assert [p["name_original"] for p in x["persons"]] == ["Mehmed b. Eyüb", "Ali b. Hasan"]

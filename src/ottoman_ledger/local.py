@@ -364,6 +364,8 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
         name = re.sub(r"^\wˈ?\w+ˈn?d[ae]n?\s+(?=\S)", "", name)  # 'Müslimînˈden Ali b. Musa'
         if re.search(r"\s(?:b|bt)\. E[a-zş]{1,2}$", name) and (m := re.search(re.escape(name) + r"-\w+(?:\s+[A-ZÇĞİÖŞÜÂÎÛ][\w‘]+)?", text)):
             name = m.group(0)  # 'Rafia Hanım bt. Es-Seyyid Osman'
+        if re.search(r"\s(?:b|bt|v)\.?$", name) and (m := re.search(re.escape(name) + r"\.?\s+[A-ZÇĞİÖŞÜÂÎÛ][\w‘]+", text)):
+            name = m.group(0)  # 'Mehmed b. Eyüb': the father is not the district
         if not fold(name) or not supported(name, sf):
             flags.append(f"curation (structural): left out a person not in the source: '{name[:60]}'")
             continue
