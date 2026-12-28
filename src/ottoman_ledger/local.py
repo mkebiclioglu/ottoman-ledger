@@ -333,6 +333,9 @@ def modern(tr: str) -> str:
     return re.sub(r"(^|[.!?]\s+)adı geçen", r"\1Adı geçen", tr)
 
 
+NOT_A_NAME = re.compile(r"^(?:Ma‘rûz|İmâmı|Mezbûr|Hâlâ)\s+(?=\S)")  # opening of a report, "its imam", "the said", "now"
+
+
 def assemble(ans: dict, rec: dict, vol: dict) -> dict:
     text = rec["text"]
     vy = (vol["hijri_start"], vol["hijri_end"]) if vol.get("hijri_start") else None
@@ -340,7 +343,7 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
 
     persons, pid = [], {}
     for i, name in enumerate([*names(text), *ans["more"]]):
-        name = re.sub(r"\s+", " ", name).strip(" .,;")
+        name = NOT_A_NAME.sub("", re.sub(r"\s+", " ", name).strip(" .,;"))
         if not fold(name) or not supported(name, sf):
             flags.append(f"curation (structural): left out a person not in the source: '{name[:60]}'")
             continue

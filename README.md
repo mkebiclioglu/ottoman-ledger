@@ -6,7 +6,7 @@ English · [Türkçe](README.tr.md)
 
 OttomanLedger turns published transcriptions of Istanbul’s Ottoman court registers (*İstanbul Kadı Sicilleri*) into a searchable dataset. Follow a sale, debt, testimony or court order back to the register, printed page and passage it came from. Each record includes a transcription and machine translations in modern Turkish and English.
 
-**The current release covers 37,790 records from 78 registers, spanning 1513–1911.** The initial PDF parsing stage covers all 100 published registers and 54,592 records. The remaining registers are outside this release.
+**The current release covers 39,539 records from 81 registers, spanning 1513–1911.** The initial PDF parsing stage covers all 100 published registers and 54,592 records. The remaining registers are outside this release.
 
 > The translations and event classifications have not been verified by historians. Check the source passage and published edition before citing a record. See [known limitations](#known-limitations) and [source rights](NOTICE.md).
 
@@ -26,12 +26,12 @@ GROUP BY volume_id
 ORDER BY records DESC;
 ```
 
-In this release, `usk084` should have **1,379 records**. Summing the records column across the 78 registers should give 37,790. A plain row count can overstate the number of records.
+In this release, `usk084` should have **1,379 records**. Summing the records column across the 81 registers should give 39,539. A plain row count can overstate the number of records.
 
 For money, inspect the nested `amounts` field and filter by `amount_kind` before summing. A total and its individual items can appear together. The [example queries](docs/example_queries.sql) show how to work with nested data.
 
 <details>
-<summary>All 78 registers, courts, dates and record counts</summary>
+<summary>All 81 registers, courts, dates and record counts</summary>
 
 | register | court | years | records |
 |---|---|---|---|
@@ -76,6 +76,7 @@ For money, inspect the nested `amounts` field and filter by `amount_kind` before
 | eyp074 | Eyüp | H. 1072-1073 / 1661-1662 | 451 |
 | glt090 | Galata | H. 1073-1074 / 1663 | 546 |
 | eyp082 | Eyüp | H. 1081 / 1670-1671 | 233 |
+| bab011 | Bâb | H. 1081 / 1670-1671 | 625 |
 | has010 | Hasköy | H. 1085-1090 / 1674-1679 | 262 |
 | rsm127 | Rumeli Sadâreti | H. 1090-1091 / 1679-1680 | 381 |
 | ist020 | İstanbul | H. 1099-1100 / 1688-1689 | 390 |
@@ -100,7 +101,9 @@ For money, inspect the nested `amounts` field and filter by `amount_kind` before
 | ist044 | İstanbul | H. 1193-1194 / 1779-1780 | 257 |
 | dpm001 | Davud Paşa | H. 1196-1197 / 1782-1783 | 788 |
 | ist056 | İstanbul | H. 1201-1203 / 1786-1787 | 295 |
+| ist078 | İstanbul | H. 1216-1217 / 1801-1803 | 653 |
 | glt580 | Galata | H. 1221-1222 / 1806-1808 | 718 |
+| ist137 | İstanbul | H. 1236-1238 / 1821-1822 | 471 |
 | ist138 | İstanbul | H. 1237-1238 / 1821-1822 | 385 |
 | ist154 | İstanbul | H. 1237-1246 / 1822-1831 | 270 |
 | mpm001 | Mahmud Paşa | H. 1240-1242 / 1825-1827 | 571 |
@@ -127,7 +130,7 @@ For money, inspect the nested `amounts` field and filter by `amount_kind` before
 
 ## How the dataset is built
 
-The pipeline reconstructs text from PDFs, checks record boundaries against the subject index and parses Hijri dates. Tencent Hy4 Flash generates translations and structured events for 74 registers; Google Gemma 4 26B-A4B, run on a rented GPU, does so for `glt090`; Claude Opus 5.6 does so for `ist025`, `bab197` and `ist156`, with names, sums, dates and witnesses read by rule. The `extraction_model` column names the model behind each record. Pydantic and source checks flag schema, numeric and citation problems before export.
+The pipeline reconstructs text from PDFs, checks record boundaries against the subject index and parses Hijri dates. Tencent Hy4 Flash generates translations and structured events for 74 registers; Google Gemma 4 26B-A4B, run on a rented GPU, does so for `glt090`; Claude Opus 5.6 does so for `ist025`, `bab197`, `ist156`, `ist137`, `bab011` and `ist078`, with names, sums, dates and witnesses read by rule. The `extraction_model` column names the model behind each record. Pydantic and source checks flag schema, numeric and citation problems before export.
 
 The first 36 registers used Tencent’s endpoint. The 30 registers added in early December 2026 used Pearl Research with DeepInfra as fallback through OpenRouter. The eight registers added on 26 December 2026 used Fireworks through OpenRouter, with decoding constrained to the JSON schema and Latin script. The registers added since 27 December 2026 were labelled in batches by Claude Code agents. The pipeline logs the serving provider. A planned 520-record human review will help measure accuracy.
 
@@ -213,7 +216,7 @@ rights holders.
   sample of Ottoman Istanbul, still less of the empire.
 - Transcription: the editors normalise spelling, unify variant spellings of non-Muslim names and
   mark doubtful readings; errors in the published transcription carry over.
-- Translation and extraction are machine-generated (Hy4 Flash; Gemma 4 26B-A4B for `glt090`; Claude Opus 5.6 for `ist025`, `bab197` and `ist156`). Automatic
+- Translation and extraction are machine-generated (Hy4 Flash; Gemma 4 26B-A4B for `glt090`; Claude Opus 5.6 for `ist025`, `bab197`, `ist156`, `ist137`, `bab011` and `ist078`). Automatic
   checks locate problems but do not measure accuracy. Some 370 events quote a `supporting_passage`
   the checks cannot find verbatim in the source, and 12 records (unreadable pages, fragments, a few
   deeds the model failed on repeatedly) have no events.

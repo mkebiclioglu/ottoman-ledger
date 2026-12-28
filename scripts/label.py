@@ -28,6 +28,7 @@ from ottoman_ledger.schema import Category, EventStatus  # noqa: E402
 from ottoman_ledger.validate import status_from, validate  # noqa: E402
 
 MODEL = "claude-opus-5-6"
+READERS = (MODEL, "claude-sonnet-5-6", "claude-haiku-5-5")  # a record is done when one of them has stored it (scripts/label_api.py)
 BATCH = 22000  # characters of source in one batch
 STATUS, CATEGORY = {s.value for s in EventStatus}, {c.value for c in Category}
 
@@ -43,6 +44,15 @@ def corpus(volume: str) -> dict[str, dict]:
     return out
 
 
+@cache
+def extractions() -> Path:
+    return paths(load_config())["ext"]
+
+
+def done(i: str) -> bool:
+    return any((extractions() / m / f"{i}.json").exists() for m in READERS)
+
+
 def request(r: dict) -> str:
     t = r["text"]
     p = "; ".join(f"{i}={n}" for i, n in enumerate(names(t))) or "none"
@@ -51,9 +61,9 @@ def request(r: dict) -> str:
 
 
 def make(volume: str) -> None:
-    ext, out = paths(load_config())["ext"] / MODEL, Path("work/label") / volume
+    out = Path("work/label") / volume
     out.mkdir(parents=True, exist_ok=True)
-    todo = [r for r in corpus(volume).values() if not (ext / f"{r['record_id']}.json").exists()]
+    todo = [r for r in corpus(volume).values() if not done(r["record_id"])]
     waiting = {i for f in out.glob("b*.txt") if ".out" not in f.name for i in re.findall(r"^@@ (\S+)", f.read_text(encoding="utf-8"), re.M)}
     todo = [r for r in todo if r["record_id"] not in waiting]
     k, part, size = len([f for f in out.glob("b*.txt") if ".out" not in f.name]), [], 0
@@ -109,45 +119,51 @@ def read_answer(block: str) -> dict:
     return a
 
 
+def answers(text: str) -> dict[str, str]:
+    """The blocks of an answer file by record id."""
+    given = dict(b.split("\n", 1) for b in re.split(r"^@@ ", text, flags=re.M)[1:] if "\n" in b)
+    return {k.strip(): v for k, v in given.items()}
+
+
+def store(r: dict, vol: dict, block: str, out: Path, model: str = MODEL, extra: dict | None = None) -> tuple[bool, str]:
+    """Checks one answer and stores it in `out`. -> stored or not, and what the reader should look at."""
+    i = r["record_id"]
+    try:
+        a = read_answer(block)
+        lost = [f"{e['from']} ... {e['to']}" for e in a["events"] if not passage(r["text"], e["from"], e["to"])]
+        long = [f"{e['from']} ... {e['to']}" for e in a["events"]
+                if len(passage(r["text"], e["from"], e["to"], 10**6)) > max(700, len(passage(r["text"], e["from"], e["to"])))]
+        n = len(names(r["text"])) + len(a["more"])
+        far = [str(w["p"]) for e in a["events"] for w in e["who"] if not 0 <= w["p"] < n]
+        x = assemble(a, r, vol)
+    except Exception as e:  # noqa: BLE001 - told to the reader, who corrects the answer
+        return False, str(e)[:300]
+    for e in x["events"]:
+        e["model_confidence"] = 0.95  # as in hand_records.py
+    f, (issues, _) = faults(r, a["tr"], a["en"]), validate(x, r, vol)
+    res = {"record_id": i, "text_sha256_16": r["text_sha256_16"], "prompt_version": "label-1+" + LOCAL_VERSION, "model_name": model, "model": model,
+           "effort": None, "split_mode": False, "call_mode": "batch", "constrained": False, "status": "ok", "errors": [], "schema_repairs": [],
+           "usage": {"input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "calls": 0, "seconds": 0}, "faults": f, "extraction": x,
+           "finished_at": dt.datetime.now(dt.timezone.utc).isoformat(), **(extra or {})}
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{i}.json").write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+    say = [f"{k}: {', '.join(v)}" for k, v in f.items()] + [f"passage not found: {q}" for q in lost]
+    say += [f"passage over 700 characters, was cut: {q}" for q in long] + [f"no person number {q}" for q in far]
+    say += [x_ for x_ in x["record_ambiguity_flags"] if "left out a person" in x_]
+    if status_from(issues) == "auto_checks_failed":
+        say += [f"{k['code']}: {k['detail'][:120]}" for k in issues if k["level"] == "error"]
+    return True, "; ".join(say)
+
+
 def take(volume: str, batch: str) -> None:
     p, d = paths(load_config()), Path("work/label") / volume
-    out, vol = p["ext"] / MODEL, load_volumes(p)[volume]
-    out.mkdir(parents=True, exist_ok=True)
     asked = re.findall(r"^@@ (\S+)", (d / f"{batch}.txt").read_text(encoding="utf-8"), re.M)
-    given = dict(b.split("\n", 1) for b in re.split(r"^@@ ", (d / f"{batch}.out.txt").read_text(encoding="utf-8"), flags=re.M)[1:] if "\n" in b)
-    given = {k.strip(): v for k, v in given.items()}
-    recs, stored = corpus(volume), 0
+    given, stored = answers((d / f"{batch}.out.txt").read_text(encoding="utf-8")), 0
     for i in asked:
-        if i not in given:
-            print(i, "NOT STORED: no answer")
-            continue
-        r = recs[i]
-        try:
-            a = read_answer(given[i])
-            lost = [f"{e['from']} ... {e['to']}" for e in a["events"] if not passage(r["text"], e["from"], e["to"])]
-            long = [f"{e['from']} ... {e['to']}" for e in a["events"]
-                    if len(passage(r["text"], e["from"], e["to"], 10**6)) > max(700, len(passage(r["text"], e["from"], e["to"])))]
-            n = len(names(r["text"])) + len(a["more"])
-            far = [str(w["p"]) for e in a["events"] for w in e["who"] if not 0 <= w["p"] < n]
-            x = assemble(a, r, vol)
-        except Exception as e:  # noqa: BLE001 - told to the reader, who corrects the answer
-            print(i, "NOT STORED:", str(e)[:300])
-            continue
-        for e in x["events"]:
-            e["model_confidence"] = 0.95  # as in hand_records.py
-        f, (issues, _) = faults(r, a["tr"], a["en"]), validate(x, r, vol)
-        res = {"record_id": i, "text_sha256_16": r["text_sha256_16"], "prompt_version": "label-1+" + LOCAL_VERSION, "model_name": MODEL, "model": MODEL,
-               "effort": None, "split_mode": False, "call_mode": "batch", "constrained": False, "status": "ok", "errors": [], "schema_repairs": [],
-               "usage": {"input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "calls": 0, "seconds": 0}, "faults": f, "extraction": x,
-               "finished_at": dt.datetime.now(dt.timezone.utc).isoformat()}
-        (out / f"{i}.json").write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
-        stored += 1
-        say = [f"{k}: {', '.join(v)}" for k, v in f.items()] + [f"passage not found: {q}" for q in lost] + [f"passage over 700 characters, was cut: {q}" for q in long] + [f"no person number {q}" for q in far]
-        say += [x_ for x_ in x["record_ambiguity_flags"] if "left out a person" in x_]
-        if status_from(issues) == "auto_checks_failed":
-            say += [f"{k['code']}: {k['detail'][:120]}" for k in issues if k["level"] == "error"]
+        ok, say = store(corpus(volume)[i], load_volumes(p)[volume], given[i], p["ext"] / MODEL) if i in given else (False, "no answer")
+        stored += ok
         if say:
-            print(i, "stored, look at:", "; ".join(say)[:600])
+            print(i, "stored, look at:" if ok else "NOT STORED:", say[:600])
     print(f"{volume} {batch}: {stored} of {len(asked)} stored")
 
 
@@ -159,10 +175,9 @@ def retake(volume: str) -> None:
 
 
 def status() -> None:
-    p = paths(load_config())
     for d in sorted(Path("work/label").iterdir()):
         ids = {i for f in d.glob("b*.txt") if ".out" not in f.name for i in re.findall(r"^@@ (\S+)", f.read_text(encoding="utf-8"), re.M)}
-        print(d.name, sum((p["ext"] / MODEL / f"{i}.json").exists() for i in ids), "of", len(ids))
+        print(d.name, sum(map(done, ids)), "of", len(ids))
 
 
 if __name__ == "__main__":

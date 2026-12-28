@@ -107,7 +107,8 @@ the model could not finish were read and structured directly from the transcript
 
 ### Registers labelled in batches by Claude (`scripts/label.py`, `docs/labelling_guide.md`)
 
-The registers added since 27 December 2026 (ist025, bab197, ist156) were read by Claude Opus 5.6 in Claude Code sessions, without the API. `label.py make` writes
+The registers added since 27 December 2026 (ist025, bab197, ist156, ist137, bab011, ist078) were read by Claude Opus 5.6 in Claude Code sessions, except 28 records of ist078, which the
+same model read through the Message Batches API (`scripts/label_api.py`, `extraction_effort` `low`). `label.py make` writes
 batches of about 22,000 characters of source text, each record with its numbered persons and sums, its witnesses, its date and the glossary entries it needs.
 An agent reads the batch and writes, for every record, both translations, a summary, the places and the acts; an act refers to persons
 and sums by number and names the first and last words of its passage. `label.py take` applies the rules, checks and assembly of the

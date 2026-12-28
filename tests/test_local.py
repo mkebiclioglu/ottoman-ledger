@@ -87,6 +87,13 @@ def test_assemble():
     assert x["translation_en"].endswith("Instrumental witnesses: Mehmed Ağa b. Ahmed, İsmail Çelebi b. Ali.")
 
 
+def test_words_before_a_name_are_not_stored_with_it():
+    from ottoman_ledger.local import NOT_A_NAME
+    for given, name in (("Ma‘rûz İbrahim Ağa", "İbrahim Ağa"), ("İmâmı Züfer", "Züfer"), ("Hâlâ Kasabbaşı Ali Ağa", "Kasabbaşı Ali Ağa"),
+                        ("Mezbûr Rıdvan", "Rıdvan"), ("İmâm Ali", "İmâm Ali"), ("Mezbûr", "Mezbûr")):
+        assert NOT_A_NAME.sub("", given) == name
+
+
 def test_page_number_inside_a_sum():
     text = "deyn-i bâkī yüz doksan [120] beş guruşu müeccelen edâya, Fî 3 M sene [11]80"
     s = sums(text)
