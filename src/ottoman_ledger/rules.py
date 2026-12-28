@@ -9,17 +9,18 @@ import re
 from functools import cache
 from pathlib import Path
 
-from .validate import CURRENCY_MAP, DISTRIBUTIVE, NUM_MORPH, digits_in, no_pages, turkish_word_amounts
+from .validate import CURRENCY_MAP, DISTRIBUTIVE, NUM_MORPH, digits_in, no_struck, turkish_word_amounts
 
 WITNESSES = re.compile(r"[ŞS][uü]h[ûu]d[üuûi][‘’']?l[- ]?\s?h[âa]l[^:\n]{0,12}:?\s*", re.I)
 STOP = re.compile(r"^(?:ve\s+)?(?:gayruhum|gayruhüm|gayrihim|gayruhu|gayrihüm|ve\s*g[aâ]yr\w*|ve\s+sâir\w*|ve\s+sâ’ir\w*)\b.*$", re.I)
 COIN = (r"(?:(?:sağ|râyic|cedîd|esedî|riyâlî|riyâl|sîm|hâlis|sikke-i|zer-i|fındık|zincirli|mahbûb|tuğralı|İstanbul[îi]?|Mısır[îi]?|kebîr|tâm)\s+)*"
-        r"(?:akç\w*|akça\w*|gur[uû]ş\w*|kuruş\w*|pâre\w*|para(?:ya|yı|dan|nın|lık|dır)?\b|altın(?!c[ıi])\w*|altun(?!c)\w*|filori\w*|flori\w*|kîse\w*|kese\w*|sultânî\w*|riyâl\w*|esedî\w*)")
+        r"(?:zer-i\s+mahbûb\w*(?!\s+(?:zincirli\s+)?alt[ıu]n)|akç\w*|akça\w*|gur[uû]ş\w*|kuruş\w*|pâre\w*|para(?:ya|yı|dan|nın|lık|dır)?\b|altın(?!c[ıi])\w*|altun(?!c)\w*|filori\w*|flori\w*|kîse\w*|kese\w*|sultânî\w*|riyâl\w*|esedî\w*)")
 _W = "|".join(sorted([*NUM_MORPH, *DISTRIBUTIVE], key=len, reverse=True))
 NUMBER = rf"(?:(?:{_W})(?:yüz|bin)?" + r"(?:[eiıuüşsrna]{0,4})?|buçuk|\d[\d.,]*)"
-SUM = re.compile(rf"\b{NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*\s+{COIN}(?:(?<=[şŞ])\s+{NUMBER}(?:\s+{NUMBER})*\s+(?:pâre\w*|para\w*))?", re.I)
+SUM = re.compile(rf"\b(?!alt[ıu]n\b){NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*\s+(?:aded\s+)?{COIN}(?:(?<=[şŞ])\s+{NUMBER}(?:\s+{NUMBER})*\s+(?:pâre\w*|para\w*))?", re.I)
+QUARTER = re.compile(r"(?<=[şŞ])\s+(?:ve\s+)?bir\s+rub[‘’']?\w*", re.I)  # 'üç yüz on dört guruş ve bir rub‘' = 314.25
 TABLE = re.compile(r"\bmebla[ğg]\s*:?\s*(\d[\d.,]*)")  # price lists: '25 kıyye, fî 16 meblağ 400' (akçe, guruş or para: not said there)
-IDIOM = re.compile(r"^bir\s+akçe(?:\s+ve\s+bir\s+habbe)?$", re.I)
+IDIOM = re.compile(r"^bir\s+(?:akçe(?:\s+ve\s+bir\s+habbe)?|alt[ıu]n)$", re.I)  # 'bir altın sâ‘at' is a gold watch
 
 
 def witnesses(text: str) -> list[str]:
@@ -60,9 +61,13 @@ def sums(text: str) -> list[dict]:
     """Every sum of money in the running text, with the value its own words give. A sum whose words are not one clear
     number is left out here and stays for the model or a reader."""
     out = []
-    body = no_pages(WITNESSES.split(text)[0])
-    for m in SUM.finditer(body):
-        t = m.group(0).strip()
+    body = no_struck(WITNESSES.split(text)[0])
+    # 'yir[mi] dört guruş': the editors' brackets are left out for reading, `at` leads back to the source
+    skipped = {i for m in re.finditer(r"\[[^\W\d][\w\s‘’]{0,18}\]", body) for i in (m.start(), m.end() - 1)}
+    at = [i for i in range(len(body)) if i not in skipped] + [len(body)]
+    flat = "".join(body[i] for i in at[:-1])
+    for m in SUM.finditer(flat):
+        t, rub = m.group(0).strip(), QUARTER.match(flat, m.end())
         if IDIOM.match(t):
             continue
         per = re.match(r"(?:bin[iı]|yüz[üu](?:n[üu])?)\s+(?=\S+\s)", t, re.I)  # 'beher bini dört guruş': 4 for each thousand
@@ -74,9 +79,10 @@ def sums(text: str) -> list[dict]:
             v += (value(two[2]) or 0) / 40
         if v is None:
             continue
+        v += 0.25 if rub else 0
         unit = re.search(COIN, t, re.I)
-        out.append({"value": float(v), "value_text": text[m.start() + skip:m.end()].strip(), "currency_original": unit.group(0) if unit else None,
-                    "currency_normalized": currency(t), "start": m.start()})
+        out.append({"value": float(v), "value_text": "[" * (at[m.start() + skip] - 1 in skipped) + text[at[m.start() + skip]:at[(rub or m).end() - 1] + 1].strip() + "]" * (at[(rub or m).end() - 1] + 1 in skipped), "currency_original": unit.group(0) if unit else None,
+                    "currency_normalized": currency(t), "start": at[m.start()]})
     for m in TABLE.finditer(body):
         v = digits_in(m.group(1))
         if v and not any(o["start"] <= m.start(1) < o["start"] + len(o["value_text"]) for o in out):
@@ -96,7 +102,7 @@ HONOURED = re.compile(rf"(?<![\w’‘-])(?:es-Seyyid|el-H[âa]c|eş-Şeyh|Seyyi
 CALLED = re.compile(rf"(?<![\w’‘-])((?:{_CAP}\s+){{0,2}}{_CAP})(?:[’'][a-zçğıöşü]+)?\s+(?:nâm|nâmân)\s+(?:kimesne|zimmî|hat[ûu]n|yahûdî|nasrân|zimmiye|mer’e|mu‘tak|câriye|acem|erm|müslim)")
 NOT_PERSON = re.compile(r"(?:[A-ZÇĞİÖŞÜ][\w‘]+\s+)?(?i:mah[âa]lle|kary|kaz[âa]|c[âa]mi|vakf|mescid|\bhan[ıi]?\b|sûk|çarşı|kapı|iskele|medrese|hamam|bâğçe|bahçe|sokak|kal‘a)")
 # a word that begins the next phrase, or a town: not part of the name before it
-AFTER_NAME = re.compile(r"\s+(?:Meclis|Mahmiye|Mahrûse|Medîne|Mahkeme|Arzuh[âa]l|Âsitâne|İstanbul|İslambol|Erzurum|Galata|Eyüb|Üsküdar)\b.*$"
+AFTER_NAME = re.compile(r"\s+(?:Bâb\b|Müslimîn|Dükkân|Cem‘an|Oda\b|Asl\b|Huzûr|Bundan|Ma‘rûz|Meclis|Mahmiye|Mahrûse|Medîne|Mahkeme|Arzuh[âa]l|Âsitâne|İstanbul|İslambol|Erzurum|Galata|Eyüb|Üsküdar)\b.*$"
                         r"|\s+(?:Pazar|Pazartesi|Salı|Çarşamba|Perşembe|Cuma|Cumartesi)$")
 
 
@@ -107,14 +113,14 @@ def given_names() -> frozenset[str]:
 
 
 MONTH_BEFORE = re.compile(r"(?:\d|\bmin|gurre\w*|selh\w*|evâ\w+|m[âa]h-ı|şehr-?i|hil[âa]l-i|f[îi]|senesi)(?:[-’\s]\w{0,2})?[\s-]*$", re.I)
-MONTH_AFTER = re.compile(r"\]?\s+(?:sene|günü|ay[ıi])|’(?:[ıi]n|dan|a\s+(?:kadar|dek|değin))|\]")  # 'Ramazan’ında', 'Kasım’dan on gün sonra'
+MONTH_AFTER = re.compile(r"\]?\s+(?:sene|günü|ay[ıi]|gurre|selh|evâ[îi]l|evâs[ıi]t|evâh[ıi]r)|’(?:[ıi]n|dan|a\s+(?:kadar|dek|değin))|\]")  # 'Ramazan’ında', 'Kasım’dan on gün sonra'
 BARE = re.compile(r"(?<![\w’‘-])[A-ZÇĞİÖŞÜÂÎÛ][\w‘]{2,}(?![\w‘]|-)")
 
 
 def names(text: str) -> list[str]:
     """Persons named in the running text, in order: 'X b. Y', a name with a title, 'X nâm kimesne', or a single word that is a
     common given name in the released registers. Other single names (they cannot be told from places) are left to the model."""
-    src = no_pages(WITNESSES.split(text)[0])  # 'Bedros v. [161] Bogos' is one name
+    src = no_struck(WITNESSES.split(text)[0])  # 'Bedros v. [161] Bogos' is one name
     hits, places = [], []
     for rx in (LINKED, TITLED, HONOURED, CALLED):
         for m in rx.finditer(src):
@@ -155,7 +161,7 @@ def names(text: str) -> list[str]:
             for x, y, n in hits]
     found = list(dict.fromkeys(re.sub(r"\s+", " ", n) for _, _, n in sorted(hits)))
     # 'Hüseyin Usta' beside 'Hüseyin Usta b. Mehmed' is the short form of the same name
-    found = [n for n in found if not re.search(r"C[âa]mi|Vakf|Mescid|Medrese|Mahalle|Zâviye|Han[ıi]\b|Kapısı", n)]
+    found = [n for n in found if not re.fullmatch(r"(?:Müslim\w*|Nasrâniye|Ensârî|Yasemin|Penbe)", n) and not re.search(r"C[âa]mi|Vakf|Mescid|Medrese|Mahalle|Zâviye|Han[ıi]\b|Kapısı", n)]
     return [n for n in found if not any(re.match(re.escape(n) + rf"\s+{_LINK}\s", o) for o in found)]
 
 
@@ -168,7 +174,7 @@ SPEAKS = re.compile(r"\b(?:ikr[âa]r|takr[îi]r|da[‘’']?v[âa]|bast-ı)\b")
 def speakers(text: str) -> str:
     """Who speaks in a deed, for whom and before whom, by the fixed formulas; '' when they are not there or not clear.
     People are given by their numbers in names()."""
-    src, listed = no_pages(WITNESSES.split(text)[0]), names(text)
+    src, listed = no_struck(WITNESSES.split(text)[0]), names(text)
     at = sorted((m.start(), m.end(), i) for i, n in enumerate(listed) for m in re.finditer(re.escape(n), src))
     before = lambda pos, far: next((i for a, b, i in reversed(at) if b <= pos and pos - b <= far), None)  # noqa: E731
     after = lambda pos, far: next((i for a, b, i in at if a >= pos and a - pos <= far), None)  # noqa: E731

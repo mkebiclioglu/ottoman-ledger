@@ -325,6 +325,11 @@ FRACTION_WORDS = re.compile(r"buçu|bucu|rub|sülüs|sulus|nısf|nisf|sümün|su
                             r"(guruş|gurus|kuruş|kurus)\w*\s+.*\b(akçe|akce|para|pâre|pare)")
 
 
+def no_struck(text: str) -> str:
+    """The text without page numbers and without words struck out in the register ('Çelebi b. <<Halil>> Abdullah'); same length."""
+    return no_pages(re.sub(r"<<[^<>]{1,80}>>", lambda m: " " * len(m.group(0)), text))
+
+
 def no_pages(text: str) -> str:
     """The text with the page numbers of the register ('yüz doksan [120] beş guruş') blanked out; every other character keeps its place."""
     return re.sub(r"(?<!\d)\[\d{1,3}\](?!\d)", lambda m: " " * len(m.group(0)), text)
@@ -405,6 +410,8 @@ def validate(ext: dict, rec: dict, volume: dict | None = None) -> tuple[list[dic
     issues: list[dict] = []
     src = rec["text"] + " " + " ".join(rec.get("editor_notes") or []) + " " + rec.get("heading", "")
     sf = fold(src)
+    if no_struck(rec["text"]) != no_pages(rec["text"]):  # or across struck-out words
+        sf += " " + fold(no_struck(rec["text"]))
     if no_pages(rec["text"]) != rec["text"]:  # a name or a sum may run across a page number of the register
         sf += " " + fold(no_pages(rec["text"]))
     persons = {p["person_id"]: p for p in ext.get("persons", [])}

@@ -6,7 +6,7 @@ English · [Türkçe](README.tr.md)
 
 OttomanLedger turns published transcriptions of Istanbul’s Ottoman court registers (*İstanbul Kadı Sicilleri*) into a searchable dataset. Follow a sale, debt, testimony or court order back to the register, printed page and passage it came from. Each record includes a transcription and machine translations in modern Turkish and English.
 
-**The current release covers 36,546 records from 76 registers, spanning 1513–1911.** The initial PDF parsing stage covers all 100 published registers and 54,592 records. The remaining registers are outside this release.
+**The current release covers 37,790 records from 78 registers, spanning 1513–1911.** The initial PDF parsing stage covers all 100 published registers and 54,592 records. The remaining registers are outside this release.
 
 > The translations and event classifications have not been verified by historians. Check the source passage and published edition before citing a record. See [known limitations](#known-limitations) and [source rights](NOTICE.md).
 
@@ -26,12 +26,12 @@ GROUP BY volume_id
 ORDER BY records DESC;
 ```
 
-In this release, `usk084` should have **1,379 records**. Summing the records column across the 76 registers should give 36,546. A plain row count can overstate the number of records.
+In this release, `usk084` should have **1,379 records**. Summing the records column across the 78 registers should give 37,790. A plain row count can overstate the number of records.
 
 For money, inspect the nested `amounts` field and filter by `amount_kind` before summing. A total and its individual items can appear together. The [example queries](docs/example_queries.sql) show how to work with nested data.
 
 <details>
-<summary>All 76 registers, courts, dates and record counts</summary>
+<summary>All 78 registers, courts, dates and record counts</summary>
 
 | register | court | years | records |
 |---|---|---|---|
@@ -92,6 +92,7 @@ For money, inspect the nested `amounts` field and filter by `amount_kind` before
 | usk403 | Üsküdar | H. 1154-1155 / 1740-1742 | 422 |
 | eyp182 | Eyüp | H. 1154-1161 / 1741-1748 | 1066 |
 | eyp175 | Eyüp | H. 1157-1159 / 1745-1746 | 338 |
+| bab197 | Bâb | H. 1162-1163 / 1749-1750 | 770 |
 | rsm272 | Rumeli Sadâreti | H. 1171-1172 / 1758 | 632 |
 | ada001 | Adalar (Princes' Islands) | H. 1178-1184 / 1764-1771 | 182 |
 | ist025 | İstanbul | H. 1179-1180 / 1765-1767 | 643 |
@@ -104,6 +105,7 @@ For money, inspect the nested `amounts` field and filter by `amount_kind` before
 | ist154 | İstanbul | H. 1237-1246 / 1822-1831 | 270 |
 | mpm001 | Mahmud Paşa | H. 1240-1242 / 1825-1827 | 571 |
 | ist147 | İstanbul | H. 1241-1242 / 1826 | 141 |
+| ist156 | İstanbul | H. 1246-1247 / 1831-1832 | 474 |
 | ana001 | Anadolu Sadâreti | H. 1247-1250 / 1831-1834 | 185 |
 | ana002 | Anadolu Sadâreti | H. 1251-1257 / 1835-1841 | 253 |
 | bab397 | Bâb | H. 1255-1256 / 1839-1840 | 590 |
@@ -125,9 +127,9 @@ For money, inspect the nested `amounts` field and filter by `amount_kind` before
 
 ## How the dataset is built
 
-The pipeline reconstructs text from PDFs, checks record boundaries against the subject index and parses Hijri dates. Tencent Hy4 Flash generates translations and structured events for 74 registers; Google Gemma 4 26B-A4B, run on a rented GPU, does so for `glt090`; Claude Opus 5.6 does so for `ist025`, with names, sums, dates and witnesses read by rule. The `extraction_model` column names the model behind each record. Pydantic and source checks flag schema, numeric and citation problems before export.
+The pipeline reconstructs text from PDFs, checks record boundaries against the subject index and parses Hijri dates. Tencent Hy4 Flash generates translations and structured events for 74 registers; Google Gemma 4 26B-A4B, run on a rented GPU, does so for `glt090`; Claude Opus 5.6 does so for `ist025`, `bab197` and `ist156`, with names, sums, dates and witnesses read by rule. The `extraction_model` column names the model behind each record. Pydantic and source checks flag schema, numeric and citation problems before export.
 
-The first 36 registers used Tencent’s endpoint. The 30 registers added in early December 2026 used Pearl Research with DeepInfra as fallback through OpenRouter. The eight registers added on 26 December 2026 used Fireworks through OpenRouter, with decoding constrained to the JSON schema and Latin script. `ist025`, added on 27 December 2026, was labelled in batches by Claude Code agents. The pipeline logs the serving provider. A planned 520-record human review will help measure accuracy.
+The first 36 registers used Tencent’s endpoint. The 30 registers added in early December 2026 used Pearl Research with DeepInfra as fallback through OpenRouter. The eight registers added on 26 December 2026 used Fireworks through OpenRouter, with decoding constrained to the JSON schema and Latin script. The registers added since 27 December 2026 were labelled in batches by Claude Code agents. The pipeline logs the serving provider. A planned 520-record human review will help measure accuracy.
 
 <details>
 <summary>Pipeline modules and responsibilities</summary>
@@ -211,12 +213,12 @@ rights holders.
   sample of Ottoman Istanbul, still less of the empire.
 - Transcription: the editors normalise spelling, unify variant spellings of non-Muslim names and
   mark doubtful readings; errors in the published transcription carry over.
-- Translation and extraction are machine-generated (Hy4 Flash; Gemma 4 26B-A4B for `glt090`; Claude Opus 5.6 for `ist025`). Automatic
+- Translation and extraction are machine-generated (Hy4 Flash; Gemma 4 26B-A4B for `glt090`; Claude Opus 5.6 for `ist025`, `bab197` and `ist156`). Automatic
   checks locate problems but do not measure accuracy. Some 370 events quote a `supporting_passage`
   the checks cannot find verbatim in the source, and 12 records (unreadable pages, fragments, a few
   deeds the model failed on repeatedly) have no events.
-- `ist025` has less detail than the other registers: no `assets`, family relations, payer or payee.
-  Persons its rules did not recognise can be missing from `participants`; look for them in the translations.
+- The registers labelled by Claude Opus 5.6 (see `extraction_model`) have less detail than the others: no `assets`, family relations, payer or payee.
+  Persons the rules did not recognise can be missing from `participants`; look for them in the translations.
 - Coordinates are modern centroids from automatic, unreviewed Wikidata matches; historical
   neighbourhood extents differ.
 - Dates convert by the tabular calendar; real month starts could differ by up to two days.

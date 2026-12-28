@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from ottoman_ledger.cli import load_config, load_volumes, paths  # noqa: E402
 from ottoman_ledger.local import DOCS, KINDS, LOCAL_VERSION, PLACE_TYPES, assemble, body, faults, passage  # noqa: E402
-from ottoman_ledger.rules import names, speakers, sums  # noqa: E402
+from ottoman_ledger.rules import names, sums  # noqa: E402
 from ottoman_ledger.schema import Category, EventStatus  # noqa: E402
 from ottoman_ledger.validate import status_from, validate  # noqa: E402
 
@@ -47,8 +47,7 @@ def request(r: dict) -> str:
     t = r["text"]
     p = "; ".join(f"{i}={n}" for i, n in enumerate(names(t))) or "none"
     s = "; ".join(f"{i}={x['value_text']} ({x['value']:g})" for i, x in enumerate(sums(t))) or "none"
-    w = speakers(t)
-    return f"@@ {r['record_id']}\nHEADING: {r['heading']}\nRECORD: {body(t)}\nPEOPLE: {p}\nSUMS: {s}" + (f"\nSPEAKERS: {w}" if w else "")
+    return f"@@ {r['record_id']}\nHEADING: {r['heading']}\nRECORD: {body(t)}\nPEOPLE: {p}\nSUMS: {s}"
 
 
 def make(volume: str) -> None:

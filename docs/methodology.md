@@ -107,11 +107,12 @@ the model could not finish were read and structured directly from the transcript
 
 ### Registers labelled in batches by Claude (`scripts/label.py`, `docs/labelling_guide.md`)
 
-ist025, added on 27 December 2026, was read by Claude Opus 5.6 in Claude Code sessions, without the API. `label.py make` writes
+The registers added since 27 December 2026 (ist025, bab197, ist156) were read by Claude Opus 5.6 in Claude Code sessions, without the API. `label.py make` writes
 batches of about 22,000 characters of source text, each record with its numbered persons and sums, its witnesses, its date and the glossary entries it needs.
 An agent reads the batch and writes, for every record, both translations, a summary, the places and the acts; an act refers to persons
 and sums by number and names the first and last words of its passage. `label.py take` applies the rules, checks and assembly of the
-next section and stores the record. Fourteen of the 643 records were worked out by hand earlier in the same form.
+next section and stores the record. Words struck out in the register (`<< >>`)
+are not read; letters supplied by the editors are (`4892 [guru]ş`). Fourteen of the 643 records of ist025 were worked out by hand earlier in the same form.
 
 What to know before using these registers: `extraction_model` is `claude-opus-5-6` and `call_mode` is `batch`. There are no `assets`,
 `relations`, payer or payee. `participants` lists the persons the rules recognise and those the reader added, so co-owners, wives
@@ -123,7 +124,7 @@ done by a model and spot-checked by a model; no historian has reviewed it.
 
 A register can also be extracted without a paid API, by a small open model on a laptop without a GPU (Ollama,
 `gemma4:e4b`, 4-bit; Intel i5-8250U, 16 GB). A model of this size cannot do the task of section 5 in one request, so the program
-around it does as much as it can:
+around it does as much as it can (the same rules serve the batches above):
 
 * **Read by rule, not by the model**: Hijri dates; attesting witnesses; sums of money with value and currency; most persons ('X b. Y',
   a name with a title, 'X nâm kimesne', or a common given name of the released registers, `data/given_names.txt`); gender, religion and

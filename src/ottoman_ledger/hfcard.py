@@ -116,7 +116,7 @@ year); coarser dates are ranges; day-precise dates carry +/-2 days uncertainty f
 - **Extraction**: model omissions and misclassifications remain; see `validation_issues`. Some 370
   events quote a `supporting_passage` the checks cannot find verbatim in the source, and 12 records
   (unreadable pages, fragments, and a few deeds the model failed on repeatedly) have no events.
-- **Less detail in `ist025`**: no `assets`, relations, payer or payee; persons the rules did not recognise can be
+- **Less detail where `extraction_model` is `claude-opus-5-6`**: no `assets`, relations, payer or payee; persons the rules did not recognise can be
   missing from `participants`.
 - **Geography**: coordinates are modern centroids from automatic, unreviewed Wikidata matches.
 - **Allegations vs facts**: filter on `event_status` before treating events as having happened.

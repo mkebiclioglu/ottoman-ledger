@@ -6,7 +6,7 @@
 
 OttomanLedger, yayımlanmış *İstanbul Kadı Sicilleri* transkripsiyonlarını aranabilir bir veri setine dönüştürür. Bir satışın, borcun, şahitliğin veya mahkeme emrinin hangi sicilde, hangi basılı sayfada ve hangi cümlede geçtiğini bulabilirsiniz. Her kayıtta transkripsiyonun yanı sıra günümüz Türkçesine ve İngilizceye makine çevirisi yer alır.
 
-**Bu sürüm, 1513–1911 yıllarına ait 76 sicilden 36.546 kayıt içerir.** PDF’lerin ayrıştırıldığı ilk aşama, yayımlanmış 100 sicilin tamamını ve 54.592 kaydı kapsar. Kalan siciller bu sürümde yer almaz.
+**Bu sürüm, 1513–1911 yıllarına ait 78 sicilden 37.790 kayıt içerir.** PDF’lerin ayrıştırıldığı ilk aşama, yayımlanmış 100 sicilin tamamını ve 54.592 kaydı kapsar. Kalan siciller bu sürümde yer almaz.
 
 > Çeviriler ve olay sınıflandırmaları tarihçiler tarafından doğrulanmamıştır. Bir kaydı kaynak göstermeden önce transkripsiyondaki ilgili bölümü ve basılı yayını kontrol edin. Ayrıca bkz. [bilinen sınırlılıklar](#bilinen-sınırlılıklar) ve [kaynak hakları](NOTICE.md).
 
@@ -26,7 +26,7 @@ GROUP BY volume_id
 ORDER BY records DESC;
 ```
 
-Bu sürümde `usk084` için **1.379 kayıt** görmelisiniz. 76 sicilin `records` sütunu toplandığında 36.546 çıkmalıdır. Yalnızca satırları saymak, kayıt sayısını olduğundan yüksek gösterir.
+Bu sürümde `usk084` için **1.379 kayıt** görmelisiniz. 78 sicilin `records` sütunu toplandığında 37.790 çıkmalıdır. Yalnızca satırları saymak, kayıt sayısını olduğundan yüksek gösterir.
 
 Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama yapmadan önce `amount_kind` değerine göre süzün. Bir toplam ile onu oluşturan kalemler yan yana bulunabilir. İç içe verilerle nasıl çalışılacağını [örnek sorgular](docs/example_queries.sql) gösterir.
 
@@ -92,6 +92,7 @@ Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama y
 | usk403 | Üsküdar | H. 1154-1155 / M. 1740-1742 | 422 |
 | eyp182 | Eyüp | H. 1154-1161 / M. 1741-1748 | 1066 |
 | eyp175 | Eyüp | H. 1157-1159 / M. 1745-1746 | 338 |
+| bab197 | Bâb | H. 1162-1163 / M. 1749-1750 | 770 |
 | rsm272 | Rumeli Sadâreti | H. 1171-1172 / M. 1758 | 632 |
 | ada001 | Adalar | H. 1178-1184 / M. 1764-1771 | 182 |
 | ist025 | İstanbul | H. 1179-1180 / M. 1765-1767 | 643 |
@@ -104,6 +105,7 @@ Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama y
 | ist154 | İstanbul | H. 1237-1246 / M. 1822-1831 | 270 |
 | mpm001 | Mahmud Paşa | H. 1240-1242 / M. 1825-1827 | 571 |
 | ist147 | İstanbul | H. 1241-1242 / M. 1826 | 141 |
+| ist156 | İstanbul | H. 1246-1247 / M. 1831-1832 | 474 |
 | ana001 | Anadolu Sadâreti | H. 1247-1250 / M. 1831-1834 | 185 |
 | ana002 | Anadolu Sadâreti | H. 1251-1257 / M. 1835-1841 | 253 |
 | bab397 | Bâb | H. 1255-1256 / M. 1839-1840 | 590 |
@@ -125,9 +127,9 @@ Parasal tutarlar için iç içe yapıdaki `amounts` alanına bakın ve toplama y
 
 ## Veri seti nasıl hazırlanıyor?
 
-Yazılım, metni PDF’lerden yeniden kurar, kayıt sınırlarını konu diziniyle karşılaştırır ve hicrî tarihleri çözümler. Çevirileri ve yapılandırılmış olayları 74 sicil için Tencent Hy4 Flash, `glt090` için kiralık bir GPU üzerinde çalıştırılan Google Gemma 4 26B-A4B, `ist025` için Claude Opus 5.6 üretir; `ist025` sicilinde adlar, tutarlar, tarihler ve şahitler kuralla okunur. Her kaydın hangi modelden geldiği `extraction_model` sütununda yazar. Dışa aktarmadan önce Pydantic doğrulaması ve kaynakla karşılaştırma; şema, sayı ve alıntı sorunlarını işaretler.
+Yazılım, metni PDF’lerden yeniden kurar, kayıt sınırlarını konu diziniyle karşılaştırır ve hicrî tarihleri çözümler. Çevirileri ve yapılandırılmış olayları 74 sicil için Tencent Hy4 Flash, `glt090` için kiralık bir GPU üzerinde çalıştırılan Google Gemma 4 26B-A4B, `ist025`, `bab197` ve `ist156` için Claude Opus 5.6 üretir; bu üç sicilde adlar, tutarlar, tarihler ve şahitler kuralla okunur. Her kaydın hangi modelden geldiği `extraction_model` sütununda yazar. Dışa aktarmadan önce Pydantic doğrulaması ve kaynakla karşılaştırma; şema, sayı ve alıntı sorunlarını işaretler.
 
-İlk 36 sicilde Tencent’in kendi uç noktası kullanıldı. Aralık 2026 başında eklenen 30 sicil, OpenRouter aracılığıyla Pearl Research üzerinden, yedek olarak da DeepInfra ile işlendi. 26 Aralık 2026’da eklenen sekiz sicil OpenRouter aracılığıyla Fireworks üzerinden, çıktı JSON şeması ve Latin harfleriyle sınırlandırılarak işlendi. 27 Aralık 2026’da eklenen `ist025`, Claude Code ajanları tarafından kümeler hâlinde etiketlendi. Hizmeti hangi sağlayıcının verdiği kaydedilir. Doğruluğu ölçmek için 520 kayıtlık bir insan değerlendirmesi planlanmaktadır.
+İlk 36 sicilde Tencent’in kendi uç noktası kullanıldı. Aralık 2026 başında eklenen 30 sicil, OpenRouter aracılığıyla Pearl Research üzerinden, yedek olarak da DeepInfra ile işlendi. 26 Aralık 2026’da eklenen sekiz sicil OpenRouter aracılığıyla Fireworks üzerinden, çıktı JSON şeması ve Latin harfleriyle sınırlandırılarak işlendi. 27 Aralık 2026’dan beri eklenen siciller, Claude Code ajanları tarafından kümeler hâlinde etiketlendi. Hizmeti hangi sağlayıcının verdiği kaydedilir. Doğruluğu ölçmek için 520 kayıtlık bir insan değerlendirmesi planlanmaktadır.
 
 <details>
 <summary>Modüller ve görevleri</summary>
@@ -205,7 +207,7 @@ Kod MIT lisanslıdır. Transkripsiyonların hakları İSAM’a (2008-2012 dizisi
 
 - Örneklem: Yayımlanan siciller bir seçkidir (ilk dizide her mahkemeden kabaca on yılda bir sicil; ikinci dizide ağırlık suriçi mahkemelerindedir). Osmanlı İstanbul’unun, hele imparatorluğun tamamının rastgele bir örneklemi değildir.
 - Transkripsiyon: Yayına hazırlayanlar imlayı birörnekleştirmiş, gayrimüslim adlarının farklı yazılışlarını birleştirmiş ve şüpheli okumaları işaretlemiştir. Basılı transkripsiyondaki hatalar veri setine de geçer.
-- Çeviri ve çıkarım makine ürünüdür (Hy4 Flash; `glt090` için Gemma 4 26B-A4B; `ist025` için Claude Opus 5.6). Otomatik denetimler sorunların yerini gösterir, doğruluğu ölçmez. Yaklaşık 370 olayın `supporting_passage` alanındaki alıntı kaynakta birebir bulunamamıştır. 12 kayıtta ise hiç olay yoktur (okunamayan sayfalar, eksik parçalar ve modelin defalarca işleyemediği birkaç belge).
-- `ist025` öteki sicillerden daha az ayrıntı içerir: `assets`, akrabalık ilişkileri, ödeyen ve alacaklı bilgisi yoktur. Kuralların tanıyamadığı kişiler `participants` alanında eksik olabilir; bu kişileri çevirilerde arayın.
+- Çeviri ve çıkarım makine ürünüdür (Hy4 Flash; `glt090` için Gemma 4 26B-A4B; `ist025`, `bab197` ve `ist156` için Claude Opus 5.6). Otomatik denetimler sorunların yerini gösterir, doğruluğu ölçmez. Yaklaşık 370 olayın `supporting_passage` alanındaki alıntı kaynakta birebir bulunamamıştır. 12 kayıtta ise hiç olay yoktur (okunamayan sayfalar, eksik parçalar ve modelin defalarca işleyemediği birkaç belge).
+- Claude Opus 5.6 ile etiketlenen siciller (bkz. `extraction_model`) ötekilerden daha az ayrıntı içerir: `assets`, akrabalık ilişkileri, ödeyen ve alacaklı bilgisi yoktur. Kuralların tanıyamadığı kişiler `participants` alanında eksik olabilir; bu kişileri çevirilerde arayın.
 - Koordinatlar, insan denetiminden geçmemiş otomatik Wikidata eşleştirmelerinden gelen bugünkü merkez noktalarıdır; mahallelerin tarihî sınırları farklıdır.
 - Tarihler hesabî takvimle çevrilir; ayların gerçek başlangıcı iki güne kadar farklı olabilir.

@@ -153,3 +153,23 @@ def test_the_word_sirfi_does_not_open_a_date():
          "Gedik-i mezkûrda alâkam kalmayıp müşteri-i mezbûr Hasan Ağa’nın mülk-i müşterâsı ve hakk-ı sırfı olmuşdur dedikde "
          "ketb olundu Fî 27 Şevvâl sene 1246 Şuhûdü’l-hâl: Kethüdâ Ali Ağa.")
     assert body(t).endswith("ketb olundu")
+
+
+def test_words_struck_out_in_the_register_are_not_read():
+    assert [s["value"] for s in sums("üç bin <<guruşu>> beş yüz guruşu")] == [3500.0]
+    assert names("kethudâları İbrahim Çelebi b. <<Halil>> Abdullah") == ["İbrahim Çelebi b. Abdullah"]
+    assert names("sâkin <<İsmail>> ismi ma‘lûmum olmayan") == []
+    assert names("Ramazan gurresinde vâki‘ oldu") == []
+
+
+def test_sums_with_editors_brackets_gold_coins_and_quarters():
+    def read(t):
+        return [(s["value"], s["value_text"], s["currency_normalized"]) for s in sums(t)]
+    assert read("yir[mi] dört buçuk guruşu") == [(24.5, "yir[mi] dört buçuk guruşu", "kurus")]
+    assert read("4892 [guru]ş") == [(4892.0, "4892 [guru]ş", "kurus")]
+    assert read("iki [bin] guruş") == [(2000.0, "iki [bin] guruş", "kurus")]
+    assert read("üç yüz guruş[u] taleb") == [(300.0, "üç yüz guruş[u]", "kurus")]
+    assert read("beş yüz elli zer-i mahbûb deynini") == [(550.0, "beş yüz elli zer-i mahbûb", "gold_coin")]
+    assert read("üç yüz on dört guruş ve bir rub‘ hisseme") == [(314.25, "üç yüz on dört guruş ve bir rub‘", "kurus")]
+    assert read("bir altın sâ‘at") == []
+    assert read("[iki yüz] otuz guruşu") == [(230.0, "[iki yüz] otuz guruşu", "kurus")]

@@ -33,7 +33,7 @@ from .rules import WITNESSES, names, speakers, sums, witnesses
 from .extract import chunk_text
 from .schema import Category, EventStatus, RecordExtraction
 from .translations import copied_share, problems, strange_figures
-from .validate import digits_in, fold, no_pages, supported, word_numbers
+from .validate import digits_in, fold, no_pages, no_struck, supported, word_numbers
 
 LOCAL_VERSION = "local-4"
 DOCS = ["hüccet", "i‘lâm", "ferman_or_hüküm", "buyruldu", "tereke_inventory", "narh_price_list", "vakfiye", "arzuhal_petition",
@@ -336,7 +336,7 @@ def modern(tr: str) -> str:
 def assemble(ans: dict, rec: dict, vol: dict) -> dict:
     text = rec["text"]
     vy = (vol["hijri_start"], vol["hijri_end"]) if vol.get("hijri_start") else None
-    flags, sf = [], fold(text + " " + rec.get("heading", "")) + " " + fold(no_pages(text))
+    flags, sf = [], fold(text + " " + rec.get("heading", "")) + " " + fold(no_pages(text)) + " " + fold(no_struck(text))
 
     persons, pid = [], {}
     for i, name in enumerate([*names(text), *ans["more"]]):
@@ -435,7 +435,7 @@ def without_date(rec: dict, ans: dict) -> None:
 
 
 # words for religion that a translation may only have if the record has one of these
-FAITH = [("zimmî", r"\bzimm[iî]", r"zimm(?!et)|mers[ûu]m|mesf[ûu]r|nasr[âa]n|\bv\.|yah[ûu]d|kefere"), ("Jew", r"\bJew|\bYahudi", r"yah[ûu]d|m[ûu]sev"),
+FAITH = [("zimmî", r"\bzimm[iî]", r"zimm(?!et)|mers[ûu]m|mesf[ûu]r|nasr[âa]n|\bv\.|yah[ûu]d|kefere"), ("Jew", r"\bJew(?!el)|\bYahudi", r"yah[ûu]d|m[ûu]sev"),
          ("Armenian", r"\bArmenian|\bErmeni", r"ermen"), ("sister-in-law", r"sister-in-law|\bbaldız|\bgörümce", r"bald[ıi]z|g[öo]r[üu]mce|zevce\S* k[ıi]z kar[ıi]nda")]
 
 
@@ -458,10 +458,9 @@ def faults(rec: dict, tr: str, en: str) -> dict[str, list[str]]:
         have = digits_in(t) | word_numbers(t, lang)
         if re.search(r"half|½|buçuk", t):  # 'twenty-nine and a half', '29½'
             have |= {v + 0.5 for v in have | {float(x) for x in re.findall(r"(\d+)½", t)}}
-        # 'altı guruş on para' = 6.25 may be written 'six guruş and ten para'
-        parts = lambda v: {int(v), int(v) + 0.5} & have and {round(x * 40, 3) for x in (v - int(v), v - int(v) - 0.5)} & have  # noqa: E731
+        # 6.25 may be written 'six guruş and ten para' or 'six and a quarter guruş'
         gone = [s for s in listed if s["value"] >= 2 and s["value"] not in have and s["currency_normalized"] != "none"
-                and not (s["value"] % 0.5 and parts(s["value"]))]
+                and not (s["value"] % 0.5 and {int(s["value"]), int(s["value"]) + 0.5} & have)]
         if gone:
             f.append("it lacks or changes the sum " + ", ".join(f"{s['value']:g} ({s['value_text']})" for s in gone[:5]))
         odd = strange_figures(rec["text"], t, known)
