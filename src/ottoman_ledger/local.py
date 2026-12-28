@@ -390,11 +390,14 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
         if re.search(re.escape(name) + r"\s+(?:ve\s+(?:Hind\w*|Avrupa)\s+)*tücc[âa]r", text):  # 'v. Yorgi Acem ve Hindistan ve Avrupa tüccârından'
             name = re.sub(r"(?<=\S)\s+(?:Acem|Avrupa|Hind\w*)$", "", name)
         name = with_father(text, whole_name(text, name)) if name.split() else name
+        name = re.sub(r"\s\[-?(b|bt|v)\.?\]\s", r" \1. ", name)
         unused = all(w["p"] != i for e in ans["events"] for w in e["who"])
         if unused and re.fullmatch(r"(?:Faz[îi]letl[üu]|Sa‘âdetl[üu]|İzzetl[üu])(?:\s+(?:Efendi|Ağa|Paşa))?", name):
             continue  # a form of address
         if unused and "|" in text and GOODS.fullmatch(name) and not re.search(rf"nâm\s+{name}", text):
             continue
+        if unused and any(name.endswith(" " + x) for x in ans["more"]) and re.search(rf"(?:mahalle|kurb|sâkin)[^.,]{{0,40}}\s{re.escape(name)}", text):
+            continue  # 'sâkin der mahalle-i Âşık Paşa Bayram Efendi': the quarter of the man before, and the next man, who was given on his own
         if unused and any(re.search(rf"\. E\w+-\w+ {re.escape(name)}$", q["name_original"]) for q in persons):
             continue  # the father just named: 'bt. Es-Seyyid Osman'
         same = next((q for q in persons if fold(q["name_original"]) == fold(name)), None)
