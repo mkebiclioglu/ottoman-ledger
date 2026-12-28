@@ -208,6 +208,8 @@ def test_thousands_and_a_half_in_digits():
     assert [(s["value"], s["value_text"]) for s in sums("Macar altını sekiz guruşa ve altı guruş")] == [(8, "sekiz guruşa"), (6, "altı guruş")]
     assert [(s["value"], s["currency_normalized"]) for s in sums("iki yüz Macar altını hakkım ve on guruş")] == [(10, "kurus"), (200, "gold_coin")]
     assert [(s["value"], s["currency_normalized"]) for s in sums("yirmi dokuz guruş ile otuz beş parasını bana edâ edip")] == [(29, "kurus"), (35, "para")]
+    assert [(s["value"], s["currency_normalized"]) for s in sums("cümle mâlından iki yüz kırk bin fıddî ve râyicü’l-vakt akçeyi")] == [(240000, "akce")]
+    assert [(s["value"], s["currency_normalized"]) for s in sums("bin yüz aded sahîhü’l-vezn ve kâmilü’l-ayâr sikke-i haseneyi")] == [(1100, "gold_coin")]
     assert sums("ki cem‘an iki yüz bin iki yüz guruş")[0]["value"] == 200200
 
 
