@@ -1570,6 +1570,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "afyonkarahisar|region": {
+  "n_candidates": 2,
+  "name": "Afyon Karahisar",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "agabolugu|other": {
   "name": "Ağabölüğü",
   "qid": null,
@@ -1780,6 +1786,11 @@
   "name": "Ağahamamı",
   "qid": "Q131738567",
   "rule": "istanbul_index_nearest_to_court"
+ },
+ "agahamami|landmark|eyp": {
+  "name": "Ağa hamamı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "agahamami|landmark|ist": {
   "name": "Ağa hamamı",
@@ -2218,6 +2229,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "agriboz|region": {
+  "n_candidates": 0,
+  "name": "Ağrıboz",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "agriboz|sancak": {
   "n_candidates": 0,
   "name": "Ağrıboz",
@@ -2261,6 +2278,12 @@
   "name": "Ağva",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "agva|town|ist": {
+  "n_candidates": 0,
+  "name": "Ağva",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "agviran|village|usk": {
   "name": "Ağviran",
@@ -2555,6 +2578,15 @@
   "qid": "Q114871616",
   "rule": "istanbul_index_unique"
  },
+ "ahirkapiiskelesi|landmark|ist": {
+  "description": "wharf",
+  "label_tr": "Ahırkapı İskelesi",
+  "lat": 41.00347,
+  "lon": 28.98229,
+  "name": "Ahırkapı İskelesi",
+  "qid": "Q114871616",
+  "rule": "istanbul_index_unique"
+ },
  "ahirkapiiskelesi|other": {
   "name": "Ahırkapı iskelesi",
   "qid": null,
@@ -2671,6 +2703,11 @@
   "name": "Ahır",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "ahir|village|eyp": {
+  "name": "Ahır",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "ahishakalasi|building|usk": {
   "name": "Ahısha Kal’ası",
@@ -3158,6 +3195,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "ahter|village|eyp": {
+  "name": "Ahter",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "ahurcuk|village|ist": {
   "name": "Ahurcuk",
   "qid": null,
@@ -3257,6 +3299,12 @@
   "rule": "ambiguous"
  },
  "ahyolu|town|glt": {
+  "n_candidates": 2,
+  "name": "Ahyolu",
+  "qid": null,
+  "rule": "ambiguous"
+ },
+ "ahyolu|town|ist": {
   "n_candidates": 2,
   "name": "Ahyolu",
   "qid": null,
@@ -4687,12 +4735,26 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "aksaray|landmark|eyp": {
+  "name": "Aksaray",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "aksaray|landmark|ist": {
   "name": "Aksaray",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
  "aksaray|mahalle|bab": {
+  "description": "mahalle",
+  "label_tr": "Aksaray",
+  "lat": 41.00418,
+  "lon": 28.95042,
+  "name": "Aksaray",
+  "qid": "Q123751",
+  "rule": "istanbul_index_unique"
+ },
+ "aksaray|mahalle|eyp": {
   "description": "mahalle",
   "label_tr": "Aksaray",
   "lat": 41.00418,
@@ -5303,6 +5365,15 @@
   "qid": "Q131738883",
   "rule": "istanbul_index_unique"
  },
+ "alacahamam|landmark|eyp": {
+  "description": "hammam",
+  "label_tr": "Alaca Hamam",
+  "lat": 41.01546,
+  "lon": 28.96996,
+  "name": "Alacahamam",
+  "qid": "Q131738883",
+  "rule": "istanbul_index_unique"
+ },
  "alacahamam|landmark|ist": {
   "description": "hammam",
   "label_tr": "Alaca Hamam",
@@ -5746,6 +5817,11 @@
   "qid": "Q940804",
   "rule": "unique_match_outside_istanbul"
  },
+ "alasya|village|eyp": {
+  "name": "Alasya",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "alaton|other": {
   "name": "Alaton",
   "qid": null,
@@ -5989,6 +6065,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "alibeycavus|village|eyp": {
+  "name": "Alibey Çavuş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "alibeydukkani|building|ist": {
   "name": "Ali Bey dükkânı",
   "qid": null,
@@ -6024,6 +6105,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "alibeykoybogazi|landmark|ist": {
+  "name": "Alibeyköy Boğazı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "alibeykoyudemeklemarufekarye|village|eyp": {
   "name": "Alibeyköyü demekle ma’rûfe karye",
   "qid": null,
@@ -6038,6 +6124,24 @@
   "name": "Alibeyköyü",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "alibeykoy|village|eyp": {
+  "description": "mahalle",
+  "label_tr": "Alibeyköy",
+  "lat": 41.07948,
+  "lon": 28.94678,
+  "name": "Alibeyköy",
+  "qid": "Q6090062",
+  "rule": "istanbul_index_unique"
+ },
+ "alibeykoy|village|ist": {
+  "description": "mahalle",
+  "label_tr": "Alibeyköy",
+  "lat": 41.07948,
+  "lon": 28.94678,
+  "name": "Alibeyköy",
+  "qid": "Q6090062",
+  "rule": "istanbul_index_unique"
  },
  "alibeymaaermeni|village|eyp": {
   "name": "Alibey maʻa Ermeni",
@@ -6263,6 +6367,12 @@
   "name": "Alikurna cezîresi",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "alikurna|city": {
+  "n_candidates": 0,
+  "name": "Alikurna",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "alinca|village|rsm": {
   "name": "Alınca",
@@ -7993,6 +8103,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "anankorya|village|eyp": {
+  "name": "Anankorya",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "ananyaserbethanesi|building|mpm": {
   "name": "Ananya Şerbethânesi",
   "qid": null,
@@ -8068,6 +8183,11 @@
   "name": "Anavarin limanına",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "anavriti|village|eyp": {
+  "name": "Anavriti",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "anbara|building|ist": {
   "name": "anbara",
@@ -8157,6 +8277,11 @@
  },
  "anber|mahalle|usk": {
   "name": "Anber",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "anborye|village|eyp": {
+  "name": "Anborye",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -9003,6 +9128,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "arabcamiiserifi|landmark|ist": {
+  "name": "Arab Câmi’-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "arabcamiiserifi|mahalle|glt": {
   "name": "Arab Câmi’-i Şerîfi",
   "qid": null,
@@ -9240,6 +9370,12 @@
   "rule": "no_exact_settlement_match"
  },
  "arabkir|town|bab": {
+  "n_candidates": 3,
+  "name": "Arabkir",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "arabkir|town|ist": {
   "n_candidates": 3,
   "name": "Arabkir",
   "qid": null,
@@ -9590,6 +9726,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "arapderesi|other": {
+  "name": "Arapderesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "arapgirsancagindan|sancak": {
   "n_candidates": 0,
   "name": "Arapgir sancağından",
@@ -9936,10 +10077,20 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "armutalani|village|eyp": {
+  "name": "Armutalanı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "armutcuhani|building|ist": {
   "name": "Armutçu Hanı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "armutlu|village|eyp": {
+  "name": "Armutlu",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "armutlu|village|rsm": {
   "name": "Armutlu",
@@ -10026,6 +10177,18 @@
  "arnavudbelgradi|town|blt": {
   "n_candidates": 0,
   "name": "Arnavud Belgradı",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "arnavudbelgradi|town|eyp": {
+  "n_candidates": 0,
+  "name": "Arnavud Belgradı",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "arnavudbelgrad|town|eyp": {
+  "n_candidates": 0,
+  "name": "Arnavud Belgrad",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
@@ -10235,6 +10398,15 @@
   "rule": "curated_alias:istanbul_index_unique"
  },
  "arnavut|village|eyp": {
+  "description": "mahalle",
+  "label_tr": "Arnavutköy",
+  "lat": 41.06806,
+  "lon": 29.04306,
+  "name": "Arnavut",
+  "qid": "Q1095321",
+  "rule": "curated_alias:istanbul_index_unique"
+ },
+ "arnavut|village|ist": {
   "description": "mahalle",
   "label_tr": "Arnavutköy",
   "lat": 41.06806,
@@ -10625,6 +10797,16 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "asagihendek|landmark|ist": {
+  "name": "Aşağı Hendek",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "asagihendek|mahalle|ist": {
+  "name": "Aşağı Hendek",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "asagihendek|other": {
   "name": "aşağı hendek",
   "qid": null,
@@ -10682,6 +10864,11 @@
   "rule": "generic_type_not_searched"
  },
  "asagi|mahalle|bab": {
+  "name": "Aşağı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "asagi|mahalle|eyp": {
   "name": "Aşağı",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -10746,6 +10933,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ascibasimahallesinden|mahalle|eyp": {
+  "name": "Aşçıbaşı mahallesinden",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "ascibasimahallesi|mahalle|usk": {
   "name": "Aşcıbaşı [mahallesi]",
   "qid": null,
@@ -10801,6 +10993,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "asesbasiodalari|building|eyp": {
+  "name": "asesbaşı odaları",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "ashabiarzuhalbulgurlunamkaryeahalileri|village|ist": {
   "name": "Ashâb-ı arzuhâl Bulgurlu nâm karye ahâlîleri",
   "qid": null,
@@ -10835,6 +11032,11 @@
   "name": "Âşık Paşa merhûm",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "asikpasazaviyesi|building|eyp": {
+  "name": "Âşık Paşa zâviyesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "asikpasa|mahalle|ahi": {
   "name": "Âşıkpaşa",
@@ -10993,6 +11195,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "asitaneialiyyemde|city": {
+  "n_candidates": 0,
+  "name": "Âsitâne-i aliyyemde",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "asitaneialiyyeme|city": {
   "n_candidates": 0,
   "name": "Âsitâne-i aliyyeme",
@@ -11121,6 +11329,12 @@
  "asitaneisaadetasiyanede|city": {
   "n_candidates": 0,
   "name": "Âsitâne-i sa’âdet-âşiyâne’de",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "asitaneisaadetasiyanemde|city": {
+  "n_candidates": 0,
+  "name": "Âsitâne-i sa’âdet-âşiyânemde",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
@@ -11483,6 +11697,12 @@
   "name": "Âstâne-i sa’âdetimde",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "astaneisaadetime|city": {
+  "n_candidates": 0,
+  "name": "Âstâne-i sa’âdetime",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "astaneisaadet|other": {
   "name": "Astane-i sa’âdet",
@@ -12732,6 +12952,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "avretalani|town|ist": {
+  "n_candidates": 0,
+  "name": "Avretalanı",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "avrethisari|kaza|rsm": {
   "n_candidates": 0,
   "name": "Avrethisarı",
@@ -12743,6 +12969,11 @@
   "name": "Avrethisarı",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "avretpazariarastasi|market|ist": {
+  "name": "Avretpazarı Arastası",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "avrupa|region": {
   "n_candidates": 4,
@@ -12775,6 +13006,11 @@
   "name": "Ayadere",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "ayadere|village|eyp": {
+  "name": "Ayadere",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "ayadiranda|village|eyp": {
   "name": "Ayadıranda",
@@ -12861,6 +13097,15 @@
   "lat": 41.02784,
   "lon": 28.95635,
   "name": "Aya kapısı",
+  "qid": "Q121423111",
+  "rule": "istanbul_index_unique"
+ },
+ "ayakapisi|landmark|eyp": {
+  "description": "city gate",
+  "label_tr": "Aya Kapısı",
+  "lat": 41.02784,
+  "lon": 28.95635,
+  "name": "Ayakapısı",
   "qid": "Q121423111",
   "rule": "istanbul_index_unique"
  },
@@ -13047,6 +13292,11 @@
   "name": "Ayapa demekle ma’rûf karye",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "ayapalos|other": {
+  "name": "Ayapalos",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "ayapamaanifoz|village|eyp": {
   "name": "Ayapa ma’a Nifoz",
@@ -14510,6 +14760,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ayazmaveyolcucayiri|other": {
+  "name": "Ayazma ve Yolcu Çayırı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "ayazma|landmark|bsk": {
   "name": "Ayazma",
   "qid": null,
@@ -14531,6 +14786,11 @@
   "rule": "generic_type_not_searched"
  },
  "ayazma|mahalle|ana": {
+  "name": "Ayazma",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "ayazma|mahalle|ist": {
   "name": "Ayazma",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -14767,6 +15027,11 @@
   "rule": "istanbul_index_unique"
  },
  "aydinli|village|bab": {
+  "name": "Aydınlı",
+  "qid": null,
+  "rule": "only_far_from_court"
+ },
+ "aydinli|village|eyp": {
   "name": "Aydınlı",
   "qid": null,
   "rule": "only_far_from_court"
@@ -15123,6 +15388,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "ayvadali|village|eyp": {
+  "name": "Ayvad Ali",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "ayvadhavuzu|landmark|eyp": {
   "name": "Ayvad havuzu",
   "qid": null,
@@ -15135,6 +15405,11 @@
  },
  "ayvadli|village|eyp": {
   "name": "Ayvadlı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "ayvad|village|eyp": {
+  "name": "Ayvad",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -15460,6 +15735,11 @@
   "rule": "generic_type_not_searched"
  },
  "azablar|mahalle|ahi": {
+  "name": "Azablar",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "azablar|mahalle|eyp": {
   "name": "Azablar",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -16080,8 +16360,23 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "babahaydarmescidiserifi|building|eyp": {
+  "name": "Baba Haydar mescid-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "babahaydarmescidizaviyesinin|building|eyp": {
+  "name": "[Ba]ba Haydar Mescidi zâviyesinin",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "babahaydarmescidi|building|eyp": {
   "name": "Baba Haydar mescidi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "babahaydarmescidvezaviyesi|building|eyp": {
+  "name": "Baba Haydar mescid ve zâviyesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -16507,6 +16802,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "babibalat|landmark|ist": {
+  "name": "Bâb-ı Balat",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "babicaferiharicindevakitutuncuesnafininloncaodasi|building|ist": {
   "name": "bâb-ı Caferî hâricinde vâki’ tütüncü esnâfının lonca odası",
   "qid": null,
@@ -16594,6 +16894,11 @@
  },
  "babidefteriye|building|ist": {
   "name": "Bâb-ı Defterî’ye",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "babidefteri|building|ist": {
+  "name": "Bâb-ı Defterî",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -16930,6 +17235,11 @@
  },
  "babisaadetmeab|building|usk": {
   "name": "Bâb-ı sa’âdet-me’âb",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "babisadaretiuzma|building|ist": {
+  "name": "Bâb-ı Sadâret-i uzmâ",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -17611,6 +17921,11 @@
   "qid": null,
   "rule": "reviewed_no_reliable_match"
  },
+ "baglarderesi|landmark|eyp": {
+  "name": "Bağlar deresi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "baglarhududunda|region": {
   "n_candidates": 0,
   "name": "Bağlar hudûdunda",
@@ -17619,6 +17934,11 @@
  },
  "baglaricinde|other": {
   "name": "bâğlar içinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "baglarkenari|other": {
+  "name": "Bağlar Kenarı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -17924,6 +18244,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "bahcekapisi|mahalle|ist": {
+  "name": "Bahçekapısı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "bahcekapisi|market|ist": {
   "name": "Bahçekapısı",
   "qid": null,
@@ -17969,6 +18294,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "bahcelibelgrad|village|eyp": {
+  "name": "Bahçeli Belgrad",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "bahcemdeolankuyu|other": {
   "name": "bahçemde olan kuyu",
   "qid": null,
@@ -17978,6 +18308,12 @@
   "name": "Bahçe mukāta’ası",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "bahcesaray|city": {
+  "n_candidates": 12,
+  "name": "Bahçesaray",
+  "qid": null,
+  "rule": "ambiguous"
  },
  "bahcesaray|town|bab": {
   "n_candidates": 12,
@@ -18126,6 +18462,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "bahrisefidvesiyah|region": {
+  "n_candidates": 0,
+  "name": "Bahr-i Sefîd ve Siyah",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "bahrisefid|region": {
   "n_candidates": 0,
   "name": "Bahr-i Sefîd",
@@ -18220,6 +18562,12 @@
  "bahrisiyahsevahilinde|region": {
   "n_candidates": 0,
   "name": "Bahr-ı siyah sevâhilinde",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "bahrisiyahvesefid|region": {
+  "n_candidates": 0,
+  "name": "Bahr-i Siyah ve Sefîd",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
@@ -18750,8 +19098,23 @@
   "qid": "Q6069713",
   "rule": "istanbul_index_unique"
  },
+ "balabanbostani|landmark|eyp": {
+  "name": "Balaban Bostanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "balabanburnu|landmark|eyp": {
+  "name": "Balaban Burnu",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "balabancik|village|evm": {
   "name": "Balabancık",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "balabanci|village|eyp": {
+  "name": "Balabancı",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -19331,6 +19694,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "balat|landmark|eyp": {
+  "name": "Balat",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "balat|landmark|ist": {
   "name": "Balat",
   "qid": null,
@@ -19763,6 +20131,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "balikhane|building|ist": {
+  "name": "Balıkhâne",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "balikhane|landmark|ist": {
   "name": "Balıkhâne",
   "qid": null,
@@ -20107,6 +20480,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "balipasakolu|other": {
+  "name": "Balipaşa Kolu",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "balipasamahallesinde|mahalle|eyp": {
   "name": "Bali Paşa Mahallesiʼnde",
   "qid": null,
@@ -20141,6 +20519,11 @@
   "name": "Bâli Subaşı",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "balizadelagimi|landmark|eyp": {
+  "name": "Bâlizâde Lağımı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "balizade|mahalle|eyp": {
   "name": "Balizâde",
@@ -20454,6 +20837,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "balyabadra|town|ist": {
+  "n_candidates": 0,
+  "name": "Balyabadra",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "balyabadra|town|rsm": {
   "n_candidates": 2,
   "name": "Balyabadra",
@@ -20603,6 +20992,11 @@
   "name": "Bank Osmânî",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "bapocka|village|eyp": {
+  "name": "Bapoçka",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "barca|town|glt": {
   "n_candidates": 9,
@@ -20809,6 +21203,11 @@
  },
  "basandegirmeni|other": {
   "name": "Basan Değirmeni",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "basarasta|market|ist": {
+  "name": "Baş Arasta",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -22027,6 +22426,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "bazirganevi|building|eyp": {
+  "name": "Bâzirgân Evi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "bebekbagcesicivarindavakisahilhaneialilerindevakibostan|other": {
   "name": "Bebek Bağçesi civârında vâki’ sâhilhâne-i âlîlerinde vâki’ bostan",
   "qid": null,
@@ -22154,6 +22558,16 @@
  },
  "bedestende|market|ist": {
   "name": "bedestende",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "bedesteniatik|market|ist": {
+  "name": "Bedesten-i atîk",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "bedesten|market|ist": {
+  "name": "Bedesten",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -22352,6 +22766,12 @@
   "name": "Bektaş zâviyesi",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "bektas|town|eyp": {
+  "n_candidates": 8,
+  "name": "Bektaş",
+  "qid": null,
+  "rule": "ambiguous"
  },
  "bekvac|village|bab": {
   "name": "Bekvaç",
@@ -22687,6 +23107,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "belgradkoy|village|ist": {
+  "name": "Belgradköy",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "belgradsuyu|waterway|eyp": {
   "name": "Belgrad suyu",
   "qid": null,
@@ -22889,6 +23314,11 @@
   "name": "Benaluka",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "bendagzi|village|eyp": {
+  "name": "Bendağzı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "bendanicse|village|eyp": {
   "name": "Bendanicse",
@@ -23108,6 +23538,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "beragos|village|eyp": {
+  "name": "Beragoş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "beranyatkaryesikurbunda|village|blt": {
   "name": "Beranyat karyesi kurbunda",
   "qid": null,
@@ -23220,6 +23655,11 @@
   "name": "Berçin",
   "qid": "Q6848528",
   "rule": "unique_match_outside_istanbul"
+ },
+ "beregon|village|eyp": {
+  "name": "Beregon",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "bereketlimadeni|kaza|ist": {
   "n_candidates": 0,
@@ -23367,6 +23807,11 @@
   "qid": "Q6062659",
   "rule": "istanbul_index_unique"
  },
+ "berencis|other": {
+  "name": "Berenciş",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "berenge|mahalle|evk": {
   "name": "Berenge",
   "qid": null,
@@ -23481,6 +23926,11 @@
   "name": "Berlin",
   "qid": "Q64",
   "rule": "unique_or_dominant_match"
+ },
+ "berolice|village|eyp": {
+  "name": "Beroliçe",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "bersnik|village|has": {
   "name": "Bersnik",
@@ -24275,6 +24725,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "betre|other": {
+  "name": "Betre",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "bevvabihumayun|other": {
   "name": "bevvâb-ı hümâyûn",
   "qid": null,
@@ -24343,6 +24798,11 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "beycegiz|mahalle|blt": {
+  "name": "Beyceğiz",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "beycegiz|mahalle|eyp": {
   "name": "Beyceğiz",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -24654,6 +25114,11 @@
  },
  "beylikcarsidemeklemarufcarsi|market|ist": {
   "name": "Beylik Çarşı demekle ma’rûf çarşı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "beylikcayiri|landmark|eyp": {
+  "name": "Beylik çayırı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -25251,6 +25716,11 @@
   "qid": null,
   "rule": "not_a_place_name"
  },
+ "beytjala|village|ist": {
+  "name": "Beyt Jala",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "beytulfakih|other": {
   "name": "Beytü’l-fakîh",
   "qid": null,
@@ -25265,6 +25735,11 @@
   "name": "Beytullâhi’l-harâm",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "beytullahm|village|ist": {
+  "name": "Beytüllahm",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "beytullahulharam|building|bab": {
   "name": "Beytullahü’l-harâm",
@@ -25866,6 +26341,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "bicakciferhadmescidiserifi|building|eyp": {
+  "name": "Bıçakçı Ferhad Mescid-i Şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "bicakciferhad|mahalle|bab": {
   "name": "Bıçakcı Ferhad",
   "qid": null,
@@ -26089,7 +26569,19 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "bihiliste|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Bihilişte",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "bihiste|kaza|bab": {
+  "n_candidates": 0,
+  "name": "Bihişte",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "bihiste|kaza|eyp": {
   "n_candidates": 0,
   "name": "Bihişte",
   "qid": null,
@@ -26107,6 +26599,12 @@
  "bihlistekazasina|kaza|rsm": {
   "n_candidates": 0,
   "name": "Bihlişte kazâsına",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "bihliste|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Bihlişte",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
@@ -26153,6 +26651,12 @@
  "biladiislamide|region": {
   "n_candidates": 0,
   "name": "bilâd-ı İslâmî’de",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "biladiislamiye|region": {
+  "n_candidates": 0,
+  "name": "bilâd-ı İslâmiye",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
@@ -26875,6 +27379,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "birun|building|ist": {
+  "name": "Bîrûn",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "biruzehatun|mahalle|ist": {
   "name": "Biruze Hatun",
   "qid": null,
@@ -26906,6 +27415,12 @@
   "rule": "generic_type_not_searched"
  },
  "bitlis|kaza|evk": {
+  "n_candidates": 8,
+  "name": "Bitlis",
+  "qid": null,
+  "rule": "ambiguous"
+ },
+ "bitlis|kaza|eyp": {
   "n_candidates": 8,
   "name": "Bitlis",
   "qid": null,
@@ -27186,6 +27701,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "bogazicinde|region": {
+  "n_candidates": 0,
+  "name": "Boğaziçi’nde",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "bogazicininanadoluverumelicanibleri|region": {
   "n_candidates": 0,
   "name": "Boğaziçi’nin Anadolu ve Rumeli cânibleri",
@@ -27393,6 +27914,11 @@
   "name": "Boğaz nam karye",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "bogaz|landmark|ist": {
+  "name": "Boğaz",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "bogaz|nahiye|mpm": {
   "n_candidates": 9,
@@ -28236,6 +28762,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "bostaniskelesi|landmark|eyp": {
+  "name": "Bostan iskelesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "bostaniskelesi|landmark|rsm": {
   "name": "Bostan İskelesi",
   "qid": null,
@@ -28306,6 +28837,11 @@
   "name": "bostan",
   "qid": "Q6063455",
   "rule": "istanbul_index_unique"
+ },
+ "bostan|village|eyp": {
+  "name": "Bostan",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
  },
  "boyabadkazasinatabikurmali|village|mpm": {
   "name": "Boyabad kazâsına tâbi’ Kurmalı",
@@ -28534,6 +29070,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "bozahanedukkani|building|eyp": {
+  "name": "bozahâne dükkânı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "bozahane|building|ahi": {
   "name": "bozahâne",
   "qid": null,
@@ -28691,6 +29232,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "bozmacilarhani|building|ist": {
+  "name": "Bozmacılar Hanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "bozokcanibi|region": {
   "n_candidates": 0,
   "name": "Bozok cânibi",
@@ -28796,6 +29342,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "bucakbaginda|landmark|eyp": {
+  "name": "Bucak bağında",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "bucakbagi|landmark|ist": {
   "name": "Bucak bağı",
   "qid": null,
@@ -28808,6 +29359,11 @@
  },
  "bucakbagi|mahalle|dpm": {
   "name": "Bucakbağı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "bucakbagi|mahalle|eyp": {
+  "name": "Bucak bağı",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -28836,6 +29392,11 @@
   "name": "Bucak",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "bucdar|village|eyp": {
+  "name": "Bucdar",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "bucukdivani|other": {
   "name": "Buçuk dîvânı",
@@ -29666,6 +30227,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "burnazdukkani|building|ist": {
+  "name": "Burnaz Dükkânı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "burnunda|landmark|usk": {
   "name": "(…) burnunda",
   "qid": null,
@@ -30033,6 +30599,11 @@
   "name": "bürüncükhâne",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "burunlu|village|eyp": {
+  "name": "Burunlu",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "burunova|region": {
   "n_candidates": 0,
@@ -30761,6 +31332,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "buyuksutruklu|village|eyp": {
+  "name": "Büyüksütrüklü",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "buyuktarla|village|rsm": {
   "name": "Büyüktarla",
   "qid": null,
@@ -31085,6 +31661,11 @@
   "qid": "Q6040926",
   "rule": "istanbul_index_unique"
  },
+ "caferaga|mahalle|eyp": {
+  "name": "Cafer Ağa",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
+ },
  "caferaga|mahalle|ist": {
   "description": "mahalle",
   "label_tr": "Caferağa",
@@ -31133,6 +31714,11 @@
  },
  "caferpasaevinde|building|glt": {
   "name": "Cafer Paşa evinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "caferpasamedresesi|building|eyp": {
+  "name": "Cafer Paşa medresesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -31807,6 +32393,15 @@
   "rule": "generic_type_not_searched"
  },
  "camcicesmesi|landmark|bab": {
+  "description": "fountain",
+  "label_tr": "Camcı Çeşmesi",
+  "lat": 41.02835,
+  "lon": 28.95048,
+  "name": "Camcı çeşmesi",
+  "qid": "Q131368898",
+  "rule": "istanbul_index_unique"
+ },
+ "camcicesmesi|landmark|eyp": {
   "description": "fountain",
   "label_tr": "Camcı Çeşmesi",
   "lat": 41.02835,
@@ -32843,6 +33438,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "camiulkebir|mahalle|eyp": {
+  "name": "Câmi’ü’lKebîr",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "camiulkebir|mahalle|glt": {
   "name": "Câmi’üˈlkebîr",
   "qid": null,
@@ -32965,6 +33565,12 @@
   "name": "Çanakçı",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "canakkalesi|town|ist": {
+  "n_candidates": 0,
+  "name": "Çanakkalesi",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "canak|village|ksm": {
   "name": "Çanak",
@@ -33387,6 +33993,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "cardakiskelesi|other": {
+  "name": "Çardak İskelesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "cardakkoylu|village|eyp": {
   "name": "Çardak köylü",
   "qid": null,
@@ -33553,6 +34164,11 @@
   "rule": "generic_type_not_searched"
  },
  "carikli|mahalle|dpm": {
+  "name": "Çarıklı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "carikli|village|eyp": {
   "name": "Çarıklı",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -34064,6 +34680,12 @@
   "rule": "no_exact_settlement_match"
  },
  "catalcanahiyesine|nahiye|eyp": {
+  "n_candidates": 0,
+  "name": "Çatalca nâhiyesine",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "catalcanahiyesine|region": {
   "n_candidates": 0,
   "name": "Çatalca nâhiyesine",
   "qid": null,
@@ -35008,6 +35630,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "cebeali|landmark|eyp": {
+  "name": "Cebeali",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "cebeali|landmark|ist": {
   "name": "Cebeali",
   "qid": null,
@@ -35350,6 +35977,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "cehrin|region": {
+  "n_candidates": 0,
+  "name": "Çehrin",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "cehudbergosunamkaryede|village|eyp": {
   "name": "Cehud Bergosu nâm karyede",
   "qid": null,
@@ -35386,6 +36019,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "cekmeceikebirden|town|eyp": {
+  "n_candidates": 0,
+  "name": "Çekmece-i Kebîrden",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "cekmeceikebirenahiyesine|nahiye|eyp": {
   "n_candidates": 0,
   "name": "Çekmece-i Kebîre nâhiyesine",
@@ -35418,6 +36057,12 @@
  "cekmeceikebirvesagircivari|region": {
   "n_candidates": 0,
   "name": "Çekmece-i Kebîr ve Sağīr civârı",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "cekmeceikebirvesagir|town|ist": {
+  "n_candidates": 0,
+  "name": "Çekmece-i Kebîr ve Sagīr",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
@@ -35479,7 +36124,19 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "cekmeceikubra|region": {
+  "n_candidates": 0,
+  "name": "Çekmece-i Kübrâ",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "cekmeceikubra|town|bab": {
+  "n_candidates": 0,
+  "name": "Çekmece-i kübrâ",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "cekmeceikubra|town|eyp": {
   "n_candidates": 0,
   "name": "Çekmece-i kübrâ",
   "qid": null,
@@ -35677,6 +36334,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "cekmece|region": {
+  "name": "Çekmece",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
+ },
  "cekmece|town|bab": {
   "name": "Çekmece",
   "qid": null,
@@ -35739,6 +36401,11 @@
  },
  "celebiler|village|bab": {
   "name": "Çelebiler",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "celebimam|mahalle|eyp": {
+  "name": "Celeb İmâm",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -35823,6 +36490,11 @@
   "name": "Çelebipazarı",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "celebisultanmehmed|mahalle|eyp": {
+  "name": "Çelebi Sultan Mehmed",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "celebi|village|ana": {
   "name": "Çelebi",
@@ -36961,6 +37633,11 @@
   "qid": "Q6002804",
   "rule": "unique_or_dominant_match"
  },
+ "cersko|village|eyp": {
+  "name": "Çersko",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "cervat|village|ana": {
   "name": "Cervat?",
   "qid": null,
@@ -37069,6 +37746,11 @@
  },
  "cesmeninyollari|waterway|ada": {
   "name": "çeşmenin yolları",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "cesmenin|building|eyp": {
+  "name": "çeşmenin",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -37211,6 +37893,11 @@
  },
  "cevizalti|other": {
   "name": "Cevizaltı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "cevizderesi|other": {
+  "name": "Cevizderesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -37660,6 +38347,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "cezireitasoz|region": {
+  "n_candidates": 0,
+  "name": "Cezîre-i Taşöz",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "cezireitunus|other": {
   "name": "cezîre-i Tunus",
   "qid": null,
@@ -37994,6 +38687,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ciflos|village|eyp": {
+  "name": "Ciflos",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "ciftalankaryesinden|village|eyp": {
   "name": "Çiftalan karyesinden",
   "qid": null,
@@ -38082,6 +38780,11 @@
   "name": "Çiftehamâm",
   "qid": "Q131738538",
   "rule": "istanbul_index_unique"
+ },
+ "ciftehavuzderesi|landmark|eyp": {
+  "name": "Çiftehavuz deresi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "ciftehavuz|landmark|eyp": {
   "name": "Çifte Havuz",
@@ -38859,6 +39562,20 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "cinilihan|building|ist": {
+  "description": "shopping arcade",
+  "label_tr": "Çinili Han",
+  "lat": 41.01259,
+  "lon": 28.96859,
+  "name": "Çin[i]li Han",
+  "qid": "Q135010042",
+  "rule": "istanbul_index_nearest_to_court"
+ },
+ "cinili|building|eyp": {
+  "name": "Çinili",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "cinili|mahalle|rsm": {
   "name": "Çinili",
   "qid": null,
@@ -39459,6 +40176,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "cobanodalari|building|eyp": {
+  "name": "Çoban odaları",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "cobanoglusefinesi|other": {
   "name": "Çobanoğlu sefînesi",
   "qid": null,
@@ -39562,6 +40284,11 @@
  },
  "comlekcilerkarhanelerinde|building|eyp": {
   "name": "Çömlekciler kârhânelerinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "comlekcilerkarhanesi|building|eyp": {
+  "name": "çömlekçiler kârhânesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -39947,6 +40674,12 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "corlu|kaza|eyp": {
+  "n_candidates": 8,
+  "name": "Çorlu",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "corlu|kaza|ist": {
   "n_candidates": 8,
   "name": "Çorlu",
@@ -40178,6 +40911,15 @@
   "rule": "generic_type_not_searched"
  },
  "cubuklu|village|bab": {
+  "description": "mahalle",
+  "label_tr": "Çubuklu",
+  "lat": 41.10682,
+  "lon": 29.08288,
+  "name": "Çubuklu",
+  "qid": "Q6074264",
+  "rule": "istanbul_index_unique"
+ },
+ "cubuklu|village|ist": {
   "description": "mahalle",
   "label_tr": "Çubuklu",
   "lat": 41.10682,
@@ -40570,6 +41312,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "cukurcengel|village|eyp": {
+  "name": "Çukur Çengel",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "cukurcesmede|landmark|ist": {
   "name": "Çukurçeşme’de",
   "qid": null,
@@ -40908,6 +41655,11 @@
   "name": "Çukur",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "cukur|village|eyp": {
+  "name": "Çukur",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
  },
  "cukur|village|has": {
   "description": "mahalle",
@@ -41747,6 +42499,16 @@
  },
  "darbhaneiamirekurbundeduhanidukkaninda|building|rsm": {
   "name": "Darbhâne-i âmire kurbünde duhânî dükkânında",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "darbhaneiamireli|building|ist": {
+  "name": "Darbhâne-i âmireli",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "darbhaneiamiremden|building|ist": {
+  "name": "Darbhâne-i âmiremden",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -42963,6 +43725,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "darussaltana|city": {
+  "n_candidates": 0,
+  "name": "Dârü’s-saltana",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "darussatanatilaliyyekostantiniyyeelmahmiyyede|city": {
   "n_candidates": 0,
   "name": "Dârü’s-satanati’l-aliyye Kostantıniyye el-mahmiyyede",
@@ -43094,6 +43862,11 @@
   "name": "Davudoğlu",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "davudpasabahcesinin|landmark|eyp": {
+  "name": "Davudpaşa bahçesinin",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "davudpasabahcesivakfi|other": {
   "name": "Davud Paşa Bahçesi Vakfı",
@@ -43507,6 +44280,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "davudpasamenzili|landmark|eyp": {
+  "name": "Davudpaşa menzili",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "davudpasamerhumcamiikurbundeolanmahalle|mahalle|ist": {
   "name": "Davud Paşa merhûm Câmi’i kurbünde olan mahalle",
   "qid": null,
@@ -43580,6 +44358,11 @@
  },
  "davudpasa|landmark|blt": {
   "name": "Davud Paşa",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "davudpasa|landmark|eyp": {
+  "name": "Davudpaşa",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -43680,6 +44463,29 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "davutpasaiskelesi|landmark|ist": {
+  "name": "Davutpaşa İskelesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "davutpasasahrasi|landmark|ist": {
+  "description": "building",
+  "label_tr": "Davutpaşa Kışlası",
+  "lat": 41.02583,
+  "lon": 28.88917,
+  "name": "Davutpaşa Sahrâsı",
+  "qid": "Q6095594",
+  "rule": "istanbul_index_unique"
+ },
+ "davutpasa|mahalle|ist": {
+  "description": "mahalle",
+  "label_tr": "Davutpaşa",
+  "lat": 41.03317,
+  "lon": 28.88792,
+  "name": "Davutpaşa",
+  "qid": "Q6070661",
+  "rule": "istanbul_index_unique"
+ },
  "dayehatuncamiiserifine|building|bab": {
   "name": "Dâye Hatun câmi’-i şerîfine",
   "qid": null,
@@ -43689,6 +44495,11 @@
   "name": "Dâye Hatun Câmi’-i şerîfi",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "dayehatuniatik|mahalle|eyp": {
+  "name": "Dâye Hâtun-ı Atîk",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "dayehatunmahallesinde|mahalle|ksm": {
   "name": "Dâye Hatun mahâllesinde",
@@ -43717,6 +44528,11 @@
  },
  "dayehatun|mahalle|blt": {
   "name": "Dâyehatun",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "dayehatun|mahalle|eyp": {
+  "name": "Dâye Hâtun",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -43948,6 +44764,11 @@
   "name": "Debbâğlar Deresi demekle meşhûr mahal",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "debbaglarderesi|landmark|eyp": {
+  "name": "Debbâğlar Deresi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "debbaglarderesi|other": {
   "name": "Debbâğlar Deresi",
@@ -44933,6 +45754,15 @@
   "qid": "Q372872",
   "rule": "unique_or_dominant_match"
  },
+ "delvine|town|eyp": {
+  "description": "town in Vlorë County, southern Albania Arnavutluk'ta kent",
+  "label_tr": "Delvine",
+  "lat": 39.94944,
+  "lon": 20.09583,
+  "name": "Delvine",
+  "qid": "Q372872",
+  "rule": "unique_match_outside_istanbul"
+ },
  "delvine|village|eyp": {
   "name": "Delvine",
   "qid": null,
@@ -45222,6 +46052,11 @@
   "qid": "Q134728589",
   "rule": "istanbul_index_nearest_to_court"
  },
+ "demirkapi|landmark|eyp": {
+  "name": "Demirkapı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "demirkapi|landmark|ist": {
   "description": "portal",
   "label_tr": "Demir Kapı",
@@ -45273,6 +46108,11 @@
   "name": "Demirkuyu",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "demirli|mahalle|eyp": {
+  "name": "Demirli",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "demirli|village|glt": {
   "name": "Demirli",
@@ -45648,6 +46488,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "deraliyyemde|city": {
+  "n_candidates": 0,
+  "name": "Der-aliyye’mde",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "deraliyyemde|other": {
   "name": "Der-aliyyem’de",
   "qid": null,
@@ -45797,6 +46643,11 @@
  },
  "derbazarimahi|market|evm": {
   "name": "der-Bâzâr-ı mâhî",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "derbendderesi|landmark|eyp": {
+  "name": "Derbend deresi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -47332,6 +48183,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "dersaadetden|city": {
+  "n_candidates": 0,
+  "name": "Dersa’âdet’den",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "dersaadetdezeyrekkurbundeferhadagamahallesindezeyrekcaddesindeyetmissekiznumara|other": {
   "name": "Dersaâdet’de Zeyrek kurbünde Ferhad Ağa mahallesinde Zeyrek caddesinde yetmiş sekiz numara",
   "qid": null,
@@ -47363,6 +48220,12 @@
   "name": "Dersa’âdet’imde Vâlidehânı’nda",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "dersaadetimde|city": {
+  "n_candidates": 0,
+  "name": "Dersa’âdet’imde",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "dersaadetime|city": {
   "n_candidates": 0,
@@ -47616,6 +48479,15 @@
   "lat": 41.02868,
   "lon": 28.94068,
   "name": "Dervişali",
+  "qid": "Q6073935",
+  "rule": "istanbul_index_unique"
+ },
+ "dervisali|mahalle|eyp": {
+  "description": "mahalle",
+  "label_tr": "Derviş Ali",
+  "lat": 41.02868,
+  "lon": 28.94068,
+  "name": "Derviş Ali",
   "qid": "Q6073935",
   "rule": "istanbul_index_unique"
  },
@@ -48190,6 +49062,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "devoglu|mahalle|eyp": {
+  "name": "Devoğlu",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "devoglu|mahalle|ist": {
   "name": "Devoğlu",
   "qid": null,
@@ -48226,6 +49103,15 @@
   "lat": 41.60028,
   "lon": 33.83333,
   "name": "Devrekânî",
+  "qid": "Q534638",
+  "rule": "unique_match_outside_istanbul"
+ },
+ "devrekani|kaza|eyp": {
+  "description": "district and town of Kastamonu, Turkey Kastamonu iline bağlı bir ilçe",
+  "label_tr": "Devrekani",
+  "lat": 41.60028,
+  "lon": 33.83333,
+  "name": "Devrekâni",
   "qid": "Q534638",
   "rule": "unique_match_outside_istanbul"
  },
@@ -48317,6 +49203,11 @@
   "name": "Deyresho",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "deyrizeytunmanastiri|building|ist": {
+  "name": "Deyr-i Zeytun Manastırı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "dibacik|village|rsm": {
   "name": "Dibacık",
@@ -48615,6 +49506,15 @@
   "qid": "Q932648",
   "rule": "unique_match_outside_istanbul"
  },
+ "dimetoka|town|eyp": {
+  "description": "town in Thrace region, Greece Yunanistan'ın Batı Trakya bölgesi, Meriç ilçesi, Dimetoka belediyesine bağlı kent",
+  "label_tr": "Dimetoka",
+  "lat": 41.35,
+  "lon": 26.5,
+  "name": "Dimetoka",
+  "qid": "Q932648",
+  "rule": "unique_match_outside_istanbul"
+ },
  "dimetoka|town|ist": {
   "description": "town in Thrace region, Greece Yunanistan'ın Batı Trakya bölgesi, Meriç ilçesi, Dimetoka belediyesine bağlı kent",
   "label_tr": "Dimetoka",
@@ -48727,6 +49627,15 @@
   "qid": "Q189383",
   "rule": "unique_match_outside_istanbul"
  },
+ "dimyat|town|ist": {
+  "description": "city in Egypt",
+  "label_tr": "Dimyat",
+  "lat": 31.41667,
+  "lon": 31.82139,
+  "name": "Dimyat",
+  "qid": "Q189383",
+  "rule": "unique_match_outside_istanbul"
+ },
  "dimyonic|village|eyp": {
   "name": "Dimyoniç",
   "qid": null,
@@ -48769,6 +49678,11 @@
  },
  "diragmancesmesi|landmark|ksm": {
   "name": "Dırağman Çeşmesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "diragman|landmark|ist": {
+  "name": "Dırağman",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -49021,6 +49935,11 @@
  },
  "divaniali|other": {
   "name": "Dîvân-ı âlî",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "divaniasafi|other": {
+  "name": "Dîvân-ı Âsafî",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -49647,6 +50566,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "diyariefrenciyye|region": {
+  "n_candidates": 0,
+  "name": "diyâr-ı Efrenciyye",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "diyarifrenkde|region": {
   "n_candidates": 0,
   "name": "diyâr-ı Frenkde",
@@ -49966,6 +50891,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "dogancilarmeydanina|landmark|eyp": {
+  "name": "Doğancılar meydanına",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "dogancilarmeydani|landmark|ist": {
   "description": "square",
   "label_tr": "Doğancılar Meydanı",
@@ -50107,6 +51037,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "dokmebasi|mahalle|eyp": {
+  "name": "Dökmebaşı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "dokmecibasizadecamiiserifi|building|eyp": {
   "name": "Dökmecibaşızâde câmi’-i şerîfi",
   "qid": null,
@@ -50163,6 +51098,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "doksat|village|eyp": {
+  "name": "Doksat",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "dokumcubasi|mahalle|eyp": {
   "name": "Dökümcübaşı",
   "qid": null,
@@ -50172,6 +51112,11 @@
   "name": "Dökümcübaşı",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "dokuzbaba|other": {
+  "name": "Dokuzbaba",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "dokuzcesmesuyudemeklemarufnehir|waterway|eyp": {
   "name": "Dokuzçeşme suyu demekle ma’rûf nehir",
@@ -50360,6 +51305,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "domani|village|eyp": {
+  "name": "Domani",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "domeke|other": {
   "name": "Dömeke",
   "qid": null,
@@ -50369,6 +51319,11 @@
   "name": "Dömeke",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "domuzdami|other": {
+  "name": "Domuzdamı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "domuzderesi|waterway|blt": {
   "name": "Domuz Deresi",
@@ -50731,6 +51686,15 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "dramancesmesi|landmark|eyp": {
+  "description": "fountain",
+  "label_tr": "Draman Çeşmesi",
+  "lat": 41.02974,
+  "lon": 28.94441,
+  "name": "Draman Çeşmesi",
+  "qid": "Q131836230",
+  "rule": "istanbul_index_unique"
+ },
  "dramankurbunde|landmark|ada": {
   "name": "Draman kurbünde",
   "qid": null,
@@ -50908,6 +51872,11 @@
   "name": "Dubnise kazâsında",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "dubravenediksarayi|building|ist": {
+  "name": "Dubravenedik Sarayı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "dudagaci|landmark|eyp": {
   "name": "Dudağacı",
@@ -51166,6 +52135,11 @@
  },
  "duhanizademustafabeymahallesi|mahalle|ist": {
   "name": "Duhânîzâde Mustafa Bey mahâllesi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "duhanizade|mahalle|eyp": {
+  "name": "Duhânîzâde",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -52522,6 +53496,12 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "ebieyubiensari|town|ist": {
+  "n_candidates": 0,
+  "name": "Ebî Eyüb-i Ensârî",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "ebieyyubelensarialeyhirahmeh|town|has": {
   "n_candidates": 0,
   "name": "Ebî Eyyûb el-Ensârî -aleyhi rahmeh-",
@@ -52789,6 +53769,12 @@
  "ebieyyubiensariradiyeanhurabbuhulbari|town|rsm": {
   "n_candidates": 0,
   "name": "Ebî Eyyûb-i Ensârî –radıye anhü Rabbühü’l-Bârî–",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "ebieyyubiensari|city": {
+  "n_candidates": 0,
+  "name": "Ebî Eyyûb-i Ensârî",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
@@ -53121,6 +54107,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ebulfethsultanmehmedhanigazicamiiserifi|building|eyp": {
+  "name": "Ebü’l-feth Sultan Mehmed Hân-ı Gāzi câmi’-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "ebulfethsultanmehmedhanmedarisindenayakkursunlumedresesinde|building|ana": {
   "name": "Ebulfeth Sultan Mehmed Han medârisinden Ayak Kurşunlu medresesinde",
   "qid": null,
@@ -53199,6 +54190,11 @@
  },
  "ebulvefa|other": {
   "name": "Ebulvefa",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "ebussuudzadecayiri|landmark|eyp": {
+  "name": "Ebussuûdzâde çayırı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -53283,6 +54279,12 @@
   "name": "Edincik",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "edincik|town|eyp": {
+  "n_candidates": 7,
+  "name": "Edincik",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "edincik|town|ist": {
   "n_candidates": 7,
@@ -54209,6 +55211,12 @@
   "rule": "no_exact_settlement_match"
  },
  "edremid|town|bab": {
+  "n_candidates": 0,
+  "name": "Edremid",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "edremid|town|eyp": {
   "n_candidates": 0,
   "name": "Edremid",
   "qid": null,
@@ -55180,6 +56188,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "egri|village|eyp": {
+  "name": "Eğri",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "ehlikarye|other": {
   "name": "ehl-i karye",
   "qid": null,
@@ -55611,6 +56624,11 @@
   "rule": "generic_type_not_searched"
  },
  "elhacama|mahalle|evk": {
+  "name": "el-Hâc A’mâ",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "elhacama|mahalle|eyp": {
   "name": "el-Hâc A’mâ",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -57846,6 +58864,11 @@
   "qid": "Q131391644",
   "rule": "istanbul_index_unique"
  },
+ "emresultan|village|eyp": {
+  "name": "Emre Sultan",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "emre|mahalle|blt": {
   "name": "Emre",
   "qid": null,
@@ -57988,6 +59011,11 @@
  },
  "enderunisarayicedidiamire|building|ist": {
   "name": "Enderûn-ı Saray-ı Cedîd-i Âmire",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "enderun|building|ist": {
+  "name": "Enderûn",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -58806,6 +59834,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "ermeno|village|eyp": {
+  "name": "Ermeno",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "ermen|village|glt": {
   "name": "Ermen",
   "qid": null,
@@ -58940,6 +59973,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "erzincan|town|eyp": {
+  "n_candidates": 8,
+  "name": "Erzincan",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "erzincan|town|mpm": {
   "n_candidates": 8,
   "name": "Erzincan",
@@ -59066,6 +60105,12 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "erzurum|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Erzurum",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "erzurum|kaza|ist": {
   "n_candidates": 7,
   "name": "Erzurum",
@@ -59175,6 +60220,11 @@
   "name": "Esekapısı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "esekci|village|eyp": {
+  "name": "Eşekçi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "esenbey|mahalle|rsm": {
   "name": "Esenbey",
@@ -59437,6 +60487,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "eskibagyerleri|other": {
+  "name": "Eski bağ yerleri",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "eskibalikpazarikapisi|landmark|rsm": {
   "name": "Eski Balık Pazarı Kapısı",
   "qid": null,
@@ -59508,6 +60563,12 @@
   "name": "Eski Cuma",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "eskicuma|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Eski Cum’a",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "eskicuma|kaza|rsm": {
   "n_candidates": 0,
@@ -59801,6 +60862,11 @@
  },
  "eskiodalar|landmark|bab": {
   "name": "Eski odalar",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "eskiodalar|landmark|eyp": {
+  "name": "eski odalar",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -60334,6 +61400,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "eterisko|village|eyp": {
+  "name": "Eterisko?",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "etmekcioglu|mahalle|rsm": {
   "name": "Etmekcioğlu",
   "qid": null,
@@ -60660,6 +61731,11 @@
  },
  "evlicebabamescidiserifi|building|eyp": {
   "name": "Evlice Baba Mescid-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "evlicebabamescidi|building|eyp": {
+  "name": "Evlice Baba mescidi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -61395,6 +62471,15 @@
   "qid": "Q673073",
   "rule": "historic_town:istanbul_index_unique"
  },
+ "eyub|kaza|eyp": {
+  "description": "town, municipality",
+  "label_tr": "Eyüpsultan",
+  "lat": 41.08,
+  "lon": 28.93778,
+  "name": "Eyüb",
+  "qid": "Q673073",
+  "rule": "historic_town:istanbul_index_unique"
+ },
  "eyub|kaza|glt": {
   "description": "town, municipality",
   "label_tr": "Eyüpsultan",
@@ -61595,6 +62680,15 @@
   "qid": "Q673073",
   "rule": "historic_town:istanbul_index_unique"
  },
+ "eyup|town|ist": {
+  "description": "town, municipality",
+  "label_tr": "Eyüpsultan",
+  "lat": 41.08,
+  "lon": 28.93778,
+  "name": "Eyüp",
+  "qid": "Q673073",
+  "rule": "historic_town:istanbul_index_unique"
+ },
  "eyup|town|rsm": {
   "description": "town, municipality",
   "label_tr": "Eyüpsultan",
@@ -61696,6 +62790,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "eyyubiensariiskelesinde|landmark|eyp": {
+  "name": "Eyyûb-i Ensârî iskelesinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "eyyubiensarikapisidahilinde|landmark|ist": {
   "name": "Eyyüb-i Ensârî kapısı dâhilinde",
   "qid": null,
@@ -61716,10 +62815,22 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "eyyubiensari|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Eyyûb-i Ensârî",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "eyyubiensari|other": {
   "name": "Eyyûb-i Ensârî",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "eyyubiensari|town|eyp": {
+  "n_candidates": 0,
+  "name": "Eyyûb-i Ensârî",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "eyyubiensari|town|ist": {
   "n_candidates": 0,
@@ -61748,6 +62859,12 @@
   "name": "Eyyûb oğlu",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "eyyubsultan|town|eyp": {
+  "n_candidates": 1,
+  "name": "Eyyûb Sultân",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "eyyubulensari|town|bab": {
   "n_candidates": 0,
@@ -62287,6 +63404,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "fazlipasasarayi|building|eyp": {
+  "name": "Fazlı Paşa sarayı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "fazlipasasarayi|building|ist": {
   "name": "Fazlı Paşa Sarayı",
   "qid": null,
@@ -62332,6 +63454,15 @@
   "name": "Felebecerato nâm karyede",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "felemenk|region": {
+  "description": "historical coastal landscape in north western Europe",
+  "label_tr": "Felemenk",
+  "lat": 52,
+  "lon": 5,
+  "name": "Felemenk",
+  "qid": "Q476033",
+  "rule": "unique_or_dominant_match"
  },
  "felhan|village|rsm": {
   "name": "Felhan",
@@ -62388,6 +63519,12 @@
   "name": "Fenârî Dede",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "fenaris|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Fenaris",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "fenarizade|mahalle|rsm": {
   "name": "Fenârîzâde",
@@ -62909,8 +64046,18 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ferhadpasaturbesi|building|eyp": {
+  "name": "Ferhad Paşa Türbesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "ferhadpasaturbesi|landmark|bab": {
   "name": "Ferhad Paşa Türbesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "ferhadpasaturbesi|landmark|eyp": {
+  "name": "Ferhad Paşa türbesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -63527,6 +64674,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "filorina|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Filorina",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "filorina|town|bab": {
   "n_candidates": 0,
   "name": "Filorina",
@@ -63671,6 +64824,11 @@
   "name": "Fındıcak",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "findiklibostani|landmark|eyp": {
+  "name": "Fındıklı bostanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "findiklidaibrahimefendi|mahalle|glt": {
   "name": "Fındıklı’da İbrahim Efendi",
@@ -63857,6 +65015,15 @@
   "rule": "istanbul_index_nearest_to_court"
  },
  "findikli|town|evk": {
+  "description": "human settlement",
+  "label_tr": "Fındıklı",
+  "lat": 41.03072,
+  "lon": 28.98854,
+  "name": "Fındıklı",
+  "qid": "Q6079760",
+  "rule": "istanbul_index_nearest_to_court"
+ },
+ "findikli|town|eyp": {
   "description": "human settlement",
   "label_tr": "Fındıklı",
   "lat": 41.03072,
@@ -64373,8 +65540,18 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "francelusarayi|building|ist": {
+  "name": "Francelü Sarayı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "francenammevzi|other": {
   "name": "Françe nâm mevzi’",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "francesarayi|building|ist": {
+  "name": "France Sarayı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -66341,6 +67518,11 @@
   "qid": "Q112845110",
   "rule": "istanbul_index_unique"
  },
+ "galatasarayi|building|eyp": {
+  "name": "Galata Sarayı",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
+ },
  "galatasarayi|building|glt": {
   "description": "palace, administrative building, historic building",
   "label_tr": "Ceneviz Sarayı",
@@ -66833,6 +68015,11 @@
   "rule": "generic_type_not_searched"
  },
  "galatazindani|building|glt": {
+  "name": "Galata Zindânı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "galatazindani|building|ist": {
   "name": "Galata Zindânı",
   "qid": null,
   "rule": "generic_type_not_searched"
@@ -67365,6 +68552,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "gazihasanpasazaviyesi|building|eyp": {
+  "name": "Gāzi Hasan Paşa zâviyesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "gazihoca|mahalle|blt": {
   "name": "Gazi Hoca",
   "qid": null,
@@ -67410,6 +68602,12 @@
   "name": "Gebze’de",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "gebze|kaza|eyp": {
+  "n_candidates": 8,
+  "name": "Gebze",
+  "qid": null,
+  "rule": "ambiguous_istanbul"
  },
  "gebze|other": {
   "name": "Gebze",
@@ -68547,6 +69745,15 @@
   "qid": "Q753752",
   "rule": "unique_match_outside_istanbul"
  },
+ "gemlik|kaza|eyp": {
+  "description": "district and town in Bursa Province, Turkey Bursa'nın bir ilçesi",
+  "label_tr": "Gemlik",
+  "lat": 40.43083,
+  "lon": 29.15972,
+  "name": "Gemlik",
+  "qid": "Q753752",
+  "rule": "unique_match_outside_istanbul"
+ },
  "gemlik|kaza|glt": {
   "description": "district and town in Bursa Province, Turkey Bursa'nın bir ilçesi",
   "label_tr": "Gemlik",
@@ -69271,6 +70478,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "giritli|village|eyp": {
+  "name": "Giritli",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "girit|other": {
   "name": "Girit",
   "qid": null,
@@ -69671,6 +70883,12 @@
   "rule": "no_exact_settlement_match"
  },
  "gollukesri|sancak": {
+  "n_candidates": 0,
+  "name": "Göllükesri",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "gollukesri|town|eyp": {
   "n_candidates": 0,
   "name": "Göllükesri",
   "qid": null,
@@ -70167,6 +71385,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "gorza|other": {
+  "name": "Gorza",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "gosavace|other": {
   "name": "Gosavaçe",
   "qid": null,
@@ -70201,6 +71424,12 @@
   "rule": "ambiguous"
  },
  "goynuk|nahiye|ana": {
+  "n_candidates": 15,
+  "name": "Göynük",
+  "qid": null,
+  "rule": "ambiguous"
+ },
+ "goynuk|town|eyp": {
   "n_candidates": 15,
   "name": "Göynük",
   "qid": null,
@@ -70329,6 +71558,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "gramadik|village|eyp": {
+  "name": "Gramadik",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "gramatine|village|eyp": {
   "name": "Gramatine",
   "qid": null,
@@ -70371,6 +71605,11 @@
  },
  "grebenekazasinatabiisporitanyos|village|rsm": {
   "name": "Grebene kazâsına tâbi’ İsporitanyos?",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "grebini|village|eyp": {
+  "name": "Grebini",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -70710,6 +71949,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "gulgule|landmark|ist": {
+  "name": "Gülgûle",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "gulgun|village|bab": {
   "name": "Gülgûn",
   "qid": null,
@@ -70910,6 +72154,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "gumrukiskelesimeydani|landmark|ist": {
+  "name": "Gümrük İskelesi Meydânı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "gumrukkurbundaeminonu|mahalle|ist": {
   "name": "gümrük kurbunda Eminönü",
   "qid": null,
@@ -70917,6 +72166,11 @@
  },
  "gumrukmukataasi|other": {
   "name": "Gümrük mukāta’ası",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "gumrukonuiskelesi|landmark|ist": {
+  "name": "Gümrükönü İskelesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -71641,6 +72895,11 @@
  },
  "habibali|other": {
   "name": "Habib Ali",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "habsulmesihmanastiri|building|ist": {
+  "name": "Habsü’l-Mesîh Manastırı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -72619,6 +73878,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "hacimuhyiddin|mahalle|eyp": {
+  "name": "Hacı Muhyiddin",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "hacimuhyiddin|mahalle|rsm": {
   "name": "Hacı Muhyiddin",
   "qid": null,
@@ -72771,6 +74035,11 @@
   "name": "Hacı Sarafim bakkal dükkânı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "hacisarraf|mahalle|eyp": {
+  "name": "Hacı Sarraf",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "hacisevinc|mahalle|ana": {
   "name": "Hacı Sevinç",
@@ -73042,8 +74311,18 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "hadikaidavudpasa|landmark|eyp": {
+  "name": "hadîka-i Davudpaşa",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "hadikaihassadasinanpasakoskumukabelesinde|other": {
   "name": "hadîka-i hâssada Sinan Paşa Köşkü mukābelesinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "hadikaihassada|landmark|eyp": {
+  "name": "Hadîka-i hâssada",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -73713,6 +74992,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "halicidarussaltana|landmark|ist": {
+  "name": "Halîc-i Dârü’s-saltana",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "halicikostantiniyyeiskelelerine|waterway|ist": {
   "name": "halîc-i Kostantıniyye iskelelerine",
   "qid": null,
@@ -73722,6 +75006,12 @@
   "name": "halîc-i Kostantıniyye iskeleleri",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "halicikostantiniyye|region": {
+  "n_candidates": 0,
+  "name": "Halîc-i Kostantıniyye",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "halicilarhanifevkanisinde|building|mpm": {
   "name": "Halıcılar Hanı fevkānîsinde",
@@ -73824,6 +75114,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "halilefendisuyu|landmark|eyp": {
+  "name": "Halil Efendi suyu",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "halilli|village|usk": {
   "name": "Halilli",
   "qid": null,
@@ -73853,6 +75148,11 @@
   "name": "Halilullah Câmi’-i şerîfi",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "halimez|mahalle|eyp": {
+  "name": "Halimez",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "halimhoca|mahalle|glt": {
   "name": "Halim Hoca",
@@ -74224,6 +75524,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "hamamonu|other": {
+  "name": "Hamamönü",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "hamamsokagikarsisinda|other": {
   "name": "Hamam sokağı karşısında",
   "qid": null,
@@ -74328,6 +75633,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "hamidiyevakfiserifi|landmark|ist": {
+  "name": "Hamidiye Vakf-ı şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "hamidiye|other": {
   "description": "mahalle",
   "label_tr": "Hamidiye",
@@ -74398,6 +75708,16 @@
  },
  "hammaliye|other": {
   "name": "Hammâliye",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "hammamikebir|building|ist": {
+  "name": "Hammâm-ı Kebîr",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "hammamikebir|landmark|ist": {
+  "name": "Hammâm-ı Kebîr",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -74844,6 +76164,11 @@
  },
  "hani|other": {
   "name": "Hani",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "hankah|building|ist": {
+  "name": "Hânkāh",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -78006,6 +79331,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "hassaarabacilarikislasi|building|ist": {
+  "name": "Hâssa Arabacıları Kışlası",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "hassaarabacilarmeydani|landmark|usk": {
   "name": "Hâssa Arabacılar meydanı",
   "qid": null,
@@ -78249,6 +79579,11 @@
  },
  "hatuniye|mahalle|blt": {
   "name": "hatuniye",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "hatuniye|mahalle|eyp": {
+  "name": "Hâtuniye",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -78894,6 +80229,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "havassialiyye|town|eyp": {
+  "n_candidates": 0,
+  "name": "Havâss-ı Aliyye",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "havassialiyye|town|has": {
   "n_candidates": 0,
   "name": "Havâss-ı aliyye",
@@ -78903,6 +80244,12 @@
  "havassidarussaltanatisseniyyekostantiniyyeelmahmiyye|city": {
   "n_candidates": 0,
   "name": "Havâss-ı dârü’ssaltanati’s-seniyye Kostantıniyye el-mahmiyye",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "havassifilibe|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Havâss-ı Filibe",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
@@ -79512,6 +80859,12 @@
  "havassimahmiyeikostantiniyye|kaza|blt": {
   "n_candidates": 0,
   "name": "havâss-ı mahmiye-i Kostantıniyye",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "havassimahmiyeikostantiniyye|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Havâss-ı mahmiye-i Kostantıniyye",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
@@ -80556,6 +81909,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "haydarpasasahrasi|landmark|ist": {
+  "name": "Haydarpaşa Sahrâsı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "haydarpasa|landmark|ist": {
   "description": "quarter",
   "label_tr": "Haydarpaşa",
@@ -80779,6 +82137,11 @@
   "name": "Hayreddin Çavuş Mescidi",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "hayreddincavus|mahalle|eyp": {
+  "name": "Hayreddin Çavuş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "hayreddincavus|mahalle|usk": {
   "name": "Hayreddin Çavuş",
@@ -81011,6 +82374,11 @@
  },
  "hazineicelile|other": {
   "name": "Hazîne-i celîle",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "hazineienderun|building|ist": {
+  "name": "Hazîne-i Enderûn",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -82248,6 +83616,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "hazretiebieyubelensari|town|ist": {
+  "n_candidates": 0,
+  "name": "hazret-i Ebî Eyüb el-Ensârî",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "hazretiebieyubensarialeyhirahmetilbari|town|bab": {
   "n_candidates": 0,
   "name": "Hazret-i Ebî Eyüb Ensârî aleyhi rahmeti’l-Bârî",
@@ -82820,9 +84194,21 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "hazretiebieyyubelensari|city": {
+  "n_candidates": 0,
+  "name": "Hazret-i Ebî Eyyûb el-Ensârî",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "hazretiebieyyubelensari|kaza|bab": {
   "n_candidates": 0,
   "name": "Hazret-i Ebî Eyyüb el-Ensârî",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "hazretiebieyyubelensari|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Hazret-i Ebî Eyyûb el-Ensârî",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
@@ -82941,6 +84327,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "hazretiebieyyubensari|town|eyp": {
+  "n_candidates": 0,
+  "name": "Hazret-i Ebî Eyyûb Ensârî",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "hazretiebieyyubensari|town|ist": {
   "n_candidates": 0,
   "name": "Hazret-i Ebî Eyyûb Ensârî",
@@ -83006,6 +84398,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "hazretiebieyyubiensaricamiiserifi|building|eyp": {
+  "name": "Hazret-i Ebî Eyyûb-i Ensârî câmi’-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "hazretiebieyyubiensaridarussaade|building|eyp": {
   "name": "Hazret-i Ebî Eyyûb-i Ensârî Dârü’s-sa’âde",
   "qid": null,
@@ -83042,6 +84439,11 @@
   "name": "Hazret-i Ebî Eyyûb-i Ensârî’de",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "hazretiebieyyubiensarikapisi|landmark|eyp": {
+  "name": "Hazret-i Ebî Eyyûb-i Ensârî kapısı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "hazretiebieyyubiensarimahallatindancamiikebir|mahalle|glt": {
   "name": "Hazret-i Ebî Eyyûb-i Ensârî mahallâtından Câmi’-i kebîr",
@@ -83491,6 +84893,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "hazretieyyubensari|city": {
+  "n_candidates": 0,
+  "name": "Hazret-i Eyyûb Ensârî",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "hazretieyyubensari|other": {
   "name": "Hazret-i Eyyüb Ensârî",
   "qid": null,
@@ -83627,6 +85035,11 @@
   "name": "Hazret-i Zübeyr makāmı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "hediye|village|eyp": {
+  "name": "Hediye",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "heftiklim|region": {
   "n_candidates": 0,
@@ -83910,6 +85323,15 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "hereke|town|ist": {
+  "description": "town in Turkey",
+  "label_tr": "Hereke",
+  "lat": 40.7908,
+  "lon": 29.6306,
+  "name": "Hereke",
+  "qid": "Q5738119",
+  "rule": "unique_istanbul_match"
+ },
  "hereke|village|usk": {
   "name": "Hereke",
   "qid": null,
@@ -84172,6 +85594,12 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "hezargrad|town|ist": {
+  "n_candidates": 3,
+  "name": "Hezargrad",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "hezargrad|town|rsm": {
   "n_candidates": 3,
   "name": "Hezargrad",
@@ -84378,6 +85806,11 @@
   "name": "Hırka-i şerîf",
   "qid": "Q6066952",
   "rule": "istanbul_index_unique"
+ },
+ "hirsane|village|eyp": {
+  "name": "Hırsane",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "hirsoikebirdemeklemarufekarye|village|eyp": {
   "name": "Hırso-i Kebîr demekle ma’rûfe karye",
@@ -85161,6 +86594,15 @@
   "qid": "Q6068720",
   "rule": "istanbul_index_unique"
  },
+ "hobyar|mahalle|eyp": {
+  "description": "mahalle",
+  "label_tr": "Hobyar",
+  "lat": 41.0155,
+  "lon": 28.9744,
+  "name": "Hobyar",
+  "qid": "Q6068720",
+  "rule": "istanbul_index_unique"
+ },
  "hobyar|mahalle|glt": {
   "description": "mahalle",
   "label_tr": "Hobyar",
@@ -85251,6 +86693,11 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "hocaali|mahalle|bsk": {
+  "name": "Hoca Ali",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "hocaali|mahalle|eyp": {
   "name": "Hoca Ali",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -85441,6 +86888,11 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "hocahamza|mahalle|bab": {
+  "name": "Hoca Hamza",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "hocahamza|mahalle|eyp": {
   "name": "Hoca Hamza",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -85887,6 +87339,15 @@
   "qid": "Q12809982",
   "rule": "istanbul_index_unique"
  },
+ "hocapasa|landmark|eyp": {
+  "description": "mahalle",
+  "label_tr": "Hocapaşa",
+  "lat": 41.01377,
+  "lon": 28.97736,
+  "name": "Hocapaşa",
+  "qid": "Q12809982",
+  "rule": "istanbul_index_unique"
+ },
  "hocapasa|landmark|ist": {
   "description": "mahalle",
   "label_tr": "Hocapaşa",
@@ -86069,6 +87530,11 @@
  },
  "hocasinanmahallesinden|mahalle|ist": {
   "name": "Hoca Sinan mahallesinden",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "hocasinan|mahalle|eyp": {
+  "name": "Hoca Sinan",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -86278,6 +87744,11 @@
   "name": "Holomuç",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "holuncakata|village|eyp": {
+  "name": "Holuncakata",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "homhommehmedalimulku|landmark|ist": {
   "name": "Homhom Mehmed Ali mülkü",
@@ -86817,6 +88288,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "humayunabadnamidigerbebek|village|ist": {
+  "name": "Hümâyunabad nâm-ı diğer Bebek",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "humayunabad|other": {
   "name": "Hümâyûnâbad",
   "qid": null,
@@ -86873,6 +88349,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "humus|village|eyp": {
+  "name": "Humuş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "huneynnammevzi|other": {
   "name": "Huneyn nâm mevzi’",
   "qid": null,
@@ -86893,8 +88374,18 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "hunkariskelesi|landmark|ist": {
+  "name": "Hünkâr İskelesi",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
+ },
  "hunkarsarayi|building|usk": {
   "name": "Hünkâr sarayı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "hunkaryolu|landmark|eyp": {
+  "name": "Hünkâryolu",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -87281,6 +88772,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "huseyindedezaviyesi|building|eyp": {
+  "name": "Hüseyin Dede zâviyesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "huseyinefendidarulhadisi|building|bab": {
   "name": "Hüseyin Efendi Dârü’l-hadîsi",
   "qid": null,
@@ -87374,6 +88870,11 @@
   "name": "Hüsrev Paşa Türbesi",
   "qid": "Q131391016",
   "rule": "istanbul_index_nearest_to_court"
+ },
+ "husrevpasaturbesi|landmark|eyp": {
+  "name": "Hüsrev Paşa türbesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "husrevpasaturbesi|landmark|glt": {
   "name": "Hüsrev Paşa Türbesi",
@@ -87800,6 +89301,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "ibrahimcavus|mahalle|eyp": {
+  "name": "İbrahim Çavuş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "ibrahimcavus|mahalle|ist": {
   "name": "İbrahim Çavuş",
   "qid": null,
@@ -88144,6 +89650,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ibrailiskelesi|town|ist": {
+  "n_candidates": 0,
+  "name": "İbrail İskelesi",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "ibrailnamkasaba|town|ahi": {
   "n_candidates": 0,
   "name": "İbrail nâm kasaba",
@@ -88381,6 +89893,12 @@
   "name": "İğneada",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "igneada|town|ist": {
+  "n_candidates": 6,
+  "name": "İğneada",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "ignecihani|building|ist": {
   "name": "İğneci Hanı",
@@ -88624,6 +90142,15 @@
   "rule": "unique_match_outside_istanbul"
  },
  "ilbasan|kaza|bsk": {
+  "description": "city in Albania Arnavutluk'ta kent",
+  "label_tr": "İlbasan",
+  "lat": 41.11306,
+  "lon": 20.08178,
+  "name": "İlbasan",
+  "qid": "Q114257",
+  "rule": "unique_match_outside_istanbul"
+ },
+ "ilbasan|kaza|eyp": {
   "description": "city in Albania Arnavutluk'ta kent",
   "label_tr": "İlbasan",
   "lat": 41.11306,
@@ -88976,6 +90503,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "imamcelebi|mahalle|eyp": {
+  "name": "İmâm Çelebi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "imamdukkani|building|ist": {
   "name": "İmâm dükkânı",
   "qid": null,
@@ -89192,12 +90724,22 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "imrahor|landmark|ist": {
+  "name": "İmrahor",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
+ },
  "imrahor|mahalle|bab": {
   "name": "İmrahor",
   "qid": null,
   "rule": "only_far_from_court"
  },
  "imrahor|mahalle|eyp": {
+  "name": "İmrahor",
+  "qid": null,
+  "rule": "only_far_from_court"
+ },
+ "imrahor|mahalle|ist": {
   "name": "İmrahor",
   "qid": null,
   "rule": "only_far_from_court"
@@ -89316,6 +90858,11 @@
   "name": "İnceova",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "incepare|other": {
+  "name": "İncepâre",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "incepence|mahalle|rsm": {
   "name": "İncepençe?",
@@ -89463,6 +91010,11 @@
   "name": "İncirliçeşme",
   "qid": "Q131368971",
   "rule": "istanbul_index_unique"
+ },
+ "incirliciftligi|landmark|ist": {
+  "name": "İncirli Çiftliği",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "incirliciftligi|other": {
   "name": "İncirli Çiftliği",
@@ -89961,10 +91513,21 @@
   "qid": null,
   "rule": "reviewed_no_reliable_match"
  },
+ "inonu|town|ist": {
+  "name": "İnönü",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
+ },
  "inonu|town|usk": {
   "name": "İnönü",
   "qid": null,
   "rule": "reviewed_no_reliable_match"
+ },
+ "inos|town|eyp": {
+  "n_candidates": 0,
+  "name": "İnös",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "inozvekavakmemlehasi|other": {
   "name": "İnoz ve Kavak memlehası",
@@ -91180,6 +92743,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "iskenderaga|mahalle|eyp": {
+  "name": "İskender Ağa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "iskenderaga|mahalle|ist": {
   "name": "İskender Ağa",
   "qid": null,
@@ -91214,6 +92782,11 @@
   "name": "İskender Bey",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "iskendercelebibahcesinin|landmark|eyp": {
+  "name": "İskender Çelebi bahçesinin",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "iskendercelebibahcesi|other": {
   "name": "İskender Çelebi bahçesi",
@@ -91486,6 +93059,11 @@
   "name": "İskilib",
   "qid": "Q344093",
   "rule": "unique_match_outside_istanbul"
+ },
+ "iskiliphani|building|ist": {
+  "name": "İskilip Hanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "iskilip|kaza|bab": {
   "description": "district of Çorum Province of Turkey Çorum'un bir ilçesi",
@@ -92305,6 +93883,17 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "ismail|town|ist": {
+  "n_candidates": 6,
+  "name": "İsmail",
+  "qid": null,
+  "rule": "ambiguous"
+ },
+ "ismardes|village|eyp": {
+  "name": "İsmardeş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "ismihaninevi|building|krt": {
   "name": "İsmihan’ın evi",
   "qid": null,
@@ -92329,6 +93918,12 @@
   "name": "İşnekule? nâm mevzi’de",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "ispanyalunun|region": {
+  "n_candidates": 0,
+  "name": "İspanyalunun",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "ispanyasarayi|building|ist": {
   "name": "İspanya sarayı",
@@ -96980,6 +98575,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "istanbulhisni|landmark|ist": {
+  "name": "İstanbul Hısnı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "istanbulihtisablari|other": {
   "name": "İstanbul ihtisâbları",
   "qid": null,
@@ -97457,6 +99057,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "istanbulzindani|building|ist": {
+  "name": "İstanbul Zindânı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "istanbul|city": {
   "description": "İstanbul (pinned by hand)",
   "label_tr": "İstanbul",
@@ -97911,6 +99516,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "istavroz|village|eyp": {
+  "name": "İstavroz",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "istavroz|village|ist": {
   "name": "İstavroz",
   "qid": null,
@@ -98034,6 +99644,12 @@
   "name": "İstemniçe",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "istendilceziresi|region": {
+  "n_candidates": 0,
+  "name": "İstendil Cezîresi",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "istendilde|other": {
   "name": "İstendil’de",
@@ -98383,6 +99999,12 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "istirdade|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "İstirdade?",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "istirkornammevzi|other": {
   "name": "İstirkor nâm mevzi’",
   "qid": null,
@@ -98454,6 +100076,15 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "isvecsarayi|building|ist": {
+  "description": "mansion, chancery",
+  "label_tr": "İsveç Sarayı",
+  "lat": 41.02861,
+  "lon": 28.97556,
+  "name": "İsveç Sarayı",
+  "qid": "Q10685550",
+  "rule": "istanbul_index_unique"
+ },
  "isvetipetre|village|rsm": {
   "name": "İsveti Petre",
   "qid": null,
@@ -98512,6 +100143,11 @@
   "name": "İvrana kal’ası",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "ivranca|village|eyp": {
+  "name": "İvranca",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "ivraniyakadiligindan|other": {
   "name": "Ivraniya kadılığından",
@@ -98621,6 +100257,11 @@
  },
  "izgoralic|village|eyp": {
   "name": "İzgoraliç",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "izgor|mahalle|eyp": {
+  "name": "İzgor",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -99533,6 +101174,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "jebos|village|eyp": {
+  "name": "Jebos",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "jitomidemeklemarufkarye|village|eyp": {
   "name": "Jitomi demekle ma’rûf karye",
   "qid": null,
@@ -99961,6 +101607,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kadiaskerhammami|building|ist": {
+  "name": "Kādıasker Hammâmı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kadiaskeriesbakmehmedefendi|other": {
   "name": "kādıasker-i esbak Mehmed Efendi",
   "qid": null,
@@ -100021,6 +101672,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kadibahcesi|landmark|eyp": {
+  "name": "Kadı bahçesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kadibedreddin|mahalle|ist": {
   "name": "Kādı Bedreddin",
   "qid": null,
@@ -100028,6 +101684,11 @@
  },
  "kadibostani|landmark|bab": {
   "name": "Kadı Bostanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "kadicayiri|landmark|eyp": {
+  "name": "Kadı çayırı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -100233,6 +101894,11 @@
  },
  "kadikaryesindecinarlibahce|village|ana": {
   "name": "Kādı karyesinde Çınarlıbahçe",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "kadikaryesinden|village|ist": {
+  "name": "Kadı karyesinden",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -100818,6 +102484,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kadiyakub|village|eyp": {
+  "name": "Kadı Yakub",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kadiyatabi|other": {
   "name": "Kadı’ya tâbi’",
   "qid": null,
@@ -100917,6 +102588,11 @@
  },
  "kadi|village|usk": {
   "name": "Kadı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "kadmosta|village|eyp": {
+  "name": "Kadmosta",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -101028,6 +102704,16 @@
  },
  "kagidhanederesi|other": {
   "name": "Kâğıdhâne deresi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "kagidhaneiamire|building|ist": {
+  "name": "Kâğıdhâne-i âmire",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "kagidhanekarhanesi|building|ist": {
+  "name": "Kâğıdhâne Kârhânesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -101203,6 +102889,15 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kagithane|landmark|ist": {
+  "description": "town, district of Turkey, municipality of Turkey",
+  "label_tr": "Kağıthane",
+  "lat": 41.08611,
+  "lon": 28.98056,
+  "name": "Kâğıthane",
+  "qid": "Q284489",
+  "rule": "istanbul_index_unique"
+ },
  "kagithane|other": {
   "description": "town, district of Turkey, municipality of Turkey",
   "label_tr": "Kağıthane",
@@ -101218,6 +102913,15 @@
   "lat": 41.08611,
   "lon": 28.98056,
   "name": "Kağıthâne",
+  "qid": "Q284489",
+  "rule": "istanbul_index_unique"
+ },
+ "kagithane|town|ist": {
+  "description": "town, district of Turkey, municipality of Turkey",
+  "label_tr": "Kağıthane",
+  "lat": 41.08611,
+  "lon": 28.98056,
+  "name": "Kâğıthane",
   "qid": "Q284489",
   "rule": "istanbul_index_unique"
  },
@@ -101245,6 +102949,15 @@
   "lat": 41.08611,
   "lon": 28.98056,
   "name": "Kağıthâne",
+  "qid": "Q284489",
+  "rule": "istanbul_index_unique"
+ },
+ "kagithane|village|ist": {
+  "description": "town, district of Turkey, municipality of Turkey",
+  "label_tr": "Kağıthane",
+  "lat": 41.08611,
+  "lon": 28.98056,
+  "name": "Kâğıthane",
   "qid": "Q284489",
   "rule": "istanbul_index_unique"
  },
@@ -101808,6 +103521,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kalasiskelesi|landmark|ist": {
+  "name": "Kalas İskelesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kalasiskelesi|market|ist": {
   "name": "Kalas iskelesi",
   "qid": null,
@@ -101837,6 +103555,12 @@
   "name": "Kalas",
   "qid": "Q170996",
   "rule": "unique_or_dominant_match"
+ },
+ "kalas|town|ist": {
+  "n_candidates": 4,
+  "name": "Kalas",
+  "qid": null,
+  "rule": "ambiguous"
  },
  "kalataryakarye|village|ist": {
   "name": "Kalatarya karye",
@@ -101932,6 +103656,15 @@
   "qid": "Q592438",
   "rule": "unique_match_outside_istanbul"
  },
+ "kalavrita|town|eyp": {
+  "description": "town in Western Greece Yunanistan'ın Batı bölgesi, Ahaya ilçesi, Kalavrita belediyesine bağlı kent",
+  "label_tr": "Kalavrita",
+  "lat": 38.03083,
+  "lon": 22.10861,
+  "name": "Kalavrita",
+  "qid": "Q592438",
+  "rule": "unique_match_outside_istanbul"
+ },
  "kalavrita|town|rsm": {
   "description": "town in Western Greece Yunanistan'ın Batı bölgesi, Ahaya ilçesi, Kalavrita belediyesine bağlı kent",
   "label_tr": "Kalavrita",
@@ -102015,6 +103748,11 @@
   "name": "Kalaycı odalarında",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kalazman|village|eyp": {
+  "name": "Kalazman",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "kalazmeni|village|eyp": {
   "name": "Kalazmeni",
@@ -102401,6 +104139,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kalenderocagi|other": {
+  "name": "Kalender Ocağı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kalesi|building|usk": {
   "name": "kalesi",
   "qid": null,
@@ -102673,6 +104416,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kalihora|village|eyp": {
+  "name": "Kalihora",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kalikaritya|village|eyp": {
   "name": "Kalikaritya",
   "qid": null,
@@ -102682,6 +104430,11 @@
   "name": "Kalikratiya",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "kalikratyaiskelesi|landmark|eyp": {
+  "name": "Kalikratya iskelesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "kalikratya|village|eyp": {
   "name": "Kalikratya",
@@ -102697,6 +104450,11 @@
   "name": "Kalıpçı dükkânı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kalisore|village|eyp": {
+  "name": "Kalisore",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "kalivrecemaati|other": {
   "name": "Kalivre cemâ’ati",
@@ -102765,6 +104523,11 @@
   "qid": "Q157024",
   "rule": "unique_match_outside_istanbul"
  },
+ "kalkandelen|village|eyp": {
+  "name": "Kalkandelen",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kalkanderesidemeklemarufvadi|other": {
   "name": "Kalkanderesi demekle ma’rûf vâdi",
   "qid": null,
@@ -102822,6 +104585,11 @@
   "name": "Kalora kapısı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kaloras|village|eyp": {
+  "name": "Kaloras",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "kalos|region": {
   "n_candidates": 8,
@@ -102930,6 +104698,15 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kalyoncukislasi|building|ist": {
+  "description": "barracks",
+  "label_tr": "Kalyoncu Kışlası",
+  "lat": 41.03123,
+  "lon": 28.96809,
+  "name": "Kalyoncu Kışlası",
+  "qid": "Q119729155",
+  "rule": "istanbul_index_nearest_to_court"
+ },
  "kalyoncukollugu|other": {
   "name": "Kalyoncu kolluğu",
   "qid": null,
@@ -102977,6 +104754,16 @@
  },
  "kamambagi|landmark|bab": {
   "name": "Kamam bağı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "kamamekenisesi|landmark|ist": {
+  "name": "Kamâme Kenîsesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "kamamekilisesi|landmark|ist": {
+  "name": "Kamâme Kilisesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -103394,6 +105181,12 @@
   "rule": "generic_type_not_searched"
  },
  "kangiri|sancak": {
+  "n_candidates": 3,
+  "name": "Kangırı",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "kangiri|town|eyp": {
   "n_candidates": 3,
   "name": "Kangırı",
   "qid": null,
@@ -104067,6 +105860,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kapan|building|ist": {
+  "name": "Kapan",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kapan|landmark|rsm": {
   "name": "Kapan",
   "qid": null,
@@ -104675,6 +106473,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "karaahmedli|village|ist": {
+  "name": "Kara Ahmedli",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "karaahmed|village|bab": {
   "name": "Kara Ahmed",
   "qid": null,
@@ -105087,6 +106890,11 @@
   "name": "Karacakaya",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "karacakoy|village|eyp": {
+  "name": "Karacaköy",
+  "qid": null,
+  "rule": "only_far_from_court"
  },
  "karacakoy|village|ist": {
   "name": "Karacaköy",
@@ -105628,6 +107436,15 @@
   "qid": "Q6102963",
   "rule": "istanbul_index_unique"
  },
+ "karagumruk|landmark|eyp": {
+  "description": "neighborhood, mahalle",
+  "label_tr": "Karagümrük",
+  "lat": 41.02569,
+  "lon": 28.93541,
+  "name": "Karagümrük",
+  "qid": "Q6102963",
+  "rule": "istanbul_index_unique"
+ },
  "karagumruk|landmark|ist": {
   "description": "neighborhood, mahalle",
   "label_tr": "Karagümrük",
@@ -105700,6 +107517,12 @@
   "qid": "Q6102963",
   "rule": "unique_or_dominant_match"
  },
+ "karagumruk|town|ist": {
+  "n_candidates": 6,
+  "name": "Karagümrük",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "karagunedogruinenyoluyla|other": {
   "name": "Karagün’e doğru inen yoluyla",
   "qid": null,
@@ -105712,6 +107535,11 @@
  },
  "karahaci|mahalle|glt": {
   "name": "Kara Hacı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "karahalife|mahalle|eyp": {
+  "name": "Kara Halîfe",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -105750,6 +107578,11 @@
   "name": "Kara Harman",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "karahasanagazadeciftligi|other": {
+  "name": "Kara Hasan Ağazâde çiftliği",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "karahasanharmani|other": {
   "name": "Kara Hasan Harmanı",
@@ -106067,6 +107900,12 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "karahisar|town|eyp": {
+  "n_candidates": 15,
+  "name": "Karahisar",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "karahisar|town|mpm": {
   "n_candidates": 15,
   "name": "Karahisar",
@@ -106091,6 +107930,11 @@
  },
  "karaibrahimpasavakfi|other": {
   "name": "Kara İbrahim Paşa Vakfı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "karaikilisesi|building|eyp": {
+  "name": "Karaî kilisesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -106175,6 +108019,11 @@
   "rule": "generic_type_not_searched"
  },
  "karakedi|mahalle|blt": {
+  "name": "Karakedi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "karakedi|mahalle|eyp": {
   "name": "Karakedi",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -106999,6 +108848,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "karamecdi|village|eyp": {
+  "name": "Kara Mecdi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "karamehmeddukkani|building|ist": {
   "name": "Kara Mehmed dükkânı",
   "qid": null,
@@ -107189,6 +109043,12 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "karamursel|town|eyp": {
+  "n_candidates": 5,
+  "name": "Karamürsel",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "karamursel|town|ist": {
   "n_candidates": 5,
   "name": "Karamürsel",
@@ -107317,6 +109177,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "karanliksokak|landmark|ist": {
+  "name": "Karanlık Sokak",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "karanohut|mahalle|blt": {
   "name": "Kara Nohut",
   "qid": null,
@@ -107418,6 +109283,11 @@
  },
  "karaseydi|mahalle|usk": {
   "name": "Karaseydî",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "karasinan|village|eyp": {
+  "name": "Kara Sinan",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -107754,6 +109624,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "karfadivebozahanesi|building|eyp": {
+  "name": "Karfadive? bozahânesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "karfakaryesihavalisinde|village|eyp": {
   "name": "Karfa karyesi havâlîsinde",
   "qid": null,
@@ -107947,6 +109822,11 @@
   "name": "Karîn-i esbak",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "karini|village|eyp": {
+  "name": "Karini",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "karipazari|town|rsm": {
   "n_candidates": 0,
@@ -108206,6 +110086,11 @@
  },
  "karos|village|eyp": {
   "name": "Karoş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "karsa|village|eyp": {
+  "name": "Karşa",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -108523,6 +110408,11 @@
   "name": "Kartaltepe",
   "qid": "Q6071421",
   "rule": "istanbul_index_nearest_to_court"
+ },
+ "kartaltepe|other": {
+  "name": "Kartaltepe",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
  },
  "kartalvependiknahiyeleri|nahiye|ada": {
   "n_candidates": 0,
@@ -110089,6 +111979,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kasimcelebi|mahalle|eyp": {
+  "name": "Kasım Çelebi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kasimduludemeklemarufmevzi|other": {
   "name": "Kasımdulu demekle ma’rûf mevzi’",
   "qid": null,
@@ -110133,6 +112028,21 @@
   "name": "Kasımpaşa bostanı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kasimpasacamiiserifinde|building|eyp": {
+  "name": "Kasımpaşa câmi’-i şerîfinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "kasimpasacamiiserifi|building|eyp": {
+  "name": "Kasım Paşa câmi’-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "kasimpasacamiiserifi|mahalle|eyp": {
+  "name": "Kasımpaşa câmi’-i şerîfi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "kasimpasacamiiserifi|mahalle|glt": {
   "name": "Kasımpaşa Câmi’-i şerîfi",
@@ -111034,6 +112944,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kastana|village|eyp": {
+  "name": "Kastana",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kastanya|village|eyp": {
   "name": "Kastanya",
   "qid": null,
@@ -111556,6 +113471,11 @@
   "qid": null,
   "rule": "reviewed_no_reliable_match"
  },
+ "katranice|village|eyp": {
+  "name": "Katraniçe",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "katra|other": {
   "name": "Katra",
   "qid": null,
@@ -111744,6 +113664,15 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kavaksarayi|landmark|ist": {
+  "description": "palace",
+  "label_tr": "Kavak Sarayı",
+  "lat": 41.00857,
+  "lon": 29.01315,
+  "name": "Kavak Sarayı",
+  "qid": "Q139427128",
+  "rule": "istanbul_index_unique"
+ },
  "kavaksarayi|other": {
   "name": "Kavaksarayı",
   "qid": null,
@@ -111830,6 +113759,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kavalaiskelesi|town|ist": {
+  "n_candidates": 0,
+  "name": "Kavala İskelesi",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "kavalali|city": {
   "n_candidates": 0,
   "name": "Kavalalı",
@@ -111890,6 +113825,11 @@
  },
  "kavascilarmahallesinde|mahalle|ahi": {
   "name": "Kavascılar Mahallesi’nde",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "kavas|village|eyp": {
+  "name": "Kavas",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -113402,6 +115342,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kazzazlarsuku|market|ist": {
+  "name": "Kazzâzlar Sûku",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kazzazsuku|market|ist": {
   "name": "kazzâz sûku",
   "qid": null,
@@ -113893,6 +115838,11 @@
   "name": "Kedegra",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "kedili|village|eyp": {
+  "name": "Kedili",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "keduzcemaati|other": {
   "name": "Kedüz cemâ’ati",
@@ -114413,6 +116363,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kemalpasamescidi|building|ist": {
+  "name": "Kemâlpaşa Mescid-i",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kemalpasamescidi|building|rsm": {
   "name": "Kemalpaşa Mescidi",
   "qid": null,
@@ -114695,6 +116650,11 @@
   "name": "Kemer",
   "qid": "Q6069026",
   "rule": "istanbul_index_unique"
+ },
+ "kemhacibasi|mahalle|eyp": {
+  "name": "Kemhacıbaşı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "kemiklidede|other": {
   "name": "Kemikli Dede",
@@ -115113,6 +117073,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kerameddin|mahalle|eyp": {
+  "name": "Kerâmeddin",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kerameddin|village|glt": {
   "name": "Kerameddin",
   "qid": null,
@@ -115448,6 +117413,12 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kerson|city": {
+  "n_candidates": 2,
+  "name": "Kerson",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "kerson|village|rsm": {
   "name": "Kerşon",
   "qid": null,
@@ -115771,6 +117742,15 @@
   "qid": "Q206954",
   "rule": "unique_match_outside_istanbul"
  },
+ "kesriye|town|ist": {
+  "description": "city in Macedonia, Greece Yunanistan şehri, Batı Makedonya",
+  "label_tr": "Kesriye",
+  "lat": 40.51813,
+  "lon": 21.26876,
+  "name": "Kesriye",
+  "qid": "Q206954",
+  "rule": "unique_match_outside_istanbul"
+ },
  "kesriye|town|rsm": {
   "description": "city in Macedonia, Greece Yunanistan şehri, Batı Makedonya",
   "label_tr": "Kesriye",
@@ -115792,6 +117772,11 @@
  },
  "kestanebazari|other": {
   "name": "Kestânebazarı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "kestanederesi|landmark|eyp": {
+  "name": "Kestanederesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -115984,6 +117969,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ketenciodalari|building|eyp": {
+  "name": "ketenci odaları",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kete|kaza|rsm": {
   "n_candidates": 1,
   "name": "Kete",
@@ -115995,6 +117985,11 @@
   "name": "Kete",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "kethudabahcesi|landmark|ist": {
+  "name": "Kethudâ Bahçesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "kethudabeydukkani|building|ist": {
   "name": "Kethüdâbey dükkânı",
@@ -116023,6 +118018,11 @@
  },
  "kethudahatun|mahalle|bab": {
   "name": "Kethüdâ Hatun",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "kethudahatun|mahalle|eyp": {
+  "name": "Kethüdâ Hâtun",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -116105,6 +118105,11 @@
   "name": "Keyfçukuru",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "keylik|other": {
+  "name": "Keylik",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "keylonalipasavakfi|other": {
   "name": "Keylon Ali Paşa Vakfı",
@@ -116772,6 +118777,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "kilisora|village|eyp": {
+  "name": "Kilisora",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kilissancaginda|sancak": {
   "n_candidates": 0,
   "name": "Kilis sancağında",
@@ -116832,6 +118842,12 @@
   "qid": "Q889966",
   "rule": "unique_or_dominant_match"
  },
+ "kili|kaza|eyp": {
+  "n_candidates": 6,
+  "name": "Kili",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "kili|other": {
   "name": "Kili",
   "qid": null,
@@ -116871,6 +118887,11 @@
   "name": "Kilyos",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "kilyos|village|ist": {
+  "name": "Kilyos",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "kilzem|village|eyp": {
   "name": "Kılzem?",
@@ -116941,6 +118962,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kinikli|village|eyp": {
+  "name": "Kınıklı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kinik|village|usk": {
   "name": "Kınık",
   "qid": null,
@@ -116974,6 +119000,11 @@
  },
  "kiraathaneimezkure|building|evk": {
   "name": "kırâathâne-i mezkûre",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "kiracihani|building|ist": {
+  "name": "Kirâcı Hanı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -117398,6 +119429,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kiremitkarhanesinde|building|eyp": {
+  "name": "kiremit kârhânesinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kiremitlikde|other": {
   "name": "Kiremitlik’de",
   "qid": null,
@@ -117685,6 +119721,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kirkcesme|landmark|eyp": {
+  "name": "Kırkçeşme",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kirkcesme|landmark|ist": {
   "name": "Kırkçeşme",
   "qid": null,
@@ -117706,6 +119747,11 @@
   "rule": "generic_type_not_searched"
  },
  "kirkcesme|mahalle|bab": {
+  "name": "Kırkçeşme",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "kirkcesme|mahalle|eyp": {
   "name": "Kırkçeşme",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -118435,6 +120481,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "kizilbel|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Kızılbel",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "kizilbel|kaza|rsm": {
   "n_candidates": 3,
   "name": "Kızılbel",
@@ -118450,6 +120502,11 @@
   "name": "Kızılcalı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kizilcali|village|eyp": {
+  "name": "Kızılcalı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "kizilcali|village|ist": {
   "name": "Kızılcalı",
@@ -118523,6 +120580,11 @@
  },
  "kizildag|other": {
   "name": "Kızıldağ",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "kizilelma|other": {
+  "name": "Kızılelma",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -118629,6 +120691,11 @@
  },
  "kizilmescid|building|ist": {
   "name": "Kızıl mescid",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "kizilmescid|landmark|ist": {
+  "name": "Kızılmescid",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -118804,6 +120871,11 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "kiziltas|mahalle|evk": {
+  "name": "Kızıltaş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "kiziltas|mahalle|eyp": {
   "name": "Kızıltaş",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -119038,6 +121110,15 @@
   "qid": "Q285236",
   "rule": "istanbul_index_unique"
  },
+ "kiztasi|landmark|eyp": {
+  "description": "inscription, victory column",
+  "label_tr": "Kıztaşı",
+  "lat": 41.0155,
+  "lon": 28.9502,
+  "name": "Kıztaşı",
+  "qid": "Q285236",
+  "rule": "istanbul_index_unique"
+ },
  "kiztasi|landmark|ist": {
   "description": "inscription, victory column",
   "label_tr": "Kıztaşı",
@@ -119077,6 +121158,11 @@
   "name": "Kıztaş",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kladine|village|eyp": {
+  "name": "Kladine",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "klaranammahal|other": {
   "name": "Klara nâm mahal",
@@ -119620,6 +121706,15 @@
   "qid": "Q6090390",
   "rule": "istanbul_index_unique"
  },
+ "kocamustafapasa|landmark|eyp": {
+  "description": "neighborhood, mahalle",
+  "label_tr": "Koca Mustafapaşa",
+  "lat": 41.00069,
+  "lon": 28.93189,
+  "name": "Koca Mustafa Paşa",
+  "qid": "Q6090390",
+  "rule": "istanbul_index_unique"
+ },
  "kocamustafapasa|landmark|ist": {
   "description": "neighborhood, mahalle",
   "label_tr": "Koca Mustafapaşa",
@@ -119833,6 +121928,11 @@
  },
  "kockapisi|other": {
   "name": "Koçkapısı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "kocluk|other": {
+  "name": "Koçluk",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -120058,6 +122158,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "koleste|village|eyp": {
+  "name": "Koleşte",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kolfankurbunde|landmark|ada": {
   "name": "Kolfan? kurbünde",
   "qid": null,
@@ -120072,6 +122177,11 @@
   "name": "Kolina",
   "qid": null,
   "rule": "reviewed_no_reliable_match"
+ },
+ "koline|village|eyp": {
+  "name": "Koline",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "kolkine|village|eyp": {
   "name": "Kolkine?",
@@ -120185,6 +122295,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "koluncasuyu|landmark|eyp": {
+  "name": "Kolunca suyu",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kolyoz|village|eyp": {
   "name": "Kolyoz",
   "qid": null,
@@ -120255,6 +122370,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "komurler|other": {
+  "name": "Köm[ü]rler",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "komurlubelgrad|village|eyp": {
   "name": "Kömürlü Belgrad",
   "qid": null,
@@ -120295,6 +122415,12 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "konca|town|ist": {
+  "n_candidates": 3,
+  "name": "Konca",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "konica|kaza|mpm": {
   "n_candidates": 4,
   "name": "Koniça",
@@ -120313,6 +122439,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "konice|kaza|eyp": {
+  "n_candidates": 9,
+  "name": "Koniçe",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "konice|kaza|ist": {
   "n_candidates": 9,
   "name": "Koniçe",
@@ -120327,6 +122459,16 @@
  },
  "konice|other": {
   "name": "Koniçe",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "konice|village|eyp": {
+  "name": "Koniçe",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "konpolidpanayiri|market|eyp": {
+  "name": "Konpolid Panayırı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -120819,6 +122961,15 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "korfez|region": {
+  "description": "district and town of the Kocaeli Province in Turkey Kocaeli'nin ilçesi",
+  "label_tr": "Körfez",
+  "lat": 40.76076,
+  "lon": 29.78394,
+  "name": "Körfez",
+  "qid": "Q27161",
+  "rule": "unique_or_dominant_match"
+ },
  "korfosmuharebesi|other": {
   "name": "Ko[r]f[os] muhârebesi",
   "qid": null,
@@ -120836,6 +122987,11 @@
  },
  "korisegi|village|eyp": {
   "name": "Korişegi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "koris|village|eyp": {
+  "name": "Koriş",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -120965,6 +123121,11 @@
  },
  "korukcubasi|mahalle|blt": {
   "name": "Körükçübaşı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "koruklu|village|eyp": {
+  "name": "Koruklu",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -122309,6 +124470,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kostemir|other": {
+  "name": "Köstemir",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kostemir|village|eyp": {
   "name": "Köstemir",
   "qid": null,
@@ -122385,6 +124551,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "kostenec|village|eyp": {
+  "name": "Kosteneç",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kostere|nahiye|bab": {
   "name": "Kostere",
   "qid": null,
@@ -122394,6 +124565,12 @@
   "name": "Kosti Bostanı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kostorova|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Kostorova",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "kostortos|village|usk": {
   "name": "Kostortos",
@@ -122436,6 +124613,11 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "kovacidede|mahalle|blt": {
+  "name": "Kovacı Dede",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "kovacidede|mahalle|eyp": {
   "name": "Kovacı Dede",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -122562,6 +124744,11 @@
  },
  "koyungecesi|other": {
   "name": "koyun geçesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "koyunkalemi|other": {
+  "name": "Koyun Kalemi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -123298,6 +125485,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kucukgoksukasrihumayun|building|ist": {
+  "name": "Küçük Göksu Kasr-ı hümâyûn",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kucukgor|village|eyp": {
   "name": "Küçükgor",
   "qid": null,
@@ -123427,6 +125619,12 @@
   "name": "Küçük Hâslar",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kucukhaslar|region": {
+  "n_candidates": 0,
+  "name": "Küçük Hâslar",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "kucukiskele|other": {
   "name": "Küçük iskele",
@@ -123583,6 +125781,11 @@
   "name": "Küçükköy nâm karye sâkinlerinden",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "kucukkoysahrasi|landmark|ist": {
+  "name": "Küçükköy Sahrâsı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "kucukkoy|other": {
   "name": "Küçükköy",
@@ -123960,6 +126163,11 @@
  },
  "kucukpazar|market|evk": {
   "name": "Küçük Pazar",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "kucukpazar|market|eyp": {
+  "name": "Küçükpazar",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -124850,6 +127058,15 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kuloglu|mahalle|eyp": {
+  "description": "mahalle",
+  "label_tr": "Kuloğlu",
+  "lat": 41.03307,
+  "lon": 28.97991,
+  "name": "Kuloğlu",
+  "qid": "Q6070880",
+  "rule": "istanbul_index_unique"
+ },
  "kuloglu|mahalle|glt": {
   "description": "mahalle",
   "label_tr": "Kuloğlu",
@@ -125316,6 +127533,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "kumkapi|town|ist": {
+  "n_candidates": 12,
+  "name": "Kumkapı",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "kumkoyu|village|usk": {
   "name": "Kumköyü",
   "qid": null,
@@ -125375,6 +127598,11 @@
  },
  "kumlukoyunde|village|usk": {
   "name": "Kumlu? köyünde",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "kumlu|mahalle|eyp": {
+  "name": "Kumlu",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -125769,6 +127997,16 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kurdlar|village|eyp": {
+  "name": "Kurdlar",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "kurdlerhani|building|ist": {
+  "name": "Kürdler Hanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "kurdnamkaryeden|village|ist": {
   "name": "Kurd nâm karyeden",
   "qid": null,
@@ -125867,6 +128105,15 @@
   "lat": 41.80556,
   "lon": 33.71056,
   "name": "Küre-i nuhâs",
+  "qid": "Q2045860",
+  "rule": "unique_match_outside_istanbul"
+ },
+ "kureinuhas|town|eyp": {
+  "description": "district and town in Kastamonu Province, Turkey Kastamonu iline bağlı bir ilçe",
+  "label_tr": "Küre",
+  "lat": 41.80556,
+  "lon": 33.71056,
+  "name": "Küre-i Nühâs",
   "qid": "Q2045860",
   "rule": "unique_match_outside_istanbul"
  },
@@ -127622,6 +129869,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "kuyumcu|mahalle|eyp": {
+  "name": "Kuyumcu",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kuyumcu|village|rsm": {
   "name": "Kuyumcu",
   "qid": null,
@@ -127795,6 +130047,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kuzman|village|eyp": {
+  "name": "Kuzman",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "kuzuburnuderesi|waterway|ana": {
   "name": "Kuzuburnu Deresi",
   "qid": null,
@@ -127835,6 +130092,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "ladicin|landmark|eyp": {
+  "name": "Ladıçin?",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "ladik|kaza|ana": {
   "n_candidates": 8,
   "name": "Ladik",
@@ -127869,6 +130131,11 @@
  },
  "lahnenamkaryede|village|eyp": {
   "name": "Lahne nâm karyede",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "lahne|village|eyp": {
+  "name": "Lahne",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -127937,6 +130204,11 @@
   "name": "Lala Hayreddîn Bey",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "lalahayreddinmescidiserifi|building|eyp": {
+  "name": "Lala Hayreddin mescid-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "lalahayreddin|mahalle|ist": {
   "name": "Lala Hayreddîn",
@@ -129079,6 +131351,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "levendciftligi|landmark|ist": {
+  "name": "Levend Çiftliği",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "levendciftligi|region": {
   "n_candidates": 0,
   "name": "Levend Çiftliği",
@@ -129260,6 +131537,12 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "lipova|region": {
+  "n_candidates": 13,
+  "name": "Lipova",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "litroskaryesinden|village|eyp": {
   "name": "Litros karyesinden",
   "qid": null,
@@ -129381,6 +131664,12 @@
  "livaiavlonyada|sancak": {
   "n_candidates": 0,
   "name": "livâ-i Avlonya’da",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "livaiavlonya|region": {
+  "n_candidates": 0,
+  "name": "Livâ-i Avlonya",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
@@ -129635,6 +131924,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "livaiohri|region": {
+  "n_candidates": 0,
+  "name": "Livâ-i Ohri",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "livaisalina|sancak": {
   "n_candidates": 0,
   "name": "Livâ-i Salina",
@@ -129671,11 +131966,22 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "livaiyanya|region": {
+  "n_candidates": 0,
+  "name": "Livâ-i Yanya",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "livam|region": {
   "n_candidates": 2,
   "name": "livâm",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "livanat|village|eyp": {
+  "name": "Livanat",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "livanda|sancak": {
   "n_candidates": 1,
@@ -129694,6 +132000,11 @@
   "name": "Livane",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "livanice|village|eyp": {
+  "name": "Livaniçe",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "livayiamasya|sancak": {
   "n_candidates": 0,
@@ -129885,6 +132196,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "loncayeri|other": {
+  "name": "Loncayeri",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "lonca|building|ist": {
   "name": "Lonca",
   "qid": null,
@@ -129962,6 +132278,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "lonkoz|village|eyp": {
+  "name": "Lonkoz",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "lora|village|ist": {
   "name": "Lora",
   "qid": null,
@@ -129976,6 +132297,11 @@
   "name": "Lospi nâm karyeden",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "loviste|other": {
+  "name": "Lovişte",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "lubcikakaryesinden|village|blt": {
   "name": "Lubcika karyesinden",
@@ -129997,6 +132323,11 @@
   "name": "Lüleci sokağı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "lunes|village|eyp": {
+  "name": "Lünes",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "lurbantabiim|village|usk": {
   "name": "Lurban tâbi’-i m",
@@ -130196,6 +132527,11 @@
   "name": "Macahil",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "macakor|village|eyp": {
+  "name": "Maçakor",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "macaresnamkaryenin|village|eyp": {
   "name": "Maçares nâm karyenin",
@@ -130633,6 +132969,11 @@
   "name": "Mağaraz nâm ada",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "maglaharso|village|eyp": {
+  "name": "Maglaharso",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "maglovakemeri|landmark|eyp": {
   "description": "aqueduct, archway",
@@ -131429,6 +133770,11 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "mahalleikarabas|mahalle|evm": {
+  "name": "mahalle-i Karabaş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "mahalleikarabas|mahalle|ist": {
   "name": "mahalle-i Karabaş",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -135782,6 +138128,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "mahmudpasa|landmark|eyp": {
+  "name": "Mahmud Paşa",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "mahmudpasa|landmark|ist": {
   "name": "Mahmudpaşa",
   "qid": null,
@@ -136173,6 +138524,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "mahzende|building|eyp": {
+  "name": "mahzende",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "mahzene|building|eyp": {
   "name": "mahzene",
   "qid": null,
@@ -136463,6 +138819,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "makragoralisuyu|landmark|eyp": {
+  "name": "Makragoralı Suyu",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "makrahorakaryesinde|village|ist": {
   "name": "Makrahora karyesinde",
   "qid": null,
@@ -136736,6 +139097,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "malatya|village|eyp": {
+  "name": "Malatya",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "maldepecibali|landmark|ada": {
   "name": "Maldepe cibâli",
   "qid": null,
@@ -136813,6 +139179,11 @@
   "name": "Maldepe",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "maldivanesiodalari|building|eyp": {
+  "name": "Mal Dîvânesi odaları",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "maliyedairesi|other": {
   "name": "Mâliye Dâiresi",
@@ -137246,6 +139617,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "manastironu|other": {
+  "name": "Manastırönü",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "manastirsancaginda|sancak": {
   "n_candidates": 0,
   "name": "Manastır sancağında",
@@ -137548,6 +139924,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "manisalicelebibostani|landmark|eyp": {
+  "name": "Manisalı Çelebi bostanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "manisalicelebimahallesinde|mahalle|ksm": {
   "name": "Manisalı Çelebi mahâllesinde",
   "qid": null,
@@ -137642,6 +140023,12 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "manisa|kaza|eyp": {
+  "n_candidates": 8,
+  "name": "Manisa",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "manisa|kaza|mpm": {
   "n_candidates": 8,
   "name": "Manisa",
@@ -137661,6 +140048,12 @@
   "rule": "ambiguous"
  },
  "manisa|town|evk": {
+  "n_candidates": 8,
+  "name": "Manisa",
+  "qid": null,
+  "rule": "ambiguous"
+ },
+ "manisa|town|eyp": {
   "n_candidates": 8,
   "name": "Manisa",
   "qid": null,
@@ -137916,6 +140309,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "maras|village|eyp": {
+  "name": "Maraş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "mardinbirecik|town|usk": {
   "n_candidates": 0,
   "name": "Mardin Birecik",
@@ -138141,6 +140539,11 @@
   "name": "Maroniye şabhânesinde",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "maro|village|eyp": {
+  "name": "Maro",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "marpuccularbasi|region": {
   "n_candidates": 0,
@@ -138511,6 +140914,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "mavrova|village|eyp": {
+  "name": "Mavrova",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "mavroz|village|rsm": {
   "name": "Mavroz",
   "qid": null,
@@ -138530,6 +140938,11 @@
   "name": "Maydos karyesi bağları",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "maydos|village|eyp": {
+  "name": "Maydos",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "maydos|village|mpm": {
   "name": "Maydos",
@@ -138576,6 +140989,12 @@
   "rule": "no_exact_settlement_match"
  },
  "mazarak|kaza|bsk": {
+  "n_candidates": 8,
+  "name": "Mazarak",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "mazarak|kaza|eyp": {
   "n_candidates": 8,
   "name": "Mazarak",
   "qid": null,
@@ -139871,8 +142290,23 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "mehmedbeyesselami|mahalle|eyp": {
+  "name": "Mehmed Bey es-Selâmi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "mehmedbeymedresesi|building|bab": {
   "name": "Mehmed Bey Medresesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "mehmedbeymescidiserifi|building|eyp": {
+  "name": "Mehmed Bey mescid-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "mehmedbeymescidi|building|eyp": {
+  "name": "Mehmed Bey mescidi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -139948,6 +142382,11 @@
  },
  "mehmednamserbanhani|building|usk": {
   "name": "Mehmed nâm serbân hanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "mehmedpasabahcesi|landmark|eyp": {
+  "name": "Mehmed Paşa bahçesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -140621,6 +143060,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "memalikiefrenciyye|region": {
+  "n_candidates": 0,
+  "name": "memâlik-i Efrenciyye",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "memalikiislamiyede|region": {
   "n_candidates": 0,
   "name": "Memâlik-i İslâmiye’de",
@@ -140804,6 +143249,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "memlehaiahyolu|other": {
+  "name": "Memleha-i Ahyolu",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "memlehaimezbure|other": {
   "name": "memleha-i mezbûre",
   "qid": null,
@@ -140918,6 +143368,11 @@
  },
  "meneksenamkaryede|village|eyp": {
   "name": "Menekşe nâm karyede",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "menekse|village|eyp": {
+  "name": "Menekşe",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -144039,6 +146494,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "merilyasmanastiri|building|ist": {
+  "name": "Mer İlyas Manastırı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "merirsahnamkaryede|village|bab": {
   "name": "Merirşah? nâm karyede",
   "qid": null,
@@ -144893,6 +147353,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "mersavamanastiri|building|ist": {
+  "name": "Mer Sava Manastırı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "mersend|village|ahi": {
   "name": "Mersend",
   "qid": null,
@@ -144921,6 +147386,16 @@
  },
  "mersumsultanmustafahanhazretlericamiiserifinde|building|ist": {
   "name": "mersûm Sultân Mustafa Hân Hazretleri Câmi’-i Şerîfi’nde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "mertek|other": {
+  "name": "Mertek",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "meryakubmanastiri|building|ist": {
+  "name": "Mer Yakūb Manastırı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -144962,6 +147437,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "meryuhannakenisesi|building|ist": {
+  "name": "Mer Yuhannâ Kenîsesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "merzifonabad|kaza|ana": {
   "n_candidates": 0,
   "name": "Merzifonâbâd",
@@ -145001,6 +147481,15 @@
   "rule": "unique_match_outside_istanbul"
  },
  "merzifon|town|bab": {
+  "description": "town of Amasya, Turkey",
+  "label_tr": "Merzifon",
+  "lat": 40.87167,
+  "lon": 35.46444,
+  "name": "Merzifon",
+  "qid": "Q958135",
+  "rule": "unique_match_outside_istanbul"
+ },
+ "merzifon|town|eyp": {
   "description": "town of Amasya, Turkey",
   "label_tr": "Merzifon",
   "lat": 40.87167,
@@ -145766,10 +148255,20 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "metrepolid|mahalle|eyp": {
+  "name": "Metrepolid",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "metropolidonunde|other": {
   "name": "[metro] polid önünde",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "metropolid|mahalle|eyp": {
+  "name": "Metropolid",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "mevaziiadidede|other": {
   "name": "mevâzi’-i adîdede",
@@ -146231,6 +148730,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "meydankapisi|landmark|eyp": {
+  "name": "Meydankapısı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "meydankolundan|other": {
   "name": "Meydan kolundan",
   "qid": null,
@@ -146265,6 +148769,11 @@
   "name": "Meydan",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "meydan|market|eyp": {
+  "name": "Meydan",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "meydan|other": {
   "name": "meydan",
@@ -151301,6 +153810,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "midye|town|ist": {
+  "n_candidates": 4,
+  "name": "Midye",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "migalkaramalkara|other": {
   "name": "Mıgalkara/Malkara",
   "qid": null,
@@ -151563,6 +154078,11 @@
   "name": "Mihanya",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "mihayilkoprusu|landmark|eyp": {
+  "name": "Mihayil köprüsü",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "mihli|village|usk": {
   "name": "Mıhlı",
@@ -152442,6 +154962,16 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "mirgune|village|ist": {
+  "name": "Mîrgûne",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "mirgungumrugu|building|ist": {
+  "name": "Mîrgûn Gümrüğü",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "mirgunoglu|mahalle|ist": {
   "name": "Mîrgûnoğlu",
   "qid": null,
@@ -152607,6 +155137,11 @@
   "name": "mîrî servilik",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "miris|village|eyp": {
+  "name": "Miriş",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "miritamgahanede|building|bab": {
   "name": "mîrî tamgahânede",
@@ -153007,6 +155542,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "mismari|mahalle|eyp": {
+  "name": "Mismârî",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "mismari|mahalle|rsm": {
   "name": "Mismârî",
   "qid": null,
@@ -153245,6 +155785,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "mizrak|village|eyp": {
+  "name": "Mızrak",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "mmezbur|mahalle|usk": {
   "name": "m. [mezbûr]",
   "qid": null,
@@ -153380,6 +155925,11 @@
  },
  "mollaahi|mahalle|bab": {
   "name": "Molla Ahî",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "mollaahi|mahalle|eyp": {
+  "name": "Molla Ahi",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -153850,6 +156400,15 @@
   "rule": "istanbul_index_unique"
  },
  "mollahusrev|mahalle|evk": {
+  "description": "neighborhood, mahalle",
+  "label_tr": "Molla Hüsrev",
+  "lat": 41.01676,
+  "lon": 28.9588,
+  "name": "Molla Hüsrev",
+  "qid": "Q6069363",
+  "rule": "istanbul_index_unique"
+ },
+ "mollahusrev|mahalle|eyp": {
   "description": "neighborhood, mahalle",
   "label_tr": "Molla Hüsrev",
   "lat": 41.01676,
@@ -154564,6 +157123,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "muderriskoyu|village|eyp": {
+  "name": "Müderrisköyü",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "muderriskoyu|village|rsm": {
   "name": "Müderris Köyü",
   "qid": null,
@@ -154889,6 +157453,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "muftukiziodalari|building|eyp": {
+  "name": "Müftükızı Odaları",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "muglanamkasaba|town|usk": {
   "n_candidates": 0,
   "name": "Muğla nâm kasaba",
@@ -154909,6 +157478,11 @@
  },
  "mugnihamamikurbundakikilisemescidinde|building|rsm": {
   "name": "Muğni hamamı kurbundaki Kilise mescidinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "mugtesel|landmark|ist": {
+  "name": "Muğtesel",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -155283,6 +157857,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "mulkekmekcifirini|building|eyp": {
+  "name": "mülk ekmekçi fırını",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "mulkevimin|building|has": {
   "name": "mülk evimin",
   "qid": null,
@@ -155355,6 +157934,11 @@
  },
  "mumhanede|building|ist": {
   "name": "mumhânede",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "mumhaneicedid|building|ist": {
+  "name": "Mumhâne-i cedîd",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -155868,6 +158452,11 @@
   "name": "Murad Paşa mahâllesi",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "muradpasayiatikcamiiserif|building|eyp": {
+  "name": "Murad Paşa-yı Atîk câmi’-i şerîf",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "muradpasayiatik|mahalle|bab": {
   "name": "Murad Paşa-yı atîk",
@@ -156952,6 +159541,15 @@
   "qid": "Q230104",
   "rule": "unique_or_dominant_match"
  },
+ "nahcivan|town|eyp": {
+  "description": "capital of the Nakhchivan Autonomous Republic of Azerbaijan Nahçıvan Özerk Cumhuriyetinin başkenti",
+  "label_tr": "Nahçıvan",
+  "lat": 39.20889,
+  "lon": 45.41222,
+  "name": "Nahçıvan",
+  "qid": "Q230104",
+  "rule": "unique_match_outside_istanbul"
+ },
  "nahilbendde|other": {
   "name": "Nahılbend’de",
   "qid": null,
@@ -157148,6 +159746,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "nakirla|mahalle|eyp": {
+  "name": "Nakırla",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "nakkasalimahallesinden|mahalle|usk": {
   "name": "Nakkaş Ali mahallesinden",
   "qid": null,
@@ -157172,6 +159775,11 @@
   "name": "Nakkāşköy demekle ma’rûf karye",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "nakkaspasabostani|other": {
+  "name": "Nakkāş Paşa bostanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "nakkaspasahamami|building|bab": {
   "name": "Nakkāş Paşa Hamamı",
@@ -157228,11 +159836,22 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "naksa|region": {
+  "n_candidates": 8,
+  "name": "Nakşa",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "naksa|town|glt": {
   "n_candidates": 8,
   "name": "Nakşa",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "naksibendizaviyesi|building|ist": {
+  "name": "Nakşibendî Zâviyesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "nalbandcukurunamarsaihaliye|landmark|rsm": {
   "name": "Na’lband Çukuru nâm arsa-i hâliye",
@@ -157681,6 +160300,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "nazyurur|mahalle|eyp": {
+  "name": "Nazyürür",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "nebeknammevzide|other": {
   "name": "Nebek nâm mevzi’de",
   "qid": null,
@@ -157887,6 +160511,12 @@
   "name": "? Nehri",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "nemcediyari|region": {
+  "n_candidates": 0,
+  "name": "Nemçe diyârı",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "nemcekeferesimarekesi|other": {
   "name": "Nemçe keferesi ma’rekesi",
@@ -159075,6 +161705,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "nisancicafercelebi|mahalle|eyp": {
+  "name": "Nişancı Cafer Çelebi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "nisancicafercelebi|mahalle|has": {
   "name": "Nişâncı Cafer Çelebi",
   "qid": null,
@@ -159174,6 +161809,11 @@
   "name": "Nişancı kurbünde",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "nisancilar|mahalle|ist": {
+  "name": "Nişâncılar",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "nisancilar|other": {
   "name": "Nişancılar",
@@ -159630,6 +162270,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "nostimo|village|eyp": {
+  "name": "Nostimo",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "novaberdekazasinda|kaza|rsm": {
   "n_candidates": 0,
   "name": "Novaberde kazâsında",
@@ -159684,6 +162329,11 @@
  },
  "nuhbey|village|ist": {
   "name": "Nuhbey",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "nuhurkostanikolakostrova|village|eyp": {
+  "name": "Nuhur [Kosta-Nikola] Kostrova",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -160271,6 +162921,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "odunkapisi|landmark|eyp": {
+  "name": "Odunkapısı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "odunkapisi|landmark|ist": {
   "name": "Odun Kapısı",
   "qid": null,
@@ -160615,6 +163270,11 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "okcumusa|mahalle|bab": {
+  "name": "Okçu Musa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "okcumusa|mahalle|eyp": {
   "name": "Okçu Musa",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -161099,6 +163759,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "onikidivan|town|eyp": {
+  "n_candidates": 0,
+  "name": "On iki Dîvân",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "onparesunazirikaryeleri|village|eyp": {
   "name": "on pâre su nâzırı karyeleri",
   "qid": null,
@@ -161158,6 +163824,15 @@
   "rule": "no_exact_settlement_match"
  },
  "opar|kaza|bab": {
+  "description": "village of Korce in Albania",
+  "label_tr": "Opar",
+  "lat": 40.62083,
+  "lon": 20.435,
+  "name": "Opar",
+  "qid": "Q7095593",
+  "rule": "unique_match_outside_istanbul"
+ },
+ "opar|kaza|eyp": {
   "description": "village of Korce in Albania",
   "label_tr": "Opar",
   "lat": 40.62083,
@@ -161816,6 +164491,15 @@
   "rule": "historic_town:istanbul_index_unique"
  },
  "ortakoy|village|evk": {
+  "description": "mahalle",
+  "label_tr": "Ortaköy",
+  "lat": 41.05463,
+  "lon": 29.02819,
+  "name": "Ortaköy",
+  "qid": "Q2249546",
+  "rule": "historic_town:istanbul_index_unique"
+ },
+ "ortakoy|village|eyp": {
   "description": "mahalle",
   "label_tr": "Ortaköy",
   "lat": 41.05463,
@@ -162599,6 +165283,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "ovakesimi|village|eyp": {
+  "name": "Ovakesimi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "ovalik|village|ist": {
   "name": "Ovalık",
   "qid": null,
@@ -162722,6 +165411,11 @@
  },
  "pacacidukkani|building|eyp": {
   "name": "paçacı dükkânı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "pacacisokagi|landmark|ist": {
+  "name": "Paçacı Sokağı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -162870,6 +165564,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "panayir|other": {
+  "name": "Panayır",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "panayottodoroundukkaninda|building|ist": {
   "name": "Panayot [Todoro]’un dükkânında",
   "qid": null,
@@ -162932,6 +165631,11 @@
  },
  "papafarna|mahalle|eyp": {
   "name": "Papafarna",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "papaiskerlet|mahalle|eyp": {
+  "name": "Papa İskerlet",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -163163,6 +165867,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "papayanaki|mahalle|eyp": {
+  "name": "Papa Yanaki",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "papazadniyos|mahalle|eyp": {
   "name": "Papaz Adniyos?",
   "qid": null,
@@ -163252,6 +165961,11 @@
   "name": "Para Cezîresi",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "parahak|village|eyp": {
+  "name": "Parahak",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "parakalamanahiyesinde|nahiye|rsm": {
   "n_candidates": 0,
@@ -163461,6 +166175,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "pasabahcesi|landmark|ist": {
+  "name": "Paşabahçesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "pasabahcesi|other": {
   "name": "Paşabahçesi",
   "qid": null,
@@ -163651,6 +166370,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "pasatarlasi|landmark|eyp": {
+  "name": "Paşa tarlası",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "pasayiatik|mahalle|glt": {
   "name": "Paşa-yı Atîk",
   "qid": null,
@@ -163754,6 +166478,11 @@
   "name": "Paşmakçızâde Efendi bahçesi",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "pasnik|village|eyp": {
+  "name": "Pasnik?",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "pastirmacihaninda|building|mpm": {
   "name": "Pastırmacı Hanı’nda",
@@ -163928,6 +166657,12 @@
   "name": "pazarcı dükkânı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "pazarciga|town|ist": {
+  "n_candidates": 0,
+  "name": "Pazarcığa",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "pazarcikkadiliginda|kaza|usk": {
   "n_candidates": 0,
@@ -164183,6 +166918,11 @@
   "name": "Peleştina",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "pelidalani|village|eyp": {
+  "name": "Pelidalanı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "pelidbuku|landmark|bab": {
   "name": "Pelidbükü",
@@ -164462,6 +167202,11 @@
   "rule": "generic_type_not_searched"
  },
  "perastos|village|ahi": {
+  "name": "Perastos",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "perastos|village|eyp": {
   "name": "Perastos",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -164771,6 +167516,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "pestemalcioglucesmesi|landmark|ist": {
+  "name": "Peştemalcioğlu Çeşmesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "peste|city": {
   "description": "eastern part of Budapest, Hungary, former independent city (–1873)",
   "label_tr": "Peşte",
@@ -165047,6 +167797,12 @@
   "rule": "generic_type_not_searched"
  },
  "pinarhisar|kaza|bab": {
+  "n_candidates": 9,
+  "name": "Pınarhisar",
+  "qid": null,
+  "rule": "ambiguous"
+ },
+ "pinarhisar|kaza|eyp": {
   "n_candidates": 9,
   "name": "Pınarhisar",
   "qid": null,
@@ -165332,6 +168088,11 @@
   "name": "Pirinçci",
   "qid": null,
   "rule": "only_far_from_court"
+ },
+ "pirincci|mahalle|eyp": {
+  "name": "Pirinççi",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
  },
  "pirincci|mahalle|ist": {
   "name": "Pirinççi",
@@ -165647,6 +168408,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "piromer|mahalle|eyp": {
+  "name": "Pîr Ömer",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "pirot|kaza|ist": {
   "description": "city in Serbia Sırbistan'da kent",
   "label_tr": "Şehirköy",
@@ -165683,6 +168449,11 @@
  },
  "pise|village|bab": {
   "name": "Pişe",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "piskopiye|village|eyp": {
+  "name": "Piskopiye",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -165907,10 +168678,20 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "podime|village|ist": {
+  "name": "Podime",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "podin|other": {
   "name": "Podin?",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "podokar|village|eyp": {
+  "name": "Podokar",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "podravicenammevzi|other": {
   "name": "Podraviçe nâm mevzi’",
@@ -166382,6 +169163,12 @@
   "rule": "no_exact_settlement_match"
  },
  "premedi|kaza|usk": {
+  "n_candidates": 1,
+  "name": "Premedi",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "premedi|town|eyp": {
   "n_candidates": 1,
   "name": "Premedi",
   "qid": null,
@@ -167175,6 +169962,15 @@
   "qid": "Q243699",
   "rule": "unique_match_outside_istanbul"
  },
+ "resid|town|ist": {
+  "description": "city in Egypt",
+  "label_tr": "Reşid",
+  "lat": 31.40139,
+  "lon": 30.41944,
+  "name": "Reşid",
+  "qid": "Q243699",
+  "rule": "unique_match_outside_istanbul"
+ },
  "resisehir|other": {
   "name": "re’s-i şehir",
   "qid": null,
@@ -167633,6 +170429,11 @@
  },
  "romani|village|ist": {
   "name": "Romani",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "rosa|mahalle|eyp": {
+  "name": "Rosa",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -168336,6 +171137,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "rumiyanmezarliginin|landmark|eyp": {
+  "name": "Rûmiyân mezarlığının",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "rumiyyulasl|region": {
   "n_candidates": 0,
   "name": "Rûmiyyü’l-asl",
@@ -168510,6 +171316,12 @@
   "rule": "ambiguous"
  },
  "ruscuk|town|evk": {
+  "n_candidates": 9,
+  "name": "Ruscuk",
+  "qid": null,
+  "rule": "ambiguous"
+ },
+ "ruscuk|town|eyp": {
   "n_candidates": 9,
   "name": "Ruscuk",
   "qid": null,
@@ -168985,6 +171797,11 @@
   "qid": "Q25212994",
   "rule": "istanbul_index_unique"
  },
+ "sadabad|landmark|ist": {
+  "name": "Sadabad",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sadabad|other": {
   "name": "Sâdabâd",
   "qid": null,
@@ -168992,6 +171809,11 @@
  },
  "sadabad|village|eyp": {
   "name": "Sâdabâd",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "sadadca|village|eyp": {
+  "name": "Sadadca",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -169023,6 +171845,11 @@
  },
  "sadeddinefendimescidiserifi|building|ist": {
   "name": "Sadeddin Efendi mescid-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sadeddinefendizaviyesi|building|eyp": {
+  "name": "Sadeddin Efendi zâviyesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -169068,6 +171895,11 @@
  },
  "sadirvanahirinda|other": {
   "name": "Şadırvan ahırında",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sadirvan|landmark|ist": {
+  "name": "Şadırvan",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -169701,6 +172533,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sahrayidavutpasa|landmark|ist": {
+  "name": "Sahrâ-yı Davutpaşa",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sahrayiedirne|other": {
   "name": "Sahrâ-yı Edirne",
   "qid": null,
@@ -170241,6 +173078,15 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "salacakiskelesi|landmark|eyp": {
+  "description": "pier",
+  "label_tr": "Salacak İskelesi",
+  "lat": 41.02033,
+  "lon": 29.00798,
+  "name": "Salacak iskelesi",
+  "qid": "Q133467996",
+  "rule": "istanbul_index_unique"
+ },
  "salacakiskelesi|other": {
   "name": "Salacak iskelesi",
   "qid": null,
@@ -170452,6 +173298,11 @@
   "name": "Salih Paşa Câmi’i",
   "qid": "Q126472813",
   "rule": "istanbul_index_unique"
+ },
+ "salihpasaciftligi|landmark|eyp": {
+  "name": "Sâlih Paşa çiftliği",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "salihpasamahallesi|mahalle|ksm": {
   "name": "Salih Paşa mahâllesi",
@@ -170686,6 +173537,11 @@
   "rule": "reviewed_no_reliable_match"
  },
  "samako|kaza|blt": {
+  "name": "Samako",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
+ },
+ "samako|kaza|eyp": {
   "name": "Samako",
   "qid": null,
   "rule": "reviewed_no_reliable_match"
@@ -171136,6 +173992,15 @@
   "rule": "generic_type_not_searched"
  },
  "samatya|landmark|bab": {
+  "description": "human settlement",
+  "label_tr": "Samatya",
+  "lat": 41.0,
+  "lon": 28.93333,
+  "name": "Samatya",
+  "qid": "Q3946429",
+  "rule": "istanbul_index_unique"
+ },
+ "samatya|landmark|eyp": {
   "description": "human settlement",
   "label_tr": "Samatya",
   "lat": 41.0,
@@ -171747,6 +174612,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sancakdar|mahalle|eyp": {
+  "name": "Sancakdâr",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "sancakdar|mahalle|ist": {
   "name": "Sancakdâr",
   "qid": null,
@@ -171776,6 +174646,15 @@
   "name": "Sanciran",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "sandalbedesteni|market|ist": {
+  "description": "Bedesten",
+  "label_tr": "Sandal Bedesteni",
+  "lat": 41.01038,
+  "lon": 28.96959,
+  "name": "Sandal Bedesteni",
+  "qid": "Q110762885",
+  "rule": "istanbul_index_unique"
  },
  "sandalbezistani|market|bab": {
   "name": "Sandal Bezistânı",
@@ -172113,6 +174992,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sarachanebasi|landmark|eyp": {
+  "name": "Saraçhâne başı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sarachanebasi|landmark|ist": {
   "name": "Saraçhânebaşı",
   "qid": null,
@@ -172253,6 +175137,15 @@
   "rule": "istanbul_index_unique"
  },
  "sarachane|landmark|evk": {
+  "description": "neighborhood, human settlement",
+  "label_tr": "Saraçhane",
+  "lat": 41.01417,
+  "lon": 28.95472,
+  "name": "Saraçhâne",
+  "qid": "Q3473507",
+  "rule": "istanbul_index_unique"
+ },
+ "sarachane|landmark|eyp": {
   "description": "neighborhood, human settlement",
   "label_tr": "Saraçhane",
   "lat": 41.01417,
@@ -172528,6 +175421,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sarayiamire|building|eyp": {
+  "name": "Saray-ı âmire",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sarayiamire|building|glt": {
   "name": "Saray-ı âmire",
   "qid": null,
@@ -172676,6 +175574,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sarayiatik|building|eyp": {
+  "name": "Saray-ı atîk",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sarayiatik|building|glt": {
   "name": "Saray-ı Atîk",
   "qid": null,
@@ -172743,6 +175646,11 @@
  },
  "sarayicedidiamirede|building|bab": {
   "name": "saray-ı cedîd-i âmirede",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sarayicedidiamiremde|building|ist": {
+  "name": "Saray-ı Cedîd-i âmiremde",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -172871,6 +175779,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sarayihassa|building|eyp": {
+  "name": "Saray-ı hâssa",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sarayihazretisadriazamidearzodasinda|building|rsm": {
   "name": "Saray-ı hazret-i Sadrı’azamîde Arz Odası’nda",
   "qid": null,
@@ -172898,6 +175811,11 @@
  },
  "sarayihumayundadivanodasinda|building|ist": {
   "name": "Saray-ı hümâyûnda Dîvân odasında",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sarayihumayundan|building|ist": {
+  "name": "Saray-ı hümâyûndan",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -172950,6 +175868,11 @@
  },
  "sarayiibrahimpasavakfi|building|ksm": {
   "name": "Saray-ı İbrahim Paşa Vakfı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sarayiisveelciiisvec|building|ist": {
+  "name": "Saray-ı <<İsve>> Elçi-i İsveç",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -174695,6 +177618,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sebinkarahisari|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Şebinkarahisarı",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "sebinkarahisari|kaza|usk": {
   "n_candidates": 0,
   "name": "Şebinkarahisarı",
@@ -174791,6 +177720,11 @@
   "rule": "generic_type_not_searched"
  },
  "sebzehane|landmark|ist": {
+  "name": "Sebzehâne",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sebzehane|market|ist": {
   "name": "Sebzehâne",
   "qid": null,
   "rule": "generic_type_not_searched"
@@ -174989,6 +177923,11 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "seferikoz|mahalle|evk": {
+  "name": "Seferikoz",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "seferikoz|mahalle|eyp": {
   "name": "Seferikoz",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -175209,6 +178148,12 @@
   "qid": "Q309343",
   "rule": "unique_match_outside_istanbul"
  },
+ "sehirtopragi|region": {
+  "n_candidates": 0,
+  "name": "Şehirtoprağı",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "sehirzol|town|usk": {
   "n_candidates": 0,
   "name": "Şehir Zol",
@@ -175250,6 +178195,11 @@
  },
  "sehremaneti|other": {
   "name": "Şehremâneti",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sehreminianbari|building|ist": {
+  "name": "Şehremîni anbârı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -175373,6 +178323,15 @@
   "rule": "istanbul_index_unique"
  },
  "sehremini|landmark|dpm": {
+  "description": "neighborhood, mahalle",
+  "label_tr": "Şehremini",
+  "lat": 41.0127,
+  "lon": 28.9307,
+  "name": "Şehremîni",
+  "qid": "Q6086735",
+  "rule": "istanbul_index_unique"
+ },
+ "sehremini|landmark|eyp": {
   "description": "neighborhood, mahalle",
   "label_tr": "Şehremini",
   "lat": 41.0127,
@@ -175588,6 +178547,16 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "sehyun|mahalle|ist": {
+  "name": "Sehyûn",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "sehzadebasiarastasi|market|ist": {
+  "name": "Şehzâdebaşı Arastası",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sehzadebasicivarinda|landmark|ist": {
   "name": "Şehzadebaşı civârında",
   "qid": null,
@@ -175754,6 +178723,15 @@
   "qid": "Q644677",
   "rule": "istanbul_index_unique"
  },
+ "sehzadecamii|building|ist": {
+  "description": "congregational mosque, architectural landmark",
+  "label_tr": "Şehzade Camii",
+  "lat": 41.01379,
+  "lon": 28.95717,
+  "name": "Şehzâde Câmi’-i",
+  "qid": "Q644677",
+  "rule": "istanbul_index_unique"
+ },
  "sehzadecamii|building|rsm": {
   "description": "congregational mosque, architectural landmark",
   "label_tr": "Şehzade Camii",
@@ -175765,6 +178743,16 @@
  },
  "sehzadecami|building|rsm": {
   "name": "Şehzâde Câmi’",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sehzadeganmescidizaviyesi|building|eyp": {
+  "name": "Şehzâdegân Mescidi Zâviyesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sehzadeganzaviyesi|building|eyp": {
+  "name": "Şehzâdegân zâviyesi",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -176004,6 +178992,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "sekbandegirmeni|building|ist": {
+  "name": "Sekbân Değirmeni",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sekbanderesi|waterway|rsm": {
   "name": "Sekbân Deresi",
   "qid": null,
@@ -176011,6 +179004,11 @@
  },
  "sekbanfirininda|building|bab": {
   "name": "sekbân fırınında",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sekbanfirini|building|ist": {
+  "name": "Sekbân Fırını",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -176078,6 +179076,11 @@
  },
  "sekili|village|usk": {
   "name": "Sekili",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "sekirmad|village|eyp": {
+  "name": "Sekirmad",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -176206,6 +179209,11 @@
   "name": "Selâmi Mehmed Bey Mescid-i Şerîfi",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "selamimehmedbey|mahalle|eyp": {
+  "name": "Selâmi Mehmed Bey",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "selamimehmed|mahalle|eyp": {
   "name": "Selami Mehmed",
@@ -176526,6 +179534,12 @@
   "qid": "Q17151",
   "rule": "curated_alias:unique_or_dominant_match"
  },
+ "selase|region": {
+  "n_candidates": 1,
+  "name": "Selâse",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "selatiniizamcevamiiserif|building|ist": {
   "name": "selâtîn-i i’zâm cevâmi’-i şerîf",
   "qid": null,
@@ -176721,6 +179735,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "selimhatun|mahalle|eyp": {
+  "name": "Selim Hâtun",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "selimhatun|mahalle|glt": {
   "name": "Selim Hâtun",
   "qid": null,
@@ -176777,6 +179796,15 @@
   "qid": "Q12811767",
   "rule": "istanbul_index_unique"
  },
+ "selimiye|landmark|ist": {
+  "description": "mahalle",
+  "label_tr": "Selimiye",
+  "lat": 41.00386,
+  "lon": 29.01981,
+  "name": "Selimiye",
+  "qid": "Q12811767",
+  "rule": "istanbul_index_unique"
+ },
  "selimiye|mahalle|evk": {
   "description": "mahalle",
   "label_tr": "Selimiye",
@@ -176803,6 +179831,11 @@
   "name": "Selimiye",
   "qid": "Q12811767",
   "rule": "istanbul_index_unique"
+ },
+ "selkene|other": {
+  "name": "Selkene?",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "selkisaray|village|has": {
   "name": "Selkisaray",
@@ -176896,6 +179929,16 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "seluse|village|eyp": {
+  "name": "Seluşe",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "selves|other": {
+  "name": "Selves",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "selviliknammahall|other": {
   "name": "Selvilik nâm mahâll",
   "qid": null,
@@ -176988,6 +180031,11 @@
  },
  "semendre|other": {
   "name": "Semendre",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "semercilerhaninda|building|eyp": {
+  "name": "Semerciler hanında",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -177249,6 +180297,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sepko|village|eyp": {
+  "name": "Sepko?",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "seradere|village|bab": {
   "name": "Seradere",
   "qid": null,
@@ -177291,6 +180344,11 @@
  },
  "serbetcidukkani|building|rsm": {
   "name": "Şerbetçi dükkânı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "serbetcikarligi|landmark|eyp": {
+  "name": "Şerbetçi Karlığı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -178657,6 +181715,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "seyhsinan|village|eyp": {
+  "name": "Şeyh Sinan",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "seyhsuleymanefenditekyesi|building|bab": {
   "name": "Şeyh Süleyman Efendi Tekyesi",
   "qid": null,
@@ -178724,6 +181787,11 @@
  },
  "seyhvefa|landmark|bab": {
   "name": "Şeyh Vefa",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "seyhvefa|landmark|eyp": {
+  "name": "Şeyh Vefâ",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -179022,6 +182090,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sicilyaceziresi|region": {
+  "n_candidates": 0,
+  "name": "Sicilya Cezîresi",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "sicilyateyn|other": {
   "name": "Sicilyateyn",
   "qid": null,
@@ -179198,6 +182272,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "silahdarhani|building|ist": {
+  "name": "Silâhdâr Hanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "silahdarhani|building|rsm": {
   "name": "Silahdâr Hanı",
   "qid": null,
@@ -179229,6 +182308,11 @@
   "rule": "generic_type_not_searched"
  },
  "silahimehmedbey|mahalle|eyp": {
+  "name": "Silâhî Mehmed Bey",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "silahimehmedbey|mahalle|ist": {
   "name": "Silâhî Mehmed Bey",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -179501,6 +182585,24 @@
   "name": "Silioğlu? nâm karyede",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "silistire|kaza|eyp": {
+  "description": "city in Silistra municipality, Silistra oblast, Bulgaria Kuzeydoğu Bulgaristan'da şehir",
+  "label_tr": "Silistre",
+  "lat": 44.10924,
+  "lon": 27.26538,
+  "name": "Silistire",
+  "qid": "Q182428",
+  "rule": "unique_match_outside_istanbul"
+ },
+ "silistire|town|eyp": {
+  "description": "city in Silistra municipality, Silistra oblast, Bulgaria Kuzeydoğu Bulgaristan'da şehir",
+  "label_tr": "Silistre",
+  "lat": 44.10924,
+  "lon": 27.26538,
+  "name": "Silistire",
+  "qid": "Q182428",
+  "rule": "unique_match_outside_istanbul"
  },
  "silistrecemaati|other": {
   "name": "Silistre? cemâ’ati",
@@ -179883,6 +182985,12 @@
   "name": "Silivri nâhiyesine tâbi’ Kadı",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "silivrinahiyesine|region": {
+  "n_candidates": 0,
+  "name": "Silivri nâhiyesine",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "silivriperakendesivetevabiikuralari|other": {
   "name": "Silivri perâkendesi ve tevâbiʻi kurâları",
@@ -180927,6 +184035,12 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "sinop|town|eyp": {
+  "n_candidates": 9,
+  "name": "Sinop",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "sinop|town|glt": {
   "n_candidates": 9,
   "name": "Sinop",
@@ -181536,6 +184650,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "siroz|town|eyp": {
+  "n_candidates": 2,
+  "name": "Siroz",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "siroz|town|ist": {
   "n_candidates": 2,
   "name": "Siroz",
@@ -181591,6 +184711,11 @@
  },
  "sirthamami|landmark|bab": {
   "name": "Sırt hamamı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sirthammami|building|ist": {
+  "name": "Sırt Hammâmı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -181686,6 +184811,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sisecimehmedcelebi|mahalle|eyp": {
+  "name": "Şişeci Mehmed Çelebi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "sisehanefirininda|building|ist": {
   "name": "Şişehâne fırınında",
   "qid": null,
@@ -181693,6 +184823,11 @@
  },
  "sisehanefirini|building|ist": {
   "name": "Şişehâne Fırını",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sisehanenin|building|eyp": {
+  "name": "şişehânenin",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -182041,6 +185176,11 @@
   "rule": "ambiguous"
  },
  "sivrikoz|mahalle|bab": {
+  "name": "Sivrikoz",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "sivrikoz|mahalle|eyp": {
   "name": "Sivrikoz",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -182616,6 +185756,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "sogudbasi|other": {
+  "name": "Söğüdbaşı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sogudcukdemeklemaruf|other": {
   "name": "Söğüdcük demekle ma’rûf",
   "qid": null,
@@ -182745,6 +185890,11 @@
   "name": "Soğuksu nâm mevzi’",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "soguksu|other": {
+  "name": "Soğuksu",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
  },
  "soguksu|town|ist": {
   "n_candidates": 14,
@@ -183098,6 +186248,11 @@
   "name": "Sonusa",
   "qid": "Q4820174",
   "rule": "unique_match_outside_istanbul"
+ },
+ "sopotos|village|eyp": {
+  "name": "Sopotos",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "sopotoznamkaryeden|village|eyp": {
   "name": "Sopotoz nâm karyeden",
@@ -183564,6 +186719,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "suheylbey|mahalle|eyp": {
+  "name": "Süheyl Bey",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "suheylbey|mahalle|glt": {
   "name": "Süheyl Bey",
   "qid": null,
@@ -183632,6 +186792,12 @@
  "suhud|town|bab": {
   "n_candidates": 3,
   "name": "Şuhûd",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "suhud|town|eyp": {
+  "n_candidates": 3,
+  "name": "Şuhud",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
@@ -183713,6 +186879,11 @@
   "rule": "generic_type_not_searched"
  },
  "sukidiraz|market|evm": {
+  "name": "Sûk-ı Dırâz",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sukidiraz|market|ist": {
   "name": "Sûk-ı Dırâz",
   "qid": null,
   "rule": "generic_type_not_searched"
@@ -185198,6 +188369,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sultanbayezidhanaleyhirrahmetuvelgufranhazretlerinincamiiserifi|building|ist": {
+  "name": "Sultân Bâyezid Han –aleyhi’r-rahmetü ve’l-gufrân– hazretlerinin Câmi’-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sultanbayezidhanaleyhirrahmetuvelgufran|mahalle|glt": {
   "name": "Sultan Bayezid Han aleyhi’r-rahmetü ve’l-gufrân",
   "qid": null,
@@ -185668,6 +188844,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sultanbayezidiveli|building|ist": {
+  "name": "Sultân Bâyezid-i Velî",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sultanbayezidiveli|landmark|bab": {
   "name": "Sultan Bayezid-i Veli",
   "qid": null,
@@ -185750,6 +188931,11 @@
   "rule": "generic_type_not_searched"
  },
  "sultanbayezid|landmark|evm": {
+  "name": "Sultan Bayezid",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sultanbayezid|landmark|eyp": {
   "name": "Sultan Bayezid",
   "qid": null,
   "rule": "generic_type_not_searched"
@@ -186083,6 +189269,11 @@
   "qid": "Q109962035",
   "rule": "istanbul_index_unique"
  },
+ "sultaniye|village|ist": {
+  "name": "Sultâniye",
+  "qid": null,
+  "rule": "only_far_from_court"
+ },
  "sultaniyyeimareti|building|usk": {
   "name": "Sultâniyye imâreti",
   "qid": null,
@@ -186323,6 +189514,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sultanmehmedhancamii|building|ist": {
+  "name": "Sultân Mehmed Han Câmi’-i",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sultanmehmedhancamii|landmark|bab": {
   "name": "Sultan Mehmed Han Câmi’-i",
   "qid": null,
@@ -186343,6 +189539,16 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sultanmehmedhanigazicamiiserifi|building|eyp": {
+  "name": "Sultan Mehmed Hân-ı Gāzi câmi’-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sultanmehmedhanigazicamii|building|ist": {
+  "name": "Sultân Mehmed Hân-ı Gāzi Câmi’-i",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sultanmehmedhanikurbunda|building|usk": {
   "name": "Sultan Mehmed hanı kurbunda",
   "qid": null,
@@ -186360,6 +189566,16 @@
  },
  "sultanmehmedhantabeserahucamiiserifi|building|bab": {
   "name": "Sultan Mehmed Hân –tâbe serâhu– Câmi’-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sultanmehmedhantabeserahucamii|building|ist": {
+  "name": "Sultân Mehmed Han –tâbe serâhu– Câmi’-i",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sultanmehmedhan|building|ist": {
+  "name": "Sultân Mehmed Han",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -186789,6 +190005,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sultanselimhansuku|market|eyp": {
+  "name": "Sultan Selim Hân sûku",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sultanselimhantabeserahucamiiserifi|building|rsm": {
   "name": "Sultan Selim Hân –tâbe-serâhû– Câmi’-i şerîfi",
   "qid": null,
@@ -186906,6 +190127,11 @@
  },
  "sultanselimsukunda|market|rsm": {
   "name": "Sultân Selim sûkunda",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sultanselimsuku|market|eyp": {
+  "name": "Sultan Selim sûku",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -187080,6 +190306,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sultansuleymanhanhazretlerisuyuyolu|landmark|eyp": {
+  "name": "Sultan Süleyman Hân [hazretleri] suyu yolu",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sultansuleymanhankemerlerikurbunda|landmark|eyp": {
   "name": "Sultan Süleyman Hân kemerleri kurbunda",
   "qid": null,
@@ -187150,6 +190381,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "sultantarlasi|landmark|eyp": {
+  "name": "Sultan tarlası",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "sultantepesicaddesi|other": {
   "name": "Sultantepesi caddesi",
   "qid": null,
@@ -187169,6 +190405,11 @@
   "name": "Sultantepesi nâm mevzi’",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "sultantepesi|mahalle|eyp": {
+  "name": "Sultantepesi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "sultantepesi|mahalle|rsm": {
   "name": "Sultantepesi",
@@ -187511,6 +190752,17 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "sumnusahrasi|landmark|ist": {
+  "name": "Şumnu Sahrâsı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sumnu|city": {
+  "n_candidates": 15,
+  "name": "Şumnu",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "sumnu|kaza|blt": {
   "n_candidates": 15,
   "name": "Şumnu",
@@ -187589,6 +190841,11 @@
  },
  "sunkuriyezaviyesivakfi|building|ana": {
   "name": "Sunkuriye Zâviyesi Vakfı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sunnebogazi|landmark|ist": {
+  "name": "Sünne Boğazı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -188048,6 +191305,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "suyolcuyan|region": {
+  "n_candidates": 0,
+  "name": "Suyolcuyân",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "suyolukaryelerinden|village|eyp": {
   "name": "suyolu karyelerinden",
   "qid": null,
@@ -188332,6 +191595,11 @@
  },
  "tahtahan|building|bab": {
   "name": "Tahta hân",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "tahtahan|building|eyp": {
+  "name": "Tahta han",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -188621,6 +191889,11 @@
  },
  "tahtaliminare|building|bab": {
   "name": "Tahtalıminâre",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "tahtali|other": {
+  "name": "Tahtalı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -188915,6 +192188,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "taksim|landmark|ist": {
+  "name": "Taksim",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "taksim|region": {
   "n_candidates": 9,
   "name": "Taksim",
@@ -188935,6 +192213,11 @@
   "name": "Takyecibaşı Mahallesiʼnde",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "takyecibasimescidiserifinde|building|eyp": {
+  "name": "Takyecibaşı mescid-i şerîfinde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "takyecibasimescidi|building|eyp": {
   "name": "Takyecibaşı mescidi",
@@ -189036,6 +192319,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "takyecimescidiserifi|building|eyp": {
+  "name": "Takyeci mescid-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "takyecinam|mahalle|eyp": {
   "name": "Takyeci nâm",
   "qid": null,
@@ -189102,6 +192390,11 @@
   "name": "Talende nâm mevzi’den",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "talende|kaza|eyp": {
+  "name": "Talende",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
  },
  "talende|other": {
   "name": "Talende",
@@ -190031,6 +193324,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "tascilar|landmark|ist": {
+  "name": "Taşcılar",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "tascilar|other": {
   "name": "Taşçılar",
   "qid": null,
@@ -190386,6 +193684,16 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "tasliburun|landmark|ist": {
+  "name": "Taşlıburun",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "tasliburun|mahalle|ist": {
+  "name": "Taşlıburun",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "tasliburun|other": {
   "name": "Taşlıburun",
   "qid": null,
@@ -190716,6 +194024,15 @@
   "qid": "Q3299454",
   "rule": "istanbul_index_unique"
  },
+ "tatavla|mahalle|eyp": {
+  "description": "neighborhood",
+  "label_tr": "Kurtuluş",
+  "lat": 41.04845,
+  "lon": 28.98095,
+  "name": "Tatavla",
+  "qid": "Q3299454",
+  "rule": "istanbul_index_unique"
+ },
  "tatavla|mahalle|has": {
   "description": "neighborhood",
   "label_tr": "Kurtuluş",
@@ -190965,6 +194282,12 @@
   "name": "Tavşancıl",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "tavsanci|town|ist": {
+  "n_candidates": 9,
+  "name": "Tavşancı",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "tavsankapisi|other": {
   "name": "Tavşankapısı",
@@ -191402,6 +194725,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "tebvan|village|eyp": {
+  "name": "Tebvan",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "tedmur|sancak": {
   "description": "modern city of Palmyra near its ancient ruins",
   "label_tr": "Tedmür",
@@ -191467,6 +194795,11 @@
   "name": "Teke ili",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "tekelikosk|building|ist": {
+  "name": "Tekeli Köşk",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "tekerlekmustafabahcesi|landmark|glt": {
   "name": "Tekerlek Mustafa bahçesi",
@@ -191631,6 +194964,12 @@
   "rule": "no_exact_settlement_match"
  },
  "tekfurdagi|town|evk": {
+  "n_candidates": 0,
+  "name": "Tekfurdağı",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "tekfurdagi|town|eyp": {
   "n_candidates": 0,
   "name": "Tekfurdağı",
   "qid": null,
@@ -192100,6 +195439,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "tepecikler|village|eyp": {
+  "name": "Tepecikler",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "tepecik|village|ana": {
   "name": "Tepecik",
   "qid": null,
@@ -192243,6 +195587,16 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "terazidibi|landmark|ist": {
+  "name": "Terazidibi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "terazidibi|mahalle|ist": {
+  "name": "Terazidibi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "terazidibi|region": {
   "n_candidates": 0,
   "name": "Terazidibi",
@@ -192277,6 +195631,11 @@
   "name": "Tercan",
   "qid": "Q2665536",
   "rule": "unique_match_outside_istanbul"
+ },
+ "tercumancamii|building|eyp": {
+  "name": "Tercüman câmi’i",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "tercumanyunusbey|mahalle|blt": {
   "name": "Tercüman Yunus Bey",
@@ -192320,6 +195679,11 @@
  },
  "tercumanyunus|mahalle|evk": {
   "name": "Tercümanyunus",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "tercumanyunus|mahalle|eyp": {
+  "name": "Tercüman Yunus",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -192488,6 +195852,12 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "terkosnahiyesine|region": {
+  "n_candidates": 0,
+  "name": "Terkos nâhiyesine",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "terkosnahiyesinin|nahiye|eyp": {
   "n_candidates": 0,
   "name": "Terkos nâhiyesinin",
@@ -192503,6 +195873,15 @@
   "name": "Terkosyüzü?",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "terkos|kaza|eyp": {
+  "description": "lake in Istanbul Province, Turkey İstanbul'da bir göl",
+  "label_tr": "Durusu Gölü",
+  "lat": 41.3399,
+  "lon": 28.5711,
+  "name": "Terkos",
+  "qid": "Q4171154",
+  "rule": "unique_istanbul_match"
  },
  "terkos|kaza|ist": {
   "description": "lake in Istanbul Province, Turkey İstanbul'da bir göl",
@@ -192747,6 +196126,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "tersaneiamireme|building|eyp": {
+  "name": "Tersâne-i âmireme",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "tersaneiamireme|other": {
   "name": "tersâne-i âmireme",
   "qid": null,
@@ -192783,6 +196167,11 @@
   "rule": "generic_type_not_searched"
  },
  "tersaneiamirem|building|krt": {
+  "name": "Tersâne-i âmirem",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "tersaneiamirem|landmark|ist": {
   "name": "Tersâne-i âmirem",
   "qid": null,
   "rule": "generic_type_not_searched"
@@ -192947,6 +196336,15 @@
   "qid": "Q61071109",
   "rule": "istanbul_index_unique"
  },
+ "tersaneiamire|landmark|eyp": {
+  "description": "organization, shipyard",
+  "label_tr": "Haliç Tersaneleri",
+  "lat": 41.02738,
+  "lon": 28.96724,
+  "name": "Tersâne-i âmire",
+  "qid": "Q61071109",
+  "rule": "istanbul_index_unique"
+ },
  "tersaneiamire|landmark|glt": {
   "description": "organization, shipyard",
   "label_tr": "Haliç Tersaneleri",
@@ -193001,6 +196399,11 @@
   "rule": "generic_type_not_searched"
  },
  "tersane|building|bab": {
+  "name": "Tersâne",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "tersane|building|eyp": {
   "name": "Tersâne",
   "qid": null,
   "rule": "generic_type_not_searched"
@@ -193244,6 +196647,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "tevbefirini|building|eyp": {
+  "name": "Tevbe fırını",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "tevekkelhamami|building|ist": {
   "name": "Tevekkel Hamamı",
   "qid": null,
@@ -193349,6 +196757,11 @@
   "name": "tevvâbi’i",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "teze|mahalle|eyp": {
+  "name": "Teze",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "tezkirecihuseyinefendivakfi|other": {
   "name": "Tezkireci Hüseyin Efendi Vakfı",
@@ -193724,6 +197137,15 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "tire|region": {
+  "description": "town and district in İzmir Province, Turkey İzmir'in ilçesi",
+  "label_tr": "Tire",
+  "lat": 38.08957,
+  "lon": 27.7319,
+  "name": "Tire",
+  "qid": "Q630533",
+  "rule": "unique_or_dominant_match"
+ },
  "tire|town|bab": {
   "description": "town and district in İzmir Province, Turkey İzmir'in ilçesi",
   "label_tr": "Tire",
@@ -193922,6 +197344,12 @@
   "name": "Tırnova nâm karyeden",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "tirnova|kaza|eyp": {
+  "n_candidates": 15,
+  "name": "Tırnova",
+  "qid": null,
+  "rule": "ambiguous"
  },
  "tirnova|other": {
   "name": "Tırnova",
@@ -194338,6 +197766,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "tomarabad|town|ist": {
+  "n_candidates": 0,
+  "name": "Tomarabad",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "tomartas|other": {
   "name": "Tomartaş",
   "qid": null,
@@ -194604,6 +198038,15 @@
   "qid": "Q6071754",
   "rule": "istanbul_index_unique"
  },
+ "topcular|mahalle|ist": {
+  "description": "mahalle",
+  "label_tr": "Topçular",
+  "lat": 41.03585,
+  "lon": 28.92196,
+  "name": "Topcular",
+  "qid": "Q6071754",
+  "rule": "istanbul_index_unique"
+ },
  "topcular|other": {
   "description": "mahalle",
   "label_tr": "Topçular",
@@ -194625,6 +198068,15 @@
   "lat": 41.03585,
   "lon": 28.92196,
   "name": "Topçular",
+  "qid": "Q6071754",
+  "rule": "istanbul_index_unique"
+ },
+ "topcular|village|ist": {
+  "description": "mahalle",
+  "label_tr": "Topçular",
+  "lat": 41.03585,
+  "lon": 28.92196,
+  "name": "Topcular",
   "qid": "Q6071754",
   "rule": "istanbul_index_unique"
  },
@@ -196577,6 +200029,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "trekova|village|eyp": {
+  "name": "Trekova",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "trinicse|village|ist": {
   "name": "Triniçse",
   "qid": null,
@@ -196838,6 +200295,11 @@
   "name": "Tuna yalısında",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "tuna|landmark|ist": {
+  "name": "Tuna",
+  "qid": null,
+  "rule": "reviewed_no_reliable_match"
  },
  "tuna|province": {
   "n_candidates": 9,
@@ -197123,6 +200585,15 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "turisinakilisesi|building|ist": {
+  "description": "Eastern Orthodox church building",
+  "label_tr": "Tur-i Sina Kilisesi",
+  "lat": 41.0333,
+  "lon": 28.9477,
+  "name": "Tûr-i Sînâ Kilisesi",
+  "qid": "Q131526488",
+  "rule": "istanbul_index_unique"
+ },
  "turkaise|village|ist": {
   "name": "Türk Âişe",
   "qid": null,
@@ -197132,6 +200603,11 @@
   "name": "Türkan Deresi nâm mevzi’",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "turkese|village|eyp": {
+  "name": "Türkeşe",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "turkman|region": {
   "description": "town in Uzbekistan",
@@ -197209,6 +200685,11 @@
  },
  "turnali|village|bab": {
   "name": "Turnalı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "turscuzadehuseyincelebi|mahalle|eyp": {
+  "name": "Turşcuzâde Hüseyin Çelebi",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -197462,6 +200943,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "tutrakan|town|ist": {
+  "n_candidates": 4,
+  "name": "Tutrakan",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "tutuncubakkal|village|ist": {
   "name": "Tütüncübakkāl",
   "qid": null,
@@ -197502,6 +200989,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "tuzanbari|building|ist": {
+  "name": "Tuz Anbârı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "tuzca|other": {
   "name": "Tuzca",
   "qid": null,
@@ -197539,6 +201031,11 @@
  },
  "tuzeminimagazasi|building|ist": {
   "name": "tuz emîni mağazası",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "tuzhane|landmark|ist": {
+  "name": "Tuzhâne",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -197638,6 +201135,11 @@
   "rule": "istanbul_index_unique"
  },
  "tuzla|village|bab": {
+  "name": "Tuzla",
+  "qid": null,
+  "rule": "only_far_from_court"
+ },
+ "tuzla|village|eyp": {
   "name": "Tuzla",
   "qid": null,
   "rule": "only_far_from_court"
@@ -198141,6 +201643,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "umuryeri|village|ist": {
+  "name": "Umuryeri",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "umyaci|other": {
   "name": "Umyaci",
   "qid": null,
@@ -198402,6 +201909,15 @@
   "lat": 41.02069,
   "lon": 28.95971,
   "name": "un kapanı",
+  "qid": "Q6074230",
+  "rule": "istanbul_index_unique"
+ },
+ "unkapani|market|eyp": {
+  "description": "quarter",
+  "label_tr": "Unkapanı",
+  "lat": 41.02069,
+  "lon": 28.95971,
+  "name": "Unkapanı",
   "qid": "Q6074230",
   "rule": "istanbul_index_unique"
  },
@@ -201601,6 +205117,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "uzuncaova|other": {
+  "name": "Uzuncaova",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "uzuncarsibasinda|market|ist": {
   "name": "Uzunçarşı başında",
   "qid": null,
@@ -202455,6 +205976,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "validehani|building|eyp": {
+  "name": "Vâlide hanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "validehani|building|glt": {
   "name": "Vâlidehanı",
   "qid": null,
@@ -202930,6 +206456,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "varakcilarhani|building|ist": {
+  "name": "Varakcılar Hanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "varanca|village|bab": {
   "name": "Varanca",
   "qid": null,
@@ -203006,10 +206537,20 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "varini|village|eyp": {
+  "name": "Varini?",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "varisteyanammevzi|other": {
   "name": "Varişteya nâm mevzi’",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "varlagam|mahalle|eyp": {
+  "name": "Varlağam",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "varlam|mahalle|eyp": {
   "name": "Varlam",
@@ -203101,6 +206642,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "varnice|village|eyp": {
+  "name": "Varniçe",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "varnik|village|ahi": {
   "name": "Varnik",
   "qid": null,
@@ -203132,6 +206678,11 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "varvara|village|bab": {
+  "name": "Varvara",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "varvara|village|eyp": {
   "name": "Varvara",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -203218,6 +206769,11 @@
  },
  "vefameydani|landmark|bab": {
   "name": "Vefâ Meydanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "vefameydani|landmark|eyp": {
+  "name": "Vefâ meydanı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -203369,6 +206925,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "velibabamescidiserifi|building|eyp": {
+  "name": "Veli Baba mescid-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "velibaba|mahalle|eyp": {
   "name": "Veli Baba",
   "qid": null,
@@ -203429,6 +206990,11 @@
   "name": "Veliyüddin Efendi hazretleri bostanı demekle ma’rûf bostan",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "veli|village|eyp": {
+  "name": "Veli",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "vencan|village|has": {
   "name": "Vencan",
@@ -203584,6 +207150,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "vezirhaninda|building|eyp": {
+  "name": "Vezir hanında",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "vezirhaninda|building|ist": {
   "name": "Vezîr hanında",
   "qid": null,
@@ -203613,6 +207184,15 @@
   "lat": 41.00947,
   "lon": 28.972,
   "name": "Vezir Hanı",
+  "qid": "Q12812452",
+  "rule": "istanbul_index_unique"
+ },
+ "vezirhani|building|eyp": {
+  "description": "caravanserai, inn",
+  "label_tr": "Vezir Hanı",
+  "lat": 41.00947,
+  "lon": 28.972,
+  "name": "Vezir hanı",
   "qid": "Q12812452",
   "rule": "istanbul_index_unique"
  },
@@ -203900,6 +207480,11 @@
   "name": "Vidin",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "vidosbahcesi|landmark|eyp": {
+  "name": "Vidos Bahçesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "vidosbahcesi|other": {
   "name": "Vidos bahçesi",
@@ -206086,6 +209671,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "viros|village|eyp": {
+  "name": "Viros",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "virsare|village|eyp": {
   "name": "Virsare?",
   "qid": null,
@@ -206101,6 +209691,12 @@
   "name": "Vişnezâde Vakfı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "visoce|region": {
+  "n_candidates": 10,
+  "name": "Visoçe",
+  "qid": null,
+  "rule": "ambiguous"
  },
  "visoka|nahiye|rsm": {
   "n_candidates": 14,
@@ -206143,6 +209739,12 @@
   "name": "Vize kazâsına tâbi’ Çokanlı",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "vizekazasina|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Vize kazâsına",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "vizelicelebi|mahalle|ksm": {
   "name": "Vizeli Çelebi",
@@ -206825,6 +210427,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "yahneli|village|eyp": {
+  "name": "Yahneli",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "yahnikapanisokaginda|other": {
   "name": "Yahnikapanı sokağında",
   "qid": null,
@@ -206855,6 +210462,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "yahnikapan|mahalle|eyp": {
+  "name": "Yahni Kapan",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "yahnikapan|other": {
   "name": "Yahnikapan",
   "qid": null,
@@ -206872,6 +210484,11 @@
  },
  "yahsiyeri|other": {
   "name": "Yahşi yeri",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "yahudbayiri|other": {
+  "name": "Yahûd Bayırı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -207896,6 +211513,12 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "yanbolu|town|eyp": {
+  "n_candidates": 9,
+  "name": "Yanbolu",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "yanbolu|town|glt": {
   "n_candidates": 9,
   "name": "Yanbolu",
@@ -208131,6 +211754,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "yapa|village|eyp": {
+  "name": "Yapa",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "yapicili|village|rsm": {
   "name": "Yapıcılı",
   "qid": null,
@@ -208199,6 +211827,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "yarhisar|mahalle|eyp": {
+  "name": "Yarhisar",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "yarhisar|mahalle|ist": {
   "name": "Yarhisar",
   "qid": null,
@@ -208263,6 +211896,18 @@
   "name": "Yarım Han",
   "qid": "Q135010074",
   "rule": "istanbul_index_unique"
+ },
+ "yasagackazasina|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Yaşağaç kazâsına",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "yasagac|kaza|eyp": {
+  "n_candidates": 0,
+  "name": "Yaşağaç",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "yasakcilarsuku|market|rsm": {
   "name": "Yasakçılar sûku",
@@ -208607,6 +212252,11 @@
  },
  "yayaodalari|building|glt": {
   "name": "yaya odaları",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "yayayolu|landmark|eyp": {
+  "name": "Yayayolu",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -209236,6 +212886,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "yedikuleselhhanelerine|building|ist": {
+  "name": "Yedikule selhhânelerine",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "yedikulesidahilinde|other": {
   "name": "Yedikulesi dâhilinde",
   "qid": null,
@@ -209854,6 +213509,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "yenibahce|mahalle|eyp": {
+  "name": "Yenibahçe",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "yenibahce|mahalle|ist": {
   "name": "Yenibahçe",
   "qid": null,
@@ -209869,6 +213529,15 @@
   "name": "Yenibahçe",
   "qid": null,
   "rule": "ambiguous"
+ },
+ "yenibedesten|market|ist": {
+  "description": "Bedesten",
+  "label_tr": "Sandal Bedesteni",
+  "lat": 41.01038,
+  "lon": 28.96959,
+  "name": "Yeni Bedesten",
+  "qid": "Q110762885",
+  "rule": "istanbul_index_unique"
  },
  "yenibezzazistan|building|ksm": {
   "name": "Yeni Bezzâzistân",
@@ -210708,6 +214377,11 @@
   "rule": "generic_type_not_searched"
  },
  "yeniimaret|mahalle|blt": {
+  "name": "Yeni İmâret",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "yeniimaret|mahalle|eyp": {
   "name": "Yeni İmâret",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -211854,6 +215528,15 @@
   "qid": "Q202351",
   "rule": "unique_match_outside_istanbul"
  },
+ "yergogu|town|ist": {
+  "description": "Romanya'da kent capital of the county of Giurgiu, Romania",
+  "label_tr": "Yergöğü",
+  "lat": 43.9,
+  "lon": 25.96667,
+  "name": "Yergöğü",
+  "qid": "Q202351",
+  "rule": "unique_match_outside_istanbul"
+ },
  "yergomu|kaza|ist": {
   "n_candidates": 1,
   "name": "Yergömü",
@@ -212275,6 +215958,11 @@
   "rule": "generic_type_not_searched"
  },
  "yolcuoglu|mahalle|ahi": {
+  "name": "Yolcuoğlu",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "yolcuoglu|mahalle|eyp": {
   "name": "Yolcuoğlu",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -213126,6 +216814,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "yurupa|other": {
+  "name": "Yurupa",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "yusufagacamiiserif|building|ist": {
   "name": "Yusuf Ağa Câmi’-i şerîf",
   "qid": null,
@@ -213700,6 +217393,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "zalpasa|landmark|ist": {
+  "name": "Zâlpaşa",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "zalpasa|mahalle|ahi": {
   "name": "Zal Paşa",
   "qid": null,
@@ -213863,6 +217561,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "zehrahatunmahallesimescidi|building|eyp": {
+  "name": "Zehra Hâtun mahallesi mescidi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "zehrahatun|mahalle|eyp": {
   "name": "Zehra Hatun",
   "qid": null,
@@ -213875,6 +217578,11 @@
  },
  "zeilazela|village|ist": {
   "name": "Zeila/Zela",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "zekeriyaburgaz|village|eyp": {
+  "name": "Zekeriya Burgaz",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -215212,6 +218920,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "ziyoz|village|eyp": {
+  "name": "Ziyoz?",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "zoci|region": {
   "n_candidates": 4,
   "name": "Zoçi",
@@ -215280,6 +218993,11 @@
  },
  "zulfikarefendivakfi|other": {
   "name": "Zülfikar Efendi Vakfı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "zuluflubaltacilarodasina|building|eyp": {
+  "name": "Zülüflü Baltacılar odasına",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
