@@ -205,6 +205,7 @@ def test_thousands_and_a_half_in_digits():
         "Salih Beşe b. Mehmed", "Salih Beşe b. Mehmed", "Koca v. Yani", "Ali b. el-Hâc Musa"]
     assert with_father("Ali [b.] Veli ve mezbûr Veli", "Veli") == "Veli"
     assert sums("mezbûr Ali Beşe yüz guruş verip")[0]["value"] == 100 and sums("on beş guruş")[0]["value"] == 15
+    assert [(s["value"], s["value_text"]) for s in sums("Macar altını sekiz guruşa ve altı guruş")] == [(8, "sekiz guruşa"), (6, "altı guruş")]
     assert sums("ki cem‘an iki yüz bin iki yüz guruş")[0]["value"] == 200200
 
 

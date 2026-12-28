@@ -18,12 +18,12 @@ COIN = (r"(?:(?:aded|kıt[‘’]?a|nak[iı]?d(?:-i)?|fıddî|Osmânî|râyic\w*
         r"(?:sikke-i\s+hasene\w*(?!\s+alt[ıu]n)|zer-i\s+mahbûb\w*(?!\s+(?:zincirli\s+)?alt[ıu]n)|akç\w*|akça\w*|gur[uû]ş\w*|kuruş\w*|pâre\w*|para(?:ya|yı|dan|nın|lık|dır)?\b|altın(?!c[ıi])\w*|altun(?!c)\w*|filori\w*|flori\w*|kîse\w*|kese\w*|sultânî\w*|riyâl\w*|esedî\w*)")
 _W = "|".join(sorted([*NUM_MORPH, *DISTRIBUTIVE], key=len, reverse=True))
 NUMBER = rf"(?:(?:{_W})(?:yüz|bin)?" + r"(?:[eiıuüşsrna]{0,4})?|buçuk|\d[\d.,]*)"
-SUM = re.compile(rf"\b(?!alt[ıu]n\b){NUMBER}(?:\s+(?:ve\s+|ker+e\s+(?=yüz\s+bin))?{NUMBER})*\s+{COIN}(?:(?<=[şŞ])\s+{NUMBER}(?:\s+{NUMBER})*\s+(?:pâre\w*|para\w*))?", re.I)
+SUM = re.compile(rf"\b(?!alt[ıu]n(?:[ıiu]|lar\w*)?\b){NUMBER}(?:\s+(?:ve\s+|ker+e\s+(?=yüz\s+bin))?{NUMBER})*\s+{COIN}(?:(?<=[şŞ])\s+{NUMBER}(?:\s+{NUMBER})*\s+(?:pâre\w*|para\w*))?", re.I)
 QUARTER = re.compile(r"(?:(?:(?<=[şŞ])|(?<=esedî)|(?<=riyâlî))\s+(?:(?:ve|ile)\s+)?|(?<=ş[ua])\s+(?:ve|ile)\s+)(bir|üç)\s+rub[‘’']?\w*(?:\s+(?:esedî\s+)?gur[uû]ş\w*)?", re.I)  # 'üç yüz on dört guruş ve bir rub‘' = 314.25
 # 'yüz yirmi dokuz guruşa ve bir sülüs guruşa' = 129.33; not 'guruşdan bir sülüs', a third of the sum
 THIRD = re.compile(r"(?:(?<=[şŞ])|(?<=ş[ua])|(?<=şla)|(?<=esedî))\s+(?:(?:ve|ile)\s+)?(bir)\s+s[üu]l[üu]s(?!\w*[âa]n)\w*\b(?:\s+(?:esedî\s+)?gur[uû]ş\w*)?(?!\s+(?:his|m[âa]l))", re.I)
 FRACTION = re.compile(rf"\b(?:((?:{NUMBER}\s+)+?)(?:ve\s+)?)?(bir|üç)\s+rub[‘’']?\w*\s+{COIN}", re.I)  # 'üç rub‘ guruş', 'beş ve bir rub‘ guruş'
-WHOLE = re.compile(rf"\b(?!alt[ıu]n\b)({NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*)\s+(?:{COIN}\s+)?tam[âa]m\w*\s+(?:ve\s+)?(bir|üç)\s+rub[‘’']?\w*\s+{COIN}", re.I)  # 'yedi tamâm ve üç rub‘ esedî guruş' = 7.75
+WHOLE = re.compile(rf"\b(?!alt[ıu]n(?:[ıiu]|lar\w*)?\b)({NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*)\s+(?:{COIN}\s+)?tam[âa]m\w*\s+(?:ve\s+)?(bir|üç)\s+rub[‘’']?\w*\s+{COIN}", re.I)  # 'yedi tamâm ve üç rub‘ esedî guruş' = 7.75
 TABLE = re.compile(r"\bmebla[ğg]\s*:?\s*(\d[\d.,]*)")  # price lists: '25 kıyye, fî 16 meblağ 400' (akçe, guruş or para: not said there)
 IDIOM = re.compile(r"^bir\s+(?:akçe(?:\s+ve\s+bir\s+habbe)?|alt[ıu]n)$", re.I)  # 'bir altın sâ‘at' is a gold watch
 
