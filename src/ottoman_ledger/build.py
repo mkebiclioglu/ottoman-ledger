@@ -18,7 +18,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from . import dates as D
-from .geocode import Gazetteer
+from .geocode import Gazetteer, in_istanbul, in_other_city
 from .pdftext import EXTRACTOR_VERSION
 from .validate import status_from, validate
 
@@ -202,7 +202,7 @@ def build_rows(rec: dict, vol: dict, res: dict | None, gaz: Gazetteer | None, mo
     if reg is None and reg_det:
         reg = date_row(None, None, reg_det)
         reg["note"] = ((reg.get("note") or "") + "; registration date from deterministic parser (not quoted by model)").strip("; ")
-    place_rows = {pid: _place_row(pl, places, gaz, vol["court_code"]) for pid, pl in places.items()}
+    place_rows = {pid: _place_row(pl, places, gaz, vol["court_code"], rec["text"]) for pid, pl in places.items()}
     ts = dt.datetime.fromisoformat(res["finished_at"]).replace(microsecond=0)
     events = ext["events"] or []
     rows = []
@@ -293,9 +293,11 @@ def normalize_country(c: str | None) -> str | None:
     return COUNTRY.get(k) or COUNTRY.get(k.lower())
 
 
-def _place_row(pl: dict, places: dict, gaz: Gazetteer | None, court: str | None = None) -> dict:
+def _place_row(pl: dict, places: dict, gaz: Gazetteer | None, court: str | None = None, text: str = "") -> dict:
     parent = places.get(pl.get("parent_place_id") or "", {}).get("name_original")
     g = gaz.lookup(pl, parent, court) if gaz else None
+    if g and in_istanbul(g["lat"], g["lon"]) and in_other_city(text, pl["name_original"], pl["place_type"]):
+        g = None
     return {
         "place_id": pl["place_id"], "name_original": pl["name_original"], "place_type": pl["place_type"], "parent_name": parent,
         "modern_name": pl.get("modern_name") or (g or {}).get("modern_name"), "modern_country": normalize_country(pl.get("modern_country") or (g or {}).get("country")),

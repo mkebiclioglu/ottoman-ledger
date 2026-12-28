@@ -150,6 +150,30 @@ REVIEWED_NO_MATCH = {"baya", "molova", "kostere",  # Baja (Hungary), Molivos (Le
                      "bahriye", "pasak", "gultepe", "akbaba", "karaagac", "baglarbasi", "yunus", "alibey", "cavus"}
 
 
+# "mahrûse-i Edirne’de Kasımpaşa mahallesinde": a quarter of another city that shares its name with one of Istanbul
+_OTHER_CITY = (r"(?:Edirne|Edrene|Burs[ae]|Burusa|Belgra[dt]|Sel[aâ]nik|Konya|Ankara|İzmir|Haleb|Sofya|Filibe|Rodos[cç]uk|Tek[fv]urda[gğ]ı|Gelibolu|"
+               r"İzni[kğ]mid|İzmid|Silivri|Trabzon|Sinob|Amasya|Tokad|Sivas|Bağdad|Kudüs|Yanya|Üsküb|Ma[gğ]?nisa|Kütahya|Yenişehir|Siroz|Kefe|"
+               r"Kay[sş]eriy?y?e?|Dimetoka|Çorlu|Gümülcine)")
+_IN_OTHER_CITY = re.compile(_OTHER_CITY + r"(?:[’'‘]?n?[dt][ae]\b|[’'‘]?n?[ıiuü]n\b|\s+(?:mah[aâ]ll[aâ]t\w*|muz[aâ]f[aâ]t\w*|kasabas\w+|kazâsında|şehrinde))")
+_ISTANBUL_PLACE = re.compile(r"İstanbul|İslambol|Galata|Eyy?ûb|Üsküdar|Kostantın|Kapı|kapı|Kapu|kapu|mahallesi")
+
+
+def in_other_city(text: str, name: str, place_type: str) -> bool:
+    """The record itself puts this quarter or building in a city other than Istanbul, directly before naming it."""
+    i = text.find(name)
+    if place_type not in ("mahalle", "building", "landmark", "market") or i < 0:
+        return False
+    before = text[max(0, i - 60):i]
+    city = None
+    for city in _IN_OTHER_CITY.finditer(before):
+        pass
+    return bool(city) and not _ISTANBUL_PLACE.search(before[city.end():])
+
+
+def in_istanbul(lat: float, lon: float) -> bool:
+    return ISTANBUL_BBOX[0] <= lat <= ISTANBUL_BBOX[2] and ISTANBUL_BBOX[1] <= lon <= ISTANBUL_BBOX[3]
+
+
 def _tls() -> ssl.SSLContext:
     """Certificates from certifi when it is installed: python.org builds on macOS come without a usable store."""
     try:
