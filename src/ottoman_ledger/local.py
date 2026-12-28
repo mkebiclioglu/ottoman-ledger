@@ -426,7 +426,10 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
                        "place_ids": [pl["place_id"] for pl in places if q and fold(pl["name_original"]) in fold(q)],
                        "date_ids": [d["date_id"] for d in dates if d["date_type"] == "event" and q and fold(d["expression"]) in fold(q)],
                        "amounts": [], "evidence": q, "model_confidence": 0.5})
-    for n, s in enumerate(listed):  # a sum the model gave to no act goes to the act whose words stand nearest before it
+    for n, s in enumerate(listed):
+        if re.search(r"\bkeser", s["value_text"]):
+            continue  # an adze, not a purse (kese)
+        # a sum the model gave to no act goes to the act whose words stand nearest before it
         if n not in used:
             k = max((i for i, a in enumerate(at) if 0 <= a <= s["start"]), key=lambda i: at[i], default=0)
             used[n] = (events[k]["event_id"], "other")
