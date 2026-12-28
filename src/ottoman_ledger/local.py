@@ -304,7 +304,7 @@ def passage(text: str, first: str, last: str, longest: int = 700, whole: bool = 
     src = [(m.start(), m.end(), w) for m in re.finditer(r"\S+", no_pages(text)) if (w := fold(m.group(0)))]  # not the bars of a table, not page marks
 
     def places_of(words: str) -> list[tuple[float, int, int]]:
-        w = [x for x in (fold(t) for t in words.split()) if x][:6]
+        w = [x for x in (fold(t) for t in no_pages(words).split()) if x][:6]
         hits = []
         for i in range(len(src) - len(w) + 1) if w else ():
             r = SequenceMatcher(None, "".join(s[2] for s in src[i:i + len(w)]), "".join(w), autojunk=False).ratio()
