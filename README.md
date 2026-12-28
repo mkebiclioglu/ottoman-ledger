@@ -238,5 +238,5 @@ rights holders.
 - The registers labelled by Claude Opus 5.6 and Claude Sonnet 5.6 (see `extraction_model`) have less detail than the others: no `assets`, family relations, payer or payee.
   Persons the rules did not recognise can be missing from `participants`; look for them in the translations.
 - Coordinates are modern centroids from automatic, unreviewed Wikidata matches; historical
-  neighbourhood extents differ.
+  neighbourhood extents differ. A quarter of another town can still sit at its namesake in Istanbul: check it against the record's text.
 - Dates convert by the tabular calendar; real month starts could differ by up to two days.

@@ -194,5 +194,11 @@ described as historically verified until this evaluation is done.
 Wikidata (CC0) lookup by exact folded label/alias; settlement-like items with coordinates only;
 local place types must resolve uniquely inside the Istanbul region; larger units must be unique or
 clearly dominant. Coordinates are modern centroids; matches are automatic and marked unreviewed.
-For the registers labelled by Claude Sonnet 5.6 the list of new matches was looked through and the doubtful ones were checked in their records: wrong ones (such as Kuşada, the jugs
+For the registers labelled in batches by Claude the list of new matches was looked through and the doubtful ones were checked in their records: wrong ones (such as Kuşada, the jugs
 of Kuşadası, found in Nigeria) were taken out, or set by hand where the place is known (`reviewed_by_hand`).
+
+Quarters of other cities often share their name with one of Istanbul ('mahrûse-i Edirne’de Kasımpaşa mahallesi'). Since the release of
+96 registers a quarter, building, landmark or market gets no Istanbul coordinates when the record puts it in another city directly
+before naming it, or in 'the said city' when the city named before is not Istanbul (`in_other_city`). The rule knows a fixed list of
+cities, so a quarter of a smaller town can still be misplaced; `parent_name` and the evidence help to check. In a released file whose
+extractions are not at hand, `scripts/fix_places.py` takes out coordinates that this rule or a later review rejects and changes nothing else.

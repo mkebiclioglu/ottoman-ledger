@@ -34,7 +34,8 @@ inside a field other than as separator.
   A grant or appointment that the court itself makes and hands over as a deed (a post at a foundation, a dwelling, a plot) is hüccet; appointment_berat is the sultan's diploma,
   or a judge's letter (mürâsele) that appoints a clerk.
 * **more**: only real persons of the record (parties, neighbours, the deceased, officials) that PEOPLE lacks, also a second person of exactly the same name as a listed one (use both numbers). They get the next numbers. Never a guess.
-  If PEOPLE has a wrong entry, simply do not use its number.
+  If PEOPLE has a wrong entry, simply do not use its number. 'Münevvere' (of Medîne-i Münevvere), the Prophet, İsa in a Christian's oath and
+  jurists quoted as authorities are no persons of the record.
 * **places** types: mahalle, village, town, kaza, city, building, market, landmark, region, other.
 * **ev**: the acts in order, usually 1 to 5; at most 8, long inventories included. One act = one thing done, claimed, ordered or found.
   * type: snake_case English (sale_of_house, debt_acknowledgement).
@@ -48,6 +49,7 @@ inside a field other than as separator.
   * sentences: at most about 20 words each.
   * first and last three words: copied exactly from RECORD; together they mark the passage that states the act, at most about 600 characters long.
   * who: number:role (seller, buyer, claimant, defendant, agent, principal, creditor, debtor, deceased, heir, guardian, witness_to_facts, official ...).
+    Persons whose testimony proves an agency or an identity are witness_to_facts, not agent.
   * sums: number:kind, each sum in one act only. Kinds: price, total, debt, loan_principal, interest_or_profit, rent, wage, fee, tax, fine, dower,
     maintenance, settlement, share, expense, unit_price, remainder, other.
 
@@ -67,7 +69,7 @@ the record, correct what is really wrong, run `take` again.
 * Change no other file, commit nothing, use no network, start no agents.
 * The rule-read lists are not perfect: names can be missing, merged or cut, a place or a trade can stand among the persons, and two men of one name may share
   a number. Use `more` for missing persons and do not use wrong entries. A sum that is no sum: do not use its number.
-* HEADING can be wrong too (a witness named as the seller, the parties reversed): the record decides.
+* HEADING can be wrong too (a witness named as the seller, the parties reversed, 17 for 117 guruş): the record decides.
 * Words between `<< >>` were struck out in the register and do not count: leave them out of the translations.
   An entry that is struck out as a whole (`<<` at its start) is translated in full all the same, with a note in square brackets that the register cancelled it.
 * Figures that do not add up in the source stay as they are; say so in the translation in square brackets if it matters to the sense.
