@@ -108,7 +108,7 @@ the model could not finish were read and structured directly from the transcript
 
 ### Registers labelled in batches by Claude (`scripts/label.py`, `docs/labelling_guide.md`)
 
-The registers added since 27 December 2026 were read in two ways. ist025, bab197, ist156, ist137, bab011, ist078, ist097, eyp090, 33 records of ist148 and 343 of bab150 were read by Claude Opus 5.6 in Claude Code
+The registers added since 27 December 2026 were read in two ways. ist025, bab197, ist156, ist137, bab011, ist078, ist097, eyp090, ist018, 33 records of ist148 and 343 of bab150 were read by Claude Opus 5.6 in Claude Code
 sessions (28 records of ist078 by the same model through the API); ist148, bab092, bab172, glt114, ist094, rsm161, ist172, bab150 were read by Claude Sonnet 5.6 through the Message Batches API
 (`scripts/label_api.py`, `extraction_effort` `low`), with the same instructions, answer format, rules and checks. Sonnet was chosen after both models had read the same 28 records
 of ist078: all answers of both could be stored, the translations of two difficult records read against the source were equally accurate, and Sonnet cost less
