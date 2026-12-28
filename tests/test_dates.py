@@ -236,3 +236,11 @@ def test_bracketed_century_and_min():
                       ("Fî 3 min-Zilhicce sene 1179.", (1179, 12, 3)), ("Fî-gurreti M sene [11]80.", (1180, 1, 1)), ("Fî 10 min-M sene [1]180.", (1180, 1, 10))):
         d = registration_date(pad + text, (1179, 1180))
         assert d and (d.year, d.month, d.day) == ymd, text
+
+
+def test_words_between_the_day_and_the_month():
+    from ottoman_ledger.dates import parse_expression
+    for expr, day in (("Fî 16 min-şehri Ramazani’l-mübârek sene 1081", 16), ("Fî 9 şehri Rebî‘ülevvel sene 1081", 9), ("Fî 14 M [Muharrem] sene 1081", 14),
+                      ("fî 12 yevmü’l-ahad Rebî‘ilevvel sene 1081", 12), ("Fi’l-yevmi’t-tâsiʻ ve’l-ışrîn min-Zilhicce sene 1081", 29),
+                      ("sene 970 Ramazanı’nda", None)):
+        assert parse_expression(expr, (1080, 1082)).day == day, expr

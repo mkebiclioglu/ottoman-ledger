@@ -15,7 +15,7 @@ CURRENCY_MAP = [
     (r"akç|akça|osmânî|osmani", "akce"),
     (r"guruş|gurûş|kuruş|gurus|kurus|riyâl|riyal|esedî|esedi|zolota", "kurus"),
     (r"\bpara\b|pâre", "para"),
-    (r"filori|flori|altın|altun|sultânî|sultani|şerîfî|şerifi|eşrefî|zer-i|zincirli|mahbûb|fındık|zeheb", "gold_coin"),
+    (r"filori|flori|altın|altun|sultânî|sultani|şerîfî|şerifi|eşrefî|zer-i|zincirli|mahbûb|fındık|zeheb|sikke-i hasene", "gold_coin"),
     (r"kese|kîse", "kese"),
     (r"\byük\b", "yuk"),
     (r"dînâr|dinar", "dinar"),
@@ -332,7 +332,7 @@ def no_struck(text: str) -> str:
 
 def no_pages(text: str) -> str:
     """The text with the page numbers of the register ('yüz doksan [120] beş guruş') blanked out; every other character keeps its place."""
-    return re.sub(r"(?<!\d)\[\d{1,3}\](?!\d)", lambda m: " " * len(m.group(0)), text)
+    return re.sub(r"(?<!\d)\[\d{1,3}(?:-?[abAB](?:-\d)?)?\](?!\d)", lambda m: " " * len(m.group(0)), text)
 
 
 def digits_in(text: str) -> set[float]:

@@ -13,12 +13,15 @@ from .validate import CURRENCY_MAP, DISTRIBUTIVE, NUM_MORPH, digits_in, no_struc
 
 WITNESSES = re.compile(r"[ŞS][uü]h[ûu]d[üuûi][‘’']?l[- ]?\s?h[âa]l[^:\n]{0,12}:?\s*", re.I)
 STOP = re.compile(r"^(?:ve\s+)?(?:gayruhum|gayruhüm|gayrihim|gayruhu|gayrihüm|ve\s*g[aâ]yr\w*|ve\s+sâir\w*|ve\s+sâ’ir\w*)\b.*$", re.I)
-COIN = (r"(?:(?:sağ|râyic|cedîd|esedî|riyâlî|riyâl|sîm|hâlis|sikke-i|zer-i|fındık|zincirli|mahbûb|tuğralı|İstanbul[îi]?|Mısır[îi]?|kebîr|tâm)\s+)*"
-        r"(?:zer-i\s+mahbûb\w*(?!\s+(?:zincirli\s+)?alt[ıu]n)|akç\w*|akça\w*|gur[uû]ş\w*|kuruş\w*|pâre\w*|para(?:ya|yı|dan|nın|lık|dır)?\b|altın(?!c[ıi])\w*|altun(?!c)\w*|filori\w*|flori\w*|kîse\w*|kese\w*|sultânî\w*|riyâl\w*|esedî\w*)")
+# words that stand between the number and the coin: 'kırk kıt‘a esedî guruş', 'bin nakd-i râyic fi’l-vakt akçe'
+COIN = (r"(?:(?:aded|kıt[‘’]?a|nak[iı]?d(?:-i)?|fıddî|Osmânî|râyic\w*|râyicü[’']?l-vakt|fi[’']l-vakt|hasene|şerîfî|şerîfi|sağ|cedîd|esedî|riyâlî|riyâl|sîm|hâlis|sikke-i|zer-i|fındık|zincirli|mahbûb|tuğralı|İstanbul[îi]?|Mısır[îi]?|kebîr|tâm)\s+)*"
+        r"(?:sikke-i\s+hasene\w*(?!\s+alt[ıu]n)|zer-i\s+mahbûb\w*(?!\s+(?:zincirli\s+)?alt[ıu]n)|akç\w*|akça\w*|gur[uû]ş\w*|kuruş\w*|pâre\w*|para(?:ya|yı|dan|nın|lık|dır)?\b|altın(?!c[ıi])\w*|altun(?!c)\w*|filori\w*|flori\w*|kîse\w*|kese\w*|sultânî\w*|riyâl\w*|esedî\w*)")
 _W = "|".join(sorted([*NUM_MORPH, *DISTRIBUTIVE], key=len, reverse=True))
 NUMBER = rf"(?:(?:{_W})(?:yüz|bin)?" + r"(?:[eiıuüşsrna]{0,4})?|buçuk|\d[\d.,]*)"
-SUM = re.compile(rf"\b(?!alt[ıu]n\b){NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*\s+(?:aded\s+)?{COIN}(?:(?<=[şŞ])\s+{NUMBER}(?:\s+{NUMBER})*\s+(?:pâre\w*|para\w*))?", re.I)
-QUARTER = re.compile(r"(?<=[şŞ])\s+(?:ve\s+)?bir\s+rub[‘’']?\w*", re.I)  # 'üç yüz on dört guruş ve bir rub‘' = 314.25
+SUM = re.compile(rf"\b(?!alt[ıu]n\b){NUMBER}(?:\s+(?:ve\s+|ker+e\s+(?=yüz\s+bin))?{NUMBER})*\s+{COIN}(?:(?<=[şŞ])\s+{NUMBER}(?:\s+{NUMBER})*\s+(?:pâre\w*|para\w*))?", re.I)
+QUARTER = re.compile(r"(?:(?<=[şŞ])|(?<=esedî)|(?<=riyâlî))\s+(?:ve\s+)?(bir|üç)\s+rub[‘’']?\w*(?:\s+(?:esedî\s+)?gur[uû]ş\w*)?", re.I)  # 'üç yüz on dört guruş ve bir rub‘' = 314.25
+FRACTION = re.compile(rf"\b(?:((?:{NUMBER}\s+)+?)(?:ve\s+)?)?(bir|üç)\s+rub[‘’']?\w*\s+{COIN}", re.I)  # 'üç rub‘ guruş', 'beş ve bir rub‘ guruş'
+WHOLE = re.compile(rf"\b(?!alt[ıu]n\b)({NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*)\s+(?:{COIN}\s+)?tam[âa]m\w*\s+(?:ve\s+)?(bir|üç)\s+rub[‘’']?\w*\s+{COIN}", re.I)  # 'yedi tamâm ve üç rub‘ esedî guruş' = 7.75
 TABLE = re.compile(r"\bmebla[ğg]\s*:?\s*(\d[\d.,]*)")  # price lists: '25 kıyye, fî 16 meblağ 400' (akçe, guruş or para: not said there)
 IDIOM = re.compile(r"^bir\s+(?:akçe(?:\s+ve\s+bir\s+habbe)?|alt[ıu]n)$", re.I)  # 'bir altın sâ‘at' is a gold watch
 
@@ -66,10 +69,22 @@ def sums(text: str) -> list[dict]:
     skipped = {i for m in re.finditer(r"\[[^\W\d][\w\s‘’]{0,18}\]", body) for i in (m.start(), m.end() - 1)}
     at = [i for i in range(len(body)) if i not in skipped] + [len(body)]
     flat = "".join(body[i] for i in at[:-1])
+    quarters = {"bir": 0.25, "üç": 0.75}
+    for m in WHOLE.finditer(flat):
+        whole = value(m[1])
+        if whole is not None:
+            a, b = at[m.start()], at[m.end() - 1] + 1
+            out.append({"value": whole + quarters[m[2].lower()], "value_text": text[a:b], "start": a,
+                        "currency_original": re.search(COIN, m[0], re.I).group(0), "currency_normalized": currency(m[0])})
+    done = [(o["start"], o["start"] + len(o["value_text"])) for o in out]
     for m in SUM.finditer(flat):
+        if any(a <= at[m.start()] < b for a, b in done):
+            continue
         t, rub = m.group(0).strip(), QUARTER.match(flat, m.end())
         if IDIOM.match(t):
             continue
+        if re.match(r"\s*\?\s*(?:gün|ay|sene|re’s|aded|kıt)", flat[m.end():]):
+            continue  # 'elli beş esedî? gün': a doubtful reading, not money
         per = re.match(r"(?:bin[iı]|yüz[üu](?:n[üu])?)\s+(?=\S+\s)", t, re.I)  # 'beher bini dört guruş': 4 for each thousand
         skip = per.end() if per else 0
         t = t[skip:]
@@ -79,10 +94,16 @@ def sums(text: str) -> list[dict]:
             v += (value(two[2]) or 0) / 40
         if v is None:
             continue
-        v += 0.25 if rub else 0
+        v += quarters[rub[1].lower()] if rub else 0
         unit = re.search(COIN, t, re.I)
         out.append({"value": float(v), "value_text": "[" * (at[m.start() + skip] - 1 in skipped) + text[at[m.start() + skip]:at[(rub or m).end() - 1] + 1].strip() + "]" * (at[(rub or m).end() - 1] + 1 in skipped), "currency_original": unit.group(0) if unit else None,
                     "currency_normalized": currency(t), "start": at[m.start()]})
+    for m in FRACTION.finditer(flat):
+        a, b = at[m.start()], at[m.end() - 1] + 1
+        whole = value(m[1]) if m[1] else 0
+        if whole is not None and not any(o["start"] < b and a < o["start"] + len(o["value_text"]) for o in out):
+            out.append({"value": whole + quarters[m[2].lower()], "value_text": text[a:b], "start": a,
+                        "currency_original": re.search(COIN, m[0], re.I).group(0), "currency_normalized": currency(m[0])})
     for m in TABLE.finditer(body):
         v = digits_in(m.group(1))
         if v and not any(o["start"] <= m.start(1) < o["start"] + len(o["value_text"]) for o in out):
@@ -161,7 +182,7 @@ def names(text: str) -> list[str]:
             for x, y, n in hits]
     found = list(dict.fromkeys(re.sub(r"\s+", " ", n) for _, _, n in sorted(hits)))
     # 'Hüseyin Usta' beside 'Hüseyin Usta b. Mehmed' is the short form of the same name
-    found = [n for n in found if not re.fullmatch(r"(?:Müslim\w*|Nasrâniye|Ensârî|Yasemin|Penbe)", n) and not re.search(r"C[âa]mi|Vakf|Mescid|Medrese|Mahalle|Zâviye|Han[ıi]\b|Kapısı", n)]
+    found = [n for n in found if not re.fullmatch(r"(?:Müslim\w*|Bismill\w*(?: Efendi)?|Nasrâniye|Ensârî|Yasemin|Penbe)", n) and not re.search(r"C[âa]mi|Vakf|Mescid|Medrese|Mahalle|Zâviye|Han[ıi]\b|Kapısı", n)]
     return [n for n in found if not any(re.match(re.escape(n) + rf"\s+{_LINK}\s", o) for o in found)]
 
 

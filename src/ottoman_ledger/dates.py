@@ -109,9 +109,9 @@ def fold(s: str) -> str:
     s = "".join(c for c in s if not unicodedata.combining(c))
     s = s.replace("ı", "i")
     s = re.sub(r"(?<!\w)›(?=[a-z])", "h", s)  # usk001 prints ḫ as '›' ('›amse' = hamse); elsewhere '›' is an apostrophe
-    s = re.sub(r"[‘’'`ʿʾ´›]", "", s)
+    s = re.sub(r"[‘’'`ʿʾʻʼ´›]", "", s)
     s = s.replace("[", "").replace("]", "")
-    s = re.sub(r"[-–]", " ", s)
+    s = re.sub(r"[-–‑‐]", " ", s)
     return re.sub(r"\s+", " ", s)
 
 
@@ -343,13 +343,19 @@ YEAR_DIGITS_RE = re.compile(r"\bsene(?:t[ie])?\s+(\d{1,4})\b|\b(\d{3,4})\s+senes
 SENE_RE = re.compile(r"\bsene(?:t[ie]|si)?\b")
 QUAL_PATTERNS = [
     ("gurre", re.compile(r"\bgurre\w*")),
-    ("selh", re.compile(r"\b(?:selh|salh|selhi|salhi)\b")),
+    ("selh", re.compile(r"\b(?:selh|salh)(?:i\w{0,4})?\b|\byevm\w*\s+(?:l\s+)?ahir\s+min\b")),
     ("evail", re.compile(r"\bevail\w*")),
     ("evasit", re.compile(r"\bevasit\w*")),
     ("evahir", re.compile(r"\bevahir\w*")),
-    ("nisf", re.compile(r"\bnisf\w*")),
+    ("nisf", re.compile(r"\b(?:nisf|muntasif)\w*")),
 ]
 DAY_DIGIT_RE = re.compile(r"(?:^|\b)(?:fi|fi'l|fil|tahriren fi|hurrire fi)?\s*(\d{1,2})\s*$")
+
+
+# what may stand between the day and the month: 'Fî 16 min-şehri Ramazan', 'fî 7 el-Muharrem', '14 M [Muharrem]', 'fî 12 yevmü’l-ahad Rebî‘ilevvel'
+DAY_BEFORE_MONTH_RE = re.compile(
+    r"(?<![\d,.])([1-9]|0[1-9]|[12]\d|30)(?:\s+(?:ra|ca|za|[msrcbnlz]))?(?:\s+yevm\w*\s+(?:l\s*)?(?:ahad|ehad|isneyn|sulasa|erbaa?|hamis|cuma|sebt)\w*)?"
+    r"(?:\s*min\w*)?(?:\s+(?:sehr|mah)(?:\s?[iu])?(?:\s?l)?)?(?:\s+[eu]l)?\s*$")
 
 
 def _month_in(folded: str):
@@ -667,6 +673,7 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
     f = re.sub(r"(?<=[a-z])sene(?=\s+(?:\d{2,4}\b|selas|erba|hams|sitt|seba|seman|tisa|isna|isne|ihda))", " sene", f)
     if _parse_christian_era(hd, f):
         return hd
+    f = re.sub(r"\b(yevm[iu]?l)(?=(?:isrin|hadi|asir|sani|salis|rabi|hamis|sadis|sabi|samin|tasi)\b)", r"\1 ", f)  # 'yevmi’lışrîn' (fused)
     month, mm = _month_in(f)
     if month is None and _parse_solar(hd, f):
         return hd
@@ -781,7 +788,7 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
         hd.day = 15
         hd.notes.append("nısf (middle) read as the 15th")
     else:
-        dm = re.search(r"(\d{1,2})\s*$", pre.strip())
+        dm = DAY_BEFORE_MONTH_RE.search(pre)
         if dm and month:
             hd.day = int(dm.group(1))
         else:

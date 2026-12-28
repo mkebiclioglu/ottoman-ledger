@@ -173,3 +173,22 @@ def test_sums_with_editors_brackets_gold_coins_and_quarters():
     assert read("üç yüz on dört guruş ve bir rub‘ hisseme") == [(314.25, "üç yüz on dört guruş ve bir rub‘", "kurus")]
     assert read("bir altın sâ‘at") == []
     assert read("[iki yüz] otuz guruşu") == [(230.0, "[iki yüz] otuz guruşu", "kurus")]
+    assert read("on iki bin [15a] beş yüz guruşu") == [(12500.0, "on iki bin [15a] beş yüz guruşu", "kurus")]
+
+
+def test_words_between_the_number_and_the_coin():
+    def read(t):
+        return [(s["value"], s["currency_normalized"]) for s in sums(t)]
+    assert read("kırk kıt‘a esedî guruş") == [(40.0, "kurus")]
+    assert read("yüz nakd-i râyic [fi’l]-vakt akçe") == [(100.0, "akce")]
+    assert read("bin fıddî Osmânî râyicü’l-vakt akçeyi") == [(1000.0, "akce")]
+    assert read("beş yüz sikke-i hasene") == [(500.0, "gold_coin")]
+    assert read("sekiz guruş ve üç rub‘") == [(8.75, "kurus")]
+    assert read("üç rub‘ guruşa") == [(0.75, "kurus")]
+    assert read("iki yük kırk bin akçe") == [(240000.0, "akce")]
+    assert read("elli beş esedî? gün") == read("bir çift altın küpe") == []
+    assert read("on bir kerre yüz bin akçenin") == [(1100000.0, "akce")]
+    assert read("yedi kerre yüz bin ve otuz bin akçe") == [(730000.0, "akce")]
+    assert read("yedi tamâm ve üç rub‘ esedî guruşa") == [(7.75, "kurus")]
+    assert read("yirmi altı kıt‘a esedî tamâm ve bir rub‘ esedî guruşunu") == [(26.25, "kurus")]
+    assert read("elli üç esedî ve üç rub‘ guruş") == [(53.75, "kurus")]
