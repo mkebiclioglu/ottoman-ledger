@@ -304,3 +304,14 @@ def test_a_father_named_like_a_district():
 def test_number_at_the_start_of_a_sentence():
     from ottoman_ledger.validate import word_numbers
     assert word_numbers("İki yüz elli guruş", "tr") == {250.0}  # 'İ'.lower() is two characters
+
+
+def test_two_persons_of_one_name():
+    t = "Ayşe bt. Abdullah nâm hâtun mahzarında işbu Ayşe bt. Abdullah nâm hâtun ikrâr edip"
+    n = len(names(t))
+    ev = {"from": "Ayşe bt. Abdullah", "to": "ikrâr edip", "category": "other", "type": "acknowledgement", "status": "other", "en": "a", "tr": "b",
+          "who": [{"p": 0, "role": "heir"}, {"p": n, "role": "holder_of_estate"}], "sums": []}
+    ans = {"en": "a", "tr": "b", "doc": "other", "summary": "s", "more": ["Ayşe bt. Abdullah"], "places": [], "events": [ev]}
+    assert [p["name_original"] for p in assemble(ans, {**REC, "text": t}, VOL)["persons"]] == ["Ayşe bt. Abdullah"] * 2
+    ev["who"].pop(0)  # only one of them acts: the same woman named again
+    assert len(assemble(ans, {**REC, "text": t}, VOL)["persons"]) == 1

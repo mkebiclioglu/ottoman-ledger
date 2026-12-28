@@ -31,7 +31,7 @@ inside a field other than as separator.
   A gap in the source (`...`, `( )`, `?`) stays a gap: say [illegible] / [okunamadı]; never fill it.
 * **doc**: hüccet, i‘lâm, ferman_or_hüküm, buyruldu, tereke_inventory, narh_price_list, vakfiye, arzuhal_petition, tezkire, temessük, register_note (also an ilmühaber),
   list_or_account, appointment_berat, fetva, incomplete, other.
-* **more**: only real persons of the record (parties, neighbours, the deceased, officials) that PEOPLE lacks. They get the next numbers. Never a guess.
+* **more**: only real persons of the record (parties, neighbours, the deceased, officials) that PEOPLE lacks, also a second person of exactly the same name as a listed one (use both numbers). They get the next numbers. Never a guess.
   If PEOPLE has a wrong entry, simply do not use its number.
 * **places** types: mahalle, village, town, kaza, city, building, market, landmark, region, other.
 * **ev**: the acts in order, usually 1 to 5; at most 8, long inventories included. One act = one thing done, claimed, ordered or found.

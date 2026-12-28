@@ -378,7 +378,11 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
     flags, sf = [], fold(text + " " + rec.get("heading", "")) + " " + fold(no_pages(text)) + " " + fold(no_struck(text))
 
     persons, pid = [], {}
-    for i, name in enumerate([*names(text), *ans["more"]]):
+    given_names, acting = [*names(text), *ans["more"]], {w["p"] for e in ans["events"] for w in e["who"]}
+    # a second man of the same name, given on purpose: both act, and the record has the name twice
+    twins = {i for i, n in enumerate(given_names) if i >= len(given_names) - len(ans["more"]) and i in acting and text.count(n) > 1
+             and any(n == m and j in acting for j, m in enumerate(given_names[:i]))}
+    for i, name in enumerate(given_names):
         name = re.sub(r"ˈ\w{1,6}$", "", NOT_A_NAME.sub("", re.sub(r"\s+", " ", name).strip(" .,;")))  # glt114: 'Abdullahˈın'
         name = re.sub(r"^\wˈ?\w+ˈn?d[ae]n?\s+(?=\S)", "", name)  # 'Müslimînˈden Ali b. Musa'
         if re.search(r"\s(?:b|bt)\. E[a-zş]{1,2}$", name) and (m := re.search(re.escape(name) + r"-\w+(?:\s+[A-ZÇĞİÖŞÜÂÎÛ][\w‘]+)?", text)):
@@ -402,7 +406,7 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
         if unused and any(re.search(rf"\. E\w+-\w+ {re.escape(name)}$", q["name_original"]) for q in persons):
             continue  # the father just named: 'bt. Es-Seyyid Osman'
         same = next((q for q in persons if fold(q["name_original"]) == fold(name)), None)
-        if same:
+        if same and i not in twins:
             pid[i] = same["person_id"]
             continue
         k = pid[i] = f"h{len(persons) + 1}"
