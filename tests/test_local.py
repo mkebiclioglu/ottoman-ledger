@@ -206,6 +206,7 @@ def test_thousands_and_a_half_in_digits():
     assert with_father("Ali [b.] Veli ve mezbûr Veli", "Veli") == "Veli"
     assert sums("mezbûr Ali Beşe yüz guruş verip")[0]["value"] == 100 and sums("on beş guruş")[0]["value"] == 15
     assert [(s["value"], s["value_text"]) for s in sums("Macar altını sekiz guruşa ve altı guruş")] == [(8, "sekiz guruşa"), (6, "altı guruş")]
+    assert [(s["value"], s["currency_normalized"]) for s in sums("iki yüz Macar altını hakkım ve on guruş")] == [(10, "kurus"), (200, "gold_coin")]
     assert sums("ki cem‘an iki yüz bin iki yüz guruş")[0]["value"] == 200200
 
 

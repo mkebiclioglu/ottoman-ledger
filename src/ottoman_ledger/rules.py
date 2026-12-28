@@ -24,6 +24,8 @@ QUARTER = re.compile(r"(?:(?:(?<=[şŞ])|(?<=esedî)|(?<=riyâlî))\s+(?:(?:ve|i
 THIRD = re.compile(r"(?:(?<=[şŞ])|(?<=ş[ua])|(?<=şla)|(?<=esedî))\s+(?:(?:ve|ile)\s+)?(bir)\s+s[üu]l[üu]s(?!\w*[âa]n)\w*\b(?:\s+(?:esedî\s+)?gur[uû]ş\w*)?(?!\s+(?:his|m[âa]l))", re.I)
 FRACTION = re.compile(rf"\b(?:((?:{NUMBER}\s+)+?)(?:ve\s+)?)?(bir|üç)\s+rub[‘’']?\w*\s+{COIN}", re.I)  # 'üç rub‘ guruş', 'beş ve bir rub‘ guruş'
 WHOLE = re.compile(rf"\b(?!alt[ıu]n(?:[ıiu]|lar\w*)?\b)({NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*)\s+(?:{COIN}\s+)?tam[âa]m\w*\s+(?:ve\s+)?(bir|üç)\s+rub[‘’']?\w*\s+{COIN}", re.I)  # 'yedi tamâm ve üç rub‘ esedî guruş' = 7.75
+# 'iki yüz Macar altını', 'on üç yaldız altını'
+NAMED_GOLD = re.compile(rf"\b(?!alt[ıu]n(?:[ıiu]|lar\w*)?\b)({NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*)\s+(?:(?:aded|kıt[‘’]?a)\s+)?(?:(?:Macar|yaldız|yaldızlı|fındık|Freng?[îi]|Frenk|Efrenc[îi]|Venedik|tuğralı|İstanbul[îi]?|Mısır[îi]?|cedîd|atîk|sikke|zincirli)\s+){{1,3}}alt[ıu]n(?!c)\w*", re.I)
 TABLE = re.compile(r"\bmebla[ğg]\s*:?\s*(\d[\d.,]*)")  # price lists: '25 kıyye, fî 16 meblağ 400' (akçe, guruş or para: not said there)
 IDIOM = re.compile(r"^bir\s+(?:akçe(?:\s+ve\s+bir\s+habbe)?|alt[ıu]n)$", re.I)  # 'bir altın sâ‘at' is a gold watch
 
@@ -117,7 +119,14 @@ def sums(text: str) -> list[dict]:
         v = digits_in(m.group(1))
         if v and not any(o["start"] <= m.start(1) < o["start"] + len(o["value_text"]) for o in out):
             out.append({"value": max(v), "value_text": m.group(0), "currency_original": None, "currency_normalized": "none", "start": m.start()})
-    return sorted(out, key=lambda o: o["start"])
+    out.sort(key=lambda o: o["start"])
+    # after the others, so that the numbers given to the sums before this rule stay the same
+    for m in NAMED_GOLD.finditer(flat):
+        a, b, v = at[m.start()], at[m.end() - 1] + 1, value(m[1])
+        if v is not None and not any(o["start"] < b and a < o["start"] + len(o["value_text"]) for o in out):
+            out.append({"value": float(v), "value_text": text[a:b], "currency_original": re.search(r"alt[ıu]n\w*", m[0], re.I).group(0),
+                        "currency_normalized": "gold_coin", "start": a})
+    return out
 
 
 # --------------------------------------------------------------------------- names of persons
