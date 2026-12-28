@@ -109,7 +109,7 @@ def fold(s: str) -> str:
     s = "".join(c for c in s if not unicodedata.combining(c))
     s = s.replace("ı", "i")
     s = re.sub(r"(?<!\w)›(?=[a-z])", "h", s)  # usk001 prints ḫ as '›' ('›amse' = hamse); elsewhere '›' is an apostrophe
-    s = re.sub(r"[‘’'`ʿʾʻʼ´›]", "", s)
+    s = re.sub(r"[‘’'`ʿʾʻʼˈ´›]", "", s)
     s = s.replace("[", "").replace("]", "")
     s = re.sub(r"[-–‑‐]", " ", s)
     return re.sub(r"\s+", " ", s)
@@ -651,13 +651,17 @@ def _add_thousand(expr: str, volume_years: tuple[int, int] | None) -> tuple[str,
     return new, int(new != expr0)
 
 
+FORMULA_RE = re.compile(r"\s(?=(?:Tahr[iî]ren|Hurrire)\s)")  # the date begins here, not at a name before it
+
+
 def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> HijriDate:
     """Parse one date expression (the verbatim passage) into Hijri components."""
     hd = HijriDate(expression=expr, span=None)
-    fixed = _editor_corrections(expr)
+    formula = FORMULA_RE.search(expr)
+    fixed = _editor_corrections(expr[formula.end():] if formula else expr)
     if "<<" in expr:
         hd.notes.append("text struck out in the register (<< >>) ignored")
-    if re.sub(r"\s*<<[^<>]*>>\s*", " ", expr) != fixed:
+    if not formula and re.sub(r"\s*<<[^<>]*>>\s*", " ", expr) != fixed:
         hd.notes.append("editor's bracketed correction of the year used")
     fixed = re.sub(r"\[(\d{1,3})\](?=\d)", r"\1", fixed)  # 'sene [11]79', '[1]178': digits the editors supply
     fixed = re.sub(r"\b(\d{1,2}|gurre\w*|selh\w*)[\s-]+min[\s-]+(?=\w)", r"\1 ", fixed)  # 'Fî 3 min-Zilhicce', '27 min-Ş'
@@ -831,7 +835,9 @@ def _turkish_ordinal(phrase: str) -> int | None:
 
 def _ordinal_day(toks: list[str]) -> int | None:
     total, seen = 0, False
-    for t in toks:
+    for t, after in zip(toks, [*toks[1:], ""]):
+        if t in ("i", "u") and after in ("aser", "asere", "aşer", "aşere"):
+            continue  # 'yevmi’l-hâmis-i aşer' = the 15th
         t2 = t[1:] if t.startswith(("s", "t", "r", "l")) and t[1:] in ORDINAL_DAYS else t
         t2 = t2[2:] if t2.startswith("ve") and t2[2:] in {**TENS, **ORDINAL_DAYS} else t2
         if t2 in ("ve", "vel"):
@@ -861,7 +867,7 @@ ABBR_CANDIDATE_RE = re.compile(
 CANDIDATE_RE = re.compile(
     r"(?:(?<!\w)(?:tahr[iî]ren|hurrire|f[iî](?:’l)?|fi’l-yevm|fî-)[^.\n]{0,80}?)?"
     r"(?:\b\d{1,2}\s+)?"
-    r"(?:Muharrem|Safer|Rebî|Rebi|Cemâzi|Cemazi|Cumâde|Cumade|Receb|Şa‘bân|Şaban|Şa‘ban|Ramazân|Ramazan|Şevvâl|Şevval|Zi’l-ka|Zilka|Zi’l-hicce|Zilhicce|Âhiri’l-Cumâdeyn|evâhir|evâil|evâsıt)"
+    r"(?:Muharrem|Safer|Rebî|Rebi|Cemâzi|Cemazi|Cumâde|Cumade|Receb|\[Re\]ceb|Şa‘bân|Şaban|Şa‘ban|Ramazân|Ramazan|Şevvâl|Şevval|Zi’l-ka|Zilka|Zil‘ka|Zi’l-hicce|Zilhicce|Âhiri’l-Cumâdeyn|evâhir|evâil|evâsıt)"
     r"[^.\n]{0,140}?(?:sene(?:te|ti|si)?|li-sene)\s+(?:\[\d{1,3}\]\d{1,3}|\[?\d\]?\d{2,3}|[^.\n]{3,80}?(?:elf|elfeyn|mi’e|mi’ete|mie|bin)\b|\d{2,4})",
     re.I,
 )
@@ -870,16 +876,24 @@ CANDIDATE_RE = re.compile(
 def find_dates(text: str, volume_years: tuple[int, int] | None = None) -> list[HijriDate]:
     out = []
     spans = []
+    plain = text.replace("ˈ", "’")  # glt114 prints the apostrophe as 'ˈ': same length, so the places in the text stay
     for rx in (CANDIDATE_RE, ABBR_CANDIDATE_RE):
-        for m in rx.finditer(text):
+        for m in rx.finditer(plain):
             if any(a <= m.start() < b or a < m.end() <= b for a, b in spans):
                 continue
-            hd = parse_expression(m.group(0), volume_years)
-            hd.span = (m.start(), m.end())
+            a, b = m.span()
+            formula = FORMULA_RE.search(plain[a:b])
+            a += formula.end() if formula else 0  # 'Halil b. Şaban şehâdetleriyle ... Tahrîren fî 2 Cemâziyelevvel': a man, not the month
+            hd = parse_expression(text[a:b], volume_years)
+            hd.span = (a, b)
             spans.append(hd.span)
             out.append(hd)
     out.sort(key=lambda d: d.span[0])
     return out
+
+
+# before a list: the months an account covers ('gurre-i Muharrem sene 1043 ilâ-gāyeti Zilhicce'), or the day of a death ('mâte ... fî evâil-i')
+_OTHER_DATE = re.compile(r"\bil[âa][-\s]+g[āâa]ye|\ban-zam[âa]n|\bder-tahv[îi]l|\bg[uü]rre\S*\s*\[?$|\bg[uü]rre\S*\s+[^.\n]{0,30}\n|\b(?:m[âa]t(?:e|et)|fevt|vef[âa]t)\b[^.\n]*\n(?![^.]*tahr)|(?:sene|senesi)\s*[\[\]\d]+\s*\]?\s*[’'ˈ]")
 
 
 def registration_date(text: str, volume_years: tuple[int, int] | None = None) -> HijriDate | None:
@@ -892,4 +906,7 @@ def registration_date(text: str, volume_years: tuple[int, int] | None = None) ->
     tail_start = len(text) * 0.5
     if last.span and last.span[0] >= tail_start:
         return last
+    if last.span and text.count("|", last.span[1]) >= 2 and "|" not in text[:last.span[0]] and not _OTHER_DATE.search(
+            text[max(0, last.span[0] - 160):last.span[0]] + "\n" + text[last.span[0]:last.span[1] + 25]):
+        return last  # an estate: the date stands before the list of goods ('Kaftan | 250 Leğen | 130 ...')
     return None

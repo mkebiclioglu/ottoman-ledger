@@ -244,3 +244,34 @@ def test_words_between_the_day_and_the_month():
                       ("fî 12 yevmü’l-ahad Rebî‘ilevvel sene 1081", 12), ("Fi’l-yevmi’t-tâsiʻ ve’l-ışrîn min-Zilhicce sene 1081", 29),
                       ("sene 970 Ramazanı’nda", None)):
         assert parse_expression(expr, (1080, 1082)).day == day, expr
+
+
+def test_date_before_the_goods_of_an_estate():
+    from ottoman_ledger.dates import registration_date
+    head = "Muhallefâtü’l-merhûm İbrahim Beşe. Vaka‘a’t-tahrîr fî-evâsıt-ı şehr-i Saferi’l-hayr li-sene erba‘a ve semânîn ve elf."
+    d = registration_date(head + " Ayna 2 | 130 Mest 2 | 30 Hırdavat | 25 Kaftan | 250 Leğen | 130 Gömlek 1 | 146 Kuşak | 102 Satıl 1, tas 1 | 100" * 2, (1083, 1085))
+    assert (d.year, d.month) == (1084, 2)
+    assert registration_date(head + " Ba‘dehû mezbûr da‘vâ edip takrîr-i kelâm eyledikde suâl olundu." * 5, (1083, 1085)) is None
+
+
+def test_months_of_an_account_are_not_its_date():
+    from ottoman_ledger.dates import registration_date
+    goods = " Asl: 37.200 | 20 Mahsûl | 300 Bakıye | 40 Harc | 200" * 5
+    assert registration_date("Vakf-ı Hacı Ferhad, der-tahvîl-i Ahmed Beşe, gurre-i Muharrem sene 1043 ilâ-gāyeti Zilhicce sene-i minh." + goods, (1042, 1045)) is None
+    assert registration_date("Vakf-ı Ferhad, an-gurre-i Receb sene 1043 ilâ-gāyeti Cemâziyelâhir sene 1044." + goods, (1042, 1045)) is None
+
+
+def test_apostrophe_of_glt114_and_ezafe_teens():
+    from ottoman_ledger.dates import registration_date
+    day = lambda t, vy: (d := registration_date("Mâ hüve’l-vâki‘ bi’t-taleb ketb olundu ve gayruhum mine’l-huzzâr mâ vaka‘a kayd olundu. " * 2 + t, vy)) and (d.year, d.month, d.day)  # noqa: E731
+    assert day("Fiˈs-sâmin veˈl-işrîn min-Şevvaliˈl-mükerrem li-sene erba‘a ve semânîn ve elf.", (1083, 1085)) == (1084, 10, 28)
+    assert day("Fiˈl-hâmis-i aşer min-Zilhicce sene [10]83", (1083, 1085)) == (1083, 12, 15)
+    assert day("Fi’l-yevmi’l-hâmis-i aşer min Cemâziyelevvel li sene 1077", (1076, 1078)) == (1077, 5, 15)
+    assert day("huzûr-ı âlîlerine i‘lâm olundu. Fî 29 Zil‘ka‘de sene 1152.", (1152, 1153)) == (1152, 11, 29)
+    assert day("huzûr-ı [âlîlerine i‘lâm olundu] Fî 24 [Re]ceb sene 1258", (1258, 1258)) == (1258, 7, 24)
+
+
+def test_a_man_called_after_a_month_before_the_date():
+    from ottoman_ledger.dates import find_dates
+    d = find_dates("Hamza b. Mürsel ve Halil b. Şaban şehâdetleri ile sâbit olup kayd-ı sicil olundu Tahrîren fî 2 Cemâziyelevvel li-sene 971.", (970, 971))[-1]
+    assert (d.year, d.month, d.day) == (971, 5, 2) and d.expression.startswith("Tahrîren")

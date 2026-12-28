@@ -63,7 +63,8 @@ narrated events. The model quotes each date expression verbatim and classifies i
 components are recomputed by the parser and any disagreement is flagged. A year is never taken
 from the volume range, except that an abbreviated year ("sene 78") is completed with the century
 inside the volume range and flagged `year_inferred_from_volume`; likewise "sene 302" in a register of the late 13th or 14th
-century H. is read as 1302. The registration date is part of the corpus file: after a change in `dates.py`, run
+century H. is read as 1302. It is looked for in the second half of a record; in an estate inventory, where the date stands before
+the table of goods, it is taken from there, but not the months an account covers ("gurre-i Muharrem ... ilâ-gāyeti Zilhicce") or the day of a death. The registration date is part of the corpus file: after a change in `dates.py`, run
 `scripts/refresh_corpus_dates.py` before building; `scripts/refresh_released_dates.py` does the same for a released Parquet file.
 
 ## 5. LLM translation and extraction (`extract.py`, `prompts/extract_v1.md`, `schema.py`)

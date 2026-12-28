@@ -82,6 +82,23 @@ def pairs(s: str, sep: str) -> list[tuple[str, str]]:
     return [tuple(x.strip() for x in p.rsplit(sep, 1)) for p in s.split(";") if sep in p]
 
 
+REFS = re.compile(r"(?:\d+\s*:\s*[\w /-]+(?:,\s*|$))*")  # 0:seller, 1:buyer
+
+
+def nine(c: list[str]) -> list[str]:
+    """An ev line with the wrong number of bars, if it can be read in one way only: tables in the source have bars of their own, which get
+    into the first and last words; or the empty sums at the end were left off."""
+    if len(c) == 8 and c[5] and c[6] and c[7] and REFS.fullmatch(c[7]):
+        return [*c, ""]
+    if len(c) > 9 and REFS.fullmatch(c[-2]) and REFS.fullmatch(c[-1]):
+        mid = c[5:-2]
+        cuts = [(abs(len(a.split()) - len(b.split())), -k, a, b) for k in range(1, len(mid))
+                if (a := " ".join(x for x in mid[:k] if x)) and (b := " ".join(x for x in mid[k:] if x))]
+        if cuts:
+            return [*c[:5], *min(cuts)[2:], *c[-2:]]
+    return c
+
+
 def read_answer(block: str) -> dict:
     """One answer in the line format -> the compact form that `assemble` takes. ValueError says what is wrong with it."""
     a, key = {"events": [], "more": [], "places": []}, None
@@ -102,18 +119,20 @@ def read_answer(block: str) -> dict:
             a["places"] = [{"name": n, "type": t} for n, t in pairs(v, "=")]
         else:
             c = [x.strip() for x in v.split("|")]
+            c = c if len(c) == 9 else nine(c)
+            if len(c) == 9 and not c[7] and c[8] and not any(k in c[8] for k in KINDS):
+                c[7], c[8] = c[8], ""  # the people written in the place of the sums
             if len(c) != 9:
                 raise ValueError(f"an ev line has {len(c)} fields instead of 9: {v[:70]}")
             a["events"].append({"type": c[0], "status": c[1], "category": c[2], "en": c[3], "tr": c[4], "from": c[5], "to": c[6],
                                 "who": [{"p": int(p), "role": r} for p, r in (x.split(":", 1) for x in c[7].split(",") if ":" in x)],
-                                "sums": [{"n": int(n), "kind": k.strip()} for n, k in (x.split(":", 1) for x in c[8].split(",") if ":" in x)]})
+                                "sums": [{"n": int(n), "kind": k.strip() if k.strip() in KINDS else "other"} for n, k in (x.split(":", 1) for x in c[8].split(",") if ":" in x)]})
     wrong = [k for k in ("en", "tr", "doc", "summary") if not a.get(k)] + ([] if a["events"] else ["ev"])
     if wrong:
         raise ValueError("missing: " + ", ".join(wrong))
     bad = [f"doc {a['doc']}"] * (a["doc"] not in DOCS) + [f"place type {p['type']}" for p in a["places"] if p["type"] not in PLACE_TYPES]
     for e in a["events"]:
         bad += [f"status {e['status']}"] * (e["status"] not in STATUS) + [f"category {e['category']}"] * (e["category"] not in CATEGORY)
-        bad += [f"kind of sum {s['kind']}" for s in e["sums"] if s["kind"] not in KINDS]
     if bad:
         raise ValueError("not in the lists: " + ", ".join(bad))
     return a
@@ -121,7 +140,7 @@ def read_answer(block: str) -> dict:
 
 def answers(text: str) -> dict[str, str]:
     """The blocks of an answer file by record id."""
-    given = dict(b.split("\n", 1) for b in re.split(r"^@@ ", text, flags=re.M)[1:] if "\n" in b)
+    given = dict(b.split("\n", 1) for b in re.split(r"^@@ |@@ (?=[a-z]{3}\d{3}-\d{5}\n)", text, flags=re.M)[1:] if "\n" in b)
     return {k.strip(): v for k, v in given.items()}
 
 

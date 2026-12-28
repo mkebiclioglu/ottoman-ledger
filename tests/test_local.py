@@ -87,11 +87,56 @@ def test_assemble():
     assert x["translation_en"].endswith("Instrumental witnesses: Mehmed Ağa b. Ahmed, İsmail Çelebi b. Ali.")
 
 
+def test_goods_and_case_endings_in_an_estate():
+    t = ("Muhallefâtü’l-merhûm Hasan b. Abdullahˈın terekesidir ki zikrolunur. Zümrüd küpe | 1600 Def‘a Gülistan 1 | 90 Câriye-i benâm Gül | 6000 "
+         "Deyn-i müsbet li-Hakkâk Yusuf | 650 Yekûn | 8340")
+    ev = {"type": "estate inventory", "status": "registration", "category": "inheritance_wealth", "en": "x", "tr": "y", "from": "Zümrüd küpe", "to": "Yekûn 8340",
+          "who": [{"p": 0, "role": "deceased"}], "sums": []}
+    x = assemble({"en": "a", "tr": "b", "doc": "tereke_inventory", "summary": "s", "more": ["Zümrüd", "Gülistan", "Gül"], "places": [], "events": [ev]},
+                 {**REC, "text": t}, VOL)
+    listed = [p["name_original"] for p in x["persons"]]
+    assert listed[0] == "Hasan b. Abdullah" and "Gül" in listed and "Zümrüd" not in listed and "Gülistan" not in listed
+    assert x["events"][0]["evidence"].endswith("Yekûn | 8340")
+
+
 def test_words_before_a_name_are_not_stored_with_it():
     from ottoman_ledger.local import NOT_A_NAME
     for given, name in (("Ma‘rûz İbrahim Ağa", "İbrahim Ağa"), ("İmâmı Züfer", "Züfer"), ("Hâlâ Kasabbaşı Ali Ağa", "Kasabbaşı Ali Ağa"),
                         ("Mezbûr Rıdvan", "Rıdvan"), ("İmâm Ali", "İmâm Ali"), ("Mezbûr", "Mezbûr")):
         assert NOT_A_NAME.sub("", given) == name
+
+
+def test_bars_of_a_table():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from label import nine
+    from ottoman_ledger.local import passage
+    head = ["a", "b", "c", "en", "tr"]
+    assert nine([*head, "Minhâ Techîz ve", "Yekûn", "1888", "0:deceased, 2:creditor", ""])[5:] == ["Minhâ Techîz ve", "Yekûn 1888", "0:deceased, 2:creditor", ""]
+    assert nine([*head, "Sahhu", "4383", "Hisse-i ibn", "2740", "2:heir", "3:remainder"])[5:] == ["Sahhu 4383", "Hisse-i ibn 2740", "2:heir", "3:remainder"]
+    assert nine([*head, "ben müteveffâ", "matlûbumdur", "0:claimant"])[5:] == ["ben müteveffâ", "matlûbumdur", "0:claimant", ""]
+    assert len(nine([*head, "from", "to", "no who", "0:x", "y"])) == 10  # not clear: stays wrong
+    assert passage("Kaftan | 250 Minhâ Techîz ve tekfîn | 282 Yekûn | 1888 Bâkī | 5", "Minhâ Techîz ve", "Yekûn 1888") == "Minhâ Techîz ve tekfîn | 282 Yekûn | 1888"
+
+
+def test_small_slips_of_an_answer_are_read():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from label import answers, read_answer
+    head = "en: a\ntr: b\ndoc: other\nsum: s\nev: claim | allegation | civil_justice | x | y | bir iki | üç dört | "
+    a = answers(f"@@ ist094-00001\n{head}| 3:official@@ ist094-00002\n{head}0:claimant | 1:claim, 2:debt\n")
+    assert list(a) == ["ist094-00001", "ist094-00002"]
+    assert read_answer(a["ist094-00001"])["events"][0]["who"] == [{"p": 3, "role": "official"}]
+    assert [s["kind"] for s in read_answer(a["ist094-00002"])["events"][0]["sums"]] == ["other", "debt"]
+
+
+def test_halves():
+    from ottoman_ledger.local import halves
+    for given, want in (("1,406½ guruş", "1406 ½ guruş"), ("1.406,5 kuruş", "1406 ½ kuruş"), ("616.5.", "616 ½."), ("937,5 kuruş", "937 ½ kuruş"),
+                        ("58,502 and a half", "58,502 and a half"), ("1.500 kuruş", "1.500 kuruş"), ("1,500", "1,500"), ("3 Muharrem 1240.", "3 Muharrem 1240.")):
+        assert halves(given) == want
 
 
 def test_page_number_inside_a_sum():
@@ -136,6 +181,10 @@ def test_glossary_finds_joined_articles():
 
     w = L.words_for("husûs-ı âti’z-zikrde ma‘lûmü’l-hudûd menzil", L.load_glossary())
     assert "mentioned below" in w and "boundaries are known" in w
+
+
+def test_thousands_and_a_half_in_digits():
+    assert [x["value"] for x in sums("semeni olan 2.088,5 guruş ve 172,5 guruş ve 1.500 guruş")] == [2088.5, 172.5, 1500.0]
 
 
 def test_how_registers_write_sums():

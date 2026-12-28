@@ -51,9 +51,9 @@ def currency(text: str) -> str:
 def value(t: str) -> float | None:
     """The number that the words or digits of one sum give; None if they are not clear."""
     t = re.sub(r"\b(iki|üç|dört|beş|altı|yedi|sekiz|dokuz)(yüz|bin)", r"\1 \2", t, flags=re.I)  # 'beşyüz'
-    d = re.match(r"(\d+),(\d{1,2})(?!\d)", t)
-    if d:  # '172,5 guruş'
-        return float(f"{d[1]}.{d[2]}")
+    d = re.match(r"(\d{1,3}(?:\.\d{3})+|\d+),(\d{1,2})(?!\d)", t)
+    if d:  # '172,5 guruş', '2.088,5 guruş'
+        return float(f"{d[1].replace('.', '')}.{d[2]}")
     vals = turkish_word_amounts(t) or digits_in(t)
     if not vals:
         return None

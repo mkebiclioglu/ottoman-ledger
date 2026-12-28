@@ -32,6 +32,7 @@ import re
 import sys
 import time
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -50,6 +51,10 @@ INTRO = """You label court records of the Ottoman period for a research dataset.
 Reply with the answer blocks only, one for every record of the batch and in the same order: no introduction, no comments, no code fence.
 An ev: line always has 9 fields, that is 8 bars, also when who and sums are empty. Check before the end that every record has its block.
 The passage of an act is the clause that states it, not a whole speech: from its first word to its last word at most about 60 words.
+Names stay as the record spells them in both translations, with b., bt. and v.: Âişe bt. el-Hâc Hasan, not Ayşe daughter of Hacı Hasan.
+Tables in a record have bars (|) of their own: leave them out of the first and last three words, a bar only separates the fields.
+The status of an act is one of the words listed below, exactly as written: a report by experts or officials is inspection_report, an order is
+court_order or imperial_or_official_order, a finding of the judge is judicial_finding, and what fits none of them is other.
 Roles must fit the act: who farmed out, bought, stood surety, owed or claimed. A person whose part in the act is unclear is left out.
 
 """
@@ -251,7 +256,7 @@ def keep(j: dict, lines: list[dict]) -> dict:
     p = label.paths(label.load_config())
     out = ROOT / "pilot" / f"{j['model']}-{j['effort']}" if j["pilot"] else p["ext"] / j["model"]
     vol, recs = label.load_volumes(p)[j["volume"]], label.corpus(j["volume"])
-    usd, stops, sums, failed, look, stored, asked = 0.0, Counter(), Counter(), {}, [], 0, 0
+    usd, stops, sums, failed, look, stored, asked, todo = 0.0, Counter(), Counter(), {}, [], 0, 0, []
     for x in lines:
         ids, res = j["requests"][x["custom_id"]], x["result"]
         asked += len(ids)
@@ -268,16 +273,18 @@ def keep(j: dict, lines: list[dict]) -> dict:
         given = label.answers("".join(b["text"] for b in m["content"] if b["type"] == "text"))
         if m["stop_reason"] != "end_turn" and given:
             given.popitem()  # cut off in the middle
-        for i in ids:
-            ok, say = label.store(recs[i], vol, given[i], out, j["model"], {
-                "prompt_version": "label-api-1+" + label.LOCAL_VERSION, "model": m["model"], "effort": j["effort"],
-                "usage": {"input_tokens": u["input_tokens"] // len(ids), "output_tokens": u["output_tokens"] // len(ids), "cost_usd": round(one / len(ids), 6),
-                          "calls": 1, "seconds": 0}}) if i in given else (False, "no answer")
+        failed |= {i: "no answer" for i in ids if i not in given}
+        todo += [(recs[i], vol, given[i], out, j["model"], {
+            "prompt_version": "label-api-1+" + label.LOCAL_VERSION, "model": m["model"], "effort": j["effort"],
+            "usage": {"input_tokens": u["input_tokens"] // len(ids), "output_tokens": u["output_tokens"] // len(ids), "cost_usd": round(one / len(ids), 6),
+                      "calls": 1, "seconds": 0}}) for i in ids if i in given]
+    with ProcessPoolExecutor(4) as pool:
+        for t, (ok, say) in zip(todo, pool.map(label.store, *zip(*todo), chunksize=4) if todo else ()):
             stored += ok
             if not ok:
-                failed[i] = say
+                failed[t[0]["record_id"]] = say
             elif say:
-                look.append(f"{i} {say}")
+                look.append(f"{t[0]['record_id']} {say}")
     return {"usd": usd, "stops": stops, "usage": sums, "failed": failed, "look": look, "stored": stored, "asked": asked}
 
 

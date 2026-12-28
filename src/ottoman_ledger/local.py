@@ -294,9 +294,12 @@ def plain_name(name: str) -> str:
     return re.sub(r"[‘’]", "", n.translate(str.maketrans("âîûāīūÂÎÛ", "aiuaiuAİU")))
 
 
+GOODS = re.compile(r"Zümrüd|Elmas|Gül|Gülistan|Bostan|Sîm \w+|Hâfız Mecm\S+|Nişan|Yakut|Mercan")  # in a list of goods: stones and books, not people
+
+
 def passage(text: str, first: str, last: str, longest: int = 700) -> str:
     """The stretch of the source from the words `first` to the words `last` (spelling differences of a letter or two allowed)."""
-    src = [(m.start(), m.end(), fold(m.group(0))) for m in re.finditer(r"\S+", text)]
+    src = [(m.start(), m.end(), w) for m in re.finditer(r"\S+", text) if (w := fold(m.group(0)))]  # not the bars of a table
 
     def places_of(words: str) -> list[tuple[float, int, int]]:
         w = [x for x in (fold(t) for t in words.split()) if x][:6]
@@ -343,9 +346,11 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
 
     persons, pid = [], {}
     for i, name in enumerate([*names(text), *ans["more"]]):
-        name = NOT_A_NAME.sub("", re.sub(r"\s+", " ", name).strip(" .,;"))
+        name = re.sub(r"ˈ\w{1,6}$", "", NOT_A_NAME.sub("", re.sub(r"\s+", " ", name).strip(" .,;")))  # glt114: 'Abdullahˈın'
         if not fold(name) or not supported(name, sf):
             flags.append(f"curation (structural): left out a person not in the source: '{name[:60]}'")
+            continue
+        if "|" in text and GOODS.fullmatch(name) and all(w["p"] != i for e in ans["events"] for w in e["who"]) and not re.search(rf"nâm\s+{name}", text):
             continue
         same = next((q for q in persons if fold(q["name_original"]) == fold(name)), None)
         if same:
@@ -409,7 +414,7 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
     wit = witnesses(text)
     tr, en = modern(ans["tr"].strip()), ans["en"].strip()
     den, dtr = date_line(text, vy)
-    cut = reg and reg.expression not in body(text)  # the model did not see the date: it cannot have written it
+    cut = reg and "ˈ" not in reg.expression and reg.expression not in body(text)  # the model did not see the date: it cannot have written it
     if den and (cut or str(reg.year) not in en):
         en += f"\nDate: {den}."
     if dtr and (cut or str(reg.year) not in tr):
@@ -442,11 +447,18 @@ FAITH = [("zimmî", r"\bzimm[iî]", r"zimm(?!et)|mers[ûu]m|mesf[ûu]r|nasr[âa]
          ("Armenian", r"\bArmenian|\bErmeni", r"ermen"), ("sister-in-law", r"sister-in-law|\bbaldız|\bgörümce", r"bald[ıi]z|g[öo]r[üu]mce|zevce\S* k[ıi]z kar[ıi]nda")]
 
 
+def halves(t: str) -> str:
+    """'1,406½', '1.406,5', '1406.5' -> '1406 ½': the whole number can then be compared, the half is seen on its own."""
+    t = re.sub(r"(?<![\d.,])(\d{1,3}(?:[.,]\d{3})+|\d+)(?:\s*½|[.,]\d{1,2}(?![\d.,]*\d))", lambda m: re.sub(r"[.,]", "", m[1]) + " ½", t)
+    return t
+
+
 def faults(rec: dict, tr: str, en: str) -> dict[str, list[str]]:
     """What can be found wrong with the translations without a reader, in words the model can act on."""
     text = body(rec["text"])
     listed = sums(text)
     known = {s["value"] for s in listed} | {d.year for d in D.find_dates(rec["text"]) if d.year}
+    known |= {int(v) for v in known}
     own = {n: [fold(w)[:5] for w in re.split(r"[\s-]+", TITLES.sub("", re.split(r"\s(?:b|bt|v)\.", n)[0])) if len(fold(w)) > 2 and w[0].isupper()]
            for n in names(text)}  # any word of the person's own name will do: 'Berberler Şeyhi Yakub' may become 'the sheikh Yakub'
     if re.search(r"\bsenesi|\w (?:Muharrem|Safer|Reb[îi]|Cum[âa]d|Cem[âa]z|Receb|Şa‘b[âa]n|Ramaz[âa]n|Şevv[âa]l|Zilka|Zilhicce)\w*[ıiuü]?[’'n ]", text):
@@ -454,7 +466,7 @@ def faults(rec: dict, tr: str, en: str) -> dict[str, list[str]]:
         known |= {v + c for v in word_numbers(text, "tr") if 1 <= v < 100 for c in (1000, 1100, 1200)}
     out = {}
     for lang, t in (("en", en), ("tr", tr)):
-        f, ft = [], fold(t)
+        f, ft, t = [], fold(t), halves(t)
         lost = [n for n, ws in own.items() if ws and not any(w in ft for w in ws)]
         if lost:
             f.append("it leaves out " + ", ".join(lost[:6]))
@@ -466,7 +478,7 @@ def faults(rec: dict, tr: str, en: str) -> dict[str, list[str]]:
                 and not (s["value"] % 0.5 and {int(s["value"]), int(s["value"]) + 0.5} & have)]
         if gone:
             f.append("it lacks or changes the sum " + ", ".join(f"{s['value']:g} ({s['value_text']})" for s in gone[:5]))
-        odd = strange_figures(rec["text"], t, known)
+        odd = strange_figures(rec["text"], re.sub(r"\[[^\]]*\]", " ", t), known)  # a note in brackets may say what the items add up to
         if odd:
             f.append("it has figures that are not in the record: " + ", ".join(f"{v:g}" for v in odd[:4]))
         for p in problems(text, t, lang):
