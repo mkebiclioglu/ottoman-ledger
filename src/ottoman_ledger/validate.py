@@ -362,7 +362,7 @@ def word_numbers(text: str, lang: str) -> set[float]:
     if lang == "tr":
         vocab = set(TR_UNITS) | set(TR_TENS) | set(DISTRIBUTIVE) | {"yüz", "bin", "yük"}
         run: list[str] = []
-        for tok in re.findall(r"[a-zçğıöşü]+", text.lower()) + ["."]:
+        for tok in re.findall(r"[a-zçğıöşü]+", text.replace("İ", "i").lower()) + ["."]:
             if tok in vocab or all(x in vocab for x in _split_fused(tok)):
                 run.append(tok)
             elif run:

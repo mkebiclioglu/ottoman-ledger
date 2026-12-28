@@ -299,3 +299,8 @@ def test_a_father_named_like_a_district():
     ev = {"type": "payment", "status": "registration", "category": "inheritance_wealth", "en": "x", "tr": "y", "from": "yüz guruş", "to": "verdim dedi", "who": [], "sums": []}
     x = assemble({"en": "a", "tr": "b", "doc": "hüccet", "summary": "s", "more": [], "places": [], "events": [ev]}, {**REC, "text": t}, VOL)
     assert [p["name_original"] for p in x["persons"]] == ["Mehmed b. Eyüb", "Ali b. Hasan"]
+
+
+def test_number_at_the_start_of_a_sentence():
+    from ottoman_ledger.validate import word_numbers
+    assert word_numbers("İki yüz elli guruş", "tr") == {250.0}  # 'İ'.lower() is two characters
