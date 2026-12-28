@@ -53,9 +53,9 @@ def witnesses(text: str) -> list[str]:
     for name in re.split(r"\s*[,;]\s*|\s+ve\s+(?=[A-ZÇĞİÖŞÜÂÎ]|e[sşl]-)", rest):
         name = STOP.sub("", re.sub(r"\s+", " ", name)).strip(" .")
         if len(name) >= 90:  # titles of honour make long entries; what follows a full stop or a weekday is no longer the witness
-            name = re.split(r"(?<=\w\w\w)\.\s|\s+Yevm\w*[-’'‘]|\s+Hâzihî\s|>>|\s*\[(?i:mühür)", no_struck(re.sub(r"<<[^<>]*>>", " ", name)).replace("|", " "))[0]
-            name = re.sub(r"\s+", " ", name).strip(" .")
-            if len(name) >= 90 and " b. " not in name and CLOSING.search(name):
+            parts = [re.sub(r"\s+", " ", x).strip(" .") for x in re.split(r"(?<=\w\w\w)\.\s|(?<=\))\.\s|\s+Yevm\w*[-’'‘]|\s+Hâzihî\s|>>|\s*\[(?i:mühür)", no_struck(re.sub(r"<<[^<>]*>>", " ", name)).replace("|", " "))]
+            name = next((x for x in parts[1:] if " b. " in x and not CLOSING.search(x)), parts[0]) if CLOSING.search(parts[0]) else parts[0]
+            if " b. " not in name and CLOSING.search(name):
                 continue
         if name and len(name) < 170:
             out.append(name)
