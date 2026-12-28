@@ -155,6 +155,8 @@ _OTHER_CITY = (r"(?:Edirne|Edrene|Burs[ae]|Burusa|Belgra[dt]|Sel[aâ]nik|Konya|A
                r"İzni[kğ]mid|İzmid|Silivri|Trabzon|Sinob|Amasya|Tokad|Sivas|Bağdad|Kudüs|Yanya|Üsküb|Ma[gğ]?nisa|Kütahya|Yenişehir|Siroz|Kefe|"
                r"Kay[sş]eriy?y?e?|Dimetoka|Çorlu|Gümülcine)")
 _IN_OTHER_CITY = re.compile(_OTHER_CITY + r"(?:[’'‘]?n?[dt][ae]\b|[’'‘]?n?[ıiuü]n\b|\s+(?:mah[aâ]ll[aâ]t\w*|muz[aâ]f[aâ]t\w*|kasabas\w+|kazâsında|şehrinde))")
+_THE_CITY = re.compile(r"(?:mahmiyy?e|mahr[uû]se|med[iî]ne)-i " + _OTHER_CITY)
+_SAID_CITY = re.compile(r"(?:mahmiyy?e|mahr[uû]se|med[iî]ne)-i (?:mezb[uû]re|mezk[uû]re|merk[uūû]me)\w*")
 _ISTANBUL_PLACE = re.compile(r"İstanbul|İslambol|Galata|Eyy?ûb|Üsküdar|Kostantın|Kapı|kapı|Kapu|kapu|mahallesi")
 
 
@@ -167,7 +169,11 @@ def in_other_city(text: str, name: str, place_type: str) -> bool:
     city = None
     for city in _IN_OTHER_CITY.finditer(before):
         pass
-    return bool(city) and not _ISTANBUL_PLACE.search(before[city.end():])
+    if city and not _ISTANBUL_PLACE.search(before[city.end():]):
+        return True
+    # "medîne-i mezkûrede ... Sarâchâne Çarşısı": the said city is the one named before, if Istanbul was not
+    return bool(_THE_CITY.search(text[:i]) and _SAID_CITY.search(text[max(0, i - 130):i])
+                and not re.search(r"İstanbul|İslambol|Galata|Eyy?ûb|Üsküdar|Kostant|Âsitâne", text[:i]))
 
 
 def in_istanbul(lat: float, lon: float) -> bool:

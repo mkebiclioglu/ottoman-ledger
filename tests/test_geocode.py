@@ -21,3 +21,6 @@ def test_a_quarter_of_another_city_is_not_put_in_istanbul():
     assert not f("mahmiye-i İstanbul’da Edirnekapısı kurbünde Keçeci Pîrî mahallesi ahâlîsinden", "Keçeci Pîrî mahallesi", "mahalle")
     assert not f("mahrûse-i Edirne’de meclis-i şer‘de mahmiye-i İstanbul’da Hobyar mahallesinde", "Hobyar", "mahalle")
     assert not f("Edirne’de sâkin", "Edirne", "city")
+    said = "medîne-i mezkûrede vâki‘ Sarâchâne Çarşısı derûnunda"
+    assert f("medîne-i Filibe’de sâkin iken " + said, "Sarâchâne Çarşısı", "market")
+    assert not f("medîne-i Filibe’den gelip İstanbul’da sâkin iken " + said, "Sarâchâne Çarşısı", "market")
