@@ -342,3 +342,9 @@ def test_number_words_written_as_one():
     from ottoman_ledger.rules import sums
     t = "yetmişbirbin akçeye ve dört yüzyirmi guruşa ve kırküçbuçuk kuruş ve iki bin beşyüz guruş ve bir akçe ziyâde"
     assert sorted(s["value"] for s in sums(t)) == [43.5, 420.0, 2500.0, 71000.0]
+
+
+def test_witnesses_with_long_titles():
+    t = ("ketb olundu. Şuhûdü’l-hâl: umdetü’l-mevâliyyi’l-fihâm Seyfzâde es-Seyyid İbrahim Efendi el-kadı be-medîne-i Selanik sâbık, Ali Çelebi b. Hasan, "
+         "Çukadâr Ali Ağa. Temme fî-hâze’l-makām es-Seyyid Abdurrahim el-kādı bi-Dârü’l-hilâfeti’l-aliyye nemekahü’l-fakīr ileyhi azze şânühû")
+    assert witnesses(t) == ["umdetü’l-mevâliyyi’l-fihâm Seyfzâde es-Seyyid İbrahim Efendi el-kadı be-medîne-i Selanik sâbık", "Ali Çelebi b. Hasan", "Çukadâr Ali Ağa"]

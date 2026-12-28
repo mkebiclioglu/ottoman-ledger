@@ -38,6 +38,10 @@ TABLE = re.compile(r"\bmebla[ğg]\s*:?\s*(\d[\d.,]*)")  # price lists: '25 kıyy
 IDIOM = re.compile(r"^bir\s+(?:akçe(?:\s+ve\s+bir\s+habbe)?|alt[ıu]n)$", re.I)  # 'bir altın sâ‘at' is a gold watch
 
 
+# the formula under which a judge or scribe signs, or a text after the list: no witness
+CLOSING = re.compile(r"\b(?:nemekah|nemakah|harrereh|hurrir|temm[eü]|sahha\b|sutira\b|zükira\b|mâ[- ](?:hüve|hurrire|vaka|fîhi)|hüccet|El-cev[âa]b|mebl[âa]ğ|tahrîr olunan)", re.I)
+
+
 def witnesses(text: str) -> list[str]:
     """The names after 'Şuhûdü’l-hâl', in order."""
     m = None
@@ -48,7 +52,12 @@ def witnesses(text: str) -> list[str]:
     out, rest = [], re.sub(r"\s+ve\s+(?:gayr|s[âa]’?ir)\w*[^,;]*$", "", text[m.end():].strip(" .\n"))
     for name in re.split(r"\s*[,;]\s*|\s+ve\s+(?=[A-ZÇĞİÖŞÜÂÎ]|e[sşl]-)", rest):
         name = STOP.sub("", re.sub(r"\s+", " ", name)).strip(" .")
-        if name and len(name) < 90:
+        if len(name) >= 90:  # titles of honour make long entries; what follows a full stop or a weekday is no longer the witness
+            name = re.split(r"(?<=\w\w\w)\.\s|\s+Yevm\w*[-’'‘]|\s+Hâzihî\s|>>|\s*\[(?i:mühür)", no_struck(re.sub(r"<<[^<>]*>>", " ", name)).replace("|", " "))[0]
+            name = re.sub(r"\s+", " ", name).strip(" .")
+            if len(name) >= 90 and " b. " not in name and CLOSING.search(name):
+                continue
+        if name and len(name) < 170:
             out.append(name)
     return out
 
