@@ -295,6 +295,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "abdulazizefendicamiiserifi|mahalle|ist": {
+  "name": "Abdülaziz Efendi Câmi’-i şerîfi",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "abdulhayrnamkasaba|town|usk": {
   "n_candidates": 0,
   "name": "Abdülhayr nâm kasaba",
@@ -16543,6 +16548,15 @@
   "qid": "Q102762",
   "rule": "unique_match_outside_istanbul"
  },
+ "azak|town|ist": {
+  "description": "town in Rostov Oblast, Russia Rusya'da kent",
+  "label_tr": "Azak",
+  "lat": 47.1,
+  "lon": 39.41667,
+  "name": "Azak",
+  "qid": "Q102762",
+  "rule": "unique_match_outside_istanbul"
+ },
  "azak|town|rsm": {
   "description": "town in Rostov Oblast, Russia Rusya'da kent",
   "label_tr": "Azak",
@@ -19066,6 +19080,11 @@
   "name": "Bahçekapısı",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "bahcekapi|landmark|ist": {
+  "name": "Bahçekapı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "bahcekapi|other": {
   "name": "Bahçekapı",
@@ -21873,6 +21892,11 @@
   "qid": null,
   "rule": "ambiguous"
  },
+ "bandirma|village|ist": {
+  "name": "Bandırma",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "bandos|village|rsm": {
   "name": "Bandos",
   "qid": null,
@@ -23015,6 +23039,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "bayezid|mahalle|ist": {
+  "name": "Bâyezid",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "bayezid|mahalle|rsm": {
   "name": "Bayezid",
   "qid": null,
@@ -23682,6 +23711,11 @@
  },
  "behramcavusvakfi|other": {
   "name": "Behram Çavuş Vakfı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "behramkethudavakfi|other": {
+  "name": "Behram Kethudâ Vakfı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -28899,6 +28933,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "bogazhisarlari|landmark|ist": {
+  "name": "Boğaz hisarları",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "bogazhisar|landmark|bab": {
   "name": "Boğazhisar",
   "qid": null,
@@ -30947,6 +30986,12 @@
   "name": "Bulak",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "bulak|town|ist": {
+  "n_candidates": 14,
+  "name": "Bulak",
+  "qid": null,
+  "rule": "ambiguous"
  },
  "bulak|village|bab": {
   "name": "Bulak",
@@ -35066,6 +35111,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "canbazfirininin|building|ist": {
+  "name": "Canbaz fırınının",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "canbazhanediyebilinenmahalle|mahalle|ist": {
   "name": "Canbâzhâne diye bilinen mahalle",
   "qid": null,
@@ -36609,6 +36659,11 @@
  },
  "cavusbasidukkani|building|ist": {
   "name": "Çavuşbaşı dükkânı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "cavusbasifirini|building|ist": {
+  "name": "Çavuşbaşı fırını",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -38394,6 +38449,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "cenabibeymedresesi|building|ist": {
+  "name": "Cenâbî Bey Medresesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "cenberlitascivarindadizdariye|mahalle|evk": {
   "name": "Çenberlitaş civârında Dizdâriye",
   "qid": null,
@@ -39680,6 +39740,12 @@
  "cezayirigarbi|province": {
   "n_candidates": 0,
   "name": "Cezâyir-i garbî",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "cezayirigarb|region": {
+  "n_candidates": 0,
+  "name": "Cezâyir-i Garb",
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
@@ -41845,6 +41911,15 @@
   "name": "Cizre",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "cizre|town|ist": {
+  "description": "town and district of Şırnak Province in the Southeastern Anatolia Region of Turkey Şırnak iline bağlı bir ilçe",
+  "label_tr": "Cizre",
+  "lat": 37.33024,
+  "lon": 42.18484,
+  "name": "Cizre",
+  "qid": "Q821363",
+  "rule": "unique_match_outside_istanbul"
  },
  "cizre|town|rsm": {
   "description": "town and district of Şırnak Province in the Southeastern Anatolia Region of Turkey Şırnak iline bağlı bir ilçe",
@@ -46360,6 +46435,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "davutpasabahcesi|landmark|ist": {
+  "name": "Davutpaşa Bahçesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "davutpasaiskelesinde|landmark|ist": {
   "name": "Davutpaşa iskelesinde",
   "qid": null,
@@ -46375,6 +46455,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "davutpasasahrasinda|region": {
+  "n_candidates": 0,
+  "name": "Davutpaşa sahrâsında",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "davutpasasahrasi|landmark|ist": {
   "description": "building",
   "label_tr": "Davutpaşa Kışlası",
@@ -46384,6 +46470,12 @@
   "qid": "Q6095594",
   "rule": "istanbul_index_unique"
  },
+ "davutpasasahrasi|region": {
+  "n_candidates": 1,
+  "name": "Davutpaşa sahrâsı",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "davutpasa|mahalle|ist": {
   "description": "mahalle",
   "label_tr": "Davutpaşa",
@@ -46392,6 +46484,12 @@
   "name": "Davutpaşa",
   "qid": "Q6070661",
   "rule": "istanbul_index_unique"
+ },
+ "davutpasa|region": {
+  "n_candidates": 13,
+  "name": "Davutpaşa",
+  "qid": null,
+  "rule": "ambiguous"
  },
  "dayehatuncamiiserifine|building|bab": {
   "name": "Dâye Hatun câmi’-i şerîfine",
@@ -55009,6 +55107,11 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "ebaeyubensariradiyekapisi|landmark|ist": {
+  "name": "Ebâ Eyüb Ensârî radıye. kapısı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "ebaeyubensari|other": {
   "name": "Ebâ Eyüb Ensârî",
   "qid": null,
@@ -55783,6 +55886,12 @@
   "rule": "no_exact_settlement_match"
  },
  "ebieyyubelensari|town|glt": {
+  "n_candidates": 0,
+  "name": "Ebî Eyyûb el-Ensârî",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
+ "ebieyyubelensari|town|ist": {
   "n_candidates": 0,
   "name": "Ebî Eyyûb el-Ensârî",
   "qid": null,
@@ -57708,6 +57817,12 @@
   "name": "Eğerciler başında",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "egil|town|ist": {
+  "n_candidates": 2,
+  "name": "Eğil",
+  "qid": null,
+  "rule": "ambiguous"
  },
  "eginikaruslu|village|ist": {
   "name": "Eğin-i Karuşlu",
@@ -63870,6 +63985,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "esref|mahalle|ist": {
+  "name": "Eşref",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "esseyhalaeddinefenditekyesine|building|ist": {
   "name": "eş-Şeyh Alaeddin Efendi Tekyesi’ne",
   "qid": null,
@@ -66144,6 +66264,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "fazlipasabahcesi|landmark|ist": {
+  "name": "Fazlı Paşa Bahçesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "fazlipasabodrumunda|landmark|ist": {
   "name": "Fazlıpaşa bodrumunda",
   "qid": null,
@@ -66839,6 +66964,11 @@
   "name": "Ferecik",
   "qid": "Q943354",
   "rule": "unique_match_outside_istanbul"
+ },
+ "ferhadagamescidiserifi|building|ist": {
+  "name": "Ferhad Ağa Mescid-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "ferhadagavakfi|landmark|evk": {
   "name": "Ferhad Ağa vakfı",
@@ -68499,6 +68629,12 @@
   "name": "francalacı karşısında su terâzîsi kurbünde",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "franca|region": {
+  "n_candidates": 0,
+  "name": "Franca",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "francelusarayi|building|ist": {
   "name": "Francelü Sarayı",
@@ -88740,6 +88876,12 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "hazro|town|ist": {
+  "n_candidates": 4,
+  "name": "Hazro",
+  "qid": null,
+  "rule": "ambiguous"
+ },
  "hediye|village|eyp": {
   "name": "Hediye",
   "qid": null,
@@ -90491,6 +90633,11 @@
   "name": "Hocabâli",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "hocabasifirini|building|ist": {
+  "name": "Hocabaşı fırını",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "hocabekirli|village|glt": {
   "name": "Hoca Bekirli",
@@ -92535,6 +92682,11 @@
   "name": "Hüseyin Ağa mahâllesi",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
+ },
+ "huseyinagamedresesi|building|ist": {
+  "name": "Hüseyin Ağa Medresesi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
  },
  "huseyinaganinkonaginda|building|mpm": {
   "name": "Hüseyin Ağa’nın konağında",
@@ -107092,6 +107244,12 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "kagidhanesahrasinda|region": {
+  "n_candidates": 0,
+  "name": "Kağıdhâne sahrâsında",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "kagidhanesazliginda|other": {
   "name": "Kâğıdhâne sazlığında",
   "qid": null,
@@ -107384,6 +107542,11 @@
   "rule": "local_type_not_in_istanbul_index"
  },
  "kalafatcibasi|mahalle|glt": {
+  "name": "Kalafatçıbaşı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "kalafatcibasi|mahalle|ist": {
   "name": "Kalafatçıbaşı",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
@@ -113238,6 +113401,11 @@
   "qid": "Q3808859",
   "rule": "unique_or_dominant_match"
  },
+ "karamancarsisinda|market|ist": {
+  "name": "Karaman çarşısında",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "karamandakollukkurbunda|other": {
   "name": "Karaman’da Kolluk kurbunda",
   "qid": null,
@@ -113506,6 +113674,11 @@
   "rule": "generic_type_not_searched"
  },
  "karamansuku|market|bab": {
+  "name": "Karaman sûku",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "karamansuku|market|ist": {
   "name": "Karaman sûku",
   "qid": null,
   "rule": "generic_type_not_searched"
@@ -114055,6 +114228,12 @@
   "name": "Karasi",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "karasi|region": {
+  "n_candidates": 13,
+  "name": "Karası",
+  "qid": null,
+  "rule": "ambiguous"
  },
  "karasokak|other": {
   "name": "Karasokak",
@@ -114640,6 +114819,11 @@
   "name": "Karışdıran",
   "qid": null,
   "rule": "no_exact_settlement_match"
+ },
+ "karisli|village|ist": {
+  "name": "Karışlı",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "karisturinkarisdiran|other": {
   "name": "Karışturin [Karışdıran]",
@@ -117644,6 +117828,11 @@
   "name": "Kasrı",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kassababdulaziz|mahalle|ist": {
+  "name": "Kassâb Abdülaziz",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "kassabsigirliginda|other": {
   "name": "Kassâb sığırlığında",
@@ -126707,10 +126896,22 @@
   "qid": null,
   "rule": "no_exact_settlement_match"
  },
+ "kocaili|kaza|ist": {
+  "n_candidates": 0,
+  "name": "Kocaili",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
+ },
  "kocaili|other": {
   "name": "Kocaili",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kocaili|region": {
+  "n_candidates": 0,
+  "name": "Kocaili",
+  "qid": null,
+  "rule": "no_exact_settlement_match"
  },
  "kocaili|sancak": {
   "n_candidates": 0,
@@ -130143,6 +130344,11 @@
   "name": "Kovacılar",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "kovacizade|mahalle|ist": {
+  "name": "Kovacızâde",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "kovaci|mahalle|bab": {
   "name": "Kovacı",
@@ -139855,6 +140061,11 @@
  },
  "mahalleikiremitlik|mahalle|glt": {
   "name": "Mahalle-i Kiremitlik",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "mahalleikiziltas|mahalle|ist": {
+  "name": "mahalle-i Kızıltaş",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -154798,6 +155009,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "mevlevihaneiyenikapisi|landmark|ist": {
+  "name": "Mevlevîhâne-i Yenikapısı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "mevlevihaneiyenikapi|building|ksm": {
   "name": "Mevlevîhâne-i Yenikapı",
   "qid": null,
@@ -163296,6 +163512,11 @@
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
+ "monlafenari|mahalle|ist": {
+  "name": "Monla Fenârî",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "monlagurani|mahalle|ist": {
   "name": "Monla Gürânî",
   "qid": null,
@@ -163308,6 +163529,11 @@
  },
  "monlahusrev|mahalle|rsm": {
   "name": "Monla Hüsrev",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
+ "monlaseref|mahalle|ist": {
+  "name": "Monla Şeref",
   "qid": null,
   "rule": "local_type_not_in_istanbul_index"
  },
@@ -165373,6 +165599,11 @@
   "name": "Muşâbad",
   "qid": null,
   "rule": "generic_type_not_searched"
+ },
+ "musabey|mahalle|ist": {
+  "name": "Musa Bey",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
  },
  "musacavusmahallesinde|mahalle|eyp": {
   "name": "Musa Çavuş Mahallesiʼnde",
@@ -170697,6 +170928,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "omerbeycamiiserifi|building|ist": {
+  "name": "Ömer Bey Câmi’-i şerîfi",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "omerbeyodalarina|building|has": {
   "name": "Ömer Bey odalarına",
   "qid": null,
@@ -173631,6 +173867,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "pasiceva|other": {
+  "name": "Paşiçeva",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "paskalnammevzi|other": {
   "name": "Paskal nâm mevzi’",
   "qid": null,
@@ -173821,6 +174062,11 @@
  },
  "pazarbasiodasi|building|ist": {
   "name": "Pazarbaşı Odası",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "pazarbasi|landmark|ist": {
+  "name": "Pazarbaşı",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -180493,6 +180739,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "sakinehatun|mahalle|ist": {
+  "name": "Sâkine Hatun",
+  "qid": null,
+  "rule": "local_type_not_in_istanbul_index"
+ },
  "sakinoldugumenzile|building|ist": {
   "name": "sâkin olduğu menzile",
   "qid": null,
@@ -183443,6 +183694,11 @@
  },
  "sarayicedidiamiremde|building|ist": {
   "name": "Saray-ı Cedîd-i âmiremde",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sarayicedidiamireye|building|ist": {
+  "name": "Saray-ı cedîd-i âmireye",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -196416,6 +196672,11 @@
   "qid": null,
   "rule": "generic_type_not_searched"
  },
+ "suleymanpasabostani|landmark|ist": {
+  "name": "Süleyman Paşa Bostanı",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
  "suleymanpasahanikurbunda|building|ist": {
   "name": "Süleyman Paşa Hanı kurbunda",
   "qid": null,
@@ -196997,6 +197258,11 @@
  },
  "sultanbayezidhancamiiserif|building|ist": {
   "name": "Sultan Bâyezid Han Câmi’-i şerîf",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "sultanbayezidhancamii|building|ist": {
+  "name": "Sultân Bâyezid Han Câmi’-i",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
@@ -227655,6 +227921,11 @@
  },
  "zeyrekfirini|building|bab": {
   "name": "Zeyrek fırını",
+  "qid": null,
+  "rule": "generic_type_not_searched"
+ },
+ "zeyrekfirini|building|ist": {
+  "name": "Zeyrek Fırını",
   "qid": null,
   "rule": "generic_type_not_searched"
  },
