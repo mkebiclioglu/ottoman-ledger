@@ -369,6 +369,10 @@ def with_father(text: str, name: str) -> str:
 
 
 GOLD_THING = re.compile(r"\s+(?:düğme|yüzü[kğ]|h[âa]tem|s[âa]‘at|bilezi[kğ]|b[âa]z[ûu]bend|küpe|sacaya|buh[ûu]rd[âa]n|oluk)")
+# the city of Medina, the Prophet, and the jurists whose doctrine a judgment on a waqf cites: no parties of the record
+NO_PARTY = re.compile(r"Münevvere|Muhammed(?:ini?)?\s+(?:el-)?Mustafa"
+                      r"|(?:(?:Rabbânî|Sâlis|İmâm)\s+)*(?:Muhammed|Mehmed)\s+b\.\s+(?:[Ee]l-)?Hasan\s+[Ee][lşs]-[ŞS]eyb[âa]n[îi]\w*"
+                      r"|(?:İmâm\s+)?Eb[ûuî]\s*(?:Han[îi]fe|Y[ûu]suf)\b.*|İmâm\s+Züfer|Züfer")
 NOT_A_NAME = re.compile(r"^(?:Ma‘rûz|İmâmı|Mezbûr|Hâlâ)\s+(?=\S)")  # opening of a report, "its imam", "the said", "now"
 
 
@@ -399,6 +403,8 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
         unused = all(w["p"] != i for e in ans["events"] for w in e["who"])
         if unused and re.fullmatch(r"(?:Faz[îi]letl[üu]|Sa‘âdetl[üu]|İzzetl[üu])(?:\s+(?:Efendi|Ağa|Paşa))?", name):
             continue  # a form of address
+        if unused and NO_PARTY.fullmatch(name):
+            continue
         if unused and "|" in text and GOODS.fullmatch(name) and not re.search(rf"nâm\s+{name}", text):
             continue
         if unused and any(name.endswith(" " + x) for x in ans["more"]) and re.search(rf"(?:mahalle|kurb|sâkin)[^.,]{{0,40}}\s{re.escape(name)}", text):
@@ -518,7 +524,7 @@ def faults(rec: dict, tr: str, en: str) -> dict[str, list[str]]:
     known = {s["value"] for s in listed} | {d.year for d in D.find_dates(rec["text"]) if d.year}
     known |= {int(v) for v in known}
     own = {n: [fold(w)[:5] for w in re.split(r"[\s-]+", TITLES.sub("", re.split(r"\s(?:b|bt|v)\.", n)[0])) if len(fold(w)) > 2 and w[0].isupper()]
-           for n in names(text)}  # any word of the person's own name will do: 'Berberler Şeyhi Yakub' may become 'the sheikh Yakub'
+           for n in names(text) if not NO_PARTY.fullmatch(n)}  # any word of the person's own name will do: 'Berberler Şeyhi Yakub' may become 'the sheikh Yakub'
     if re.search(r"\bsenesi|\w (?:Muharrem|Safer|Reb[îi]|Cum[âa]d|Cem[âa]z|Receb|Şa‘b[âa]n|Ramaz[âa]n|Şevv[âa]l|Zilka|Zilhicce)\w*[ıiuü]?[’'n ]", text):
         # 'yetmiş yedi senesi', 'yetmiş dokuz Şa‘bânı' = 1177, 1179
         known |= {v + c for v in word_numbers(text, "tr") if 1 <= v < 100 for c in (1000, 1100, 1200)}

@@ -28,7 +28,7 @@ inside a field other than as separator.
   Plain modern language; break up long sentences. `tr` is today's Turkish, not the Ottoman wording with modern endings (no mezbûr, merkūm, nâm, kimesne).
   Keep technical terms that have no equivalent (guruş, akçe, gedik, zimmî, vakıf). Sums and years: words or figures, but the exact value.
   Do not write the closing date or the witnesses after 'Şuhûdü’l-hâl' unless they are in RECORD: the program adds them to both translations.
-  A gap in the source (`...`, `( )`, `?`) stays a gap: say [illegible] / [okunamadı]; never fill it.
+  A gap in the source (`...`, `( )`, `?`) stays a gap: say [illegible] / [okunamadı]; never fill it. An ellipsis `…` in running text is text the editors left out: write […].
 * **doc**: hüccet, i‘lâm, ferman_or_hüküm, buyruldu, tereke_inventory, narh_price_list, vakfiye, arzuhal_petition, tezkire, temessük, register_note (also an ilmühaber),
   list_or_account, appointment_berat, fetva, incomplete, other.
 * **more**: only real persons of the record (parties, neighbours, the deceased, officials) that PEOPLE lacks, also a second person of exactly the same name as a listed one (use both numbers). They get the next numbers. Never a guess.
