@@ -20,6 +20,8 @@ _W = "|".join(sorted([*NUM_MORPH, *DISTRIBUTIVE], key=len, reverse=True))
 NUMBER = rf"(?:(?:{_W})(?:yüz|bin)?" + r"(?:[eiıuüşsrna]{0,4})?|buçuk|\d[\d.,]*)"
 SUM = re.compile(rf"\b(?!alt[ıu]n\b){NUMBER}(?:\s+(?:ve\s+|ker+e\s+(?=yüz\s+bin))?{NUMBER})*\s+{COIN}(?:(?<=[şŞ])\s+{NUMBER}(?:\s+{NUMBER})*\s+(?:pâre\w*|para\w*))?", re.I)
 QUARTER = re.compile(r"(?:(?<=[şŞ])|(?<=esedî)|(?<=riyâlî))\s+(?:ve\s+)?(bir|üç)\s+rub[‘’']?\w*(?:\s+(?:esedî\s+)?gur[uû]ş\w*)?", re.I)  # 'üç yüz on dört guruş ve bir rub‘' = 314.25
+# 'yüz yirmi dokuz guruşa ve bir sülüs guruşa' = 129.33; not 'guruşdan bir sülüs', a third of the sum
+THIRD = re.compile(r"(?:(?<=[şŞ])|(?<=ş[ua])|(?<=şla)|(?<=esedî))\s+(?:ve\s+)?(bir)\s+s[üu]l[üu]s(?!\w*[âa]n)\w*(?:\s+(?:esedî\s+)?gur[uû]ş\w*)?(?!\s+(?:his|m[âa]l))", re.I)
 FRACTION = re.compile(rf"\b(?:((?:{NUMBER}\s+)+?)(?:ve\s+)?)?(bir|üç)\s+rub[‘’']?\w*\s+{COIN}", re.I)  # 'üç rub‘ guruş', 'beş ve bir rub‘ guruş'
 WHOLE = re.compile(rf"\b(?!alt[ıu]n\b)({NUMBER}(?:\s+(?:ve\s+)?{NUMBER})*)\s+(?:{COIN}\s+)?tam[âa]m\w*\s+(?:ve\s+)?(bir|üç)\s+rub[‘’']?\w*\s+{COIN}", re.I)  # 'yedi tamâm ve üç rub‘ esedî guruş' = 7.75
 TABLE = re.compile(r"\bmebla[ğg]\s*:?\s*(\d[\d.,]*)")  # price lists: '25 kıyye, fî 16 meblağ 400' (akçe, guruş or para: not said there)
@@ -81,7 +83,7 @@ def sums(text: str) -> list[dict]:
     for m in SUM.finditer(flat):
         if any(a <= at[m.start()] < b for a, b in done):
             continue
-        t, rub = m.group(0).strip(), QUARTER.match(flat, m.end())
+        t, rub = m.group(0).strip(), QUARTER.match(flat, m.end()) or THIRD.match(flat, m.end())
         if IDIOM.match(t):
             continue
         if re.match(r"\s*\?\s*(?:gün|ay|sene|re’s|aded|kıt)", flat[m.end():]):
@@ -95,7 +97,7 @@ def sums(text: str) -> list[dict]:
             v += (value(two[2]) or 0) / 40
         if v is None:
             continue
-        v += quarters[rub[1].lower()] if rub else 0
+        v = round(v + 1 / 3, 2) if rub and rub.re is THIRD else v + quarters[rub[1].lower()] if rub else v
         unit = re.search(COIN, t, re.I)
         a, b = at[m.start() + skip], at[(rub or m).end() - 1] + 1
         while a - 1 in skipped:  # the quotation keeps the brackets at its ends
