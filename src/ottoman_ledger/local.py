@@ -350,6 +350,24 @@ def whole_name(text: str, name: str) -> str:
     return " ".join([*name.split()[:-1], longer.pop()]) if len(longer) == 1 and all(ends) else name
 
 
+TITLE_WORDS = "Ağa|Efendi|Çelebi|Beşe|Bey|Paşa|Beg|Hâtun|Dede|Usta|Reis"
+_WORD = r"(?:(?:el|es|eş)-)?[A-ZÇĞİÖŞÜÂÎÛ][^\W\u02c8]*(?:‘[^\W\u02c8]*)*"
+SUPPLIED = re.compile(rf"(?<![\w’‘-])((?:{_WORD}\s+){{1,4}})\[-?(b|bt|v)\.?\]\s+((?:(?:el-H[âa]c|es-Seyyid|eş-Şeyh|Seyyid|Hacı|Molla|Derviş|Mûytâb)\s+)*{_WORD}(?:\s+(?:{TITLE_WORDS}|Mehmed|Ahmed|Mustafa|{_WORD}(?=\s+(?:{TITLE_WORDS})\b)))*)")
+
+
+def with_father(text: str, name: str) -> str:
+    """'Salih Beşe' or 'Mehmed' -> 'Salih Beşe b. Mehmed', where the text has 'Salih Beşe [b.] Mehmed': the names stop at the editors' bracket."""
+    found = {(re.sub(r"\s+", " ", m[1]).strip(), m[2], re.sub(r"\s+", " ", m[3])) for m in SUPPLIED.finditer(text)}
+    son = {f for f in found if f[0] == name}
+    father = {f for f in found if f[2] == name}
+    if len(son) == 1 and not re.search(rf"(?<![\w‘]){re.escape(name)}\s+(?:b|bt|v)\.", text):
+        return "{} {}. {}".format(*son.pop())
+    alone = re.findall(rf"(?<![\w‘]){re.escape(name)}(?![\w‘])", text)
+    if len(father) == 1 and len(alone) == len(re.findall(rf"\[-?(?:b|bt|v)\.?\]\s+{re.escape(name)}(?![\w‘])", text)):
+        return "{} {}. {}".format(*father.pop())
+    return name
+
+
 NOT_A_NAME = re.compile(r"^(?:Ma‘rûz|İmâmı|Mezbûr|Hâlâ)\s+(?=\S)")  # opening of a report, "its imam", "the said", "now"
 
 
@@ -371,7 +389,7 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
             continue
         if re.search(re.escape(name) + r"\s+(?:ve\s+(?:Hind\w*|Avrupa)\s+)*tücc[âa]r", text):  # 'v. Yorgi Acem ve Hindistan ve Avrupa tüccârından'
             name = re.sub(r"(?<=\S)\s+(?:Acem|Avrupa|Hind\w*)$", "", name)
-        name = whole_name(text, name) if name.split() else name
+        name = with_father(text, whole_name(text, name)) if name.split() else name
         unused = all(w["p"] != i for e in ans["events"] for w in e["who"])
         if unused and re.fullmatch(r"(?:Faz[îi]letl[üu]|Sa‘âdetl[üu]|İzzetl[üu])(?:\s+(?:Efendi|Ağa|Paşa))?", name):
             continue  # a form of address

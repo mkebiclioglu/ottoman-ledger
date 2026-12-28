@@ -1,6 +1,6 @@
 """Rule-read facts and the assembly of a small model's compact answer (no model is called)."""
 
-from ottoman_ledger.local import assemble, body, faults, load_glossary, markers, modern, passage, quote_in, words_for
+from ottoman_ledger.local import assemble, body, faults, load_glossary, markers, modern, passage, quote_in, with_father, words_for
 from ottoman_ledger.rules import names, sums, witnesses
 from ottoman_ledger.schema import RecordExtraction
 
@@ -200,6 +200,10 @@ def test_thousands_and_a_half_in_digits():
     assert sums("üç rub‘dan altı guruş ile üç rub‘a bana îcâr")[-1]["value"] == 6.75
     assert sums("on bir guruşa bir rub‘u bana îcâr")[0]["value"] == 11
     assert sums("yüz kırk guruşun bir sülüsü bana âid")[0]["value"] == 140
+    text = "nakkaşlardan Salih Beşe [b.] Mehmed ve Koca [v.] Yani ve Ali [b.] el-Hâc Musa nâm kimesneler"
+    assert [with_father(text, n) for n in ("Salih Beşe", "Mehmed", "Yani", "Ali")] == [
+        "Salih Beşe b. Mehmed", "Salih Beşe b. Mehmed", "Koca v. Yani", "Ali b. el-Hâc Musa"]
+    assert with_father("Ali [b.] Veli ve mezbûr Veli", "Veli") == "Veli"
     assert sums("ki cem‘an iki yüz bin iki yüz guruş")[0]["value"] == 200200
 
 
