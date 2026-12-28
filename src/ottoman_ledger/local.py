@@ -368,6 +368,7 @@ def with_father(text: str, name: str) -> str:
     return name
 
 
+GOLD_THING = re.compile(r"\s+(?:düğme|yüzü[kğ]|h[âa]tem|s[âa]‘at|bilezi[kğ]|b[âa]z[ûu]bend|küpe|sacaya|buh[ûu]rd[âa]n|oluk)")
 NOT_A_NAME = re.compile(r"^(?:Ma‘rûz|İmâmı|Mezbûr|Hâlâ)\s+(?=\S)")  # opening of a report, "its imam", "the said", "now"
 
 
@@ -452,6 +453,8 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
     for n, s in enumerate(listed):
         if re.search(r"\bkeser", s["value_text"]):
             continue  # an adze, not a purse (kese)
+        if re.search(r"\balt[ıu]n$", s["value_text"]) and GOLD_THING.match(text, s["start"] + len(s["value_text"])):
+            continue  # 'altı altın düğme': six gold buttons
         # a sum the model gave to no act goes to the act whose words stand nearest before it
         if n not in used:
             k = max((i for i, a in enumerate(at) if 0 <= a <= s["start"]), key=lambda i: at[i], default=0)
