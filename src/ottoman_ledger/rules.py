@@ -51,6 +51,7 @@ def currency(text: str) -> str:
 def value(t: str) -> float | None:
     """The number that the words or digits of one sum give; None if they are not clear."""
     t = re.sub(r"\b(iki|üç|dört|beş|altı|yedi|sekiz|dokuz)(yüz|bin)", r"\1 \2", t, flags=re.I)  # 'beşyüz'
+    t = re.sub(r"^(\w+\s+\w+\s+\w.*?)\s+(?:\[\w+\]\s+)?(?=\1\s)", "", t)  # words written twice at a page break: 'bin iki yüz yirmi [9] bin iki yüz yirmi sekiz'
     d = re.match(r"(\d{1,3}(?:\.\d{3})+|\d+),(\d{1,2})(?!\d)", t)
     if d:  # '172,5 guruş', '2.088,5 guruş'
         return float(f"{d[1].replace('.', '')}.{d[2]}")
@@ -65,10 +66,10 @@ def sums(text: str) -> list[dict]:
     number is left out here and stays for the model or a reader."""
     out = []
     body = no_struck(WITNESSES.split(text)[0])
-    # 'yir[mi] dört guruş': the editors' brackets are left out for reading, `at` leads back to the source
-    skipped = {i for m in re.finditer(r"\[[^\W\d][\w\s‘’]{0,18}\]", body) for i in (m.start(), m.end() - 1)}
+    # 'yir[mi] dört guruş', 'on [-beş] bin akçe': words the editors supplied; the brackets are left out for reading, `at` leads back
+    skipped = {i for m in re.finditer(r"\[(-?)[^\W\d][\w\s‘’]{0,18}\]", body) for i in (m.start(), m.end() - 1, *([m.end(1) - 1] * len(m[1])))}
     at = [i for i in range(len(body)) if i not in skipped] + [len(body)]
-    flat = "".join(body[i] for i in at[:-1])
+    flat = "".join(body[i] for i in at[:-1]).replace("ik iyüz", "iki yüz")  # a slip of rsm161, same length
     quarters = {"bir": 0.25, "üç": 0.75}
     for m in WHOLE.finditer(flat):
         whole = value(m[1])
@@ -96,7 +97,12 @@ def sums(text: str) -> list[dict]:
             continue
         v += quarters[rub[1].lower()] if rub else 0
         unit = re.search(COIN, t, re.I)
-        out.append({"value": float(v), "value_text": "[" * (at[m.start() + skip] - 1 in skipped) + text[at[m.start() + skip]:at[(rub or m).end() - 1] + 1].strip() + "]" * (at[(rub or m).end() - 1] + 1 in skipped), "currency_original": unit.group(0) if unit else None,
+        a, b = at[m.start() + skip], at[(rub or m).end() - 1] + 1
+        while a - 1 in skipped:  # the quotation keeps the brackets at its ends
+            a -= 1
+        while b in skipped:
+            b += 1
+        out.append({"value": float(v), "value_text": text[a:b].strip(), "currency_original": unit.group(0) if unit else None,
                     "currency_normalized": currency(t), "start": at[m.start()]})
     for m in FRACTION.finditer(flat):
         a, b = at[m.start()], at[m.end() - 1] + 1

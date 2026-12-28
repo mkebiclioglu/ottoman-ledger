@@ -87,15 +87,23 @@ def test_assemble():
     assert x["translation_en"].endswith("Instrumental witnesses: Mehmed Ağa b. Ahmed, İsmail Çelebi b. Ali.")
 
 
+def test_father_with_a_title_in_capitals():
+    t = "Şerife Rafia Hanım bt. Es-Seyyid Osman nâm hatun meclis-i şer‘de takrîr-i kelâm edip"
+    ev = {"type": "claim", "status": "allegation", "category": "civil_justice", "en": "x", "tr": "y", "from": "nâm hatun", "to": "kelâm edip", "who": [], "sums": []}
+    x = assemble({"en": "a", "tr": "b", "doc": "other", "summary": "s", "more": [], "places": [], "events": [ev]}, {**REC, "text": t}, VOL)
+    assert [p["name_original"] for p in x["persons"]] == ["Şerife Rafia Hanım bt. Es-Seyyid Osman"]
+
+
 def test_goods_and_case_endings_in_an_estate():
     t = ("Muhallefâtü’l-merhûm Hasan b. Abdullahˈın terekesidir ki zikrolunur. Zümrüd küpe | 1600 Def‘a Gülistan 1 | 90 Câriye-i benâm Gül | 6000 "
-         "Deyn-i müsbet li-Hakkâk Yusuf | 650 Yekûn | 8340")
+         "Galataˈda Hakkâk Yusuf | 650 Yekûn | 8340")
     ev = {"type": "estate inventory", "status": "registration", "category": "inheritance_wealth", "en": "x", "tr": "y", "from": "Zümrüd küpe", "to": "Yekûn 8340",
           "who": [{"p": 0, "role": "deceased"}], "sums": []}
-    x = assemble({"en": "a", "tr": "b", "doc": "tereke_inventory", "summary": "s", "more": ["Zümrüd", "Gülistan", "Gül"], "places": [], "events": [ev]},
+    x = assemble({"en": "a", "tr": "b", "doc": "tereke_inventory", "summary": "s", "more": ["Zümrüd", "Gülistan", "Gül", "Galataˈda Hakkâk Yusuf"], "places": [], "events": [ev]},
                  {**REC, "text": t}, VOL)
     listed = [p["name_original"] for p in x["persons"]]
     assert listed[0] == "Hasan b. Abdullah" and "Gül" in listed and "Zümrüd" not in listed and "Gülistan" not in listed
+    assert "Hakkâk Yusuf" in listed and not any("ˈ" in n for n in listed)
     assert x["events"][0]["evidence"].endswith("Yekûn | 8340")
 
 
@@ -185,6 +193,10 @@ def test_glossary_finds_joined_articles():
 
 def test_thousands_and_a_half_in_digits():
     assert [x["value"] for x in sums("semeni olan 2.088,5 guruş ve 172,5 guruş ve 1.500 guruş")] == [2088.5, 172.5, 1500.0]
+    assert sums("ki cem‘an bin iki yüz yirmi [9] bin iki yüz yirmi sekiz guruş")[0]["value"] == 1228
+    assert sums("masrûfu on [-beş] bin dört yüz altmış akçeye bâliğ")[0]["value"] == 15460
+    assert sums("Osman [-iki yüz] otuz guruş kıymetli")[0]["value_text"] == "[-iki yüz] otuz guruş"
+    assert sums("ki cem‘an iki yüz bin iki yüz guruş")[0]["value"] == 200200
 
 
 def test_how_registers_write_sums():

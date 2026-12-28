@@ -347,11 +347,17 @@ def assemble(ans: dict, rec: dict, vol: dict) -> dict:
     persons, pid = [], {}
     for i, name in enumerate([*names(text), *ans["more"]]):
         name = re.sub(r"ˈ\w{1,6}$", "", NOT_A_NAME.sub("", re.sub(r"\s+", " ", name).strip(" .,;")))  # glt114: 'Abdullahˈın'
+        name = re.sub(r"^\wˈ?\w+ˈn?d[ae]n?\s+(?=\S)", "", name)  # 'Müslimînˈden Ali b. Musa'
+        if re.search(r"\s(?:b|bt)\. E[a-zş]{1,2}$", name) and (m := re.search(re.escape(name) + r"-\w+(?:\s+[A-ZÇĞİÖŞÜÂÎÛ][\w‘]+)?", text)):
+            name = m.group(0)  # 'Rafia Hanım bt. Es-Seyyid Osman'
         if not fold(name) or not supported(name, sf):
             flags.append(f"curation (structural): left out a person not in the source: '{name[:60]}'")
             continue
-        if "|" in text and GOODS.fullmatch(name) and all(w["p"] != i for e in ans["events"] for w in e["who"]) and not re.search(rf"nâm\s+{name}", text):
+        unused = all(w["p"] != i for e in ans["events"] for w in e["who"])
+        if unused and "|" in text and GOODS.fullmatch(name) and not re.search(rf"nâm\s+{name}", text):
             continue
+        if unused and any(re.search(rf"\. E\w+-\w+ {re.escape(name)}$", q["name_original"]) for q in persons):
+            continue  # the father just named: 'bt. Es-Seyyid Osman'
         same = next((q for q in persons if fold(q["name_original"]) == fold(name)), None)
         if same:
             pid[i] = same["person_id"]

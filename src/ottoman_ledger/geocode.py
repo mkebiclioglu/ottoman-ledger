@@ -224,13 +224,20 @@ def choose(name: str, place_type: str, cands: list[dict]) -> tuple[dict | None, 
 class Gazetteer:
     def __init__(self, data: dict):
         self.data = data  # key "<folded base name>|<place_type>" -> entry
+        self.loaded = dict(data)
 
     @classmethod
     def load(cls) -> "Gazetteer":
         return cls(json.loads(GAZ_FILE.read_text(encoding="utf-8")) if GAZ_FILE.exists() else {})
 
     def save(self):
-        GAZ_FILE.write_text(json.dumps(self.data, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+        """Writes only what this run looked up over what is on disk now: another run may have saved in the meantime."""
+        mine = {k: v for k, v in self.data.items() if self.loaded.get(k) != v}
+        self.data = {**(json.loads(GAZ_FILE.read_text(encoding="utf-8")) if GAZ_FILE.exists() else {}), **mine}
+        tmp = GAZ_FILE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+        tmp.replace(GAZ_FILE)
+        self.loaded = dict(self.data)
 
     @staticmethod
     def key(name: str, place_type: str, court: str | None = None) -> str:
