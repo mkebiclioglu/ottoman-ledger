@@ -114,8 +114,8 @@ year); coarser dates are ranges; day-precise dates carry +/-2 days uncertainty f
 - **Translation**: machine translation of formulaic legal Ottoman Turkish; terms without a modern
   equivalent are kept with a gloss; Arabic records are known only through the editors' Turkish.
 - **Extraction**: model omissions and misclassifications remain; see `validation_issues`. Some 370
-  events quote a `supporting_passage` the checks cannot find verbatim in the source, and 12 records
-  (unreadable pages, fragments, and a few deeds the model failed on repeatedly) have no events.
+  events quote a `supporting_passage` the checks cannot find verbatim in the source, and 14 records
+  (headings without a text, unreadable pages, fragments, and a few deeds the model failed on repeatedly) have no events.
 - **Less detail where `extraction_model` is `claude-opus-5-6` or `claude-sonnet-5-6`**: no `assets`, relations, payer or payee; persons the rules did not recognise can be
   missing from `participants`.
 - **Geography**: coordinates are modern centroids from automatic, unreviewed Wikidata matches.

@@ -664,7 +664,10 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
     if not formula and re.sub(r"\s*<<[^<>]*>>\s*", " ", expr) != fixed:
         hd.notes.append("editor's bracketed correction of the year used")
     fixed = re.sub(r"\[(\d{1,3})\](?=\d)", r"\1", fixed)  # 'sene [11]79', '[1]178': digits the editors supply
-    fixed = re.sub(r"\b(\d{1,2}|gurre\w*|selh\w*)[\s-]+min[\s-]+(?=\w)", r"\1 ", fixed)  # 'Fî 3 min-Zilhicce', '27 min-Ş'
+    fixed = re.sub(r"\b(gurre|selh)-i\b", r"\1i", fixed)  # 'selh-i Ra'
+    fixed = re.sub(r"\bsene(?=1\d{3}\b)", "sene ", fixed)  # 'sene1206'
+    fixed = re.sub(r"\bmin[\s-]+şehri[\s-]+(?=(?:Ra|Ca|Za|M|S|R|C|B|Ş|N|L|Z)\b)", "min-", fixed)  # '15 min-şehri R'
+    fixed = re.sub(r"(\b\d{1,2}|\bgurre\w*|\bselh\w*|\(\s*\))[\s-]+min[\s-]+(?=\w)", r"\1 ", fixed)  # 'Fî 3 min-Zilhicce', '27 min-Ş'
     fixed, thousand = _add_thousand(fixed, volume_years)
     if thousand:
         hd.year_inferred_from_volume = True
@@ -684,13 +687,15 @@ def parse_expression(expr: str, volume_years: tuple[int, int] | None = None) -> 
     # numeric abbreviated month: "15 Ra 1178", "Fî 3 Za sene 1180"
     if month is None:
         low = fixed.lower().replace("[", "").replace("]", "").replace("i̇", "i")
-        am = re.search(r"(\d{1,2}|gurre\w*|selh\w*|evâil\w*|evâsıt\w*|evâhir\w*)\s+(ra|ca|za|m|s|r|c|b|ş|n|l|z)\.?\s+(?:sene\s+)?(\d{2,4})\b", low)
+        am = re.search(r"(\d{1,2}|\(\s*\)|gurre\w*|selh\w*|evâil\w*|evâsıt\w*|evâhir\w*)\s+(ra|ca|za|m|s|r|c|b|ş|n|l|z)\.?\s+(?:sene\s+)?(\d{2,4})\b", low)
         if am:
             month, hd.year = ABBR_MONTHS[am.group(2)], int(am.group(3))
             hd.month = month
             dtok = am.group(1)
             if dtok.isdigit():
                 hd.day = int(dtok)
+            elif dtok.startswith("("):
+                hd.notes.append("day left blank in the register")
             elif dtok.startswith("gurre"):
                 hd.day, hd.qualifier = 1, "gurre"
             elif dtok.startswith("selh"):
@@ -862,13 +867,15 @@ def _ordinal_day(toks: list[str]) -> int | None:
 
 # Candidate date passages in a record: a month name or 'sene' with a number near it.
 ABBR_CANDIDATE_RE = re.compile(
-    r"(?:F[iî][\s-]*)?(?:\[?\d{1,2}\]?|gurre\w*|selh\w*|evâ\w+)[\s-]+(?:min[\s-]+)?(?:Ra|Ca|Za|M|S|R|C|B|Ş|N|L|Z)\.?\s+(?:sene\s+)?(?:\[\d{1,3}\]\d{1,3}|\[?\d\]?\d{2,3})\b"
+    r"(?:F[iî][\s-]*)?(?:\[?\d{1,2}\]?|gurre\w*(?:-i)?|selh\w*(?:-i)?|evâ\w+|\(\s*\)(?=[^\n]{1,20}sene))[\s-]+(?:min[\s-]+)?(?:şehri[\s-]+)?"
+    r"(?:Ra|Ca|Za|M|S|R|C|B|Ş|N|L|Z)\b\.?(?:\s+\[[^\]\d\s]{3,20}\](?=\s+sene))?\s+(?:sene\s+|sene(?=1))?"
+    r"(?:\d{3}\[\d\]|(?:\[\d{1,3}\]\d{1,3}|\[?\d\]?\d{2,3})\b)"
 )
 CANDIDATE_RE = re.compile(
     r"(?:(?<!\w)(?:tahr[iî]ren|hurrire|f[iî](?:’l)?|fi’l-yevm|fî-)[^.\n]{0,80}?)?"
     r"(?:\b\d{1,2}\s+)?"
     r"(?:Muharrem|Safer|Rebî|Rebi|Cemâzi|Cemazi|Cumâde|Cumade|Receb|\[Re\]ceb|Şa‘bân|Şaban|Şa‘ban|Ramazân|Ramazan|Şevvâl|Şevval|Zi’l-ka|Zilka|Zil‘ka|Zi’l-hicce|Zilhicce|Âhiri’l-Cumâdeyn|evâhir|evâil|evâsıt)"
-    r"[^.\n]{0,140}?(?:sene(?:te|ti|si)?|li-sene)\s+(?:\[\d{1,3}\]\d{1,3}|\[?\d\]?\d{2,3}|[^.\n]{3,80}?(?:elf|elfeyn|mi’e|mi’ete|mie|bin)\b|\d{2,4})",
+    r"[^.\n]{0,140}?(?:sene(?:te|ti|si)?|li-sene)\s+(?:\d{3}\[\d\]|\[\d{1,3}\]\d{1,3}|\[?\d\]?\d{2,3}|[^.\n]{3,80}?(?:elf|elfeyn|mi’e|mi’ete|mie|bin)\b|\d{2,4})",
     re.I,
 )
 

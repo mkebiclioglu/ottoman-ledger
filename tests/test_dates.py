@@ -288,3 +288,18 @@ def test_corrected_year_after_the_date():
     assert (d.year, d.month, d.day) == (1257, 8, 19)
     d = D.registration_date("huzûr-ı âlîlerine arz ve i‘lâm olunup bi’t-taleb ketb olundu. Fî 29 Zilhicce sene [1]300 [148] Bayram Ağa", (1300, 1301))  # a page number
     assert d.year == 1300
+
+
+@pytest.mark.parametrize("expr, ymd, precision", [
+    ("Fî ( ) min-S sene 1205", (1205, 2, None), "month"),  # the day left blank in the register
+    ("Fî ( ) min-Za sene 1205", (1205, 11, None), "month"),
+    ("Fî-selhi Ca [Cemâdelûlâ] sene 1205", (1205, 5, 30), "day"),
+    ("Fî-selh-i Ra sene 1206", (1206, 3, 30), "day"),
+    ("Fî 15 min-şehri R sene 1206", (1206, 4, 15), "day"),
+    ("Fî 20 min-N sene1206", (1206, 9, 20), "day"),
+    ("Fî 19 min-Receb sene 120[5]", (1205, 7, 19), "day"),
+    ("Fî 2 min-Ca sene 1204", (1204, 5, 2), "day"),
+])
+def test_short_date_forms_of_usk531(expr, ymd, precision):
+    d = D.registration_date("mûmâileyhin iltimâsıyla huzûr-ı âlîlerine i‘lâm olundu. " + expr, (1204, 1207))
+    assert ((d.year, d.month, d.day), d.precision, d.expression) == (ymd, precision, expr)

@@ -64,7 +64,7 @@ components are recomputed by the parser and any disagreement is flagged. A year 
 from the volume range, except that an abbreviated year ("sene 78") is completed with the century
 inside the volume range and flagged `year_inferred_from_volume`; likewise "sene 302" in a register of the late 13th or 14th
 century H. is read as 1302. It is looked for in the second half of a record; in an estate inventory, where the date stands before
-the table of goods, it is taken from there, but not the months an account covers ("gurre-i Muharrem ... ilâ-gāyeti Zilhicce") or the day of a death. The registration date is part of the corpus file: after a change in `dates.py`, run
+the table of goods, it is taken from there, but not the months an account covers ("gurre-i Muharrem ... ilâ-gāyeti Zilhicce") or the day of a death. A year the editors correct in brackets after the date ('sene 1162 [1163]') is read as corrected. The registration date is part of the corpus file: after a change in `dates.py`, run
 `scripts/refresh_corpus_dates.py` before building; `scripts/refresh_released_dates.py` does the same for a released Parquet file.
 
 ## 5. LLM translation and extraction (`extract.py`, `prompts/extract_v1.md`, `schema.py`)
@@ -109,7 +109,7 @@ the model could not finish were read and structured directly from the transcript
 ### Registers labelled in batches by Claude (`scripts/label.py`, `docs/labelling_guide.md`)
 
 The registers added since 27 December 2026 were read in two ways. ist025, bab197, ist156, ist137, bab011, ist078, ist097, eyp090, ist018, bab046, evk001, ist022, rsm106, 33 records of ist148 and 343 of bab150 were read by Claude Opus 5.6 in Claude Code
-sessions (28 records of ist078 by the same model through the API); ist148, bab092, bab172, glt114, ist094, rsm161, ist172, bab150 were read by Claude Sonnet 5.6 through the Message Batches API
+sessions (28 records of ist078 by the same model through the API); ist148, bab092, bab172, glt114, ist094, rsm161, ist172, bab150, usk531 were read by Claude Sonnet 5.6 through the Message Batches API
 (`scripts/label_api.py`, `extraction_effort` `low`), with the same instructions, answer format, rules and checks. Sonnet was chosen after both models had read the same 28 records
 of ist078: all answers of both could be stored, the translations of two difficult records read against the source were equally accurate, and Sonnet cost less
 than half as much. Its passages are longer and were cut at 700 characters more often. Claude Haiku 5.5 was tried too and not used: it shortened the records. `label.py make` writes
@@ -118,6 +118,9 @@ An agent (or, in requests of about 11,000 characters, the API) reads the batch a
 and sums by number and names the first and last words of its passage. `label.py take` applies the rules, checks and assembly of the
 next section and stores the record. Words struck out in the register (`<< >>`)
 are not read; letters supplied by the editors are (`4892 [guru]ş`). Fourteen of the 643 records of ist025 were worked out by hand earlier in the same form.
+
+A third way, `scripts/label_plan.py`, sends the same requests one by one through the `claude` command line program on a subscription; no released
+register was made with it so far.
 
 What to know before using these registers: `extraction_model` is `claude-opus-5-6` or `claude-sonnet-5-6` and `call_mode` is `batch`. There are no `assets`,
 `relations`, payer or payee. `participants` lists the persons the rules recognise and those the reader added, so co-owners, wives
