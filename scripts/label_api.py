@@ -39,7 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import label  # noqa: E402
 
-BUDGET = 80.0  # dollars, all waves and pilots together
+BUDGET = float(os.environ.get("LABEL_BUDGET", 80))  # dollars, all waves and pilots in work/api/ledger.jsonl together
 TRIES = 2
 PART = 11000  # characters of source in one request
 ROOT = Path("work/api")

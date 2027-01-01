@@ -234,7 +234,7 @@ def test_bracketed_century_and_min():
     pad = "huzûr-ı âlîlerine i‘lâm olundu. " * 3
     for text, ymd in (("Fî 20 B sene [11]79.", (1179, 7, 20)), ("Fî 22 min-Receb sene [11]79.", (1179, 7, 22)), ("Fî 27 min-Ş sene [11]79.", (1179, 8, 27)),
                       ("Fî 3 min-Zilhicce sene 1179.", (1179, 12, 3)), ("Fî-gurreti M sene [11]80.", (1180, 1, 1)), ("Fî 10 min-M sene [1]180.", (1180, 1, 10))):
-        d = registration_date(pad + text, (1179, 1180))
+        d = D.registration_date(pad + text, (1179, 1180))
         assert d and (d.year, d.month, d.day) == ymd, text
 
 
@@ -249,7 +249,7 @@ def test_words_between_the_day_and_the_month():
 def test_date_before_the_goods_of_an_estate():
     from ottoman_ledger.dates import registration_date
     head = "Muhallefâtü’l-merhûm İbrahim Beşe. Vaka‘a’t-tahrîr fî-evâsıt-ı şehr-i Saferi’l-hayr li-sene erba‘a ve semânîn ve elf."
-    d = registration_date(head + " Ayna 2 | 130 Mest 2 | 30 Hırdavat | 25 Kaftan | 250 Leğen | 130 Gömlek 1 | 146 Kuşak | 102 Satıl 1, tas 1 | 100" * 2, (1083, 1085))
+    d = D.registration_date(head + " Ayna 2 | 130 Mest 2 | 30 Hırdavat | 25 Kaftan | 250 Leğen | 130 Gömlek 1 | 146 Kuşak | 102 Satıl 1, tas 1 | 100" * 2, (1083, 1085))
     assert (d.year, d.month) == (1084, 2)
     assert registration_date(head + " Ba‘dehû mezbûr da‘vâ edip takrîr-i kelâm eyledikde suâl olundu." * 5, (1083, 1085)) is None
 
@@ -275,3 +275,16 @@ def test_a_man_called_after_a_month_before_the_date():
     from ottoman_ledger.dates import find_dates
     d = find_dates("Hamza b. Mürsel ve Halil b. Şaban şehâdetleri ile sâbit olup kayd-ı sicil olundu Tahrîren fî 2 Cemâziyelevvel li-sene 971.", (970, 971))[-1]
     assert (d.year, d.month, d.day) == (971, 5, 2) and d.expression.startswith("Tahrîren")
+
+
+def test_corrected_year_after_the_date():
+    d = D.registration_date("huzûr-ı âlîlerine arz ve i‘lâm olundu. Fî 9 min-M sene 1209 [1207]", (1204, 1207))
+    assert (d.year, d.month, d.day) == (1207, 1, 9) and d.expression.endswith("[1207]")
+    d = D.registration_date("huzûr-ı âlîlerine arz ve ketb olundu. Fî 2 Muharrem sene 1162 [1163]", (1162, 1163))
+    assert (d.year, d.month, d.day) == (1163, 1, 2)
+    d = D.registration_date("huzûr-ı âlîlerine arz ve i‘lâm olunup bi’t-taleb ketb olundu. Tahrîren fî evâsıtı Cemâziyelâhir sene 926 [1520]", (924, 927))  # the Gregorian year
+    assert d.year == 926
+    d = D.registration_date("huzûr-ı âlîlerine arz ve i‘lâm olundu. Fî 19 Şa‘bân sene [12]59 [1257]", (1257, 1258))
+    assert (d.year, d.month, d.day) == (1257, 8, 19)
+    d = D.registration_date("huzûr-ı âlîlerine arz ve i‘lâm olunup bi’t-taleb ketb olundu. Fî 29 Zilhicce sene [1]300 [148] Bayram Ağa", (1300, 1301))  # a page number
+    assert d.year == 1300

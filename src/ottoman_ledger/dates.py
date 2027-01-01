@@ -622,7 +622,7 @@ def _editor_corrections(expr: str) -> str:
     def bracket(m):
         a, b = int((m.group(1) or "") + m.group(2)), int(m.group(3))
         return m.group(0)[: m.end(2) - m.start(0)] if 520 <= b - a <= 640 else m.group(3)
-    expr = re.sub(r"(?:\[(\d)\])?\b(\d{2,4})\s*\[(\d{2,4})\]", bracket, expr)
+    expr = re.sub(r"(?:\[(\d{1,2})\])?\b(\d{2,4})\s*\[(\d{2,4})\]", bracket, expr)
 
     def kind(w):  # same kind of number word on both sides = a correction; otherwise an insertion
         for k, d in (("u", UNITS), ("t", TENS), ("x", TEENS_TEN), ("h", HUNDREDS), ("k", THOUSAND)):
@@ -873,6 +873,9 @@ CANDIDATE_RE = re.compile(
 )
 
 
+CORRECTED_YEAR = re.compile(r"(?<=\d)\s*\[(?:9\d\d|1\d{3})\]")  # 'sene 1162 [1163]': the editors' correction belongs to the date; '[148]' is a page
+
+
 def find_dates(text: str, volume_years: tuple[int, int] | None = None) -> list[HijriDate]:
     out = []
     spans = []
@@ -883,6 +886,7 @@ def find_dates(text: str, volume_years: tuple[int, int] | None = None) -> list[H
                 continue
             a, b = m.span()
             formula = FORMULA_RE.search(plain[a:b])
+            b = c.end() if (c := CORRECTED_YEAR.match(plain, b)) else b
             a += formula.end() if formula else 0  # 'Halil b. Şaban şehâdetleriyle ... Tahrîren fî 2 Cemâziyelevvel': a man, not the month
             hd = parse_expression(text[a:b], volume_years)
             hd.span = (a, b)

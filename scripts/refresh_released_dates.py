@@ -1,11 +1,13 @@
 """Re-run the date parser over a released Parquet file, for machines without the cached extractions behind it.
 
 Use after changing ottoman_ledger/dates.py. The quoted expressions and everything the model wrote stay as they are; only what the
-parser derives from them changes: the components, ranges and precision of `registration_date` and `event_dates`, the flat date columns, and
-the warnings about dates the parser could not read. A record without a registration date gets the one the parser finds in the text.
+parser derives from them changes: the components, ranges and precision of `registration_date` and `event_dates`, the flat date columns,
+the warnings about dates the parser could not read, and the closing date the program wrote under a translation. A record without a
+registration date gets the one the parser finds in the text. An editors' correction that stands after the quoted date is added to it.
 
 Usage: python scripts/refresh_released_dates.py IN.parquet OUT.parquet
 """
+import re
 import sys
 from collections import Counter
 from functools import cache
@@ -46,21 +48,31 @@ def again(d: dict, vy) -> dict:
     return new
 
 
+def with_correction(d: dict, text: str) -> dict:
+    """'Fî 2 Muharrem sene 1162' where the source goes on with '[1163]': the editors' correction belongs to the expression."""
+    e = d["expression"] or ""
+    i = text.find(e) if e else -1
+    m = D.CORRECTED_YEAR.match(text, i + len(e)) if i >= 0 else None
+    return {**d, "expression": e + m[0]} if m else d
+
+
 def main(src: str, dst: str):
     table = pq.read_table(src)
     rows = table.select(READ).to_pylist()
     text = table["source_transcription"]  # read one at a time: long, and repeated in every row of a record
-    seen, count = {}, Counter()
+    seen, moved, count = {}, {}, Counter()
     for k, r in enumerate(rows):
         vy = (r["volume_hijri_start"], r["volume_hijri_end"]) if r["volume_hijri_start"] else None
         rid, reg = r["source_record_id"], r["registration_date"]
         if rid not in seen:
-            new = again(reg, vy) if reg else None
+            new = again(with_correction(reg, text[k].as_py()), vy) if reg else None
             if reg is None:  # as in build.py: a date the model quoted is kept even if the parser cannot read it
                 det = D.registration_date(text[k].as_py(), vy)
                 if det:
                     new = date_row(None, None, det.to_dict())
                     new["note"] = ((new["note"] or "") + "; registration date from deterministic parser (not quoted by model)").strip("; ")
+            elif new["hijri_year"] != reg["hijri_year"] and reg["hijri_year"]:
+                moved[rid] = (re.compile(rf"(\n(?:Date|Tarih): [^\n]*\b){reg['hijri_year']}(?=\.)"), rf"\g<1>{new['hijri_year']}")
             seen[rid] = new
             if new is not reg:
                 count["gained" if not reg or reg["precision"] == "unresolved" else "changed"] += 1
@@ -79,6 +91,12 @@ def main(src: str, dst: str):
     for c in ["registration_date", "event_dates", "validation_issues", "validation_status", *FLAT]:
         i = table.schema.get_field_index(c)
         table = table.set_column(i, SCHEMA.field(c), pa.array([r[c] for r in rows], type=SCHEMA.field(c).type))
+    for c in ("translation_tr", "translation_en"):  # the closing date that the program itself wrote under the translation
+        i = table.schema.get_field_index(c)
+        new = [moved[r["source_record_id"]][0].sub(moved[r["source_record_id"]][1], t) if t and r["source_record_id"] in moved else t
+               for r, t in zip(rows, table[c].to_pylist())]
+        table = table.set_column(i, SCHEMA.field(c), pa.array(new, type=SCHEMA.field(c).type))
+    print("year changed:", *sorted(moved))
     pq.write_table(table.cast(SCHEMA), dst, compression="zstd", row_group_size=20000)
     print(dict(count), "records:", len(seen))
 
